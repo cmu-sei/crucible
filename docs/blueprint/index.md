@@ -225,7 +225,7 @@ The **Technique Frameworks** page (**Techniques** in the Administration sidebar)
 
 ##### Define a Framework
 
-A framework definition tells Blueprint how to recognize a release file, how to read it, and what to show with its content. The **Frameworks** table at the top of the page lists each definition's **Name**, **Domain**, **Family**, **File Format**, and number of **Releases**.
+A framework definition tells Blueprint how to recognize a release file, how to read it, and what to show with its content. The **Frameworks** table at the top of the page lists each definition's **Name**, **Domain**, **Family**, **File Format**, and number of **Releases**. Click a column heading to sort by it.
 
 - **Add:** Click **Add a technique framework** (the plus icon) and fill in the dialog.
 - **Import:** Click **Import technique framework definitions** (the upload icon) and choose a JSON file another installation exported. A file can hold one definition or a list of them.
@@ -236,10 +236,10 @@ A framework definition tells Blueprint how to recognize a release file, how to r
 The dialog has these fields:
 
 - **Name** and **Description**.
-- **Domain**: the domain its releases are filed under, such as `enterprise-attack` or `capec`. Each framework needs its own domain, and a MSEL pins one release per domain.
+- **Domain**: the domain its releases are filed under, such as `enterprise-attack` or `capec`. Each framework needs its own domain, and a MSEL pins one release per domain. A domain is either attack or defensive, never both: Blueprint refuses a framework, a release, or a MSEL technique that would put one domain in both families.
 - **Family**: **Attack** or **Defensive**. Attack techniques go to a MSEL's **Attack Techniques** pool and defensive ones to its **Defensive Techniques** pool.
 - **File Format**: **STIX bundle** or **JSON-LD ontology**, the two formats Blueprint reads.
-- **Settings (JSON)**: everything else, as an exported definition holds it:
+- **Advanced (JSON)**: expand this section to see **Settings (JSON)**, everything else, as an exported definition holds it. Importing a definition file fills it in; to add a framework by hand, enter it here:
     - `match`: the conditions a file must meet to be a release of this framework. For a STIX bundle: `stixDomain` (the domain its techniques name in the `stix` setting `domainsProperty`), `referenceSource` and `idPrefix` (the source and id of its techniques' own external reference), or `collectionName` (the name of its object of the `stix` setting `collectionType`). For a JSON-LD ontology: `property` (a property its nodes carry) or `ontologyTitleContains`. Every condition given must hold, and at least one is required.
     - `stix` or `jsonLd`: how to read the file, such as the reference source that carries ids, whether techniques are grouped by tactics or by a pattern hierarchy, statuses to skip, or the ontology's id property, technique class, tactic type, and the `publisherProperty` and `noticeProperty` its release's **Source** and **Notice** are read from.
     - For a STIX bundle, `stix` also names the object types and properties a publisher adds to STIX, since Blueprint assumes none: `tacticType` and `tacticShortNameProperty` (both required when techniques are grouped by tactics), `matrixType` and `matrixTacticRefsProperty` (the object listing the tactics in order, and its property that lists them), `collectionType` and `collectionVersionProperty` (the object naming the release and its version), `domainsProperty`, `platformsProperty`, `deprecatedProperty`, and `subTechniqueRelationship` (the relationship type from a sub-technique to its technique).
@@ -257,7 +257,7 @@ The dialog has these fields:
 
 Blueprint reads the file as the framework whose match conditions it meets. A file no framework matches is refused with "No technique framework matches this file. Add or import a framework definition first." When more than one framework matches, the import names them; pick one in **Read As** and import again.
 
-Blueprint refuses a release that's already imported: uploading the same file, or the same domain and version, a second time answers that the release has already been imported and changes nothing. Each row shows the release's **Name**, **Framework**, **Domain**, **Version**, release date, and its counts of **Tactics** and **Techniques**. The trash can deletes a release no MSEL uses; a release that any MSEL's techniques come from stays until those MSELs upgrade or clear them.
+Blueprint refuses a release that's already imported: uploading the same file, or the same domain and version, a second time answers that the release has already been imported and changes nothing. Each row shows the release's **Name**, **Framework**, **Domain**, **Version**, **Released** date, and its counts of **Tactics** and **Techniques**. The table pages 20 releases at a time and has a **Search** box; a search that matches nothing shows "No releases found". The trash can deletes a release no MSEL uses; a release that any MSEL's techniques come from stays until those MSELs upgrade or clear them.
 
 A release imported before its framework was defined shows **No framework**. Give it one in its edit dialog, under **Framework**, which offers the frameworks of the release's domain and family.
 
@@ -623,7 +623,7 @@ On the **Techniques** tab, MSEL owners pool the techniques scenario events can n
 2. Expand **Add Techniques**. Filter by **Tactic** (**Category** for CAPEC), search by ID, name, or description, and clear **Sub-techniques** to list techniques only. For a CAPEC release, the search also matches the CWE IDs a pattern cites, so searching `CWE-89` finds the SQL injection patterns.
 3. Check a technique to add it to the pool, or clear it to remove it. Removing a technique that scenario events name asks for confirmation; the events keep the ID, but the pool no longer offers it.
 
-The **MSEL Techniques** region lists the pool with each technique's **ID**, **Name**, **Tactics**, and the number of **Events** that name it. Each ID links to the technique's page, when the file or its framework gives one.
+The **MSEL Techniques** region lists the pool with each technique's **ID**, **Name**, **Tactics**, and the number of **Events** that name it. Select a technique's name to open a dialog with its description, tactics, and platforms, and a link to its page when the file or its framework gives one. MSEL owners, and users who can manage MSELs, add, remove, and upgrade techniques; other users who can view the MSEL see the pool only.
 
 A CAPEC release also lists each pattern's **Domains** of attack (Software, Hardware, and so on) where ATT&CK lists platforms. It adds a **Weaknesses** column that links each CWE ID to the page its framework's weakness template gives, and a **See also** column that links the pattern's OWASP and WASC pages.
 
