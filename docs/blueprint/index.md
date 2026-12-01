@@ -284,7 +284,7 @@ Leave a field blank to clear it. The change shows in the release's **Copyright &
 
 ##### Attribution
 
-A publisher's terms of use may require that its content carry a notice. Each release carries its own: its **Source**, a **Notice**, and a link to its **Terms of Use**. Blueprint takes the source and notice from the imported file, such as the statement MITRE's ATT&CK and CAPEC bundles carry, or the comment of the D3FEND ontology. It writes none of its own wording. Each release shows a **Copyright & terms** link that opens a dialog with its source, its full notice, a **Terms of Use** link and a link to the publisher's website, when the release carries them. On the **Technique Frameworks** page, click a release's row to show its link under the row. On a MSEL's **Techniques** tab, each pinned release has the link under its row, above its techniques. A release that carries no notice, terms link or source link shows no link, and on the **Technique Frameworks** page a line says so.
+A publisher's terms of use may require that its content carry a notice. Each release carries its own: its **Source**, a **Notice**, and a link to its **Terms of Use**. Blueprint takes the source and notice from the imported file, such as the statement the MITRE ATT&CK and CAPEC bundles carry, or the comment of the D3FEND ontology. It writes none of its own wording. Each release shows a **Copyright & terms** link that opens a dialog with its source, its full notice, a **Terms of Use** link and a link to the publisher's website, when the release carries them. On the **Technique Frameworks** page, click a release's row to show its link under the row. On a MSEL's **Techniques** tab, each pinned release has the link under its row, above its techniques. A release that carries no notice, terms link or source link shows no link, and on the **Technique Frameworks** page a line says so.
 
 #### Users
 
@@ -1559,7 +1559,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Competency Framework:** A named collection of competencies (for example, NICE Framework) defined in Administration → Competencies and linked to a proficiency scale.
 
-**Countermeasure:** A MITRE D3FEND technique that MITRE's mappings say counters an ATT&CK technique. Shown under a MSEL's pooled attack techniques as **Countered by**, and suggested first in an event's **Defensive Technique** field.
+**Countermeasure:** A MITRE D3FEND technique that the MITRE mappings say counters an ATT&CK technique. Shown under a MSEL's pooled attack techniques as **Countered by**, and suggested first in an event's **Defensive Technique** field.
 
 **Content Developer Permission:** Can view, edit, create, and approve events on the MSEL.
 
