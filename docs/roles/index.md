@@ -40,6 +40,10 @@ The table below maps each Crucible organizational role to its Alloy, Player, Cas
 
 Blueprint, Gallery, and CITE grant access at two levels. A *system role* applies across the whole application. A role on a single MSEL, exhibit, evaluation, or team applies only to that item. Blueprint can assign the item-level roles in Gallery and CITE when it pushes a MSEL. The table below maps each organizational role to the roles it typically holds in Blueprint, Gallery, and CITE.
 
+!!! note
+
+    The linked `Permissions.md` files describe Content Developer as limited to the user's own items. The seeded Content Developer role in all three applications also holds the system-wide View, Edit, and Manage permissions, so it applies to every MSEL, exhibit, scoring model, and evaluation.
+
 | Role | Blueprint | Gallery | CITE |
 | ------ | --------- | ------- | ---- |
 | **[Infrastructure Administrator](administrator/index.md)** | **[Administrator](https://github.com/cmu-sei/Blueprint.Api/blob/main/Blueprint.Api/docs/Permissions.md)** system role: All permissions, including users, roles, groups, and the shared templates in the Administration View. | **[Administrator](https://github.com/cmu-sei/Gallery.Api/blob/main/Gallery.Api/docs/Permissions.md)** system role: All permissions, including users, roles, and groups. | **[Administrator](https://github.com/cmu-sei/CITE.Api/blob/main/Cite.Api/docs/Permissions.md)** system role: All permissions, including users, roles, groups, and team types. |

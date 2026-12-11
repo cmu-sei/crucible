@@ -121,7 +121,7 @@ Instructors primarily work within the following applications:
 - **Gallery:** Advance exhibits and observe teams (Manager role on the exhibit, or an exhibit observer)
 - **CITE:** Advance moves and observe teams (Facilitator role on the evaluation, or Advancer to only advance moves; the Official Scorer team role enters the official score)
 
-MSEL owners can set each contributor's **CITE Role**, **Gallery Role**, and **Steamfitter Role** (when Steamfitter integration is on) on the MSEL's **Contributors** tab. Blueprint applies them when it pushes the MSEL.
+MSEL owners can set each contributor's **CITE Role**, **Gallery Role**, and **Steamfitter Role** (each shown when that integration is on) on the MSEL's **Contributors** tab. CITE team roles, including **Official Scorer**, are set per team member with the **Type** picker on the MSEL's **Teams** tab. Blueprint applies them when it pushes the MSEL.
 
 Refer to the [Instructor Guide](../../instructor/index.md) for detailed workflows.
 

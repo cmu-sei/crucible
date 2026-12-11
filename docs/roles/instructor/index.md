@@ -47,7 +47,7 @@ Your presence shapes the learning environment. Effective instructors observe, pr
 
 ### Running a MSEL-Based Exercise
 
-When a Range Builder builds the exercise as a MSEL in [Blueprint](../../blueprint/index.md), you run it across Blueprint, Gallery, and CITE. Your MSEL owner assigns the roles you need on the MSEL's **Contributors** tab. See [Roles in the Crucible Ecosystem](../index.md#application-roles-and-permissions).
+When a Range Builder builds the exercise as a MSEL in [Blueprint](../../blueprint/index.md), you run it across Blueprint, Gallery, and CITE. Your MSEL owner assigns your Blueprint, Gallery, and CITE evaluation roles on the **Contributors** tab. To enter the official score, the owner also adds you to a team on the **Teams** tab and sets your **Type** to **Official Scorer**. See [Roles in the Crucible Ecosystem](../index.md#application-roles-and-permissions).
 
 - **Start the exercise:** Click **Start Event** on Blueprint's [Event Dashboard](../../blueprint/index.md#start-an-event) to launch from a template. For a MSEL you own, click **Push Integrations** on its **Info** tab instead. See [Push Integrations](../../blueprint/index.md#push-integrations).
 - **Follow the timeline:** Track current and upcoming events in the MSEL's **Exercise View**, or print the **MSEL Playbook** for offline reference.

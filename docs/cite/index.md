@@ -26,17 +26,39 @@ CITE UI supports an optional, customizable classification banner that displays p
 
 ## Permissions and Roles
 
-To use CITE, an administrator assigns each user a scoring permission.
+CITE grants access at three levels: a *system role* that applies to every evaluation, an *evaluation role* that applies to one evaluation, and a *team role* that applies to one team.
 
-There are three levels of permissions in CITE that shape how a team collaborates on and edits a score.
+CITE comes with these system roles:
 
-- [Basic](#glossary): Can only view the team score.
-- [Modify](#glossary): Can view and edit the team score.
-- [Submit](#glossary): Can view, edit, and submit the team score.
+- **Administrator:** Can perform every action, including managing users, roles, groups, and team types.
+- **Content Developer:** Can create, view, edit, and manage any scoring model or evaluation, and advance moves and observe teams in any evaluation.
+- **Observer:** Can view every scoring model and evaluation, but can't change anything.
 
-Most users hold modify-level permission; however, one or two users per team hold submit-level permission, enabling them to edit and submit the team score.
+CITE comes with these evaluation roles:
 
-Additionally, participants who can submit scores on behalf of their team can also add suggested actions and participant roles to the CITE Dashboard.
+| Role | Can do in the evaluation |
+| --- | --- |
+| **Owner** | Perform every action on the evaluation in administration |
+| **Editor** | View and edit the evaluation in administration |
+| **Viewer** | View the evaluation in administration |
+| **Facilitator** | Observe all teams and advance moves |
+| **Advancer** | Advance moves |
+| **Observer** | View all teams, read-only, up to the current move |
+| **Member** | View the evaluation, read-only, up to the current move |
+
+CITE comes with these team roles:
+
+| Role | Can do on the team |
+| --- | --- |
+| **Owner** | View the team, answer, submit the team's score, and manage the team |
+| **Submitter** | View the team, answer, and submit the team's score |
+| **Contributor** | View the team and answer |
+| **Member** | View the team |
+| **Official Scorer** | View the team, and view and enter the official score for the current move |
+
+Every team role can see the official score for earlier moves. Only the **Official Scorer** sees and enters it for the current move. Most participants hold the **Contributor** role, and one or two per team hold **Submitter** so they can submit the team's score. Owners and Submitters can also add suggested actions and participant roles to the CITE Dashboard.
+
+An administrator can add more roles at each level. When Blueprint pushes a MSEL, it assigns the evaluation roles from each contributor's **CITE Role** and the team roles from each team member's **Type**.
 
 Refer to the [Actions to Consider](#actions-to-consider) section for more information.
 
