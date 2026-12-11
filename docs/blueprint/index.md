@@ -1081,7 +1081,7 @@ A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can 
 
 The top row shows where the exercise is (the current move and group, and when that group started), how many tasks failed, are running, or are waiting, the score when tasks offer points, and when the next move is due. Every move, group, and event has a row.
 
-Click the filter button at the start of the top row to open the search row. It searches the events, and **Only events with tasks** hides the events without tasks; the move and group rows always show. Click the button again (**Clear Search**) to close the row, which clears the search and turns **Only events with tasks** off.
+Click the filter button at the start of the top row to open the search row. It searches the events, and **Only events with tasks** hides the events without tasks. Every move row stays. A group row stays with **Only events with tasks**, but a search hides a group none of whose events match. Click the button again (**Clear Search**) to close the row, which clears the search and turns **Only events with tasks** off.
 
 To choose the Facilitator View columns, follow these steps:
 
