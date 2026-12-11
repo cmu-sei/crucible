@@ -21,15 +21,19 @@ Blueprint UI supports an optional, customizable classification banner that displ
 
 ## Permissions and Roles
 
-To use Blueprint, a System Admin must assign Content Developer permissions to the user and add them to a team.
+Blueprint grants access at two levels: a *system role* that applies to every MSEL, and a *MSEL role* that applies to one MSEL.
 
-There are three levels of permissions in Blueprint that affect the way a user interacts with the Blueprint application and collaborates on the MSEL creation.
+Blueprint comes with these system roles:
 
-- [System Admin](#glossary): Can add users to a team, as well as assign the required permissions to users. Additionally, users with this permission can view, edit, create, and approve events on the MSEL.
-- [Content Developer](#glossary): Can view, edit, create, and approve events on the MSEL.
-- [Facilitator](#glossary): Manages the exercise, can advance moves, execute events, and check events as completed.
+- **Administrator:** Can perform every action, including managing users, roles, groups, and the shared templates in the Administration View.
+- **Content Developer:** Can create MSELs, and view, edit, and push integrations for any MSEL.
+- **Observer:** Can view every MSEL, but can't change anything.
 
-Most users will have the Content Developer permission, because it is the minimum required permission to create and collaborate with other teams on MSEL creation.
+An administrator can add more system roles. Most people who build MSELs hold the Content Developer role, or no system role and a MSEL role on the MSELs they work on.
+
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+
+A user on one of the MSEL's teams with no MSEL role is a participant, and sees only the [Exercise View](#exercise-view) once the MSEL is pushed.
 
 Refer to the [Administrator Guide](#administrator-guide) for more information on additional administrative actions.
 
@@ -1068,8 +1072,9 @@ The **Type** list shows the team roles defined in CITE. Blueprint gives each mem
 | **Submitter** | View the team, answer, and submit the team's score |
 | **Contributor** | View the team and answer |
 | **Member** | View the team |
+| **Official Scorer** | View the current official score and enter it |
 
-A CITE administrator can add roles, such as one that can see or change the official score. Blueprint lists them once they exist.
+A CITE administrator can add more roles. Blueprint lists them once they exist.
 
 !!! warning
 
