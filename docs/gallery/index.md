@@ -148,7 +148,7 @@ An exhibit is a scheduled instance of a collection. The Exhibits page lists exhi
 
 !!! note
 
-    When you add a new exhibit, the system creates a new collection with the uploaded exhibit. Gallery names both after you: `<collection name> - <your name>` and `<exhibit name> - <your name>`. To view the uploaded exhibit, select the new collection in the dropdown.
+    When you upload an exhibit, the system creates a new collection with the uploaded exhibit. Gallery names both after you: `<collection name> - <your name>` and `<exhibit name> - <your name>`. To view the uploaded exhibit, select the new collection in the dropdown.
 
 #### Edit, Copy, Download, and Delete an Exhibit
 
