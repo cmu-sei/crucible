@@ -168,14 +168,29 @@ In the dropdown next to your username, select **Administration**.
 ![player new Application Template](img/player-new-application-template.png)
 
 1. Under the Administration nav panel, select **Application Templates**.
-2. Click **Add Application Template**.
+2. Click **Add a new Application Template**. Player creates a template named **New Template**.
 
-      - Enter a **Name** for the Application Template.
+      - Change the **Name** of the Application Template.
       - Enter a **URL** for the Application Template.
       - Enter the path for the icon.
 
 3. Enable **embeddable** if desired. Embeddable is a true/false attribute that tells Player whether iFrames supports the app. For example, the Mattermost chat doesn't support embedding, so users must open it in a separate browser tab.
 4. Enable **Load in background** if desired. Load in background is a true/false attribute that tells Player to load the app in a hidden iFrame when Player loads. This is important for some apps that may require some initialization.
+
+Each Application Template needs its own name. Player compares names without regard to case or leading and trailing spaces, so it refuses a new template, or a rename, that matches an existing name. Clicking **Add a new Application Template** again creates **New Template 2**, then **New Template 3**, and so on.
+
+Only users with the **ManageApplications** permission can add, import, edit, or delete Application Templates. Users with only **ViewApplications** see the templates read-only and can export them.
+
+#### Delete an Application Template
+
+1. Under the Administration nav panel, select **Application Templates**.
+2. Click the template's URL to expand its details.
+3. If any view still uses the template, select a template in **Move its applications to**. The list shows each template's name and URL.
+4. Click **Delete Application Template**, then **Delete** to confirm.
+
+Player moves the applications to the chosen template and then deletes this one. If you didn't choose a template to move them to, Player keeps the template. It reports how many applications in how many views still use it.
+
+In a view's **Applications**, the **Application Template** dropdown shows the URL next to any templates that share a name.
 
 ### Subscriptions
 
@@ -200,6 +215,8 @@ When adding a Subscription, you must specify:
 ### Top Bar
 
 The top bar displays the current *view name*, *team*, and the *menu select* dropdown (your username in the top right).
+
+When a view name or team name is too long to fit, the top bar shortens it. Hover over it to see the full name. On narrow screens, the menu select dropdown shows only its arrow. Hover over the arrow to see your username.
 
 Player fully supports users who are on multiple teams. Any such user, when logged in, can switch their team by using the *team* dropdown.
 
