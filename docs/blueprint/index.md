@@ -868,7 +868,7 @@ To search for a specific event, follow these steps:
 
 While the **Events** tab lets MSEL owners and content developers manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
 
-The Exercise View shows the data fields marked **Display on the Exercise View**. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows on the **Data Fields** tab control those columns the same way. **Integration Target** shows where the push sends each event, for example Gallery.
+The Exercise View shows the data fields marked **Display on the Exercise View**. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows on the **Data Fields** tab control those columns the same way. **Integration Target** shows where the push sends each event, for example Gallery. Participants see the column empty, because only contributors and users with the `ViewMsels` permission receive that value.
 
 ![Blueprint Exercise View OE](img/blueprintExerciseView-v3.png)
 
@@ -977,7 +977,7 @@ Two print buttons appear next to the pagination controls. Each opens the browser
   - Each MSEL page marked for the playbook, on its own page.
   - Each move on a new page, starting with **Move** and its number, its description, the **Situation Date/Time**, and the **Situation** briefing in a shaded box. The move's events follow.
 
-Audio and video don't print: each player prints as a line saying the clip plays in Gallery, and its transcript prints open. Event tables don't split a row across pages. Every printed page has a footer with the MSEL name and the page number. The page number needs Chrome or Edge 131 or later.
+Audio and video don't print: each player prints as a line saying the clip plays in Gallery, and its transcript prints open. Event tables don't split a row across pages. Every printed page has a footer with the MSEL name and the page number. The footer needs Chrome or Edge 131 or later.
 
 #### Invitations
 
