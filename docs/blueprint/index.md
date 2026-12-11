@@ -980,6 +980,12 @@ Participants don't receive the rest of the MSEL: hidden events, other data field
 
 To keep an event from participants until its move, click the eye icon on its row of the **Events** tab (**Hide event on the Exercise View**). Click it again when the move starts to show the event to participants.
 
+##### Follow the Exercise
+
+While the MSEL is deployed, the top row of the Exercise View shows where the exercise is, such as **Now: Move 1 · Group 0 · started 02:00 PM**, and when the next move is due, such as **Next: Move 2 at +00:30:00 (in 23 min)**. A move's row reads **Current · started 02:00 PM** for the current move, and **Completed** once a later move has started. The time is when the current group started. Facilitators start moves and groups on the [Facilitator View](#facilitator-view).
+
+Click the filter button on the top row to search the events.
+
 #### Assessor View
 
 The **Assessor View** tab is where Evaluators watch a live exercise and rate the participating teams against the MSEL's competencies. Each scenario event shows the xAPI statements the exercise applications recorded for it, beside a competency assessment where the Evaluator rates each competency and submits the rating as an xAPI competency assertion. The MSEL's content is read-only here; the only values an Evaluator can change are **Checkbox** data fields.
@@ -1008,7 +1014,7 @@ To give assessors competencies to rate, attach a framework and its competencies 
 
 ##### Review xAPI Evidence
 
-Events are grouped under their move and group. Click a move, group, or event row to expand it. Use **Expand All** (Ctrl+Shift+E) and **Collapse All** (Ctrl+Shift+C) in the header to open or close every row.
+Events are grouped under their move and group. Click a move, group, or event row to expand it, or press Enter or Space once it has the focus. Use **Expand All** (Ctrl+Shift+E) and **Collapse All** (Ctrl+Shift+C) in the toolbar above the table to open or close every row. While the MSEL is deployed, the toolbar also shows where the exercise is and when the next move is due, as the [Exercise View](#follow-the-exercise) does.
 
 An expanded row shows **xAPI Evidence** on the left: the statements recorded for that move, group, or event, with their time, platform, actor, team, verb, and object. Click a statement to see its JSON, or click **Copy JSON** to copy it. Narrow the list with the **Team**, **Source** (Blueprint, CITE, Player, or Gallery), and **Verb** filters, and click **Refresh evidence** to load new statements.
 
@@ -1024,7 +1030,7 @@ A grouped row shows the first and last times and a count such as **×5**. Click 
 
 When the MSEL hides participant names from assessors, the statements carry no names, so **Group by** offers only **Team** and **Off**, and a grouped row's actor reads **Team member**.
 
-Click **Search Events** in the header to search the events and filter them by the values of their data fields.
+Click **Search Events** in the toolbar to search the events and filter them by the values of their data fields. Click it again (**Clear Search**) to close the search row, which clears the search and the field filters.
 
 ##### Submit a Competency Assessment
 
@@ -1058,7 +1064,7 @@ The MSEL's Owners, Editors, and Evaluators can see the panel. So can users with 
 
 #### Facilitator View
 
-The **Facilitator View** tab is where Facilitators run a live exercise. It lists the MSEL's moves and groups, with the events and their automation tasks under them. From here a Facilitator starts each move and group, runs, cancels, and reruns tasks, and pauses the automation. The MSEL's content is read-only here.
+The **Facilitator View** tab is where Facilitators run a live exercise. It lists the MSEL's moves and groups, each with its events, and an event's automation tasks open under it. From here a Facilitator starts each move and group, runs, cancels, and reruns tasks, and pauses the automation. The MSEL's content is read-only here.
 
 The Facilitator View is also available outside the MSEL editor, at `/facilitate/?msel={mselId}`, and from the **Facilitate** card on the [Event Dashboard](#facilitate-an-event). It updates live while it is open.
 
@@ -1073,7 +1079,9 @@ A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can 
 
 ##### Choose What Facilitators See
 
-The summary at the top shows where the exercise is (the current move and group), how many tasks failed, are running, or are waiting, the score when tasks offer points, and when the next move is due. With **Only events with tasks** on, as it is at first, events without tasks are hidden; the move and group rows always show.
+The top row shows where the exercise is (the current move and group, and when that group started), how many tasks failed, are running, or are waiting, the score when tasks offer points, and when the next move is due. Every move, group, and event has a row.
+
+Click the filter button at the start of the top row to open the search row. It searches the events, and **Only events with tasks** hides the events without tasks; the move and group rows always show. Click the button again (**Clear Search**) to close the row, which clears the search and turns **Only events with tasks** off.
 
 To choose the Facilitator View columns, follow these steps:
 
@@ -1084,23 +1092,22 @@ When no data field is marked **Facilitate**, the view still lists the events, wi
 
 ##### Start a Move or Group
 
-Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. The dialog lists what starting it will do:
+Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current. A move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run. The dialog lists what starting it will do:
 
 - **Start Move** sets the CITE evaluation to the move, and the Gallery exhibit to the move and its first inject.
 - **Start Group** sets the Gallery exhibit to the move and that group's inject.
-- **Start Move** offers the enabled **Manual** tasks of every group in the move, and **Start Group** those of the group. They run one after another in their order. Clear the ones not to run.
+- **Start Move** offers the enabled **Manual** tasks of the move's group 0, and **Start Group** those of the group. They run one after another in their order. Clear the ones not to run.
 - A task that has succeeded and is not repeatable is not offered again. One that is already running is left out, and the dialog says so.
 
-Click **Start Move** or **Start Group** to confirm. The summary shows the new current move and group.
+Click **Start Move** or **Start Group** to confirm. The top row shows the new current move and group. A move or group starts once: its button gives way to **Current · started 02:00 PM**, and then to **Completed** once a later one starts. If CITE or Gallery refuses the change, the move or group still starts and the dialog says what was refused; since the start isn't offered again, make that change in CITE or Gallery.
 
 ##### Run and Follow Tasks
 
-Click an event to see its tasks, with each one's trigger, newest status, VMs, and output.
+Click an event that has tasks, or press Enter or Space once it has the focus, to see its tasks, with each one's trigger and every run of it in the exercise, newest first: its status, who or what started it, its VMs, when it ran, and its output, one line for each VM and iteration. **Expand All** and **Collapse All** on the top row open and close every event that has tasks.
 
-- Click **Run** to run a task by hand. A task that is already running cannot be started again until its run ends.
-- Click **Cancel** to stop a task that is waiting or running.
-- Click **Rerun** to run a task again. A task that has succeeded and is not repeatable cannot be rerun.
-- Click **History** to open every run of the task in the exercise, with who or what started it, and each iteration's output on each VM.
+- Click **Run** to run a task that has not run yet. A task that is already running cannot be started again until its run ends.
+- Click **Cancel** to stop a run that is waiting or running.
+- Click **Rerun**, on a task's newest run, to run the task again. A task that has succeeded and is not repeatable cannot be rerun.
 
 ##### Pause the Automation
 
