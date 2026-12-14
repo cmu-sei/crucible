@@ -261,6 +261,8 @@ The list below explains the fields in the VM template.
 - **Networks:** A space-delimited list of networks on which the VM will have a network interface. These names should be the same for all systems in your lab that need to connect to the same network. TopoMojo creates the networks on the hypervisor when it deploys the VM/lab.
 - **Guest Settings:** Key-value pairs in the form of `key=value` to pass data into deployed VMs via [VMware guestinfo variables](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/tools/12-5-0/vmware-tools-administration-12-5-0/configuring-vmware-tools-components/using-vmware-tools-configuration-utility/view-virtual-machine-status-information/query-information-using-guestinfo-variable.html) or the [QEMU Firmware Configuration Device](https://www.qemu.org/docs/master/specs/fw*cfg.html) for Proxmox. The *key* is the name of the guest setting. For example, `var1=test` is a guest setting named "var1" with a value of "test". You can randomize guest settings values using [TopoMojo Transforms](#transforms).
 
+    Guest Settings don't set firmware. An administrator sets it on the template; see [Template Properties](#template-properties). A `vhv.enable=true` line here still turns on nested virtualization, but administrators should use the template's **Nested Virtualization** control instead.
+
     When using VMware as a backing hypervisor, use [VMware Tools](https://helpmanual.io/help/vmtoolsd/), such as the `vmtoolsd` command from the [open-vm-tools package](https://docs.vmware.com/en/VMware-Tools/12.3.0/com.vmware.vsphere.vmwaretools.doc/GUID-8B6EA5B7-453B-48AA-92E5-DB7F061341D1.html), to access guest info variables from a VM.
 
     ![using the vmtoolsd command](img/vmware-tools.png)
@@ -509,7 +511,7 @@ The **Play** tab is where you can interact with your lab in the same way others 
 
 Access the **Admin Dashboard** by clicking **Admin** in the top right corner of the navigation bar. You need the `admin` role assigned to your user to see the **Admin** navigation option.
 
-The admin area has these tabs: **Dashboard**, **Gamespaces**, **Workspaces**, **Templates**, **Files**, **Machines**, **Users**, **Settings**, and **Log**. The **Dashboard** tab holds the Hub Connections, Announcement, and Janitor tools described next.
+The admin area has these tabs: **Dashboard**, **Gamespaces**, **Workspaces**, **Templates**, **Files**, **Disks** (when it's turned on), **Machines**, **Users**, **Settings**, and **Log**. The **Dashboard** tab holds the Hub Connections, Announcement, and Janitor tools described next.
 
 ### Hub Connections
 
@@ -651,7 +653,14 @@ Expand a template to edit these fields, then click **Save Settings**:
 Only administrators can see this form. Workspace builders edit a template's **Name**, **Description**, **Networks**, **Guest Settings**, **Replicas**, **Variant**, and **ISO** from the workspace's **Templates** tab, but can't change **Published**, **Audience**, or **Detail**.
 
 !!! note
-    The Detail field hint text reads: "Advanced configuration. Keep valid JSON to avoid errors."
+    The Detail field hint text reads: "Advanced configuration. Keep valid JSON to avoid errors. Firmware and Nested Virtualization are disabled while it isn't valid JSON."
+
+Unlinked templates also have two vSphere-only controls above **Detail**. Each one writes its top-level Detail field, so you don't edit the JSON by hand:
+
+- **Firmware:** Basic Input/Output System (BIOS) or Extensible Firmware Interface (EFI), shown as **BIOS** and **EFI**. Windows 11 needs **EFI**. Match how the disk was installed: a disk installed under BIOS won't boot as EFI, and the reverse.
+- **Nested Virtualization:** Lets the VM run its own hypervisor, such as Hyper-V or Windows Subsystem for Linux (WSL) 2.
+
+Both controls show what the template deploys with today, including older templates that set these values as `GuestSettings` entries. Changing a control moves the value to the top-level field and removes the matching `GuestSettings` entry. Both controls are disabled while **Detail** isn't valid JSON, and when the template has no Detail of its own.
 
 ##### Template Detail JSON
 
@@ -681,6 +690,8 @@ Only administrators can see this form. Workspace builders edit a template's **Na
 | `Adapters` | integer | `1` | `1` | Number of network adapters. Should match the number of entries in `Eth`. |
 | `Delay` | integer | `0` | `0` | Boot delay in seconds before this VM powers on. The hypervisor enforces a minimum of 10 seconds when a delay applies. |
 | `AutoStart` | Boolean | `true` | `true` | When `true`, the VM powers on automatically when its deployment starts. |
+| `Firmware` | string | Not present | `efi` | vSphere only. `bios` or `efi`. When not present, a `firmware` entry in `GuestSettings` applies, and otherwise vSphere's default applies. Set it with the **Firmware** control. A Proxmox VM keeps the firmware of the template it's cloned from. |
+| `NestedVirtualization` | Boolean | Not present | `true` | vSphere only. When `true`, exposes hardware-assisted virtualization to the guest. When not present, a `vhv.enable` entry in `GuestSettings` applies. Set it with the **Nested Virtualization** control. |
 | `Eth` | array | One `e1000` adapter on `lan` | See `Eth[]` table | Array of network adapter definitions. |
 | `Disks` | array | One 10 GB `lsilogic` disk | See `Disks[]` table | Array of virtual disk definitions. |
 | `GuestSettings` | array | `null` | `[{"Key": "token1", "Value": "##token1##"}]` | Array of key/value pairs injected as VMware `guestinfo.*` properties. `null` when not configured. |
@@ -721,8 +732,8 @@ Special `Key` values:
 
 | Key | Value | Behavior |
 | --- | --- | --- |
-| `firmware` | `efi` | Boots the VM with Extensible Firmware Interface. |
-| `vhv.enable` | `true` | Enables nested virtualization. |
+| `firmware` | `efi` | Legacy; use the top-level `Firmware` field. vSphere still honors it when `Firmware` isn't present. Only works as a Detail entry: typing `firmware=efi` in **Guest Settings** has no effect. |
+| `vhv.enable` | `true` | Legacy; use the top-level `NestedVirtualization` field. vSphere still honors it when `NestedVirtualization` isn't present, including when it's typed as `vhv.enable=true` in **Guest Settings**. |
 | `iftag.*` | any string | A setting that applies when the value contains the VM's IsolationTag. For example: `iftag.example = abcd1234:value` is only applied if the VM's isolation tag is `abcd1234`. |
 | `guestinfo.metadata` | encoded cloud-init metadata | Provides cloud-init metadata for cloud-init enabled images. |
 | `guestinfo.metadata.encoding` | `base64` | Declares the encoding used for `guestinfo.metadata`. |
@@ -766,6 +777,8 @@ On **vSphere**:
 
     TopoMojo replaces the bracketed datastore name with the disk datastore's, so `[ds]` works as a placeholder.
 
+    To check the path, find the disk on the [Disks Tab](#disks-tab) and click its name to copy it.
+
     !!! warning "Hosted VMDK disks"
         VMware Workstation, Fusion, VirtualBox, and Open Virtual Appliance (OVA) exports write *hosted* VMDK formats, such as `monolithicSparse` and `streamOptimized`. ESXi can't attach these disks where they sit. When a template uses a hosted disk directly, **Initialize** stops and the user sees "This template's disk is in a format the hypervisor can't use. Ask an administrator to convert it." The [Log Tab](#log-tab) names the disk and its format.
 
@@ -784,7 +797,7 @@ On **vSphere**:
 4. Set `Cpu`, `Ram`, `Guest`, and the `Disks` `Controller` to match the disk. A wrong controller or guest type can keep the operating system from booting.
 5. Click **Save Settings**, then [publish the template](#publishing-a-template) if other workspaces need it.
 
-On **Proxmox**, TopoMojo deploys by cloning a Proxmox template VM rather than by disk path. Import the disk into a VM on Proxmox, convert that VM to a template, and set `Template` in **Detail** to the Proxmox template's name exactly.
+On **Proxmox**, TopoMojo deploys by cloning a Proxmox template VM rather than by disk path. Import the disk into a VM on Proxmox, convert that VM to a template, and set `Template` in **Detail** to the Proxmox template's name exactly. The [Disks Tab](#disks-tab) lists the Proxmox template VMs by name.
 
 #### Common Template Errors
 
@@ -814,6 +827,31 @@ How TopoMojo lays out ISO files depends on the hypervisor:
 - **Proxmox:** Proxmox storage keeps all ISOs in one flat list. TopoMojo encodes the scope in the filename, as the workspace GUID (or the all-zeros GUID for global ISOs), then a separator (`__` by default), then the original filename. ISOs uploaded by older releases with `#` as the separator still work.
 
 For hypervisor storage settings, see [Using Proxmox with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/Proxmox.md) and [Using vSphere with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/vSphere.md) in the TopoMojo repository.
+
+### Disks Tab
+
+The **Disks** tab lists what a template can deploy from, so you can find the value to put in a template's [Detail](#template-detail-json) without browsing the hypervisor.
+
+The **Disks** tab is off by default, so it doesn't appear on the admin dashboard and the template **Detail** field doesn't link to it. An administrator turns it on in TopoMojo's configuration; see [Core Application Settings](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#core-application-settings) in the Helm chart README. On vSphere, the tab searches the whole disk store each time it loads.
+
+What it lists depends on the hypervisor:
+
+- **vSphere:** The tab's heading reads **Disks**, and the tab lists the VMDK disk files in the disk store. Each name is the path to enter as a `Disks[].Path` value, such as `[ds] 00000000-0000-0000-0000-000000000000/router.vmdk`. Disks of deployed VMs and the extent and snapshot files behind each disk (`-flat`, `-delta`, `-000001`, and similar) aren't listed.
+- **Proxmox:** The tab's heading reads **Template VMs**, and the tab lists the Proxmox template VMs a template can clone. Each name is the value to enter as `Template`. Copies tagged for deletion aren't listed.
+
+Click a name to copy it. The list has these columns:
+
+- **Name:** The value to enter in the template's Detail.
+- **Workspace:** Shows a **Global** badge for disks and template VMs every workspace can use. Otherwise shows the workspace the entry belongs to, with the template TopoMojo copied it for underneath. A **(deleted)** badge marks an entry whose workspace no longer exists, and "Template: (deleted)" marks a copy whose template no longer exists.
+- **Modified** (vSphere) or **Created** (Proxmox): When the disk last changed, or when Proxmox created the template VM's disk.
+
+Use the controls above the list:
+
+- **Search:** Match the name, workspace, or template.
+- **Global Only:** Filter the list to global entries. This is on by default. Turn it off to see the copies TopoMojo makes in a workspace when you unlink a template.
+- **Refresh:** Reload the list.
+
+Click a column header to sort by it.
 
 ### Machines Tab
 
