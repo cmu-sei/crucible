@@ -842,7 +842,7 @@ What it lists depends on the hypervisor:
 Click a name to copy it. The list has these columns:
 
 - **Name:** The value to enter in the template's Detail.
-- **Workspace:** Shows a **Global** badge for disks and template VMs every workspace can use. Otherwise shows the workspace the entry belongs to, with the template TopoMojo copied it for underneath. A **(deleted)** badge marks an entry whose workspace or template no longer exists.
+- **Workspace:** Shows a **Global** badge for disks and template VMs every workspace can use. Otherwise shows the workspace the entry belongs to, with the template TopoMojo copied it for underneath. A **(deleted)** badge marks an entry whose workspace no longer exists, and "Template: (deleted)" marks a copy whose template no longer exists.
 - **Modified** (vSphere) or **Created** (Proxmox): When the disk last changed, or when Proxmox created the template VM's disk.
 
 Use the controls above the list:
