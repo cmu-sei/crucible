@@ -720,7 +720,11 @@ After you've added all desired configurations, click **Save**.
 
 Each scenario event belongs to the last move whose **Start Date/Time** it has reached. The event list, the Assessor View, the xlsx export, and the Gallery and Steamfitter push all use this rule.
 
-Give each move a later start time than the move before it. If two moves share a start time, Blueprint shows the warning **The moves are not in ascending start time order!** and puts the events at that time in the higher-numbered move. For a move 0 that sets the scene before STARTEX, start it before move 1. For example, start move 0 at 09:00 and move 1 (STARTEX) at 09:45. Gallery then shows move 1's articles only when the exhibit reaches move 1.
+You can save moves and scenario events in any order while you build the MSEL. Before you push integrations, each move must start after the move numbered before it. Every scenario event must also start at or after the first move. Until then, **Push Integrations** is disabled, and the **Info** tab lists each problem to fix, such as "Move 0 and Move 1 start at the same time." or "2 scenario events start before Move 1, so they are in no move." The **Moves** tab lists the move problems too. On a template, you must fix the same problems before anyone launches it.
+
+In an older MSEL where two moves already share a start time, the events at that time belong to the higher-numbered move.
+
+For a move 0 that sets the scene before STARTEX, start it before move 1. For example, start move 0 at 09:00 and move 1 (STARTEX) at 09:45. Gallery then shows move 1's articles only when the exhibit reaches move 1.
 
 ##### Edit a Move
 
