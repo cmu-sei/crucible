@@ -88,7 +88,7 @@ The Data Fields page lists all data field templates available for use in MSEL sc
 
 1. Under **Data Fields**, click **+** (**Add a template data field**).
 2. In **Name**, enter the field name (for example, `Delivery Method`).
-3. In **Data Type**, select the data type. Available types: Boolean, Card, Checkbox, Competency, Datetime, Double, HTML, Integer, IpAddress, Move, Network, Organization, SourceType, Status, String, Team, TeamsMultiple, Url, User. See [Data Value Checks](#data-value-checks) for the values IpAddress, Network, and Datetime fields accept.
+3. In **Data Type**, select the data type. Available types: Attack Technique, Boolean, Card, Checkbox, Competency, `DateTime`, Defensive Technique, Double, `Html`, Integer, IpAddress, Move, Network, Organization, SourceType, Status, String, Team, TeamsMultiple, Url, User. The **Attack Technique** and **Defensive Technique** types offer a MSEL's [technique pools](#techniques). See [Data Value Checks](#data-value-checks) for the values IpAddress, Network, and `DateTime` fields accept.
 4. Check **Use Option List** to provide a predefined list of selectable values for the field (for example, `Low, Medium, High`).
 5. Click **Save**.
 
@@ -222,6 +222,73 @@ Viewing this page requires the `ViewPlayerApplications` permission, and changing
 - **Delete:** Click **Delete** (trash can icon) next to the template, then click **Yes**.
 - **Upload:** Click **Upload Player Application templates from JSON** and choose a file downloaded from this page. Every application in the file becomes a new template.
 - **Download:** Click **Download Player Application templates as JSON**, select the templates, and download them as `player-application-templates.json`.
+
+#### Technique Frameworks
+
+The **Technique Frameworks** page (**Techniques** in the Administration sidebar) holds the technique frameworks and their releases that MSELs pick techniques from, such as MITRE ATT&CK&reg;, MITRE ATLAS&trade;, MITRE CAPEC&trade;, and MITRE D3FEND&trade;. Blueprint ships no frameworks and knows none by name: an administrator defines each one, then imports its release files. Defining frameworks and importing, editing, and deleting releases requires the `ManageCompetencyFrameworks` permission. The page appears in the Administration sidebar only for users with `ViewCompetencyFrameworks`.
+
+##### Define a Framework
+
+A framework definition tells Blueprint how to recognize a release file, how to read it, and what to show with its content. The **Frameworks** table at the top of the page lists each definition's **Name**, **Domain**, **Family**, **File Format**, and number of **Releases**. Click a column heading to sort by it.
+
+- **Add:** Click **Add a technique framework** (the plus icon) and fill in the dialog.
+- **Import:** Click **Import technique framework definitions** (the upload icon) and choose a JSON file another installation exported. A file can hold one definition or a list of them.
+- **Export:** Click the download icon on a framework's row to save its definition as JSON.
+- **Edit:** Click the pencil on a framework's row. Releases already imported keep their techniques, and most of what they carry from the framework stays as imported: the technique and tactic links, the release's **Source** and terms links, and its group label. Only these follow the edit: `tacticOrder`, `weaknessUrlTemplate`, and the `mappings` relation and download settings. A framework with releases can't change its domain or family.
+- **Delete:** Click the trash can. The framework's releases keep their techniques and show **No framework**.
+
+The dialog has these fields:
+
+- **Name** and **Description**.
+- **Domain**: the domain its releases are filed under, such as `enterprise-attack` or `capec`. Each framework needs its own domain, and a MSEL pins one release per domain. A domain is either attack or defensive, never both: Blueprint refuses a framework, a release, or a MSEL technique that would put one domain in both families.
+- **Family**: **Attack** or **Defensive**. Attack techniques go to a MSEL's **Attack Techniques** pool and defensive ones to its **Defensive Techniques** pool.
+- **File Format**: **STIX bundle** or **JSON-LD ontology**, the two formats Blueprint reads.
+- **Advanced (JSON)**: expand this section to see **Settings (JSON)**, everything else, as an exported definition holds it. Importing a definition file fills it in; to add a framework by hand, enter it here:
+  - `match`: the conditions a file must meet to be a release of this framework. For a STIX bundle: `stixDomain` (the domain its techniques name in the `stix` setting `domainsProperty`), `referenceSource` and `idPrefix` (the source and id of its techniques' own external reference), or `collectionName` (the name of its object of the `stix` setting `collectionType`). For a JSON-LD ontology: `property` (a property its nodes carry) or `ontologyTitleContains`. Every condition given must hold, and at least one is required.
+  - `stix` or `jsonLd`: how to read the file, such as the reference source that carries ids, whether techniques are grouped by tactics or by a pattern hierarchy, and statuses to skip. A JSON-LD ontology needs `idProperty`, `techniqueClass`, and `tacticType`, and may name the `publisherProperty` and `noticeProperty` its release's **Source** and **Notice** are read from. Grouping by a pattern hierarchy needs `idSource`, `abstractionProperty`, `groupAbstraction`, and `parentRefsProperty`.
+  - For a STIX bundle, `stix` also names the object types and properties a publisher adds to STIX, since Blueprint assumes none: `tacticType` and `tacticShortNameProperty` (both required when techniques are grouped by tactics), `matrixType` and `matrixTacticRefsProperty` (the object listing the tactics in order, and its property that lists them), `collectionType` (required when `match` has `collectionName`) and `collectionVersionProperty` (the object naming the release and its version), `domainsProperty` (required when `match` has `stixDomain`), `platformsProperty`, `deprecatedProperty`, and `subTechniqueRelationship` (the relationship type from a sub-technique to its technique).
+  - `mappings`: for a framework whose releases take a mappings file, the file's variable names and the relation it reads as, such as `countered by`.
+  - `groupLabel` and `tacticOrder`: what the releases call their groups, and the order a countermeasure's tactics are shown in under an attack technique's mappings. A release's own tactics follow the order of its file.
+  - `techniqueUrlTemplate` and `tacticUrlTemplate`: page addresses for techniques and tactics whose file gives none. `{id}` is the technique's or tactic's ID, such as `D3-CH`, and `{sourceId}` is its ID in the file: the STIX ID, or the ontology node's ID, such as `d3f:CredentialHardening`. A JSON-LD ontology's tactics have no ID of their own, so for a tactic `{id}` is its node ID too, such as `d3f:Harden`.
+  - `weaknessUrlTemplate`: a weakness's page. `{fullId}` is the weakness ID as given, such as `CWE-89`, and `{id}` is the part after its letters-and-hyphen prefix, such as `89`.
+  - `sourceUrl` and `termsUrl`: the publisher's website and terms of use, given to each release imported as this framework.
+  - `downloadHint` and `downloadUrl`: where to get the release files, shown when no release is imported.
+
+##### Import a Release
+
+1. Download the release file named in the framework's download hint. With no release imported, the page lists each framework's hint and link.
+2. Click **Import a release file** (the upload icon) and choose the file. Blueprint reads the version from the file; fill in **Version** only for a file that doesn't name one.
+
+Blueprint reads the file as the framework whose match conditions it meets. A file no framework matches is refused with "No technique framework matches this file. Add or import a framework definition first." When more than one framework matches, the import names them; pick one in **Read As** and import again.
+
+Blueprint refuses a release that's already imported: uploading the same file, or the same domain and version, a second time answers that the release has already been imported and changes nothing. Each row shows the release's **Name**, **Framework**, **Domain**, **Version**, **Released** date, and its counts of **Tactics** and **Techniques**. The table pages 20 releases at a time and has a **Search** box; a search that matches nothing shows "No releases found". The trash can deletes a release no MSEL uses; a release that any MSEL's techniques come from stays until those MSELs upgrade or clear them.
+
+A release imported before its framework was defined shows **No framework**. Give it one in its edit dialog, under **Framework**, which offers the frameworks of the release's domain and family.
+
+##### Import Mappings
+
+A framework whose definition has `mappings` takes a mappings file on each release, such as the D3FEND mappings between defensive techniques and the ATT&CK techniques they counter. A MSEL's mapping rows and **Suggested** defensive techniques draw on them.
+
+1. Download the mappings file for the release's version. While a release has none, the page shows the framework's hint and the address for that version under the table.
+2. On the release's row, click **Import mappings** and choose the file.
+
+Blueprint folds the file's rows into one mapping per pair of source technique and release technique, weighted by how many distinct paths link them. The import report counts the rows read, the mappings stored, the mappings skipped because this release lacks their technique, and the source techniques covered. The row then shows **N mappings**. Importing again replaces the release's mappings, and deleting the release removes them.
+
+##### Edit a Release
+
+A release's **Source** and **Notice** come from the file it was imported from, so Blueprint shows only what the publisher's file says. A release with no notice in its file, such as MITRE ATLAS, or one from another publisher, carries none until you give it one. A release takes its **Terms of Use** link and website from its framework's definition; you can change them on the release. To edit a release, click the pencil on its row and fill in the **Edit Release** dialog:
+
+- **Framework**: the framework definition the release belongs to, or **No framework**.
+- **Source**: who publishes the release.
+- **Source URL**: the publisher's website, an `http` or `https` address.
+- **Notice**: the copyright and trademark text the publisher's terms ask for. Put each sentence group on its own line.
+- **Terms URL**: the publisher's terms of use, an `http` or `https` address.
+
+Leave a field blank to clear it. The change shows in the release's **Copyright & terms** dialog straight away. Only these fields change: the release's techniques, version, and every MSEL's pool stay as they were. A release keeps the notice it was imported with, and the dialog has no way to reset it; import the newer release instead.
+
+##### Attribution
+
+A publisher's terms of use may require that its content carry a notice. Each release carries its own: its **Source**, a **Notice**, and a link to its **Terms of Use**. Blueprint takes the source and notice from the imported file, such as the statement the MITRE ATT&CK and CAPEC bundles carry, or the comment of the D3FEND ontology. It writes none of its own wording. Each release shows a **Copyright & terms** link that opens a dialog with its source, its full notice, a **Terms of Use** link and a link to the publisher's website, when the release carries them. On the **Technique Frameworks** page, click a release's row to show its link under the row. On a MSEL's **Techniques** tab, each pinned release has the link under its row, above its techniques. A release that carries no notice, terms link or source link shows no link, and on the **Technique Frameworks** page a line says so.
 
 #### Users
 
@@ -547,6 +614,38 @@ On the **Competencies** tab, MSEL owners attach a competency framework (defined 
 
 Expand the **MSEL Competencies** region to see the table of competencies associated with the MSEL. Columns include **ID**, **Type**, **Framework**, **Name**, **Teams**, and **Events**. Use the search box to filter by name.
 
+#### Techniques
+
+On the **Techniques** tab, MSEL owners pool the techniques scenario events can name. **Attack Techniques** come from a MITRE ATT&CK&reg;, MITRE ATLAS&trade;, or MITRE CAPEC&trade; release and **Defensive Techniques** from a MITRE D3FEND&trade; release. Each section has its own release picker, **Attack Technique Release** or **Defensive Technique Release**, and each domain in the pool has its own pinned release and its own **Upgrade**. Scenario events name pooled techniques through two data field types: an **Attack Technique** field offers the attack pool, and a **Defensive Technique** field offers the defensive pool.
+
+##### Add Techniques
+
+1. In the section's release picker, pick a release. If none appears, an administrator imports them on the [Technique Frameworks](#technique-frameworks) page.
+2. Expand **Add Techniques**. Filter by **Tactic** (**Category** for CAPEC), search by ID, name, or description, and clear **Sub-techniques** to list techniques only. Select the **ID**, **Name**, or group column heading to sort by it. For a CAPEC release, the search also matches the CWE IDs a pattern cites, so searching `CWE-89` finds the SQL injection patterns.
+3. Check a technique to add it to the pool, or clear it to remove it. Every removal asks for confirmation. When scenario events name the technique, the message says so: the events keep the ID, but the pool no longer offers it.
+
+The **MSEL Techniques** region lists the pool with each technique's **ID**, **Name**, **Tactics**, and the number of **Events** that name it. Select a column heading to sort by it, and page through the pool with the page controls. The **Search** box matches ID, name, description, and tactic names; the clear button empties it. A **Domain** filter and a **Tactic** filter (**Category** for CAPEC) narrow the list, and each shows only when the pool holds more than one value. The **Tactic** filter takes the singular of the group label the pinned releases share, and reads **Group** when they use different labels, such as ATT&CK tactics beside CAPEC categories. A group name that two domains both use is listed once per domain, for example `Impact (capec)`. When a search or filter hides every row, the region says "No matching techniques". Select a technique's name to open a dialog with its description, tactics, and platforms, and a link to its page when the file or its framework gives one. MSEL owners, and users who can manage MSELs, add, remove, and upgrade techniques; other users who can view the MSEL see the pool only.
+
+To remove several techniques at once, check their rows, or check the heading box to select every technique the search and filters leave, across all pages, then select **Remove n**. Blueprint asks first, states the count, and then removes each one. Users who can't edit the MSEL see no check boxes.
+
+A CAPEC release also lists each pattern's **Domains** of attack (Software, Hardware, and so on) where ATT&CK lists platforms. It adds a **Weaknesses** column that links each CWE ID to the page its framework's weakness template gives, and a **See also** column that links the pattern's OWASP and WASC pages.
+
+##### Release Pinning and Upgrade
+
+A MSEL's pool pins each domain to the release its first technique of that domain came from. A MSEL can hold techniques of several domains at once, for example `enterprise-attack`, `capec`, and `d3fend`, so a MSEL can plan T1190 Exploit Public-Facing Application beside CAPEC-66 SQL Injection. Blueprint refuses a technique from another release of a domain the MSEL already holds until you upgrade that domain, and the message names it. The **MSEL Techniques** region lists one row per domain in use with its pinned release. To upgrade, pick a newer release of that domain in the release picker; its row then offers **Upgrade &lt;domain&gt; to &lt;version&gt;**. Blueprint matches techniques by ID, removes and lists any the new release no longer has, and leaves the ID on scenario events that name them. Other domains keep their releases. When a section's pool holds more than one domain, each of its techniques shows its domain beside its ID, because the same ID can mean different techniques in ATT&CK Enterprise and ATT&CK Mobile. Each section decides on its own, so a MSEL with `enterprise-attack` and `d3fend` shows no domain labels.
+
+##### Mappings of Each Attack Technique
+
+Under each pooled attack technique, a row lists the defensive techniques a release's mappings join to it, under the relation the release's framework names, such as **Countered by** for D3FEND. The mappings come from the defensive release the MSEL's defensive techniques pin. Only a MSEL with no defensive techniques falls back to the newest defensive release with mappings. If the pinned release has no mappings, nothing falls back and the row says that release has no mappings. Expand the row to see them grouped by tactic in the order the framework gives, such as Model, Harden, Detect, Isolate, Deceive, Evict, Restore for D3FEND. Within each tactic, the number of artifact paths that link the pair ranks them. Hover over a name for the rationale, with the path count added, such as "hardens Credential; T1003.005 accesses Encrypted Credential (2 paths)." Each tactic shows its top three with **Show all N** for the rest. Check a countermeasure to add it to **Defensive Techniques**; one already there appears checked. When D3FEND maps nothing to a sub-technique, the row shows its parent technique's countermeasures and says so with **(from T1003)**.
+
+An empty row says why: no defensive release exists, no mappings exist (**Import mappings** on the Technique Frameworks page), or the release maps nothing to that technique.
+
+##### Attack Technique and Defensive Technique Data Fields
+
+Add a data field of type **Attack Technique** or **Defensive Technique** on the MSEL's Data Fields tab to let scenario events name pooled techniques. In the event edit dialog, the field shows the chosen IDs as chips that link to each technique's page, as its framework's definition gives it. Where the event shows only the value, the IDs appear as plain text with the technique's name in a tooltip. **Select techniques** offers the pool with a search box. An ID the pool no longer offers stays on the event, marked as not in the MSEL's techniques.
+
+When the event also has an **Attack Technique** value, a **Defensive Technique** field's list leads with a **Suggested** group: the pooled defensive techniques whose release's mappings counter the event's attack techniques, strongest first. The rest of the pool follows under **Other techniques**. Only pooled techniques appear as suggestions; add more on the Techniques tab.
+
 #### Teams
 
 On this tab, users can add and assign teams as well as their respective roles during an event to the MSEL.
@@ -746,6 +845,16 @@ To add a move, follow these steps:
 | **Situation Description** | Rich Text | Information, details, and characteristics of the exercise | Hurricane Delta has landed in Fort Myers |
 
 After you've added all desired configurations, click **Save**.
+
+##### How Events Belong to Moves
+
+Each scenario event belongs to the last move whose **Start Date/Time** it has reached. The event list, the Assessor View, the xlsx export, and the Gallery and Steamfitter push all use this rule.
+
+You can save moves and scenario events in any order while you build the MSEL. Before you push integrations, each move must start after the move numbered before it. Every scenario event must also start at or after the first move. Until then, **Push Integrations** is disabled, and the **Info** tab lists each problem to fix, such as "Move 0 and Move 1 start at the same time." or "2 scenario events start before Move 1, so they are in no move." The **Moves** tab lists every one of these problems too, including events before the first move and moves out of order, such as "Move 2 starts before Move 1." On a template, you must fix the same problems before anyone launches it.
+
+In an older MSEL where two moves already share a start time, the events at that time belong to the higher-numbered move.
+
+For a move 0 that sets the scene before STARTEX, start it before move 1. For example, start move 0 at 09:00 and move 1 (STARTEX) at 09:45. Gallery then shows move 1's articles only when the exhibit reaches move 1.
 
 ##### Edit a Move
 
@@ -1477,6 +1586,8 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Content Developer:** System role that can create MSELs, and view, edit, and push integrations for any MSEL.
 
+**Countermeasure:** A MITRE D3FEND technique that the MITRE mappings say counters an ATT&CK technique. Shown under a MSEL's pooled attack techniques as **Countered by**, and suggested first in an event's **Defensive Technique** field.
+
 **Data Fields:** Structured components containing essential information about the event's characteristics, context, and implications.
 
 **`Editor` Role:** Can edit the events assigned to them by the MSEL owner, but not other events. They cannot delete events or create new events.
@@ -1520,6 +1631,8 @@ This glossary defines key terms and concepts used in the Blueprint application.
 **Steamfitter:** Gives content developers the ability to create scenarios consisting of a series of scheduled tasks, manual tasks, and events which run against virtual machines during an event.
 
 **System Defined Data Fields:** Added by default in MSEL creation, since data fields under this category are essential for MSEL features to work.
+
+**Technique Framework:** A definition of a framework such as MITRE ATT&CK, MITRE ATLAS, MITRE CAPEC, or MITRE D3FEND, and the releases imported with it, in Administration → Technique Frameworks. Blueprint ships no definitions. A MSEL pins one release of each framework domain it uses, and scenario events name them in **Attack Technique** and **Defensive Technique** data fields.
 
 **User Defined Data Fields:** The user adds on an as-needed basis.
 
