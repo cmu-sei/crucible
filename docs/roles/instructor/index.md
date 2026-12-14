@@ -50,9 +50,9 @@ Your presence shapes the learning environment. Effective instructors observe, pr
 When a Range Builder builds the exercise as a MSEL in [Blueprint](../../blueprint/index.md), you run it across Blueprint, Gallery, and CITE. Your MSEL owner assigns your Blueprint, Gallery, and CITE evaluation roles on the **Contributors** tab. To enter the official score, the owner also adds you to a team on the **Teams** tab and sets your **Type** to **Official Scorer**. See [Roles in the Crucible Ecosystem](../index.md#application-roles-and-permissions).
 
 - **Start the exercise:** To launch from a template, open the template's invitation link. See [Start an Event](../../blueprint/index.md#start-an-event). For a MSEL you own, or any MSEL if you hold the Content Developer or Administrator system role, click **Push Integrations** on its **Info** tab instead. See [Push Integrations](../../blueprint/index.md#push-integrations).
-- **Follow the timeline:** Track current and upcoming events in the MSEL's **Exercise View**, or print the **MSEL Playbook** for offline reference.
+- **Follow the timeline:** Review the scenario events in the MSEL's **Exercise View**, or print the **MSEL Playbook** for offline reference.
 - **Advance moves:** Click **Advance Move** on the [CITE Dashboard](../../cite/index.md#cite-dashboard) and **Advance** on the [Gallery Wall](../../gallery/index.md#gallery-wall). These buttons appear only when the evaluation or exhibit has **Show Advance Button** selected and you have a role that can advance it.
-- **Observe teams:** As a CITE **Facilitator** or **Observer**, or a Gallery exhibit observer, use the team selector to view each team's progress.
+- **Observe teams:** As a CITE **Facilitator** or **Observer**, or a Gallery observer (a team member marked as an observer), use the team selector to view each team's progress.
 - **Assess competencies:** As a MSEL **Evaluator**, rate teams against the MSEL's competencies in the [Assessor View](../../blueprint/index.md#assessor-view).
 - **End the event:** For an event launched from a template, click **End Event** in Player's **Manage Event** application. See [Ending a Launched Event](../../blueprint/index.md#ending-a-launched-event).
 

@@ -54,9 +54,9 @@ CITE comes with these team roles:
 | **Submitter** | View the team, answer, and submit the team's score |
 | **Contributor** | View the team and answer |
 | **Member** | View the team |
-| **Official Scorer** | View the team, and view and enter the official score for the current move |
+| **Official Scorer** | View the team, view the current official score, and enter the official score |
 
-Every team role can see the official score for earlier moves. Among team roles, only the **Official Scorer** sees and enters it for the current move. Users who can observe the evaluation (the **Facilitator** and **Observer** evaluation roles, and the **Content Developer** and **Administrator** system roles) also see it. Most participants hold the **Contributor** role, and one or two per team hold **Submitter** so they can submit the team's score. Owners and Submitters can also add suggested actions and duties to the CITE Dashboard.
+Every team role can see the official score for earlier moves. Among team roles, only the **Official Scorer** sees the current move's official score and can enter the official score. Users who can observe the evaluation (the **Owner**, **Facilitator**, and **Observer** evaluation roles, and the **Content Developer** and **Administrator** system roles) also see it. Most participants hold the **Contributor** role, and one or two per team hold **Submitter** so they can submit the team's score. Owners and Submitters can also add suggested actions and duties to the CITE Dashboard.
 
 An administrator can add more system roles. The evaluation and team roles are fixed. When Blueprint pushes a MSEL, it assigns the evaluation roles from each contributor's **CITE Role** and the team roles from each team member's **Type**.
 
@@ -660,7 +660,7 @@ The CITE Dashboard shows exercise details like date and time, incident summary, 
 
 The name of the active event and the move number currently displayed.
 
-If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Facilitator** or **Advancer** evaluation role, or the **Content Developer** or **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows.
+If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Owner**, **Facilitator**, or **Advancer** evaluation role, or the **Content Developer** or **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows.
 
 ![CITE Advance Move OE](img/advanceMoveButton.png)
 
