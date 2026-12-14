@@ -31,7 +31,7 @@ In an exercise built in Blueprint, Blueprint and CITE serve different purposes.
 
 | Application | What It Captures | Who Uses It |
 | ----------- | ---------------- | ----------- |
-| **Blueprint** | Ratings of each team against the MSEL's competencies, recorded as xAPI statements | Users with the **Owner** or **Evaluator** role on the MSEL, in the [Assessor View](../../../blueprint/index.md#assessor-view) |
+| **Blueprint** | Ratings of each team against the MSEL's competencies, recorded as xAPI statements | Users with the **Owner** or **Evaluator** role on the MSEL, or the **Content Developer** or **Administrator** system role, in the [Assessor View](../../../blueprint/index.md#assessor-view) |
 | **CITE** | Each team's assessment of the incident's severity, move by move | Participants, on the [CITE Scoresheet](../../../cite/index.md#cite-scoresheet) |
 
 To prepare competency assessment, follow these steps:
@@ -43,11 +43,11 @@ To prepare competency assessment, follow these steps:
 
 A user with the **Official Scorer** CITE team role enters the official score. Assign that role as the member's CITE team role on Blueprint's **Teams** tab.
 
-Blueprint records each rating in the Learning Record Store (LRS), so an administrator must configure xAPI for Blueprint.
+Blueprint records each rating in the Learning Record Store (LRS), so an administrator must configure xAPI for Blueprint. xAPI is off by default. Without it, ratings still appear to succeed but nothing is recorded, and evaluators see no error, so confirm xAPI is configured before the exercise.
 
 !!! note
 
-    CITE doesn't grade participants. When the scoring model shows the official score, teams can compare their answers to it to discuss how they judged the incident. Use the [CITE Report](../../../cite/index.md#cite-report) and the **Submissions** page in CITE's Administration View to support the debrief.
+    CITE doesn't grade participants. When the scoring model shows the official score, teams can compare their answers to it to discuss how they judged the incident. Use CITE's [Submission Review](../../../cite/index.md#cite-report) and the **Submissions** page in CITE's Administration View to support the debrief.
 
 ## Testing and Validation
 

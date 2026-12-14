@@ -31,7 +31,7 @@ Blueprint comes with these system roles:
 
 An administrator can add more system roles. Most people who build MSELs hold the Content Developer role, or no system role and a MSEL role on the MSELs they work on.
 
-MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
 A user on one of the MSEL's teams with no MSEL role is a participant, and sees only the [Exercise View](#exercise-view) once the MSEL is pushed.
 
@@ -227,10 +227,7 @@ Viewing this page requires the `ViewPlayerApplications` permission, and changing
 
 The following image shows the Users Administration Page. Here, administrators can add and delete users. Additionally, administrators can assign the necessary permissions to each user.
 
-The available permissions are:
-
-- **System Admin:** Can use all administration privileges on the Blueprint application.
-- **Content Developer:** Can view, edit, create, and approve events on the MSEL.
+Each user has one system role: **Administrator**, **Content Developer**, **Observer**, or a custom role. See [Permissions and Roles](#permissions-and-roles) for what each role can do. MSEL roles are set on each MSEL's **Contributors** tab, not here.
 
 ![Blueprint Users Admin OE](img/blueprintUsersAdmin-v4.png)
 
@@ -290,7 +287,7 @@ The **Join** card (*Active Exercises*) counts the in-progress events the user ca
 
 #### Start an Event
 
-If the user can launch any template MSELs, the **Launch** card (*Initiate New Missions*) is shown. Click **Start Event** to go to `/launch` and choose a template to launch. Launching the event creates its teams in a new Player view and proceeds to Player.
+The Event Dashboard doesn't list templates to launch, so the **Launch** card doesn't appear. To start an event from a template, open an invitation link. On an approved template MSEL's [Invitations](#invitations) tab, click the **Copy Invitation Link** button next to an invitation to copy a `/launch` link for that invitation's team. Opening the link launches the event, creates its teams in a new Player view, and proceeds to Player.
 
 #### Manage an Event
 
@@ -527,7 +524,7 @@ The available roles are:
 - **[`Approver`](#glossary):** Can view and edit the MSEL, and will have the added feature of approving a MSEL.
 - **[`Move Editor`](#glossary):** Can edit moves on the MSEL, as well as increment them during an exercise.
 - **[`Owner`](#glossary):** Owner of the MSEL, can view and edit the MSEL, as well as perform all of the functionalities that the MSEL provides (e.g., Add Teams, Add Integrations, Events).
-- **[`Evaluator`](#glossary):** Manages the exercise, can advance moves, execute events, and check events as completed.
+- **[`Evaluator`](#glossary):** Rates the teams against the MSEL's competencies in the [Assessor View](#assessor-view), and can check or clear **Checkbox** data fields there.
 - **[`Viewer`](#glossary):** Can open the MSEL from the `/build` list and view it read-only, but can't edit it.
 
 A user on one of the MSEL's teams with no MSEL role is a participant. Once you push the MSEL, they see only the [Exercise View](#exercise-view).
@@ -1074,8 +1071,6 @@ The **Type** list shows the team roles defined in CITE. Blueprint gives each mem
 | **Member** | View the team |
 | **Official Scorer** | View the current official score and enter it |
 
-A CITE administrator can add more roles. Blueprint lists them once they exist.
-
 !!! warning
 
     A member whose **Type** is **-- None (Member in CITE) --** gets the **Member** role in CITE, which can view the team but not answer. Give every participant who scores a role before pushing: for example, **Submitter** for the team's recorder and **Contributor** for the others.
@@ -1445,6 +1440,8 @@ When Caster is enabled, Blueprint destroys the Caster workspace first, while the
 
 This glossary defines key terms and concepts used in the Blueprint application.
 
+**Administrator:** System role that can perform every action in Blueprint, including managing users, roles, groups, and the shared templates in the Administration View.
+
 **`Approver` Role:** Can view and edit the MSEL, but will have the added feature of approving a MSEL.
 
 **Assessor View:** MSEL view used by Evaluators during an exercise to review xAPI evidence and submit competency ratings for teams. Directly accessible via the Assessor View URL on the Config tab.
@@ -1467,7 +1464,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Competency Framework:** A named collection of competencies (for example, NICE Framework) defined in Administration → Competencies and linked to a proficiency scale.
 
-**Content Developer Permission:** Can view, edit, create, and approve events on the MSEL.
+**Content Developer:** System role that can create MSELs, and view, edit, and push integrations for any MSEL.
 
 **Data Fields:** Structured components containing essential information about the event's characteristics, context, and implications.
 
@@ -1479,7 +1476,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Exercises**: Structured and simulated activity designed to assess, train, or evaluate the capabilities, preparedness, and responses of individuals, teams, or organizations in dealing with various scenarios, especially emergencies or crises.
 
-**Evaluator Permission**: Manages the exercise, can advance moves, execute events, and check events as completed.
+**`Evaluator` Role:** Rates teams against the MSEL's competencies in the Assessor View.
 
 **Gallery:** Web application where participants receive incident information.
 
@@ -1510,8 +1507,6 @@ This glossary defines key terms and concepts used in the Blueprint application.
 **Proficiency Scale:** A reusable, named set of performance levels (for example, Novice, Intermediate, Advanced, Expert) attached to a competency framework.
 
 **Steamfitter:** Gives content developers the ability to create scenarios consisting of a series of scheduled tasks, manual tasks, and events which run against virtual machines during an event.
-
-**System Admin Permission:** Can add users to a team, as well as assign the required permissions.
 
 **System Defined Data Fields:** Added by default in MSEL creation, since data fields under this category are essential for MSEL features to work.
 

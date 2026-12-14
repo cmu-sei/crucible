@@ -49,7 +49,7 @@ Your presence shapes the learning environment. Effective instructors observe, pr
 
 When a Range Builder builds the exercise as a MSEL in [Blueprint](../../blueprint/index.md), you run it across Blueprint, Gallery, and CITE. Your MSEL owner assigns your Blueprint, Gallery, and CITE evaluation roles on the **Contributors** tab. To enter the official score, the owner also adds you to a team on the **Teams** tab and sets your **Type** to **Official Scorer**. See [Roles in the Crucible Ecosystem](../index.md#application-roles-and-permissions).
 
-- **Start the exercise:** Click **Start Event** on Blueprint's [Event Dashboard](../../blueprint/index.md#start-an-event) to launch from a template. For a MSEL you own, click **Push Integrations** on its **Info** tab instead. See [Push Integrations](../../blueprint/index.md#push-integrations).
+- **Start the exercise:** To launch from a template, open the template's invitation link. See [Start an Event](../../blueprint/index.md#start-an-event). For a MSEL you own, or any MSEL if you hold the Content Developer or Administrator system role, click **Push Integrations** on its **Info** tab instead. See [Push Integrations](../../blueprint/index.md#push-integrations).
 - **Follow the timeline:** Track current and upcoming events in the MSEL's **Exercise View**, or print the **MSEL Playbook** for offline reference.
 - **Advance moves:** Click **Advance Move** on the [CITE Dashboard](../../cite/index.md#cite-dashboard) and **Advance** on the [Gallery Wall](../../gallery/index.md#gallery-wall). These buttons appear only when the evaluation or exhibit has **Show Advance Button** selected and you have a role that can advance it.
 - **Observe teams:** As a CITE **Facilitator** or **Observer**, or a Gallery exhibit observer, use the team selector to view each team's progress.
@@ -78,7 +78,7 @@ Reflection is where insight turns into understanding. Your debrief sets the tone
 - Emphasize growth over grading.
 - Use formative observations—what participants did and thought—to inform your next steps.
 - Encourage participants to document what they learned or would do differently next time.
-- In a MSEL-based exercise, open the [CITE Report](../../cite/index.md#cite-report) to walk through each team's answers move by move. CITE captures how teams judged the incident; it doesn't grade them.
+- In a MSEL-based exercise, open CITE's [Submission Review](../../cite/index.md#cite-report) to walk through each team's answers move by move. CITE captures how teams judged the incident; it doesn't grade them.
 
 ## Supporting Learners
 

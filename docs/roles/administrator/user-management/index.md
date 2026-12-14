@@ -117,7 +117,7 @@ Instructors primarily work within the following applications:
 - **Alloy:** Launch events and manage exercises
 - **Player:** Monitor participant progress
 - **Gameboard:** Manage competitions and scoring (if used)
-- **Blueprint:** Push MSELs and assess teams (Owner or Evaluator role on the MSEL)
+- **Blueprint:** Push MSELs (Owner role on the MSEL) and assess teams (Evaluator role on the MSEL)
 - **Gallery:** Advance exhibits and observe teams (Manager role on the exhibit, or an exhibit observer)
 - **CITE:** Advance moves and observe teams (Facilitator role on the evaluation, or Advancer to only advance moves; the Official Scorer team role enters the official score)
 

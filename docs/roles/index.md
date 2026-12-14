@@ -42,7 +42,7 @@ Blueprint, Gallery, and CITE grant access at two levels. A *system role* applies
 
 !!! note
 
-    The linked `Permissions.md` files describe Content Developer as limited to the user's own items. The seeded Content Developer role in all three applications also holds the system-wide View, Edit, and Manage permissions, so it applies to every MSEL, exhibit, scoring model, and evaluation.
+    The linked `Permissions.md` files describe Content Developer as limited to the user's own items. The seeded Content Developer role also holds system-wide permissions: View, Edit, and Manage in Blueprint and CITE, so it applies to every MSEL, scoring model, and evaluation, and View and Manage exhibits in Gallery, so it can view every collection and exhibit and manage any exhibit.
 
 | Role | Blueprint | Gallery | CITE |
 | ------ | --------- | ------- | ---- |

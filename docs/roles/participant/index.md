@@ -28,14 +28,14 @@ You will typically:
 | VM or tool not responding | Restart or reconnect | Contact your instructor |
 | Disconnected during event | Log back in via portal | Notify Exercise Control if issues persist |
 | Scoring seems off | Refresh Gameboard | Report discrepancies to instructor |
-| Can't change a CITE answer | Make sure the Scoresheet shows the current move | Ask your instructor whether your CITE team role lets you answer |
+| Can't change a CITE answer | Check whether the team already submitted that move | Ask your instructor whether your CITE team role lets you answer |
 
 ## Assessing Incidents in CITE
 
-CITE asks your team to judge how severe the incident is at each move. It doesn't grade you. Depending on how your instructor set up the scoring model, the Scoresheet can show your team's answer for earlier moves next to the group average and the official score so you can discuss the differences.
+CITE asks your team to judge how severe the incident is at each move. It doesn't grade you. Depending on how your instructor set up the exercise, the Scoresheet can show your team's answer for earlier moves next to the group average and the official score so you can discuss the differences.
 
 - Answer the categories on the CITE Scoresheet as a team. If the Scoresheet has a **Submit** button, a member with the **Submitter** or **Owner** team role submits the team's answer.
-- Use the arrows next to the move number to review earlier moves. You can edit only the current move.
+- Use the arrows next to the move number to review earlier moves. You can change an earlier move's answers until they are submitted.
 - Teams see the official score for earlier moves. A person with the **Official Scorer** team role, not a participant, enters it.
 - Review the **Actions** and **Duties** on the CITE Dashboard to see what your team should consider during the move.
 

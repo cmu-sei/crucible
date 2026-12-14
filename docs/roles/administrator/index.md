@@ -29,11 +29,11 @@ Refer to the following documentation for application-specific permission details
 - [Gallery Permissions](https://github.com/cmu-sei/Gallery.Api/blob/main/Gallery.Api/docs/Permissions.md)
 - [CITE Permissions](https://github.com/cmu-sei/CITE.Api/blob/main/Cite.Api/docs/Permissions.md)
 
-Blueprint, Gallery, and CITE each seed three system roles: **Administrator**, **Content Developer**, and **Observer**. **Administrator** holds every permission, and no one can edit it. Users with the `ManageRoles` permission can edit the other roles or add custom roles on the **Roles** page of the Administration View. The linked `Permissions.md` files describe **Content Developer** as limited to the user's own items, but the seeded role also holds the system-wide View, Edit, and Manage permissions, so it applies to every MSEL, exhibit, scoring model, and evaluation. Roles on a single MSEL, collection, exhibit, evaluation, scoring model, or team are separate from system roles. MSEL owners and content developers usually assign those.
+Blueprint, Gallery, and CITE each seed three system roles: **Administrator**, **Content Developer**, and **Observer**. **Administrator** holds every permission, and no one can edit it. Users with the `ManageRoles` permission can edit the other roles or add custom roles on the **Roles** page of the Administration View. The linked `Permissions.md` files describe **Content Developer** as limited to the user's own items, but the seeded role also holds system-wide permissions. In Blueprint and CITE it can view, edit, and manage every MSEL, scoring model, and evaluation. In Gallery it can view every collection and exhibit and manage any exhibit, but can't edit other users' exhibits or collections. Roles on a single MSEL, collection, exhibit, evaluation, scoring model, or team are separate from system roles. MSEL owners and content developers usually assign those.
 
 !!! note
 
-    Each of these applications can also take system roles from your identity provider. A role name in the user's token that exactly matches a role name in the application applies that role. Keycloak realm roles work by default. See each application's permissions documentation above for the `ClaimsTransformation` settings.
+    Each of these applications can also take system roles from your identity provider. A role name in the user's token that matches a role name in the application (ignoring case) applies that role. Keycloak realm roles work by default. See each application's permissions documentation above for the `ClaimsTransformation` settings.
 
 ## Platform Architecture
 
