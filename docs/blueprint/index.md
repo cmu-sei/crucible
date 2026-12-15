@@ -1103,7 +1103,7 @@ Click **Start Move** or **Start Group** to confirm. The top row shows the new cu
 
 If CITE or Gallery refuses the change, the move or group still starts, and the dialog says what was refused. Its row then reads **Failed start**; point to it to see what was refused. Click **Retry** to try the change again. A retry doesn't run the tasks again, and the move or group keeps the time it first started. For a failed **Start Move**, the move's group 0 also reads **Failed start**, and the move's row has the **Retry**.
 
-A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. Once its first task starts, its row reads **Auto Started at 02:00 PM**, and **Completed** once its tasks have all ended.
+A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. When its tasks come due, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. A group with no tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
 
 ##### Run and Follow Tasks
 
