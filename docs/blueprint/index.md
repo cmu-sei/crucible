@@ -1117,7 +1117,7 @@ Click an event that has tasks, or press Enter or Space once it has the focus, to
 
 Click **Pause Automation** to hold the **At event time** tasks, and to stop participants from running tasks; the view says **Automation is paused**. A held task waits whether its time has come or it is between iterations. Only those tasks are held: tasks already running finish and still trigger the tasks that follow them, whoever started them, and Facilitators can still run tasks and start moves and groups.
 
-Click **Resume Automation** to start again. The held tasks run then. A task whose event time came during the pause runs too, unless that time passed more than a few minutes earlier; then it is recorded as skipped instead of running late.
+Click **Resume Automation** to start again. The held tasks run then. A task whose event time came during the pause runs too, unless that time passed more than 5 minutes earlier; then it is recorded as skipped instead of running late. Before resuming, Blueprint lists any such tasks, with when each was due. To run them, click **Cancel**, which keeps the automation paused, and run them by hand first. A task run by hand since its event time has had its run, so resuming doesn't run it again or record it as skipped.
 
 ##### Scoring
 
