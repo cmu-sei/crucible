@@ -26,17 +26,39 @@ CITE UI supports an optional, customizable classification banner that displays p
 
 ## Permissions and Roles
 
-To use CITE, an administrator assigns each user a scoring permission.
+CITE grants access at three levels: a *system role* that applies to every evaluation, an *evaluation role* that applies to one evaluation, and a *team role* that applies to one team.
 
-There are three levels of permissions in CITE that shape how a team collaborates on and edits a score.
+CITE comes with these system roles:
 
-- [Basic](#glossary): Can only view the team score.
-- [Modify](#glossary): Can view and edit the team score.
-- [Submit](#glossary): Can view, edit, and submit the team score.
+- **Administrator:** Can perform every action, including managing users, roles, groups, and team types.
+- **Content Developer:** Can create, view, edit, and manage any scoring model or evaluation, and advance moves and observe teams in any evaluation.
+- **Observer:** Can view every scoring model and evaluation, but can't change anything.
 
-Most users hold modify-level permission; however, one or two users per team hold submit-level permission, enabling them to edit and submit the team score.
+CITE comes with these evaluation roles:
 
-Additionally, participants who can submit scores on behalf of their team can also add suggested actions and participant roles to the CITE Dashboard.
+| Role | Can do in the evaluation |
+| --- | --- |
+| **Owner** | Perform every action on the evaluation in administration |
+| **Editor** | View and edit the evaluation in administration |
+| **Viewer** | View the evaluation in administration |
+| **Facilitator** | Observe all teams and advance moves |
+| **Advancer** | Advance moves |
+| **Observer** | View all teams, read-only, up to the current move |
+| **Member** | View the evaluation, read-only, up to the current move |
+
+CITE comes with these team roles:
+
+| Role | Can do on the team |
+| --- | --- |
+| **Owner** | View the team, answer, submit the team's score, and manage the team |
+| **Submitter** | View the team, answer, and submit the team's score |
+| **Contributor** | View the team and answer |
+| **Member** | View the team |
+| **Official Scorer** | View the team, view the current official score, and enter the official score |
+
+Every team role can see the official score for earlier moves. Among team roles, only the **Official Scorer** sees the current move's official score and can enter the official score. Users who can observe the evaluation (the **Owner**, **Facilitator**, and **Observer** evaluation roles, and the **Content Developer** and **Administrator** system roles) also see it. Most participants hold the **Contributor** role, and one or two per team hold **Submitter** so they can submit the team's score. Owners and Submitters can also add suggested actions and duties to the CITE Dashboard.
+
+An administrator can add more system roles. The evaluation and team roles are fixed. When Blueprint pushes a MSEL, it assigns the evaluation roles from each contributor's **CITE Role** and the team roles from each team member's **Type**.
 
 Refer to the [Actions to Consider](#actions-to-consider) section for more information.
 
@@ -79,6 +101,8 @@ If the exercise administrator grants the appropriate permissions, follow these s
 | **Current Move**           | Integer       | Current move of the evaluation                                        | `0`                                                        |
 | **Situation Date/Time**    | Datetime      | Evaluation situation date/time                                        | `1/23/2024, 14:22:40`                                      |
 | **Situation Description**  | Rich Text     | Additional details, characteristics and information of the evaluation | `Ransomware attackers compromised the agency's network...` |
+
+Select **Hide individual names from observers** to keep observers from seeing who answered or commented. The setting is off by default, and you can change it at any time, including after the evaluation starts. With it on, an observer or facilitator who isn't on a team sees that team's responses and comments, but not its members' own scores. CITE signs each of those comments **Team member**. The evaluation's owners, users whose system role can view all evaluations (including the default system Observer role), and the team's own members still see the names. Team rosters, duties, and roles stay visible, and the official score keeps its names.
 
 To save these settings, click **Save**.
 
@@ -546,9 +570,9 @@ If the exercise administrator grants the appropriate permissions, follow these s
 
 | Field                          | Data Type | Description                                                           | Example                 |
 | ------------------------------ | --------- | --------------------------------------------------------------------- | ----------------------- |
-| **TeamType Name**              | String    | Name of the team type                                                 | Individual Organization |
+| **Name**                       | String    | Name of the team type                                                 | Individual Organization |
 | **Official Score Contributor** | Boolean   | Select this option for teams that contribute to CITE's official score | True                    |
-| **Show TeamType Average**      | Boolean   | Select this option to make the score average available to the team    | True                    |
+| **Show Team Type Average**     | Boolean   | Select this option to make the score average available to the team    | True                    |
 
 To save these settings, click **Save**.
 
@@ -571,15 +595,7 @@ To delete a team type, follow these steps:
 
 #### Users
 
-The following image shows the Users Administration page. Here, administrators can add and delete users, and assign the necessary permissions to each user.
-
-The available permissions are:
-
-- **System Admin:** Grants a user all administration privileges on the CITE application.
-- **Content Developer:** Can manage other CITE admin pages except the Users Admin page and their permissions.
-- **Can Submit:** Lets the user submit a score for the different moves during an exercise.
-- **Can Modify:** Lets the user modify a score for previous moves during an exercise.
-- **Can Increment Move:** Lets the user increment the current move during an exercise.
+The following image shows the Users Administration page. Here, administrators can add and delete users, and set each user's system role in the **Role** column: **Administrator**, **Content Developer**, **Observer**, or a custom role. See [Permissions and Roles](#permissions-and-roles) for what each role can do. Evaluation and team roles are set on the evaluation, not here.
 
 ![Users Admin OE](img/usersAdmin-v2.png)
 
@@ -646,7 +662,7 @@ The CITE Dashboard shows exercise details like date and time, incident summary, 
 
 The name of the active event and the move number currently displayed.
 
-Once the user obtains Can Increment Move permission, the "Advance Move" button appears. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows.
+If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Owner**, **Facilitator**, or **Advancer** evaluation role, or the **Content Developer** or **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows.
 
 ![CITE Advance Move OE](img/advanceMoveButton.png)
 
@@ -675,6 +691,8 @@ Displays the displayed move's scores under the severity level each falls in, usi
 #### Team Selection
 
 This feature enables a user who is part of a team, as well as an observer, to toggle back and forth between teams. When assigned an observer role, the user can see other teams' progress during the exercise, as well as participate on their own team.
+
+When the evaluation hides individual names from observers, another team's responses show the observer only the team, not who answered. Comments show **Team member** instead of a name, and the members' own scores don't appear. On their own team, an observer still sees their teammates' names.
 
 #### CITE Report Toggle
 
@@ -722,7 +740,7 @@ When scoring a move, the user can attach a comment (or multiple comments) to a c
 
 - To add a comment, click ![Comment OE](img/comment.png). Enter the comment and click Save.
 - To edit an existing comment, click ![Edit OE](img/edit.png). Make any changes, then click Save.
-- To delete an existing comment, click ![Trash OE](img/trash.png). Click Yes to delete the comment.
+- To delete an existing comment, click ![Trash OE](img/trash.png). Click **Delete** to delete the comment.
 
 When finished scoring the categories and adding comments, click Submit to submit the scores.
 
@@ -758,8 +776,6 @@ This glossary defines key terms and concepts used in the CITE application.
 
 **Actions**: Series of steps to guide users on an appropriate course of action during an exercise.
 
-**Basic-Level Permission**: Can only view the team score.
-
 **CITE**: Web application that allows multiple participants from different organizations to evaluate, score, and comment on cyber incidents.
 
 **CITE Dashboard**: Shows exercise details.
@@ -771,8 +787,6 @@ This glossary defines key terms and concepts used in the CITE application.
 **Evaluation**: Defines the scoring model used, as well as the moves and teams who will participate in the exercise.
 
 **Modifiers**: If enabled, the Scoring Category score will use this value in calculations, either to add, subtract, multiply and/or divide within the equation.
-
-**Modify-Level Permission**: Can view and edit the team score.
 
 **Moves**: A defined period of time during an exercise in which a series of events occur for users to discuss and assess the current incident severity.
 
@@ -787,7 +801,5 @@ This glossary defines key terms and concepts used in the CITE application.
 **Scoring Options**: Has a preset value for calculating the submission score for a given Scoring Category.
 
 **Submission**: Act of providing a score or response for an evaluation in relation to an incident presented during the current move.
-
-**Submit-Level Permission**: Can view, edit, and submit the team score.
 
 **Team Types**: Types of teams available to assign to different teams with similar characteristics during an exercise.
