@@ -892,6 +892,8 @@ The **Users** tab shows all TopoMojo users. You can create new users and assign 
 
 Grant the *Creator* role to users who need to build workspaces and troubleshoot deployed gamespaces.
 
+Some applications call TopoMojo as a user, with a service account client ID or an API key. Give that user the lowest role the application needs. An application that registers gamespaces for other players needs the **Admin** role.
+
 An administrator can configure TopoMojo to inherit user roles from the Identity Provider (IdP). For example, an IdP administrator can add roles like *administrator*, *builder*, or a custom role then configure TopoMojo to map those IdP roles to TopoMojo roles. Inheriting roles reduces the need for redundant setup if you're already managing user roles on the identity provider across multiple Crucible apps. See the [Helm deployment documentation](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#authentication-oidc) for more information on how to configure this setting.
 
 By default, TopoMojo reads Keycloak realm roles and maps the IdP roles `administrator`, `builder`, `creator`, `observer`, and `user` to the matching TopoMojo roles. The IdP can't assign **Disabled**.
@@ -906,7 +908,7 @@ A user's *effective role* is the strongest of their TopoMojo role and every role
 - **Gamespace Limit:** The maximum number of concurrent active gamespaces allowed for this user.
 - **Gamespace Max Duration:** The maximum amount of minutes allowed for a gamespace.
 - **Gamespace Cleanup Grace time:** The number of minutes between gamespace expiration and when TopoMojo tears down the associated VMs.
-- **Service Account Client Id:** Lets an OAuth client authenticate as this user with the client credentials flow, for automation. TopoMojo matches it against the `client_id` claim in the access token. An administrator can change the claim name, or turn off service accounts, in TopoMojo's identity settings. Give service accounts the **Observer** role at most; TopoMojo shows a warning on administrators that have a client ID.
+- **Service Account Client Id:** Lets an OAuth client authenticate as this user with the client credentials flow, for automation. TopoMojo matches it against the `client_id` claim in the access token. An administrator can change the claim name, or turn off service accounts, in TopoMojo's identity settings. See [Roles](#roles) for the role to give a service account.
 - **Generate ApiKey:** Generate API keys for users to programmatically interact with the TopoMojo API without needing to log in interactively.
 
 For regular users, TopoMojo may update **Name** from the identity token at sign-in.
