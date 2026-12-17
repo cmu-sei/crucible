@@ -892,7 +892,7 @@ The **Users** tab shows all TopoMojo users. You can create new users and assign 
 
 Grant the *Creator* role to users who need to build workspaces and troubleshoot deployed gamespaces.
 
-Give an account that another application uses to call TopoMojo, whether it signs in with a service account client ID or an API key, the lowest role it needs. An application that registers gamespaces for other players needs the **Admin** role.
+Some applications call TopoMojo as a user, with a service account client ID or an API key. Give that user the lowest role the application needs. An application that registers gamespaces for other players needs the **Admin** role.
 
 An administrator can configure TopoMojo to inherit user roles from the Identity Provider (IdP). For example, an IdP administrator can add roles like *administrator*, *builder*, or a custom role then configure TopoMojo to map those IdP roles to TopoMojo roles. Inheriting roles reduces the need for redundant setup if you're already managing user roles on the identity provider across multiple Crucible apps. See the [Helm deployment documentation](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#authentication-oidc) for more information on how to configure this setting.
 
