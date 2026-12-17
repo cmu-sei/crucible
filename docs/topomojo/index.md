@@ -906,7 +906,7 @@ A user's *effective role* is the strongest of their TopoMojo role and every role
 - **Gamespace Limit:** The maximum number of concurrent active gamespaces allowed for this user.
 - **Gamespace Max Duration:** The maximum amount of minutes allowed for a gamespace.
 - **Gamespace Cleanup Grace time:** The number of minutes between gamespace expiration and when TopoMojo tears down the associated VMs.
-- **Service Account Client Id:** Lets an OAuth client authenticate as this user with the client credentials flow, for automation. TopoMojo matches it against the `client_id` claim in the access token. An administrator can change the claim name, or turn off service accounts, in TopoMojo's identity settings. Give a service account the role its work needs. An application that registers gamespaces for other players needs the **Administrator** role.
+- **Service Account Client Id:** Lets an OAuth client authenticate as this user with the client credentials flow, for automation. TopoMojo matches it against the `client_id` claim in the access token. An administrator can change the claim name, or turn off service accounts, in TopoMojo's identity settings. Assign the **Administrator** role to service accounts that applications use to register gamespaces for other players.
 - **Generate ApiKey:** Generate API keys for users to programmatically interact with the TopoMojo API without needing to log in interactively.
 
 For regular users, TopoMojo may update **Name** from the identity token at sign-in.
