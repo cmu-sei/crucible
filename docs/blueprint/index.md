@@ -299,7 +299,7 @@ If the user is a System Admin, or an Owner or Evaluator on any MSEL (a MSEL's cr
 
 #### Facilitate an Event
 
-The **Facilitate** card (*Moves & Automation*) shows the number of running (`Deployed`) MSELs whose Facilitator View the user can open: as an Owner, Facilitator, Editor, or Approver of the MSEL, or with the `ViewMsels` permission. The card is greyed out when there are none. Click **Facilitate Events** to go to `/facilitate`, which shows a card for each running exercise the user can facilitate. Click **Facilitate** on a card to open that exercise's [Facilitator View](#facilitator-view). When there is nothing to facilitate, the page shows **No running exercises available to facilitate**.
+The **Facilitate** card (*Moves & Automation*) shows the number of running (`Deployed`) MSELs whose Facilitator View the user can open: as an Owner, Facilitator, Editor, or Approver of the MSEL, or with the `ViewMsels` permission. The card and the page count only the MSELs of the user's [units](#units) and those the user created, so a user with `ViewMsels` opens any other MSEL's Facilitator View by its URL. The card is greyed out when there are none. Click **Facilitate Events** to go to `/facilitate`, which shows a card for each running exercise the user can facilitate. Click **Facilitate** on a card to open that exercise's [Facilitator View](#facilitator-view). When there is nothing to facilitate, the page shows **No running exercises available to facilitate**.
 
 If the user can do none of these, a single **No Access** card is shown instead.
 
@@ -898,23 +898,26 @@ Drag the tasks to change their order. A task's number on the tab is its place in
 | Field | Data Type | Description | Example |
 | --- | --- | --- | --- |
 | **Name** | String | Name of the task, shown on the Facilitator View and the Tasks page | `Snapshot web-01` |
-| **Action** | Dropdown | What the task does. See [Actions](#actions-a-task-can-take). | `VM › Create a snapshot` |
-| **VM mask** | String | For VM actions: part of the VMs' names, or VM ids separated by commas. The task runs on every VM of the Player view that matches. | `web-01` |
-| *Action parameters* | Varies | The fields the action needs, such as the command and its arguments, or the notification text. Passwords, private keys, and HTTP headers are stored encrypted and never shown again: a stored one shows **•••• stored**, with **Replace** and **Clear**. | `powershell.exe` |
+| **Description** | String | Optional. Shown with the name on the [Tasks page](#tasks-page) when participants can run the task | `Takes a snapshot of the web server` |
+| **Action** | Dropdown | What the task does, listed by category. See [Actions](#actions-a-task-can-take). | **Create a snapshot** (under **VM**) |
+| **VM mask** | String | For VM actions: part of the VMs' names, or VM ids separated by commas. The task runs on every VM of the Player view that matches, up to 50 by default (`Automation:MaxVmsPerTask`); a run whose mask matches more ends in an error. | `web-01` |
+| *Action parameters* | Varies | The fields the action needs, such as the command and its arguments, or the notification text. Passwords, private keys, and HTTP headers are stored encrypted and never shown again: a stored one shows **•••• stored**, with **Replace** and **Clear**. Blueprint can store them only once the deployment sets `Automation:SecretKeys`; until then, a task with one can't be saved. | `powershell.exe` |
 | **Expected output** | String | For VM, Secure Shell (SSH), and HTTP actions: the task succeeds when its output contains this text, ignoring case; empty always matches. An HTTP error status, a failed guest command, or an SSH command that exits nonzero fails it whatever its output. The other actions decide for themselves: a Player notification, an email, and a CITE situation update succeed once sent, and setting the CITE move or the Gallery move and inject succeeds when the integration reaches it. | `snapshot created` |
 | **Trigger** | Dropdown | When the task runs. See [Triggers](#triggers). | `On success of` |
-| **Task** | Dropdown | With an **On … of** trigger, the task whose end starts this one, labeled by event and task | `Event 4 › 1. Power on WS-01` |
-| **Delay (s)** | Integer | Seconds to wait before running, once the task is triggered, by a Facilitator or participant too. A test runs at once. | `10` |
+| **Task** | Dropdown | With an **On … of** trigger, the task whose end starts this one, listed under **This event** (`1. Power on WS-01`) or **Other events** (`Event 4 › 1. Power on WS-01`) | `Event 4 › 1. Power on WS-01` |
+| **Delay (s)** | Integer | Seconds to wait before running, once the task is triggered, by a Facilitator or participant too. A tested task runs at once; the saved tasks chained after it in a test still wait their delay. | `10` |
 | **Expiration (s)** | Integer | Seconds each iteration may run on each VM before it expires. 0 uses the deployment's default, and a value above the deployment's maximum (`Automation:MaxExpirationSeconds`, 3600 by default) is cut to it. | `120` |
-| **Iterations** | Integer | How many times to run the action | `1` |
-| **Interval (s)** | Integer | Seconds between iterations | `0` |
-| **Until** | Dropdown | Run the iterations a set number of times (**Count**), **Until success**, or **Until failure** | `Count` |
-| **Score** | Integer | Points the task earns when it succeeds. See [Scoring](#scoring). | `10` |
+| **Iterations** | Integer | How many times to run the action, from 1 to 1000 | `1` |
+| **Interval (s)** | Integer | Seconds between iterations. Shown only when **Iterations** is above 1. | `0` |
+| **Until** | Dropdown | Run the iterations a set number of times (**Count**), **Until success**, or **Until failure**. Shown only when **Iterations** is above 1. | `Count` |
+| **Score** | Integer | Points the task earns when it succeeds, from 0 to 100000. See [Scoring](#scoring). | `10` |
 | **Enabled** | Boolean | Only an enabled task runs | `True` |
 | **Repeatable** | Boolean | A task that is not repeatable cannot run again once it has succeeded in the exercise | `False` |
 | **Participants can run it** | Boolean | Offer the task to the MSEL's teams on the [Tasks page](#tasks-page) | `False` |
 
-Copying a MSEL keeps its tasks' passwords, private keys, and HTTP headers only for a user who can edit the original: its Owner or an Editor, or a user with `EditMsels`. A MSEL launched from a template never keeps them, so its owner enters them again.
+**Delay (s)**, **Expiration (s)**, and **Interval (s)** can be at most 7 days (604800 seconds). A task with a value outside its range can't be saved.
+
+Copying a MSEL keeps its tasks' passwords, private keys, and HTTP headers only for its Owner or an Editor, or a user with `EditMsels`. Anyone else who copies it, an Approver included, enters them again. A MSEL launched from a template never keeps them, so its owner enters them again.
 
 ##### Triggers
 
@@ -927,7 +930,9 @@ Copying a MSEL keeps its tasks' passwords, private keys, and HTTP headers only f
 | **On completion of** | When the chosen task succeeds or fails |
 | **On expiration of** | When the chosen task expires |
 
-A canceled task, or one that ended in an error, triggers nothing. A triggered task that is already running, or that has succeeded and is not repeatable, is recorded as skipped instead of running again. A task can follow a task of another event in the MSEL, but a chain cannot loop back on itself.
+A canceled task, or one that ended in an error, triggers nothing. A triggered task that is already running, or that has succeeded and is not repeatable, is recorded as skipped instead of running again. A task can follow a task of another event in the MSEL, but a chain cannot loop back on itself. Deleting a task makes the tasks it triggered **Manual**, and so does copying events without the task that triggers them.
+
+An **At event time** task that can't start within 5 minutes of its time, by default (`Automation:MissedScheduleGraceSeconds`), is recorded as skipped instead of running late. That happens, for example, after pushing a MSEL whose start time is long past, or when Blueprint was down at the task's time.
 
 ##### Actions a Task Can Take
 
@@ -943,14 +948,14 @@ VM actions use the exercise's Player view, so they need the Player integration. 
 
 ##### Test an Automation Task
 
-Test a task before the exercise, against one of your own Player views:
+Test a task before the exercise, against a Player view you can see or the MSEL's own. The MSEL's Owner, an Editor or Approver, or a user with `EditMsels` can test its tasks:
 
 1. On the event's **Automation** tab, click **Test Task**. To test an event's saved tasks from the **Events** tab instead, click the **Hamburger** icon next to the event and click **Test Automation…**.
 2. Choose the **Player view** to test against. For a VM action, the dialog lists the VMs of that view the mask matches.
 3. Check **Also run the saved tasks chained after it** to run the tasks it triggers as well.
 4. Click **Run Test**. The results show each VM's status and output.
 
-VM, SSH, email, HTTP, and Player notification actions run for real in a test (a notification goes to the Player view chosen), and the dialog warns when the view chosen is the one of the deployed exercise. The CITE and Gallery actions only describe what they would do in a test, before the push and after it; they change the exercise's evaluation and exhibit only when the exercise runs them. Tests are not part of the exercise's history or score, and Blueprint keeps the last tests of each task, 20 by default (`Automation:TestRunsKeptPerTask`).
+VM, SSH, email, HTTP, and Player notification actions run for real in a test (a notification goes to the Player view chosen). After the push, the MSEL's own Player view is the deployed exercise's, so a test against it acts on the exercise's VMs. That holds for an Editor or Approver too, who can't run tasks on the [Facilitator View](#facilitator-view). The dialog warns when the view chosen is the deployed exercise's. The CITE and Gallery actions only describe what they would do in a test, before the push and after it; they change the exercise's evaluation and exhibit only when the exercise runs them. Tests are not part of the exercise's history or score, and Blueprint keeps the last tests of each task, 20 by default (`Automation:TestRunsKeptPerTask`).
 
 ##### Upgrading from Steamfitter
 
@@ -959,7 +964,8 @@ Blueprint used to push each event's Steamfitter task to a Steamfitter scenario. 
 - Only the tasks of events whose **Integration Target** included Steamfitter are enabled, since only those were pushed.
 - Within a group, each task runs on completion of the one before it, and the first one is **Manual**, as the push chained them.
 - A task participants could run in Steamfitter can still be run on the [Tasks page](#tasks-page).
-- HTTP headers in an imported file are dropped, because a MSEL file holds no secrets. Enter them again after the import.
+- Importing a MSEL file drops all of its tasks' secrets (passwords, private keys, and HTTP headers), because a MSEL file holds no secrets. The import says how many tasks need one entered again.
+- The database upgrade keeps the tasks' HTTP headers, and encrypts them when Blueprint starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, and no task with a secret can be saved.
 
 Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind.
 
@@ -1011,7 +1017,8 @@ The Assessor View shows only the columns the MSEL owner marks for it. If none ar
 To choose the Assessor View columns, follow these steps:
 
 1. Navigate to the **Data Fields** tab.
-2. Check the **Assessor View** column for each data field the assessors should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
+2. If the **Assess** column isn't shown, add it in **Display columns**.
+3. Check the **Assess** column for each data field the assessors should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
 
 To give assessors competencies to rate, attach a framework and its competencies on the [Competencies](#competencies) tab, then associate them with teams and scenario events. The rating levels come from the framework's default proficiency scale.
 
@@ -1078,7 +1085,7 @@ The Facilitator View is also available outside the MSEL editor, at `/facilitate/
 | **Owner**, **Facilitator** | Follow the exercise, run tasks, start moves and groups, and pause the automation |
 | **Editor**, **Approver** | Follow the exercise |
 
-A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; System Admins have both. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; System Admins and Content Developers have both by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
 
 ##### Choose What Facilitators See
 
@@ -1089,7 +1096,8 @@ Click the filter button at the start of the top row to open the search row. It s
 To choose the Facilitator View columns, follow these steps:
 
 1. Navigate to the **Data Fields** tab.
-2. Check the **Facilitate** column for each data field the facilitators should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
+2. If the **Facilitate** column isn't shown, add it in **Display columns**.
+3. Check the **Facilitate** column for each data field the facilitators should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
 
 When no data field is marked **Facilitate**, the view still lists the events, with a note on how to add columns.
 
@@ -1097,16 +1105,16 @@ When no data field is marked **Facilitate**, the view still lists the events, wi
 
 Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. A move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run. The dialog lists what starting it will do:
 
-- **Start Move** sets the CITE evaluation to the move, and the Gallery exhibit to the move and its first inject.
+- **Start Move** sets the CITE evaluation to the move, and the Gallery exhibit to the move and inject 0.
 - **Start Group** sets the Gallery exhibit to the move and that group's inject.
 - **Start Move** offers the enabled **Manual** tasks of the move's group 0, and **Start Group** those of the group. They run one after another in their order. Clear the ones not to run.
-- A task that has succeeded and is not repeatable is not offered again. One that is already running is left out, and the dialog says so.
+- A task that is already running, or that has succeeded and is not repeatable, is listed but can't be checked, and the dialog says why.
 
 Click **Start Move** or **Start Group** to confirm. The top row shows the new current move and group. A move or group starts once: its button gives way to **Current · started 02:00 PM**, and then to **Completed** once a later one starts.
 
 If CITE or Gallery refuses the change, the move or group still starts, and the dialog says what was refused. Its row then reads **Failed start**; point to it to see what was refused. Click **Retry** to try the change again. A retry doesn't run the tasks again, and the move or group keeps the time it first started. For a failed **Start Move**, the move's group 0 also reads **Failed start**, and the move's row has the **Retry**. Until a retry succeeds, the exercise doesn't move on by itself to the groups that run on their own.
 
-A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. When its tasks come due, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor, and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. A group with no tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
+A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. When its event time comes, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor, and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. Its event time is the MSEL's start time plus the earliest event time in it; the tasks' delays don't count. The exercise doesn't move on by itself while the automation is paused. A group with no **Manual** or **At event time** tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
 
 ##### Run and Follow Tasks
 
@@ -1115,6 +1123,8 @@ Click an event that has tasks, or press Enter or Space once it has the focus, to
 - Click **Run** to run a task that has not run yet. A task that is already running cannot be started again until its run ends.
 - Click **Cancel** to stop a run that is waiting or running.
 - Click **Rerun**, on a task's newest run, to run the task again. A task that has succeeded and is not repeatable cannot be rerun.
+
+The tasks a **Start Move** or **Start Group** runs go one after another, whatever each one's outcome: after a failure or an error, the next task runs. Canceling one of them stops the rest of the sequence. A run in progress when Blueprint stops is recorded as an error when it starts again, because whether it took effect is not known; it doesn't run again.
 
 ##### Pause the Automation
 
@@ -1129,11 +1139,11 @@ A task that offers points earns them when its newest run in the exercise succeed
 - the tasks it triggers on completion, plus the better of those on success and those on failure;
 - or the tasks it triggers on expiration, if they offer more.
 
-The Facilitator View and the Tasks page show the score, and each task run is recorded in the Learning Record Store as an xAPI `executed` statement with the points it earned.
+The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs, runs canceled before they start, and tests are not recorded.
 
 #### Tasks Page
 
-The Tasks page, at `/msel/{mselId}/tasks`, offers the members of the MSEL's teams the tasks marked **Participants can run it**, with each one's status and points and the exercise's score. To give participants the page, add it as a [Player app](#add-a-player-app) with the URL `{blueprintUrl}/msel/{blueprintMselId}/tasks`.
+The Tasks page, at `/msel/{mselId}/tasks`, offers the members of the MSEL's teams the tasks marked **Participants can run it**, with each one's description, status, and points, and the exercise's score. To give participants the page, add it as a [Player app](#add-a-player-app) with the URL `{blueprintUrl}/msel/{blueprintMselId}/tasks`.
 
 Click a task's **Run** button, and confirm, to run it. The task runs as part of the exercise, and so do the tasks it triggers. A task cannot be run while the exercise's automation is paused, while it is already running, or again once it has succeeded, unless it is repeatable; the page says why. Before the MSEL is pushed, the page shows **The exercise is not running.**
 
