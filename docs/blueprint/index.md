@@ -1139,7 +1139,7 @@ A task that offers points earns them when its newest run in the exercise succeed
 - the tasks it triggers on completion, plus the better of those on success and those on failure;
 - or the tasks it triggers on expiration, if they offer more.
 
-The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs and tests are not recorded.
+The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs, tests, and runs canceled while still waiting to start are not recorded; a run canceled after Blueprint has picked it up is.
 
 #### Tasks Page
 
