@@ -277,31 +277,33 @@ Content developers use Blueprint to build and manage MSELs.
 
 ### Event Dashboard
 
-The **Event Dashboard** is Blueprint's homepage. It shows a card for each thing the current user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. While data loads, an **Initializing Data** card is displayed with a progress spinner.
+The **Event Dashboard** is Blueprint's homepage. At the top, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
 
-Below the mission cards, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
+Below them, a card for each thing a user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. A card with nothing to open is greyed out, says why, and can't be clicked. The cards are links, so middle-click, Ctrl+click, or the browser's **Open link in new tab** opens a card's page in a new tab, and Enter opens a focused card. Each page's browser tab is titled like its card: **Join Events**, **Manage Events**, **Assess Events**, or **Facilitate Events**.
+
+While data loads, an **Initializing Data** card is displayed with a progress spinner. If the user's MSELs can't be loaded, a **Not Loaded** card says so; reload the page to try again.
+
+The **Build**, **Assess**, and **Facilitate** cards count only the MSELs of the user's [units](#units) and those the user created. A user who can open another MSEL, for example with the `ViewMsels` permission, opens it by its URL.
 
 #### Join an Event
 
-The **Join** card (*Active Exercises*) counts the in-progress events the user can join. Click **Join Event** to go to `/join`, which shows a card for each of those events with its name and description. A name or description too long for the card ends in an ellipsis; hover over it, or tab to it, to see it in full. Click **Join** on a card to open the event in Player. **Join** is a link, so it can also be opened in a new tab. When there is nothing to join, the card shows **No active events available to join** and cannot be clicked.
+The **Join** card (*Active Exercises*) counts the in-progress events the user can join. Click **Join Events** to go to `/join`, which shows a card for each of those events with its name and description. A name or description too long for the card ends in an ellipsis; hover over it, or tab to it, to see it in full. Click **Join** on a card to open the event in Player. **Join** is a link, so it can also be opened in a new tab. When there is nothing to join, the card says **No active events available to join**.
 
 #### Start an Event
 
-The Event Dashboard doesn't list templates to launch, so the **Launch** card doesn't appear. To start an event from a template, open an invitation link. On an approved template MSEL's [Invitations](#invitations) tab, click the **Copy Invitation Link** button next to an invitation to copy a `/launch` link for that invitation's team. Opening the link launches the event, creates its teams in a new Player view, and proceeds to Player.
+The Event Dashboard doesn't list templates to launch, so there is no **Launch** card. To start an event from a template, open an invitation link. On an approved template MSEL's [Invitations](#invitations) tab, click the **Copy Invitation Link** button next to an invitation to copy a `/launch` link for that invitation's team. Opening the link launches the event, creates its teams in a new Player view, and proceeds to Player.
 
 #### Manage an Event
 
-If the user holds the `CreateMsels` permission or holds a MSEL role on any MSEL (see [Contributors](#contributors)), the **Build** card (*Design & Planning*) is shown. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
+The **Build** card (*Design & Planning*) counts the user's MSELs, and the templates too for a user with `CreateMsels` or `ViewMsels`. It opens for a user who has a MSEL or holds the `CreateMsels` permission; otherwise it says **You have no events to build, and no permission to create one**. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
 
 #### Assess an Event
 
-If the user is a System Admin, or an Owner or Evaluator on any MSEL (a MSEL's creator counts as its Owner), the **Assess** card (*Evaluation & Scoring*) is shown, with the number of those MSELs that are running (`Deployed`). Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
+The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any MSEL with the `CreateMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
 
 #### Facilitate an Event
 
-The **Facilitate** card (*Moves & Automation*) shows the number of running (`Deployed`) MSELs whose Facilitator View the user can open: as an Owner, Facilitator, Editor, or Approver of the MSEL, or with the `ViewMsels` permission. The card and the page count only the MSELs of the user's [units](#units) and those the user created, so a user with `ViewMsels` opens any other MSEL's Facilitator View by its URL. The card is greyed out when there are none. Click **Facilitate Events** to go to `/facilitate`, which shows a card for each running exercise the user can facilitate. Click **Facilitate** on a card to open that exercise's [Facilitator View](#facilitator-view). When there is nothing to facilitate, the page shows **No running exercises available to facilitate**.
-
-If the user can do none of these, a single **No Access** card is shown instead.
+The **Facilitate** card (*Moves & Automation*) counts the running (`Deployed`) MSELs whose Facilitator View the user can open: as an Owner, Facilitator, Editor, or Approver of the MSEL, or with the `ViewMsels` permission. When none is running, it says **No running events available to facilitate**, or **You are not a facilitator on any event** for a user who can open none. Click **Facilitate Events** to go to `/facilitate`, which shows a card for each running exercise the user can facilitate. Click **Facilitate** on a card to open that exercise's [Facilitator View](#facilitator-view). When there is nothing to facilitate, the page shows **No running exercises available to facilitate**.
 
 ### Player Manage Event Page
 
