@@ -33,7 +33,7 @@ An administrator can add more system roles. Most people who build MSELs hold the
 
 MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
-A user on one of the MSEL's teams with no MSEL role is a participant, and sees only the [Exercise View](#exercise-view) once the MSEL is pushed.
+A user on one of the MSEL's teams with no MSEL role is a participant, and sees the [Exercise View](#exercise-view) once the MSEL is pushed, and the [Tasks page](#tasks-page) when it is added to Player as an app.
 
 Refer to the [Administrator Guide](#administrator-guide) for more information on additional administrative actions.
 
@@ -277,7 +277,7 @@ Content developers use Blueprint to build and manage MSELs.
 
 ### Event Dashboard
 
-The **Event Dashboard** is Blueprint's homepage. It shows a card for each thing the current user can do: **Join**, **Launch**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. While data loads, an **Initializing Data** card is displayed with a progress spinner.
+The **Event Dashboard** is Blueprint's homepage. It shows a card for each thing the current user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. While data loads, an **Initializing Data** card is displayed with a progress spinner.
 
 Below the mission cards, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
 
@@ -901,7 +901,7 @@ Drag the tasks to change their order. A task's number on the tab is its place in
 | **Description** | String | Optional. Shown with the name on the [Tasks page](#tasks-page) when participants can run the task | `Takes a snapshot of the web server` |
 | **Action** | Dropdown | What the task does, listed by category. See [Actions](#actions-a-task-can-take). | **Create a snapshot** (under **VM**) |
 | **VM mask** | String | For VM actions: part of the VMs' names, or VM ids separated by commas. The task runs on every VM of the Player view that matches, up to 50 by default (`Automation:MaxVmsPerTask`); a run whose mask matches more ends in an error. | `web-01` |
-| *Action parameters* | Varies | The fields the action needs, such as the command and its arguments, or the notification text. Passwords, private keys, and HTTP headers are stored encrypted and never shown again: a stored one shows **•••• stored**, with **Replace** and **Clear**. Blueprint can store them only once the deployment sets `Automation:SecretKeys`; until then, a task with one can't be saved. | `powershell.exe` |
+| *Action parameters* | Varies | The fields the action needs, such as the command and its arguments, or the notification text. Passwords, private keys, and HTTP headers are stored encrypted and never shown again: a stored one shows **•••• stored**, with **Replace** and **Clear**. Entering or replacing one needs the deployment to set `Automation:SecretKeys`; until then, Blueprint refuses the save. | `powershell.exe` |
 | **Expected output** | String | For VM, Secure Shell (SSH), and HTTP actions: the task succeeds when its output contains this text, ignoring case; empty always matches. An HTTP error status, a failed guest command, or an SSH command that exits nonzero fails it whatever its output. The other actions decide for themselves: a Player notification, an email, and a CITE situation update succeed once sent, and setting the CITE move or the Gallery move and inject succeeds when the integration reaches it. | `snapshot created` |
 | **Trigger** | Dropdown | When the task runs. See [Triggers](#triggers). | `On success of` |
 | **Task** | Dropdown | With an **On … of** trigger, the task whose end starts this one, listed under **This event** (`1. Power on WS-01`) or **Other events** (`Event 4 › 1. Power on WS-01`) | `Event 4 › 1. Power on WS-01` |
@@ -932,7 +932,7 @@ Copying a MSEL keeps its tasks' passwords, private keys, and HTTP headers only f
 
 A canceled task, or one that ended in an error, triggers nothing. A triggered task that is already running, or that has succeeded and is not repeatable, is recorded as skipped instead of running again. A task can follow a task of another event in the MSEL, but a chain cannot loop back on itself. Deleting a task makes the tasks it triggered **Manual**, and so does copying events without the task that triggers them.
 
-An **At event time** task that can't start within 5 minutes of its time, by default (`Automation:MissedScheduleGraceSeconds`), is recorded as skipped instead of running late. That happens, for example, after pushing a MSEL whose start time is long past, or when Blueprint was down at the task's time.
+When Blueprint schedules an **At event time** task more than 5 minutes after its event time, by default (`Automation:MissedScheduleGraceSeconds`), it records the task as skipped instead of running it late. That happens, for example, after pushing a MSEL whose start time is long past, or when Blueprint was down at the event's time. A task scheduled in time still runs, plus its delay, even if Blueprint is busy and starts it later.
 
 ##### Actions a Task Can Take
 
@@ -948,14 +948,14 @@ VM actions use the exercise's Player view, so they need the Player integration. 
 
 ##### Test an Automation Task
 
-Test a task before the exercise, against a Player view you can see or the MSEL's own. The MSEL's Owner, an Editor or Approver, or a user with `EditMsels` can test its tasks:
+Test a task before the exercise, against one of the Player views you can open in Player. The MSEL's Owner, an Editor or Approver, or a user with `EditMsels` can test its tasks:
 
 1. On the event's **Automation** tab, click **Test Task**. To test an event's saved tasks from the **Events** tab instead, click the **Hamburger** icon next to the event and click **Test Automation…**.
 2. Choose the **Player view** to test against. For a VM action, the dialog lists the VMs of that view the mask matches.
 3. Check **Also run the saved tasks chained after it** to run the tasks it triggers as well.
 4. Click **Run Test**. The results show each VM's status and output.
 
-VM, SSH, email, HTTP, and Player notification actions run for real in a test (a notification goes to the Player view chosen). After the push, the MSEL's own Player view is the deployed exercise's, so a test against it acts on the exercise's VMs. That holds for an Editor or Approver too, who can't run tasks on the [Facilitator View](#facilitator-view). The dialog warns when the view chosen is the deployed exercise's. The CITE and Gallery actions only describe what they would do in a test, before the push and after it; they change the exercise's evaluation and exhibit only when the exercise runs them. Tests are not part of the exercise's history or score, and Blueprint keeps the last tests of each task, 20 by default (`Automation:TestRunsKeptPerTask`).
+VM, SSH, email, HTTP, and Player notification actions run for real in a test (a notification goes to the Player view chosen). After the push, the MSEL's own Player view is the deployed exercise's. A user who can open it in Player can test against it, and the test acts on the exercise's VMs. That holds for an Editor or Approver too, who can't run tasks on the [Facilitator View](#facilitator-view). The dialog warns when the view chosen is the deployed exercise's. The CITE and Gallery actions only describe what they would do in a test, before the push and after it; they change the exercise's evaluation and exhibit only when the exercise runs them. Tests are not part of the exercise's history or score, and Blueprint keeps the last tests of each task, 20 by default (`Automation:TestRunsKeptPerTask`).
 
 ##### Upgrading from Steamfitter
 
@@ -965,7 +965,7 @@ Blueprint used to push each event's Steamfitter task to a Steamfitter scenario. 
 - Within a group, each task runs on completion of the one before it, and the first one is **Manual**, as the push chained them.
 - A task participants could run in Steamfitter can still be run on the [Tasks page](#tasks-page).
 - Importing a MSEL file drops all of its tasks' secrets (passwords, private keys, and HTTP headers), because a MSEL file holds no secrets. The import says how many tasks need one entered again.
-- The database upgrade keeps the tasks' HTTP headers, and encrypts them when Blueprint starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, and no task with a secret can be saved.
+- The database upgrade keeps the tasks' HTTP headers, and Blueprint encrypts them when it starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, the headers stay in plain text but are still sent when the task runs, and no password, key, or header can be entered or replaced.
 
 Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind.
 
@@ -1085,7 +1085,7 @@ The Facilitator View is also available outside the MSEL editor, at `/facilitate/
 | **Owner**, **Facilitator** | Follow the exercise, run tasks, start moves and groups, and pause the automation |
 | **Editor**, **Approver** | Follow the exercise |
 
-A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; System Admins and Content Developers have both by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both, and so do Content Developers by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
 
 ##### Choose What Facilitators See
 
@@ -1139,7 +1139,7 @@ A task that offers points earns them when its newest run in the exercise succeed
 - the tasks it triggers on completion, plus the better of those on success and those on failure;
 - or the tasks it triggers on expiration, if they offer more.
 
-The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs, runs canceled before they start, and tests are not recorded.
+The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs and tests are not recorded.
 
 #### Tasks Page
 
@@ -1675,7 +1675,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **`Editor` Role:** Can edit the events assigned to them by the MSEL owner, but not other events. They cannot delete events or create new events.
 
-**Event Dashboard:** Blueprint's homepage. Presents a card for each thing the user can do (Join, Launch, Build, Assess, and Facilitate), tailored to the user's permissions.
+**Event Dashboard:** Blueprint's homepage. Presents a card for each thing the user can do (Join, Build, Assess, and Facilitate), tailored to the user's permissions.
 
 **Events**: Specific scenario events or messages within the scenario that prompt users to implement designated actions.
 
