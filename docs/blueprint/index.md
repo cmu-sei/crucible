@@ -279,11 +279,11 @@ Content developers use Blueprint to build and manage MSELs.
 
 The **Event Dashboard** is Blueprint's homepage. At the top, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
 
-Below them, a card for each thing a user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. A card with nothing to open is greyed out, says why, and can't be clicked. The cards are links, so middle-click, Ctrl+click, or the browser's **Open link in new tab** opens a card's page in a new tab, and Enter opens a focused card. Each page's browser tab is titled like its card: **Join Events**, **Manage Events**, **Assess Events**, or **Facilitate Events**.
+Below them is a card for each thing a user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. A card with nothing to open is greyed out, says why, and can't be clicked. The cards are links, so middle-click, Ctrl+click, or the browser's **Open link in new tab** opens a card's page in a new tab, and Enter opens a focused card. Each page's browser tab is titled like its card: **Join Events**, **Manage Events**, **Assess Events**, or **Facilitate Events**.
 
 While data loads, an **Initializing Data** card is displayed with a progress spinner. If the user's MSELs can't be loaded, a **Not Loaded** card says so; reload the page to try again.
 
-The **Build**, **Assess**, and **Facilitate** cards count only the MSELs of the user's [units](#units) and those the user created. A user who can open another MSEL, for example with the `ViewMsels` permission, opens it by its URL.
+The **Build**, **Assess**, and **Facilitate** cards count only the MSELs of the user's [units](#units) and those the user created; **Build** also counts the templates for a user with `CreateMsels` or `ViewMsels`. A user who can open another MSEL, for example with the `ViewMsels` permission, opens it by its URL.
 
 #### Join an Event
 
@@ -295,7 +295,7 @@ The Event Dashboard doesn't list templates to launch, so there is no **Launch** 
 
 #### Manage an Event
 
-The **Build** card (*Design & Planning*) counts the user's MSELs, and the templates too for a user with `CreateMsels` or `ViewMsels`. It opens for a user who has a MSEL or holds the `CreateMsels` permission; otherwise it says **You have no events to build, and no permission to create one**. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
+The **Build** card (*Design & Planning*) counts the user's MSELs and templates. It opens for a user who has one of them or holds the `CreateMsels` permission; otherwise it says **You have no events to build, and no permission to create one**. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
 
 #### Assess an Event
 
@@ -1141,7 +1141,7 @@ A task that offers points earns them when its newest run in the exercise succeed
 - the tasks it triggers on completion, plus the better of those on success and those on failure;
 - or the tasks it triggers on expiration, if they offer more.
 
-The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs and tests are not recorded, and neither is a run canceled while it waits, to start or between iterations; a run canceled while it runs is.
+The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs and tests are not recorded, and neither is a run canceled while it waits for its time or its next iteration; a run canceled once Blueprint has picked it up to run is.
 
 #### Tasks Page
 
