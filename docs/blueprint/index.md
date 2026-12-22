@@ -4,7 +4,7 @@
 
 [**Blueprint**](#glossary) is a web app that helps users create a [Master Scenario Event List (MSEL)](#glossary) and [events](#glossary) more easily. It lets users choose and define simulated entities, attacks, time frames, and regulators affected by the scenario. Users can view, edit, create, and approve events in the MSEL using Blueprint.
 
-Blueprint makes it easier to build and view the MSEL compared to using an Excel spreadsheet. It also helps teams collaborate, even if they are from different teams. Blueprint can connect with Player, Gallery, CITE, and Steamfitter to help automate exercise setup.
+Blueprint makes it easier to build and view the MSEL compared to using an Excel spreadsheet. It also helps teams collaborate, even if they are from different teams. Blueprint can connect with Player, Gallery, CITE, and Caster to help automate exercise setup, and runs the MSEL's [automation tasks](#automation-tasks) during the exercise.
 
 For installation, refer to these GitHub repositories.
 
@@ -31,9 +31,9 @@ Blueprint comes with these system roles:
 
 An administrator can add more system roles. Most people who build MSELs hold the Content Developer role, or no system role and a MSEL role on the MSELs they work on.
 
-MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
-A user on one of the MSEL's teams with no MSEL role is a participant, and sees only the [Exercise View](#exercise-view) once the MSEL is pushed.
+A user on one of the MSEL's teams with no MSEL role is a participant, and sees the [Exercise View](#exercise-view) once the MSEL is pushed, and the [Tasks page](#tasks-page) when it is added to Player as an app.
 
 Refer to the [Administrator Guide](#administrator-guide) for more information on additional administrative actions.
 
@@ -277,27 +277,33 @@ Content developers use Blueprint to build and manage MSELs.
 
 ### Event Dashboard
 
-The **Event Dashboard** is Blueprint's homepage. It shows a card for each thing the current user can do: **Join**, **Launch**, **Build**, and **Assess**. Each card shows how many events it applies to. While data loads, an **Initializing Data** card is displayed with a progress spinner.
+The **Event Dashboard** is Blueprint's homepage. At the top, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
 
-Below the mission cards, three cards describe what Blueprint does: **Competency-Based Assessment**, **Collaborative Planning**, and **Hands-On and Tabletop Exercises**. Click one to read more.
+Below them is a card for each thing a user can do: **Join**, **Build**, **Assess**, and **Facilitate**. Each card shows how many events it applies to. A card with nothing to open is greyed out, says why, and can't be clicked. The cards are links, so middle-click, Ctrl+click, or the browser's **Open link in new tab** opens a card's page in a new tab, and Enter opens a focused card. Each page's browser tab is titled like its card: **Join Events**, **Manage Events**, **Assess Events**, or **Facilitate Events**.
+
+While data loads, an **Initializing Data** card is displayed with a progress spinner. If the user's MSELs can't be loaded, a **Not Loaded** card says so; reload the page to try again.
+
+The **Build**, **Assess**, and **Facilitate** cards count only the MSELs of the user's [units](#units) and those the user created; **Build** also counts the templates for a user with `CreateMsels` or `ViewMsels`. A user who can open another MSEL, for example with the `ViewMsels` permission, opens it by its URL.
 
 #### Join an Event
 
-The **Join** card (*Active Exercises*) counts the in-progress events the user can join. Click **Join Event** to go to `/join`, which shows a card for each of those events with its name and description. A name or description too long for the card ends in an ellipsis; hover over it, or tab to it, to see it in full. Click **Join** on a card to open the event in Player. **Join** is a link, so it can also be opened in a new tab. When there is nothing to join, the card shows **No active events available to join** and cannot be clicked.
+The **Join** card (*Active Exercises*) counts the in-progress events the user can join. Click **Join Events** to go to `/join`, which shows a card for each of those events with its name and description. A name or description too long for the card ends in an ellipsis; hover over it, or tab to it, to see it in full. Click **Join** on a card to open the event in Player. **Join** is a link, so it can also be opened in a new tab. When there is nothing to join, the card says **No active events available to join**.
 
 #### Start an Event
 
-The Event Dashboard doesn't list templates to launch, so the **Launch** card doesn't appear. To start an event from a template, open an invitation link. On an approved template MSEL's [Invitations](#invitations) tab, click the **Copy Invitation Link** button next to an invitation to copy a `/launch` link for that invitation's team. Opening the link launches the event, creates its teams in a new Player view, and proceeds to Player.
+The Event Dashboard doesn't list templates to launch, so there is no **Launch** card. To start an event from a template, open an invitation link. On an approved template MSEL's [Invitations](#invitations) tab, click the **Copy Invitation Link** button next to an invitation to copy a `/launch` link for that invitation's team. Opening the link launches the event, creates its teams in a new Player view, and proceeds to Player.
 
 #### Manage an Event
 
-If the user holds the `CreateMsels` permission or holds a MSEL role on any MSEL (see [Contributors](#contributors)), the **Build** card (*Design & Planning*) is shown. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
+The **Build** card (*Design & Planning*) counts the user's MSELs and templates. It opens for a user who has one of them or holds the `CreateMsels` permission; otherwise it says **You have no events to build, and no permission to create one**. Click **Manage Events** to go to `/build`, where the user can create, edit, delete, and open MSELs.
 
 #### Assess an Event
 
-If the user is a System Admin, or an Owner or Evaluator on any MSEL (a MSEL's creator counts as its Owner), the **Assess** card (*Evaluation & Scoring*) is shown, with the number of those MSELs that are running (`Deployed`). Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
+The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any MSEL with the `CreateMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
 
-If the user can do none of these, a single **No Access** card is shown instead.
+#### Facilitate an Event
+
+The **Facilitate** card (*Moves & Automation*) counts the running (`Deployed`) MSELs whose Facilitator View the user can open: as an Owner, Facilitator, Editor, or Approver of the MSEL, or with the `ViewMsels` permission. When none is running, it says **No running events available to facilitate**, or **You are not a facilitator on any event** for a user who can open none. Click **Facilitate Events** to go to `/facilitate`, which shows a card for each running exercise the user can facilitate. Click **Facilitate** on a card to open that exercise's [Facilitator View](#facilitator-view). When there is nothing to facilitate, the page shows **No running exercises available to facilitate**.
 
 ### Player Manage Event Page
 
@@ -433,7 +439,7 @@ To edit the MSEL's basic information and configuration, follow these steps:
 | **Set a Start Time** | Boolean | When checked, exposes a **Start Date / Time** picker and schedules a specific start moment for the MSEL. When unchecked, the MSEL is open-ended. | `True` |
 | **Start Date / Time** | Datetime | Start date/time of the MSEL (only visible when **Set a Start Time** is checked). | `09/10/2024 20:00:00` |
 | **Duration (d / h / m)** | Integer × 3 | End time relative to the start, expressed as days / hours / minutes. Click **+** to increment or type directly into each field. | `1 d 12 h 00 m` |
-| **Applications to Integrate** | Boolean checkboxes | Enable any of: Player, Gallery, CITE, Steamfitter, Caster. Enabling an integration activates additional MSEL sidebar tabs for that app. Caster requires Player. | Player: `True`, CITE: `True` |
+| **Applications to Integrate** | Boolean checkboxes | Enable any of: Player, Gallery, CITE, Caster. Enabling an integration activates additional MSEL sidebar tabs for that app. Caster requires Player. | Player: `True`, CITE: `True` |
 | **MSEL Status** | Dropdown | MSEL lifecycle state: `Pending`, `Entered`, `Approved`, `Complete`, `Archived`. Blueprint sets `Pushing` and `Pulling` itself while it pushes or removes integrations, and `Deployed` once they are pushed; while the MSEL is in one of those, the dropdown is locked. | `Approved` |
 | **Header Row Metadata (Height)** | Integer | Height of the header row when exporting this MSEL to `.xlsx`. | `30` |
 | **Difficulty Rating** | Dropdown | Metadata tag describing the exercise's difficulty. | (per framework) |
@@ -448,11 +454,13 @@ To save Config-tab changes, click **Save Changes** at the top of the tab. **Canc
 
 #### Direct-Access URLs
 
-The Config tab exposes three copyable, shareable URLs. Each row shows a **Copy** (clipboard) button and a direct link.
+The Config tab exposes five copyable, shareable URLs. Each row shows a **Copy** (clipboard) button and a direct link.
 
 - **Exercise View URL** (`http://<host>/msel/{mselId}/view`): use this URL for direct read-only access to the Exercise MSEL (see [Exercise View](#exercise-view)).
 - **MSEL Starter URL** (`http://<host>/starter/?msel={mselId}`): use this URL for direct access to edit the Scenario Events list in starter mode.
 - **Assessor View URL** (`http://<host>/assess/?msel={mselId}`): use this URL for direct access to the Assessor View (see [Assessor View](#assessor-view)).
+- **Facilitator View URL** (`http://<host>/facilitate/?msel={mselId}`): use this URL for direct access to the Facilitator View (see [Facilitator View](#facilitator-view)).
+- **Tasks Page URL** (`http://<host>/msel/{mselId}/tasks`): the page where participants run the tasks marked for them (see [Tasks Page](#tasks-page)).
 
 #### Associating Competencies with a MSEL
 
@@ -466,8 +474,10 @@ The **Metadata** block on the Config tab captures non-functional descriptors tha
 
 - **[Gallery](#glossary):** Blueprint will add the collections, exhibits, cards, articles, teams, and users specified on the MSEL. To learn more about this integration, reference the [Gallery](#gallery) section.
 - **[CITE](#glossary):** Blueprint will add the evaluation, built from the MSEL's [scoring model](#scoring-model), with the moves, actions, roles, teams, and users specified on the MSEL. To learn more about this integration, reference the [CITE](#cite) section.
-- **[Player](#glossary) & [Steamfitter](#glossary):** Blueprint will automate the adding of events specified on the MSEL, as well as configure exercise details in Player.
+- **[Player](#glossary):** Blueprint will create the Player view, with the teams, users, and applications specified on the MSEL. To learn more about this integration, reference the [Player](#player) section.
 - **[Caster](#glossary):** Blueprint will deploy the MSEL's virtual machine topology from a Caster directory into a new Caster workspace, with the VMs added to the Player view and its teams. To learn more about this integration, reference the [Caster](#caster) section.
+
+Blueprint no longer integrates with Steamfitter. It runs the MSEL's [automation tasks](#automation-tasks) itself.
 
 #### MSEL Pages
 
@@ -524,10 +534,11 @@ The available roles are:
 - **[`Approver`](#glossary):** Can view and edit the MSEL, and will have the added feature of approving a MSEL.
 - **[`Move Editor`](#glossary):** Can edit moves on the MSEL, as well as increment them during an exercise.
 - **[`Owner`](#glossary):** Owner of the MSEL, can view and edit the MSEL, as well as perform all of the functionalities that the MSEL provides (e.g., Add Teams, Add Integrations, Events).
+- **[`Facilitator`](#glossary):** Runs the exercise on the [Facilitator View](#facilitator-view): starts moves and groups, runs, cancels, and reruns automation tasks, and pauses automation. A Facilitator can view the MSEL but not edit it.
 - **[`Evaluator`](#glossary):** Rates the teams against the MSEL's competencies in the [Assessor View](#assessor-view), and can check or clear **Checkbox** data fields there.
 - **[`Viewer`](#glossary):** Can open the MSEL from the `/build` list and view it read-only, but can't edit it.
 
-A user on one of the MSEL's teams with no MSEL role is a participant. Once you push the MSEL, they see only the [Exercise View](#exercise-view).
+A user on one of the MSEL's teams with no MSEL role is a participant. Once you push the MSEL, they see the [Exercise View](#exercise-view). They can also open the MSEL's [Tasks Page](#tasks-page), which you add to their Player view as an app, to run the tasks marked **Participants can run it**.
 
 #### Competencies
 
@@ -616,6 +627,7 @@ To add a Data Field to the MSEL, follow these steps:
 | **Facilitation Data Field**                                | Boolean       | Display this data field for facilitation events                                                | True             |
 | **Display on "Default" edit tab**                          | Boolean       | Display this data field on the Default tab of the event edit dialog                            | True             |
 | **Assessor View**                                          | Boolean       | Display this data field on the [Assessor View](#assessor-view)                                 | True             |
+| **Facilitator View**                                       | Boolean       | Display this data field on the [Facilitator View](#facilitator-view)                           | True             |
 | **Display for Content Developers and MSEL Owners Only!!!** | Boolean       | Display this data field for users who are Content Developers or MSEL Owners only               | True             |
 | **Gallery Article Parameter**                              | Dropdown Text | If using the Gallery integration, select the Gallery parameter that aligns with the data field | Description      |
 | **Column Metadata (Width)**                                | Integer       | Width of the column when displayed                                                             | 30               |
@@ -865,6 +877,100 @@ To search for a specific event, follow these steps:
 1. Navigate to the **Events** tab.
 2. Click the **Search Bar** and type the name of the desired event.
 
+#### Automation Tasks
+
+An *automation task* is an action Blueprint runs during the exercise: a command on the exercise's VMs, a Player notification, a CITE or Gallery change, an email, or an HTTP request. A scenario event can have several tasks. They run when a Facilitator runs them, at the event's time, or after another task ends, and a facilitator follows them on the [Facilitator View](#facilitator-view).
+
+Once a MSEL has a task, the **Events** tab shows an **Automation** column with the number of tasks on each event and how its newest test went. Hover over it to see each task's trigger, or click it to edit the tasks.
+
+##### Add an Automation Task
+
+To add a task to an event, follow these steps:
+
+1. Navigate to the **Events** tab.
+2. Select the event and click the **Hamburger** icon next to it, then click **Edit**.
+3. Open the **Automation** tab and click **Add Task**.
+4. Fill the fields as necessary following the Data Format Table specifications.
+5. Click **Save**. The tasks are saved with the event.
+
+Drag the tasks to change their order. A task's number on the tab is its place in that order.
+
+##### Data Format Table
+
+| Field | Data Type | Description | Example |
+| --- | --- | --- | --- |
+| **Name** | String | Name of the task, shown on the Facilitator View and the Tasks page | `Snapshot web-01` |
+| **Description** | String | Optional. Shown with the name on the [Tasks page](#tasks-page) when participants can run the task | `Takes a snapshot of the web server` |
+| **Action** | Dropdown | What the task does, listed by category. See [Actions](#actions-a-task-can-take). | **Create a snapshot** (under **VM**) |
+| **VM mask** | String | For VM actions: part of the VMs' names, or VM ids separated by commas. The task runs on every VM of the Player view that matches, up to 50 by default (`Automation:MaxVmsPerTask`); a run whose mask matches more ends in an error. | `web-01` |
+| *Action parameters* | Varies | The fields the action needs, such as the command and its arguments, or the notification text. Passwords, private keys, and HTTP headers are stored encrypted and never shown again: a stored one shows **•••• stored**, with **Replace** and **Clear**. Entering or replacing one needs the deployment to set `Automation:SecretKeys`; until then, Blueprint refuses the save. | `powershell.exe` |
+| **Expected output** | String | For VM, Secure Shell (SSH), and HTTP actions: the task succeeds when its output contains this text, ignoring case; empty always matches. An HTTP error status, a failed guest command, or an SSH command that exits nonzero fails it whatever its output. The other actions decide for themselves: a Player notification, an email, and a CITE situation update succeed once sent, and setting the CITE move or the Gallery move and inject succeeds when the integration reaches it. | `snapshot created` |
+| **Trigger** | Dropdown | When the task runs. See [Triggers](#triggers). | `On success of` |
+| **Task** | Dropdown | With an **On … of** trigger, the task whose end starts this one, listed under **This event** (`1. Power on WS-01`) or **Other events** (`Event 4 › 1. Power on WS-01`) | `Event 4 › 1. Power on WS-01` |
+| **Delay (s)** | Integer | Seconds to wait before running, once the task is triggered, by a Facilitator or participant too. A tested task runs at once; the saved tasks chained after it in a test still wait their delay. | `10` |
+| **Expiration (s)** | Integer | Seconds each iteration may run on each VM before it expires. 0 uses the deployment's default, and a value above the deployment's maximum (`Automation:MaxExpirationSeconds`, 3600 by default) is cut to it. | `120` |
+| **Iterations** | Integer | How many times to run the action, from 1 to 1000 | `1` |
+| **Interval (s)** | Integer | Seconds between iterations. Shown only when **Iterations** is above 1. | `0` |
+| **Until** | Dropdown | Run the iterations a set number of times (**Count**), **Until success**, or **Until failure**. Shown only when **Iterations** is above 1. | `Count` |
+| **Score** | Integer | Points the task earns when it succeeds, from 0 to 100000. See [Scoring](#scoring). | `10` |
+| **Enabled** | Boolean | Only an enabled task runs | `True` |
+| **Repeatable** | Boolean | A task that is not repeatable cannot run again once it has succeeded in the exercise | `False` |
+| **Participants can run it** | Boolean | Offer the task to the MSEL's teams on the [Tasks page](#tasks-page) | `False` |
+
+**Delay (s)**, **Expiration (s)**, and **Interval (s)** can be at most 7 days (604800 seconds). A task with a value outside its range can't be saved.
+
+Copying a MSEL keeps its tasks' passwords, private keys, and HTTP headers only for its Owner or an Editor, or a user with `EditMsels`. Anyone else who copies it, an Approver included, enters them again. A MSEL launched from a template never keeps them, so its owner enters them again.
+
+##### Triggers
+
+| Trigger | The task runs |
+| --- | --- |
+| **Manual** | When a Facilitator runs it, or starts its event's move or group and keeps it selected |
+| **At event time** | At the MSEL's start time plus the event's time, plus the task's delay, while the MSEL is deployed and its automation is not paused |
+| **On success of** | When the chosen task succeeds |
+| **On failure of** | When the chosen task fails |
+| **On completion of** | When the chosen task succeeds or fails |
+| **On expiration of** | When the chosen task expires |
+
+A canceled task, or one that ended in an error, triggers nothing. A triggered task that is already running, or that has succeeded and is not repeatable, is recorded as skipped instead of running again. A task can follow a task of another event in the MSEL, but a chain cannot loop back on itself. Deleting a task makes the tasks it triggered **Manual**, and so does copying events without the task that triggers them.
+
+When Blueprint schedules an **At event time** task more than 5 minutes after its event time, by default (`Automation:MissedScheduleGraceSeconds`), it records the task as skipped instead of running it late. That happens, for example, after pushing a MSEL whose start time is long past, or when Blueprint was down at the event's time. A task scheduled in time still runs, plus its delay, even if Blueprint is busy and starts it later.
+
+##### Actions a Task Can Take
+
+| Category | Actions |
+| --- | --- |
+| **Blueprint** | Send a Player notification to the exercise's view, update the CITE situation, set the CITE move, set the Gallery move and inject |
+| **VM** | Power on, power off, create, revert to, or delete a snapshot, run a command in the guest (or start one without waiting for its output), read a file, write a text file, upload a file from the server |
+| **SSH** | Run a remote command, touch a file, remove files |
+| **Email** | Send an email |
+| **HTTP** | `GET`, `POST`, `PUT`, and `DELETE` requests |
+
+VM actions use the exercise's Player view, so they need the Player integration. The CITE and Gallery actions use the MSEL's evaluation and exhibit. The hosts SSH and HTTP tasks may reach, and the mail server email tasks use, are set when Blueprint is deployed; see the [Blueprint Helm Chart README](https://github.com/cmu-sei/helm-charts/tree/main/charts/blueprint).
+
+##### Test an Automation Task
+
+Test a task before the exercise, against one of the Player views you can open in Player. The MSEL's Owner, an Editor or Approver, or a user with `EditMsels` can test its tasks:
+
+1. On the event's **Automation** tab, click **Test Task**. To test an event's saved tasks from the **Events** tab instead, click the **Hamburger** icon next to the event and click **Test Automation…**.
+2. Choose the **Player view** to test against. For a VM action, the dialog lists the VMs of that view the mask matches.
+3. Check **Also run the saved tasks chained after it** to run the tasks it triggers as well.
+4. Click **Run Test**. The results show each VM's status and output.
+
+VM, SSH, email, HTTP, and Player notification actions run for real in a test (a notification goes to the Player view chosen). After the push, the MSEL's own Player view is the deployed exercise's. A user who can open it in Player can test against it, and the test acts on the exercise's VMs. That holds for an Editor or Approver too, who can't run tasks on the [Facilitator View](#facilitator-view). The dialog warns when the view chosen is the deployed exercise's. The CITE and Gallery actions only describe what they would do in a test, before the push and after it; they change the exercise's evaluation and exhibit only when the exercise runs them. Tests are not part of the exercise's history or score, and Blueprint keeps the last tests of each task, 20 by default (`Automation:TestRunsKeptPerTask`).
+
+##### Upgrading from Steamfitter
+
+Blueprint used to push each event's Steamfitter task to a Steamfitter scenario. The upgrade turns each of those tasks into an automation task on its event, and so does importing an older MSEL file:
+
+- Only the tasks of events whose **Integration Target** included Steamfitter are enabled, since only those were pushed.
+- Within a group, each task runs on completion of the one before it, and the first one is **Manual**, as the push chained them.
+- A task participants could run in Steamfitter can still be run on the [Tasks page](#tasks-page).
+- Importing a MSEL file drops all of its tasks' secrets (passwords, private keys, and HTTP headers), because a MSEL file holds no secrets. The import says how many tasks need one entered again.
+- The database upgrade keeps the tasks' HTTP headers, and Blueprint encrypts them when it starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, the headers stay in plain text but are still sent when the task runs, and no password, key, or header can be entered or replaced.
+
+Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind.
+
 #### Exercise View
 
 While the **Events** tab lets MSEL owners and content developers manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
@@ -885,11 +991,17 @@ Participants don't receive the rest of the MSEL: hidden events, other data field
 
 To keep an event from participants until its move, click the eye icon on its row of the **Events** tab (**Hide event on the Exercise View**). Click it again when the move starts to show the event to participants.
 
+##### Follow the Exercise
+
+While the MSEL is deployed, the top row of the Exercise View shows where the exercise is, such as **Now: Move 1 · Group 0 · started 02:00 PM**, and when the next move is due, such as **Next: Move 2 at +00:30:00 (in 23 min)**. A move's row reads **Current · started 02:00 PM** for the current move, and **Completed** once a later move has started. The time is when the current group started. Facilitators start moves and groups on the [Facilitator View](#facilitator-view). Opened at its own URL, the Exercise View updates live as the MSEL changes, showing participants only what they may see.
+
+Click the filter button on the top row to search the events.
+
 #### Assessor View
 
 The **Assessor View** tab is where Evaluators watch a live exercise and rate the participating teams against the MSEL's competencies. Each scenario event shows the xAPI statements the exercise applications recorded for it, beside a competency assessment where the Evaluator rates each competency and submits the rating as an xAPI competency assertion. The MSEL's content is read-only here; the only values an Evaluator can change are **Checkbox** data fields.
 
-The Assessor View is also available outside the MSEL editor via the **Assessor View URL** on the Config tab (`/assess/?msel={mselId}`).
+The Assessor View is also available outside the MSEL editor via the **Assessor View URL** on the Config tab (`/assess/?msel={mselId}`). It updates live while it is open.
 
 ##### Access
 
@@ -907,15 +1019,16 @@ The Assessor View shows only the columns the MSEL owner marks for it. If none ar
 To choose the Assessor View columns, follow these steps:
 
 1. Navigate to the **Data Fields** tab.
-2. Check the **Assessor View** column for each data field the assessors should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
+2. If the **Assess** column isn't shown, add it in **Display columns**.
+3. Check the **Assess** column for each data field the assessors should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
 
 To give assessors competencies to rate, attach a framework and its competencies on the [Competencies](#competencies) tab, then associate them with teams and scenario events. The rating levels come from the framework's default proficiency scale.
 
 ##### Review xAPI Evidence
 
-Events are grouped under their move and group. Click a move, group, or event row to expand it. Use **Expand All** (Ctrl+Shift+E) and **Collapse All** (Ctrl+Shift+C) in the header to open or close every row.
+Events are grouped under their move and group. Click a move, group, or event row to expand it, or press Enter or Space once it has the focus. Use **Expand All** (Ctrl+Shift+E) and **Collapse All** (Ctrl+Shift+C) in the toolbar above the table to open or close every row. While the MSEL is deployed, the toolbar also shows where the exercise is and when the next move is due, as the [Exercise View](#follow-the-exercise) does.
 
-An expanded row shows **xAPI Evidence** on the left: the statements recorded for that move, group, or event, with their time, platform, actor, team, verb, and object. Click a statement to see its JSON, or click **Copy JSON** to copy it. Narrow the list with the **Team**, **Source** (Blueprint, CITE, Steamfitter, Player, or Gallery), and **Verb** filters, and click **Refresh evidence** to load new statements.
+An expanded row shows **xAPI Evidence** on the left: the statements recorded for that move, group, or event, with their time, platform, actor, team, verb, and object. Click a statement to see its JSON, or click **Copy JSON** to copy it. Narrow the list with the **Team**, **Source** (Blueprint, CITE, Player, or Gallery), and **Verb** filters, and click **Refresh evidence** to load new statements.
 
 When you check **Hide individual names from assessors** on the [Basic Information](#basic-information) tab, Blueprint leaves out who each statement is about for users with the **Editor**, **Approver**, or **Evaluator** role. The actor shows as **Team member**, and the team name stays, so assessors rate the team's work without seeing its members' names. The statement JSON doesn't have the names either. The assessor who submitted a rating keeps their name. The MSEL's Owners and System Admins still see every name, and the names stay in the LRS.
 
@@ -929,7 +1042,7 @@ A grouped row shows the first and last times and a count such as **×5**. Click 
 
 When the MSEL hides participant names from assessors, the statements carry no names, so **Group by** offers only **Team** and **Off**, and a grouped row's actor reads **Team member**.
 
-Click **Search Events** in the header to search the events and filter them by the values of their data fields.
+Click **Search Events** in the toolbar to search the events and filter them by the values of their data fields. Click it again (**Clear Search**) to close the search row, which clears the search and the field filters.
 
 ##### Submit a Competency Assessment
 
@@ -960,6 +1073,81 @@ Click **Refresh xAPI statements** to reload the panel along with the evidence. I
 | **CITE refused Blueprint's service account.** or **CITE could not be reached.** | Blueprint reads CITE with its own service account, which must still own the evaluation. |
 
 The MSEL's Owners, Editors, and Evaluators can see the panel. So can users with the **Approver** role on the MSEL, and users with the ViewMsels permission.
+
+#### Facilitator View
+
+The **Facilitator View** tab is where Facilitators run a live exercise. It lists the MSEL's moves and groups, each with its events, and an event's automation tasks open under it. From here a Facilitator starts each move and group, runs, cancels, and reruns tasks, and pauses the automation. The MSEL's content is read-only here.
+
+The Facilitator View is also available outside the MSEL editor, at `/facilitate/?msel={mselId}`, and from the **Facilitate** card on the [Event Dashboard](#facilitate-an-event). It updates live while it is open.
+
+##### Access
+
+| MSEL Role | Access |
+| --- | --- |
+| **Owner**, **Facilitator** | Follow the exercise, run tasks, start moves and groups, and pause the automation |
+| **Editor**, **Approver** | Follow the exercise |
+
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both, and so do Content Developers by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
+
+##### Choose What Facilitators See
+
+The top row shows where the exercise is (the current move and group, and when that group started), how many tasks failed, are running, or are waiting, the score when tasks offer points, and when the next move is due. Every move, group, and event has a row.
+
+Click the filter button at the start of the top row to open the search row. It searches the events, and **Only events with tasks** hides the events without tasks. Every move row stays. A group row stays with **Only events with tasks**, but a search hides a group none of whose events match. Click the button again (**Clear Search**) to close the row, which clears the search and turns **Only events with tasks** off.
+
+To choose the Facilitator View columns, follow these steps:
+
+1. Navigate to the **Data Fields** tab.
+2. If the **Facilitate** column isn't shown, add it in **Display columns**.
+3. Check the **Facilitate** column for each data field the facilitators should see. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows control those columns the same way.
+
+When no data field is marked **Facilitate**, the view still lists the events, with a note on how to add columns.
+
+##### Start a Move or Group
+
+Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. A move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run. The dialog lists what starting it will do:
+
+- **Start Move** sets the CITE evaluation to the move, and the Gallery exhibit to the move and inject 0.
+- **Start Group** sets the Gallery exhibit to the move and that group's inject.
+- **Start Move** offers the enabled **Manual** tasks of the move's group 0, and **Start Group** those of the group. They run one after another in their order. Clear the ones not to run.
+- A task that is already running, or that has succeeded and is not repeatable, is listed but can't be checked, and the dialog says why.
+
+Click **Start Move** or **Start Group** to confirm. The top row shows the new current move and group. A move or group starts once: its button gives way to **Current · started 02:00 PM**, and then to **Completed** once a later one starts.
+
+If CITE or Gallery refuses the change, the move or group still starts, and the dialog says what was refused. Its row then reads **Failed start**; point to it to see what was refused. Click **Retry** to try the change again. A retry doesn't run the tasks again, and the move or group keeps the time it first started. For a failed **Start Move**, the move's group 0 also reads **Failed start**, and the move's row has the **Retry**. Until a retry succeeds, the exercise doesn't move on by itself to the groups that run on their own.
+
+A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. When its event time comes, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor, and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. Its event time is the MSEL's start time plus the earliest event time in it; the tasks' delays don't count. The exercise doesn't move on by itself while the automation is paused. A group with no **Manual** or **At event time** tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
+
+##### Run and Follow Tasks
+
+Click an event that has tasks, or press Enter or Space once it has the focus, to see its tasks, with each one's trigger and every run of it in the exercise, newest first: its status, who or what started it, its VMs, when it ran, and its output, one line for each VM and iteration. **Expand All** and **Collapse All** on the top row open and close every event that has tasks.
+
+- Click **Run** to run a task that has not run yet. A task that is already running cannot be started again until its run ends.
+- Click **Cancel** to stop a run that is waiting or running.
+- Click **Rerun**, on a task's newest run, to run the task again. A task that has succeeded and is not repeatable cannot be rerun.
+
+The tasks a **Start Move** or **Start Group** runs go one after another, whatever each one's outcome: after a failure or an error, the next task runs. Canceling one of them stops the rest of the sequence. A run in progress when Blueprint stops is recorded as an error when it starts again, because whether it took effect is not known; it doesn't run again.
+
+##### Pause the Automation
+
+Click **Pause Automation** to hold the **At event time** tasks, and to stop participants from running tasks; the view says **Automation is paused**. A held task waits whether its time has come or it is between iterations. Only those tasks are held: tasks already running finish and still trigger the tasks that follow them, whoever started them, and Facilitators can still run tasks and start moves and groups.
+
+Click **Resume Automation** to start again. The held tasks run then. A task whose event time came during the pause runs too, unless that time passed more than 5 minutes earlier, by default (`Automation:MissedScheduleGraceSeconds`); then it is recorded as skipped instead of running late. Before resuming, Blueprint lists any such tasks, with when each was due. To run them, click **Cancel**, which keeps the automation paused, and run them by hand first. A task run by hand since its event time has had its run, so resuming doesn't run it again or record it as skipped.
+
+##### Scoring
+
+A task that offers points earns them when its newest run in the exercise succeeds. The score the exercise can reach counts the best way each chain of tasks can go. For each task, that is its own points, plus the most its run can lead to:
+
+- the tasks it triggers on completion, plus the better of those on success and those on failure;
+- or the tasks it triggers on expiration, if they offer more.
+
+The Facilitator View and the Tasks page show the score. When xAPI is configured, including `XApiOptions:IssuerUrl`, Blueprint records each exercise run of a task that ends in the Learning Record Store. It sends an xAPI `executed` statement, with the points the run earned if the task offers points. Skipped runs and tests are not recorded, and neither is a run canceled while it waits for its time or its next iteration; a run canceled once Blueprint has picked it up to run is.
+
+#### Tasks Page
+
+The Tasks page, at `/msel/{mselId}/tasks`, offers the members of the MSEL's teams the tasks marked **Participants can run it**, with each one's description, status, and points, and the exercise's score. To give participants the page, add it as a [Player app](#add-a-player-app) with the URL `{blueprintUrl}/msel/{blueprintMselId}/tasks`.
+
+Click a task's **Run** button, and confirm, to run it. The task runs as part of the exercise, and so do the tasks it triggers. A task cannot be run while the exercise's automation is paused, while it is already running, or again once it has succeeded, unless it is repeatable; the page says why. Before the MSEL is pushed, the page shows **The exercise is not running.**
 
 #### MSEL Playbook
 
@@ -1350,10 +1538,12 @@ You can add URL parameters to point to a specific CITE evaluation, Gallery exhib
 
 - **{citeEvaluationId}:** Add this variable to the URL to point to a specific CITE evaluation.
 - **{galleryExhibitId}:** Add this variable to the URL to point to a specific Gallery exhibit.
-- **{steamFitterScenarioId}:** Add this variable to the URL to point to a specific Steamfitter scenario.
 - **{playerViewId}:** Add this variable to the URL to point to a specific Player view.
 - **{casterWorkspaceId}:** Add this variable to the URL to point to the Caster workspace the MSEL deployed.
 - **{vmUrl}:** Add this variable to the URL to point to the VM UI, for example `{vmUrl}/views/{playerViewId}`.
+- **{blueprintUrl}** and **{blueprintMselId}:** Add these variables to point to Blueprint and the MSEL, for example `{blueprintUrl}/msel/{blueprintMselId}/tasks` for the participants' [Tasks page](#tasks-page).
+
+Blueprint no longer integrates with Steamfitter, so `{steamfitterUrl}` and `{steamfitterScenarioId}` are replaced with nothing. Replace a Player app that pointed at Steamfitter's task page with the Tasks page.
 
 After you've added all desired configurations, click **Save**.
 
@@ -1434,6 +1624,8 @@ To push MSEL information to their respective applications, follow these steps:
 
 When Caster is enabled, Blueprint deploys the topology last, after the other integrations, because the Terraform apply can take a long time.
 
+Pushing starts the exercise's automation: each push is a new deployment, with its own task history and score, and **At event time** tasks start running at their time.
+
 #### Remove Integrations
 
 If desired, the MSEL owner can remove MSEL information after the enabled integrations have pushed it to their respective applications.
@@ -1444,6 +1636,8 @@ To remove MSEL information from the applications, follow these steps:
 
 1. Navigate to the **Info** tab.
 2. Click **Remove Integrations**.
+
+Removing the integrations cancels the automation tasks that are still waiting or running. Their history stays on the MSEL.
 
 When Caster is enabled, Blueprint destroys the Caster workspace first, while the Player view its VMs belong to still exists. If the destroy fails, Blueprint stops and keeps the other integrations, so **Remove Integrations** can be run again.
 
@@ -1456,6 +1650,8 @@ This glossary defines key terms and concepts used in the Blueprint application.
 **`Approver` Role:** Can view and edit the MSEL, but will have the added feature of approving a MSEL.
 
 **Assessor View:** MSEL view used by Evaluators during an exercise to review xAPI evidence and submit competency ratings for teams. Directly accessible via the Assessor View URL on the Config tab.
+
+**Automation Task:** An action Blueprint runs during the exercise, such as a VM command, a Player notification, an email, or an HTTP request. A scenario event can have several, run by hand, at the event's time, or after another task.
 
 **Blueprint**: Web application created to make the development of a MSEL and events easier.
 
@@ -1481,13 +1677,17 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **`Editor` Role:** Can edit the events assigned to them by the MSEL owner, but not other events. They cannot delete events or create new events.
 
-**Event Dashboard:** Blueprint's homepage. Presents up to three cards (Join an Event, Start an Event, Manage an Event) tailored to the user's permissions.
+**Event Dashboard:** Blueprint's homepage. Presents a card for each thing the user can do (Join, Build, Assess, and Facilitate), tailored to the user's permissions.
 
 **Events**: Specific scenario events or messages within the scenario that prompt users to implement designated actions.
 
 **Exercises**: Structured and simulated activity designed to assess, train, or evaluate the capabilities, preparedness, and responses of individuals, teams, or organizations in dealing with various scenarios, especially emergencies or crises.
 
 **`Evaluator` Role:** Rates teams against the MSEL's competencies in the Assessor View.
+
+**`Facilitator` Role:** Runs the exercise on the Facilitator View: starts moves and groups, runs automation tasks, and pauses automation.
+
+**Facilitator View:** MSEL view used by Facilitators during an exercise to start moves and groups and to run and follow the automation tasks. Directly accessible at `/facilitate/?msel={mselId}`.
 
 **Gallery:** Web application where participants receive incident information.
 
@@ -1517,9 +1717,9 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Proficiency Scale:** A reusable, named set of performance levels (for example, Novice, Intermediate, Advanced, Expert) attached to a competency framework.
 
-**Steamfitter:** Gives content developers the ability to create scenarios consisting of a series of scheduled tasks, manual tasks, and events which run against virtual machines during an event.
-
 **System Defined Data Fields:** Added by default in MSEL creation, since data fields under this category are essential for MSEL features to work.
+
+**Tasks Page:** The page where participants run the automation tasks marked for them and see the exercise's score, at `/msel/{mselId}/tasks`.
 
 **User Defined Data Fields:** The user adds on an as-needed basis.
 
