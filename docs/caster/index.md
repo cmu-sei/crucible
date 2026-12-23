@@ -5,11 +5,11 @@
 Watch a 4-minute demonstration of how you use Caster.
 
 <video class="demo-video" controls preload="metadata" poster="../assets/videos/caster/poster.jpg">
-  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-caster.mp4" type="video/mp4">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-caster.mp4" type="video/mp4">
   <track kind="captions" src="../assets/videos/caster/crucible-caster.vtt" srclang="en" label="English">
 </video>
 
-If the video doesn't play in your browser, [download the Caster demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-caster.mp4).
+If the video doesn't play in your browser, [download the Caster demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-caster.mp4).
 
 <!-- demo-video-versions: caster -->
 

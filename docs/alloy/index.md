@@ -5,11 +5,11 @@
 Watch a 3-minute demonstration of how you use Alloy.
 
 <video class="demo-video" controls preload="metadata" poster="../assets/videos/alloy/poster.jpg">
-  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-alloy.mp4" type="video/mp4">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-alloy.mp4" type="video/mp4">
   <track kind="captions" src="../assets/videos/alloy/crucible-alloy.vtt" srclang="en" label="English">
 </video>
 
-If the video doesn't play in your browser, [download the Alloy demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-alloy.mp4).
+If the video doesn't play in your browser, [download the Alloy demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-alloy.mp4).
 
 <!-- demo-video-versions: alloy -->
 

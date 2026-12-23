@@ -29,10 +29,11 @@ every other scene straight out of a base build: its MP4 and its `timeline.json`.
   packet by packet, in the output.
 
 The base is a directory (`--base`) with the MP4 (`timeline.json` `output`) and its
-`timeline.json`, or by default the published video: the MP4 from the `demo-videos` Release
-(`$DEMO_VIDEOS_RELEASE_URL` or `--release-url` for a fork), downloaded once into
+`timeline.json`, or by default the published video: the MP4 from the latest docs release of
+`cmu-sei/crucible` (`$DEMO_VIDEOS_RELEASE_URL` or `--release-url` for a fork), downloaded once into
 `<cache>/published/<video>/`, and the timeline from `docs/assets/videos/<video>/timeline.json`
-of the docs repo.
+of the docs repo. When that timeline has `mp4` (written by `demo-videos stage`), the download
+must have its SHA-256; otherwise its frame count must match the timeline's duration.
 """
 
 from __future__ import annotations
@@ -64,7 +65,7 @@ log = logging.getLogger("demo_videos.splice")
 
 #: bump when a reused scene's extraction changes in a way its cache key doesn't capture
 SPLICE_VERSION = "1"
-DEFAULT_RELEASE_URL = "https://github.com/cmu-sei/crucible/releases/download/demo-videos"
+DEFAULT_RELEASE_URL = "https://github.com/cmu-sei/crucible/releases/latest/download"
 RELEASE_URL_ENV = "DEMO_VIDEOS_RELEASE_URL"
 DOWNLOAD_TIMEOUT_S = 60
 CLOSING = "closing"  # the deprecated closing card's scene id (FORMATS.md section 7)
@@ -305,8 +306,10 @@ def _download(url: str, dest: Path) -> None:
 
 def published_base(root: Path, video: Video, *, url: str | None = None, cache: Path | None = None,
                    refresh: bool = False, download: Callable[[str, Path], None] = _download) -> Base:
-    """The published video: its timeline from the docs, its MP4 from the Release (downloaded
-    once to `<cache>/published/<video>/`, again when it doesn't match the timeline)."""
+    """The published video: its timeline from the docs, its MP4 from the latest docs release
+    (downloaded once to `<cache>/published/<video>/`, again when it doesn't match the timeline).
+    A timeline with `mp4` (FORMATS.md section 7) is matched by SHA-256, one without it by frame
+    count."""
     tl_path = published_timeline(root, video.id)
     if not tl_path.is_file():
         raise SpliceError(f"no published timeline at {paths.display(tl_path, root)}; give --base DIR, a directory "
@@ -315,15 +318,30 @@ def published_base(root: Path, video: Video, *, url: str | None = None, cache: P
     name = timeline.get("output") or f"{video.output_name}.mp4"
     src = f"{release_url(url)}/{name}"
     dest = (cache or paths.cache_dir()) / "published" / video.id / name
-    want = tl.frames(float(timeline.get("duration_s") or 0))
-    if refresh or not dest.is_file() or video_frames(dest) != want:
+    mp4 = timeline.get("mp4")
+    sha = mp4.get("sha256") if isinstance(mp4, dict) else None
+    if sha:
+        def matches(p: Path) -> bool:
+            return p.is_file() and _file_sha(p) == sha
+    else:
+        want = tl.frames(float(timeline.get("duration_s") or 0))
+
+        def matches(p: Path) -> bool:
+            return video_frames(p) == want
+    if refresh or not dest.is_file() or not matches(dest):
         log.info("downloading %s to %s", src, dest)
         download(src, dest)
-        got = video_frames(dest)
-        if got != want:
-            raise SpliceError(f"{src} has {got} frames, but {paths.display(tl_path, root)} says {want}: the Release "
-                              "and the docs' timeline.json are out of step (the MP4 was uploaded before its "
-                              "pull request merged?); give --base DIR with a matching pair")
+        if sha and not matches(dest):
+            got = _file_sha(dest)
+            dest.unlink(missing_ok=True)
+            raise SpliceError(f"{src} has sha256 {got[:12]}, but {paths.display(tl_path, root)} names sha256 "
+                              f"{sha[:12]}: the release has another cut than your checkout; update your checkout "
+                              "(the latest docs release matches main), or give --base DIR with the build that "
+                              "has this timeline")
+        if not sha and not matches(dest):
+            raise SpliceError(f"{src} has {video_frames(dest)} frames, but {paths.display(tl_path, root)} says "
+                              f"{want}: the Release and the docs' timeline.json are out of step (the MP4 was "
+                              "uploaded before its pull request merged?); give --base DIR with a matching pair")
     vtt = tl_path.parent / f"{Path(name).stem}.vtt"
     return Base(dest, timeline, src, vtt if vtt.is_file() else None)
 

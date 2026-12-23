@@ -27,6 +27,18 @@ The pipeline has four stages. Each one caches its work, so a change redoes only 
 | `docs/` | For authors: the scenario, the storyboards, the [authoring guide](docs/video-authoring.md), and the [QA checklist](docs/video-qa-checklist.md) |
 | `scripts/` | `test.sh` (the local checks) and `check_narration.py` (the narration style check) |
 
+## Agent Skills
+
+Coding agents (any agent that reads `AGENTS.md` and `SKILL.md` files) have three skills for this work, in [`.agents/skills/`](../.agents/skills/):
+
+| Skill | Use it to |
+| --- | --- |
+| [`recut-demo-video`](../.agents/skills/recut-demo-video/SKILL.md) | Re-cut a video for a new app release: find the scenes the release changes, record only those, and splice them in |
+| [`revoice-demo-video`](../.agents/skills/revoice-demo-video/SKILL.md) | Swap new narration into a published video, with no new footage |
+| [`publish-demo-video`](../.agents/skills/publish-demo-video/SKILL.md) | Stage a reviewed cut, commit it, and open the draft pull request that publishes it |
+
+The skills hand off to each other, and each one links to the sections of this README that it relies on.
+
 ## Prerequisites
 
 - Linux, x86-64. The recorder needs an X server, so macOS and Windows need a Linux VM or container. Ubuntu 24.04 is the tested system; the Playwright image `mcr.microsoft.com/playwright/python:v1.65.2-noble` works as is.
@@ -194,7 +206,7 @@ uv run --extra record demo-videos splice --video gallery --scene title --scene t
 
 A slide scene, such as `title`, needs no Crucible stack. An app scene uses its latest take, so record it first, as in [Record Just That Scene](#record-just-that-scene).
 
-The published video is the base by default. `splice` reads its timeline from `docs/assets/videos/<id>/timeline.json`, and downloads its MP4 once from the `demo-videos` Release into `$DEMO_VIDEOS_CACHE/published/<id>/`. For a fork's Release, set `DEMO_VIDEOS_RELEASE_URL` or pass `--release-url`. To splice into another build, give its directory, which holds the MP4 and its `timeline.json`:
+The published video is the base by default. `splice` reads its timeline from `docs/assets/videos/<id>/timeline.json`, and downloads its MP4 once from the latest docs release into `$DEMO_VIDEOS_CACHE/published/<id>/`, checking it against the checksum in the timeline. When they don't match, the checkout and the latest release are out of step: update the checkout, or pass the matching build with `--base`. For a fork's releases, set `DEMO_VIDEOS_RELEASE_URL` or pass `--release-url`. To splice into another build, give its directory, which holds the MP4 and its `timeline.json`:
 
 ```bash
 uv run --extra record demo-videos splice --video gallery --scene title --base ../.data/published/gallery/latest
@@ -238,39 +250,47 @@ The default path never uses a GPU: Kokoro runs on CPU torch, every encode uses `
 
 ## Publish a Video to the Docs Site
 
-The docs site embeds the MP4s from a GitHub Release, and keeps only the captions and the poster in the repository. MP4s are never committed.
+Each docs release carries the demo video MP4s that match its own commit, and the site built from that commit plays them. MP4s are never committed: the repository keeps each video's captions, poster, and timeline, and the timeline records the checksum of its MP4.
 
-- **The MP4:** an asset of the Release with the tag `demo-videos` in `cmu-sei/crucible`. The docs embed `https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-<id>.mp4`. The pipeline names it `<output_name>.mp4`, and every video's `output_name` is `crucible-<id>`.
-- **Committed under `docs/assets/videos/<id>/`:** `crucible-<id>.vtt` (the captions, served from the same origin as the page) and `poster.jpg`.
+| What | Where |
+| --- | --- |
+| The *library*: every MP4 that a committed timeline uses, named `crucible-<id>-<sha12>.mp4` (the first 12 hex digits of its SHA-256) | A draft release with the tag `demo-videos-library` in `cmu-sei/crucible`. Only people with write access can see it. It's never published, and nothing is removed from it automatically. |
+| The captions, the poster, and `timeline.json`, whose `mp4` holds the MP4's SHA-256 and size | `docs/assets/videos/<id>/`, committed |
+| The MP4 the site plays, `crucible-<id>.mp4` | An asset of each dated docs release, such as `12.22.2026-2` |
 
-To publish a new build or a re-cut:
+### What CI Does
 
-1. Render the video, so its published build has the poster. After a `recut`, this reuses every take and the narration cache, and takes a minute or two:
+- **On a pull request:** the Check Demo Videos Are Staged workflow (`.github/workflows/demo-videos.yml`) runs `scripts/attach_videos.py --check`, which fails when a committed timeline's MP4 isn't in the library. A pull request from a fork can't see the library, so there the check passes with a warning: a maintainer has to stage the MP4 before the merge.
+- **On every push to `main`:** the deploy workflow creates the dated release as a draft. `scripts/attach_videos.py` then copies each video's MP4 from the library onto it as `crucible-<id>.mp4`, after checking its checksum. The workflow publishes the release, and deploys the site with every video pointing at that release. When any video's MP4 is missing, it lists them all, deletes the draft, and fails, and the live site stays as it was.
 
-    ```bash
-    uv run --extra record demo-videos render --video gallery
-    ```
+The pages embed `https://github.com/cmu-sei/crucible/releases/latest/download/crucible-<id>.mp4`. A MkDocs hook rewrites `latest` to the release tag when the deploy workflow sets `DOCS_RELEASE_TAG`, so `mkdocs serve` and pull request builds play the latest release's videos.
 
-2. Watch `.data/published/gallery/latest/crucible-gallery.mp4`, and go through the [QA checklist](docs/video-qa-checklist.md).
-3. Upload the MP4 to the Release. This needs write access to `cmu-sei/crucible`:
+### Publish a New Cut
 
-    ```bash
-    gh release upload demo-videos ../.data/published/gallery/latest/crucible-gallery.mp4 \
-        --repo cmu-sei/crucible --clobber
-    ```
-
-    The upload replaces the video on the live site at once, while the site keeps the old captions until your pull request merges. Upload when the pull request is ready to merge, so the two stay in step.
-
-    If you create the Release, keep it from becoming the latest release, so the dated documentation releases stay the latest: `gh release create demo-videos --repo cmu-sei/crucible --latest=false`, or `gh release edit demo-videos --latest=false`.
-
-4. Copy the captions and the poster into the docs:
+1. Build it: `splice` or `revoice` writes `.data/splice/<id>/`, and `render` writes `.data/published/<id>/latest/`.
+2. Review it with the [QA checklist](docs/video-qa-checklist.md), and get the cut approved.
+3. Stage it. This needs the `gh` command line, signed in with write access to `cmu-sei/crucible`:
 
     ```bash
-    cp ../.data/published/gallery/latest/crucible-gallery.vtt ../../docs/assets/videos/gallery/
-    cp ../.data/published/gallery/latest/poster.jpg ../../docs/assets/videos/gallery/
+    uv run demo-videos stage --video gallery --dry-run
+    uv run demo-videos stage --video gallery
     ```
 
-5. Open a pull request with the new `.vtt` and `poster.jpg`, and any changes under `demo-videos/`.
+    `stage` checks the build, uploads its MP4 to the library under its checksum name, and copies the captions, the poster, and the timeline (with `mp4`) into `docs/assets/videos/gallery/`. It reads `.data/splice/<id>/` when that exists, and otherwise the latest render; give another build with `--build DIR`. Staging the same MP4 again uploads nothing. Nothing on the live site changes until the merge.
+
+    Without write access, you can't stage. Don't add `mp4` to a timeline by hand, and never commit or push an MP4. Instead:
+
+    1. Attach the build's `<output_name>.mp4`, `.vtt`, `poster.jpg`, and `timeline.json` to a release in your own fork. Mark it a pre-release, not a draft: nobody else can see a draft. The files are public there, so publish them only when you're happy for that.
+    2. Open the draft pull request with your other changes, and link that release in its description.
+    3. A maintainer downloads the four files into one directory, runs `stage --video <id> --build <dir>`, and pushes the files it copies into `docs/assets/videos/<id>/` to your pull request.
+
+4. Commit `docs/assets/videos/<id>/` with the changes that made the cut, such as `video.yaml`, the scene scripts, or `releases.yaml`, and open a draft pull request. Its Check Demo Videos Are Staged check confirms the MP4 is in the library.
+5. After the merge, check that the new docs release has `crucible-<id>.mp4`, and that the video plays on its page.
+
+If a deploy fails because a video's MP4 isn't in the library, every later push to `main` fails the same way until it's fixed, and the live site stays as it was. The failed run names each video:
+
+- **Its timeline has an `mp4` checksum, but the library has no MP4 with it:** find the build whose MP4 has that SHA-256 (`sha256sum` the MP4s under `.data/`), and stage it with `--build`. Staging the right build changes no file under `docs/`. Then re-run the most recent failed deploy run, not an older one: re-running an older run would publish that older commit, and later commits would stay off the site until the next push. `gh run list --repo cmu-sei/crucible --workflow deploy.yml --branch main --limit 1` gives its id, and `gh run rerun <run-id> --repo cmu-sei/crucible --failed` re-runs it. If no build has that checksum, open a pull request that restores the video's previous files under `docs/assets/videos/<id>/`, or one that publishes a new cut.
+- **Its timeline has no `mp4` (the video was never staged):** staging writes a new `timeline.json`, so a re-run alone can't fix it. Stage the build, and commit the files it copies through a new draft pull request.
 
 ## Test Your Changes
 
@@ -279,6 +299,7 @@ To publish a new build or a re-cut:
 ## Further Reading
 
 - [`docs/video-authoring.md`](docs/video-authoring.md): how to write or change a video, its narration, and its scene scripts.
+- [`.agents/skills/`](../.agents/skills/): the agent skills for re-cutting, revoicing, and publishing a video.
 - [`docs/video-review-lessons.md`](docs/video-review-lessons.md): the kinds of mistakes reviewers found in earlier videos; check every new cut against it.
 - [`docs/scenario.md`](docs/scenario.md) and [`docs/storyboards/`](docs/storyboards/README.md): the story every video shares, and each app's storyboard.
 - [`pipeline/FORMATS.md`](pipeline/FORMATS.md): every file format, the content hash, and footage fingerprints.

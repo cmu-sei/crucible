@@ -55,4 +55,4 @@ When you feel confident about your documentation and want to contribute back to 
 
 ## Demo Videos
 
-The demo videos in this documentation are defined as code in the [`demo-videos/`](demo-videos/README.md) directory, outside `docs/`. Its README explains how to regenerate a video on CPU, re-cut a single scene, and publish the result to the docs site.
+The demo videos in this documentation are defined as code in the [`demo-videos/`](demo-videos/README.md) directory, outside `docs/`. Its README explains how to regenerate a video on CPU, re-cut a single scene, swap in new narration, and publish the result to the docs site. MP4s are never committed: a maintainer stages each new cut into a hidden library release, and every docs release carries the MP4s that match its commit. If you work with a coding agent, point it at [`AGENTS.md`](AGENTS.md), which lists the agent skills for this work.

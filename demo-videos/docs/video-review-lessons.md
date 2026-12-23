@@ -15,7 +15,7 @@ Paths are relative to `demo-videos/`. Each theme ends with the review it came fr
 - **Lead with the point, not a contrast.** "Authors write variants by hand. Transforms add randomness" spends a sentence on what the feature isn't. Start with what it does: "Transforms inject randomness into every gamespace." (TopoMojo, 2026-12-21)
 - **Leave out options that don't serve the story.** Listing every value type or every report card is a catalogue, not a demonstration. Mention the two or three a viewer would use, and skip niche ones such as an internal ID type. (TopoMojo, Gameboard, 2026-12-21)
 - **Don't narrate internal identifiers.** "Gameboard finds it by this workspace ID" tells the viewer about plumbing they never type. Say what the reuse gives them. (TopoMojo, 2026-12-21)
-- **Check every claim against the app's `main` branch.** Narration that describes how a feature works (who can see what, when something unlocks, what a version history keeps) has to match the current code, not a storyboard or an older release. Fact-check the lines in `video.yaml` against each app's source before recording. (Fact check of all videos, 2026-12-21)
+- **Check every claim against the release the scene is cut from.** Narration that describes how a feature works (who can see what, when something unlocks, what a version history keeps) has to match the code the viewer sees, not a storyboard or another release. Fact-check the lines in `video.yaml` against each app's source at its pinned tag in `releases.yaml` before recording. (Fact check of all videos, 2026-12-21; pins since 2026-12-22)
 
 ## Pronunciation
 

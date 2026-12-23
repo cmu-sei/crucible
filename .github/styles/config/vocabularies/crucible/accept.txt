@@ -139,3 +139,5 @@ Matroska
 Kustomize
 uv
 spaCy
+[Rr]evoic(e|ed|es|ing)
+reflog

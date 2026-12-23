@@ -350,7 +350,7 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
 - `demo-videos locate <video> mm:ss` reads this file from the latest build.
 - `demo-videos splice` (`demo_videos/splice.py`) writes the same file, with the entries of each
   reused scene copied from the base build's timeline.json and shifted to the scene's new start,
-  and one more key, `splice`: `base` (the Release URL of the base MP4, or its filename),
+  and one more key, `splice`: `base` (the release URL of the base MP4, or its filename),
   `base_sha256` (of the base MP4), `fresh` (the re-assembled scene ids), `reused` (scene id ->
   `copy` when its video is the base's packets, `encode` when it was re-encoded, or `revoice`)
   and `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
@@ -369,6 +369,12 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   level has `cut_from` (`{"<Repo>": ["<tag>", ...]}`, every release any scene shows, newest
   first) and `released` (false when any scene is a draft). The docs pages show them
   (`hooks/demo_video_versions.py`), and `scripts/check_markers.py` checks the committed copies.
+- **The MP4's checksum** (committed copies only): `demo-videos stage` (`demo_videos/stage.py`)
+  adds a top-level `mp4`, `{"sha256": "<64 hex>", "size": <bytes>}`, to the `timeline.json` it
+  copies into `docs/assets/videos/<id>/`. The MP4 with that SHA-256 is in the library release
+  (`demo-videos-library`) as `crucible-<id>-<sha12>.mp4`; `scripts/attach_videos.py` copies it
+  onto each docs release, and `splice`, `revoice` check a downloaded base against it. Build
+  outputs don't have the key, and readers treat it as optional.
 
 ## 8. Other Outputs
 

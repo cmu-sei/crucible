@@ -36,6 +36,8 @@ jobs:
         with:
           result-encoding: string
           script: |
+            // listReleases with this job's write token includes drafts, so a draft left by a
+            // run that stopped before publishing still takes its index.
             const baseTag = process.env.BASE_TAG;
             const regex = new RegExp(`^${baseTag.replace(/\./g, '\\.')}(?:-(\\d+))?$`);
             const releases = await github.paginate(github.rest.repos.listReleases, {
@@ -62,13 +64,6 @@ jobs:
             core.info(`Using tag ${tagName} (base ${baseTag}; max existing index ${sawMatch ? maxIndex : 'none'}).`);
             core.setOutput('tag_name', tagName);
 
-      - name: Create release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.tag_with_index.outputs.tag_name }}
-        run: gh release create "$TAG" --title "$TAG" --target "$GITHUB_SHA" --generate-notes
-
-      # Deploy to GH Pages
       - uses: actions/setup-python@v7
         with:
           python-version: 3.x
@@ -76,5 +71,28 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # A draft until its videos are attached: a failed attach deletes it, so nothing is
+      # published and the site isn't deployed.
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag_with_index.outputs.tag_name }}
+        run: gh release create "$TAG" --draft --title "$TAG" --target "$GITHUB_SHA" --generate-notes
+
+      - name: Attach demo videos from the library
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag_with_index.outputs.tag_name }}
+        run: python3 demo-videos/scripts/attach_videos.py --tag "$TAG"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag_with_index.outputs.tag_name }}
+        run: gh release edit "$TAG" --draft=false --latest
+
+      # Deploy to GH Pages; the pages play the videos of the release just published
       - name: Deploy to GitHub Pages
+        env:
+          DOCS_RELEASE_TAG: ${{ steps.tag_with_index.outputs.tag_name }}
         run: mkdocs gh-deploy --force --clean --verbose

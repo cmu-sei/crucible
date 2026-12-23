@@ -9,11 +9,11 @@ Since 2018, Crucible has enabled large-scale United States (US) Department of De
 Watch a 6-minute demonstration that follows one exercise through the Crucible applications, from planning to training.
 
 <video class="demo-video" controls preload="metadata" poster="assets/videos/platform/poster.jpg">
-  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-platform.mp4" type="video/mp4">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-platform.mp4" type="video/mp4">
   <track kind="captions" src="assets/videos/platform/crucible-platform.vtt" srclang="en" label="English">
 </video>
 
-If the video doesn't play in your browser, [download the Crucible demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-platform.mp4).
+If the video doesn't play in your browser, [download the Crucible demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-platform.mp4).
 
 <!-- demo-video-versions: platform -->
 

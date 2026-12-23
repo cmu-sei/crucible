@@ -3,6 +3,7 @@
 
 import importlib.util
 import json
+import re
 
 from .conftest import REPO
 
@@ -68,3 +69,54 @@ def test_marker_is_replaced_by_the_block(tmp_path):
     md = "<!-- demo-video-versions: x -->\n\n## Next\n"
     out = hook().on_page_markdown(md, page=None, config={"docs_dir": str(tmp_path)}, files=None)
     assert out == BLOCK + "\n## Next\n"
+
+
+LATEST = "https://github.com/cmu-sei/crucible/releases/latest/download/crucible-caster.mp4"
+PAGE = (f'<video class="demo-video" controls><source src="{LATEST}" type="video/mp4"></video>\n'
+        f'<p>If the video doesn\'t play, <a href="{LATEST}">download the Caster demo video</a>.</p>\n')
+
+
+def content(html, monkeypatch, tag):
+    if tag is None:
+        monkeypatch.delenv("DOCS_RELEASE_TAG", raising=False)
+    else:
+        monkeypatch.setenv("DOCS_RELEASE_TAG", tag)
+    return hook().on_page_content(html, page=None, config={}, files=None)
+
+
+def test_a_docs_release_build_plays_the_videos_of_its_own_release(monkeypatch):
+    pinned = "https://github.com/cmu-sei/crucible/releases/download/12.23.2026-1/crucible-caster.mp4"
+    assert content(PAGE, monkeypatch, "12.23.2026-1") == PAGE.replace(LATEST, pinned)
+
+
+def test_without_docs_release_tag_the_page_keeps_latest(monkeypatch):
+    assert content(PAGE, monkeypatch, None) == PAGE
+    assert content(PAGE, monkeypatch, "") == PAGE
+
+
+def test_other_repos_latest_download_urls_and_pages_without_videos_are_untouched(monkeypatch):
+    other = ('<a href="https://github.com/astral-sh/uv/releases/latest/download/uv.tar.gz">uv</a>\n'
+             '<a href="https://github.com/cmu-sei/crucible-other/releases/latest/download/x.mp4">x</a>\n'
+             '<a href="https://github.com/cmu-sei/Caster.Ui/releases/latest/download/x.zip">y</a>\n')
+    assert content(other, monkeypatch, "12.23.2026-1") == other
+    plain = "<h1>Caster</h1>\n<p>No video here.</p>\n"
+    assert content(plain, monkeypatch, "12.23.2026-1") == plain
+
+
+def test_pages_embed_the_videos_from_the_latest_docs_release():
+    docs = REPO.parent / "docs"
+    pages = {}
+    for md in sorted(docs.rglob("*.md")):
+        text = md.read_text(encoding="utf-8")
+        assert "releases/download/demo-videos/" not in text, md
+        urls = re.findall(r"https://github\.com/cmu-sei/crucible/releases/[^\s\"')]+\.mp4", text)
+        if urls:
+            pages[md.relative_to(docs).as_posix()] = urls
+    ids = sorted(p.parent.name for p in (docs / "assets" / "videos").glob("*/timeline.json"))
+    assert len(pages) == len(ids) == 10
+    for page, urls in pages.items():
+        assert len(urls) == 2, page  # the <source> and the download link
+        assert len(set(urls)) == 1, page
+        assert re.fullmatch(r"https://github\.com/cmu-sei/crucible/releases/latest/download/crucible-[\w-]+\.mp4",
+                            urls[0]), page
+    assert sorted(u[0].rsplit("/crucible-", 1)[1][:-4] for u in pages.values()) == ids

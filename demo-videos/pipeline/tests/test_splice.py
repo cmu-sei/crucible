@@ -246,9 +246,45 @@ def test_published_base_downloads_once_from_the_release(tmp_path, video, monkeyp
     splice.published_base(root, video, url="https://flag.invalid/x", cache=tmp_path / "cache", download=fetch,
                           refresh=True)
     assert got[-1] == "https://flag.invalid/x/assembly-check.mp4"
-    frames["n"] = 1000  # the Release has another build than the docs' timeline
+    frames["n"] = 1000  # the Release has another build than the docs' timeline (no `mp4`: frame count)
     with pytest.raises(splice.SpliceError, match="out of step"):
         splice.published_base(root, video, cache=tmp_path / "cache", download=fetch)
+
+
+def test_the_default_base_is_the_latest_docs_release():
+    assert splice.DEFAULT_RELEASE_URL == "https://github.com/cmu-sei/crucible/releases/latest/download"
+
+
+def test_published_base_checks_the_download_against_the_committed_checksum(tmp_path, video, monkeypatch):
+    import hashlib
+
+    root = tmp_path / "demo-videos"
+    docs = tmp_path / "docs" / "assets" / "videos" / "synthetic"
+    docs.mkdir(parents=True)
+    root.mkdir()
+    good = b"the staged cut"
+    tl = {**base_timeline(), "mp4": {"sha256": hashlib.sha256(good).hexdigest(), "size": len(good)}}
+    (docs / "timeline.json").write_text(json.dumps(tl))
+    monkeypatch.setattr(splice, "video_frames", lambda p: None)  # the checksum decides, not the frame count
+    monkeypatch.delenv(splice.RELEASE_URL_ENV, raising=False)
+    body = {"bytes": b"another cut"}
+    got = []
+
+    def fetch(url, dest):
+        got.append(url)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(body["bytes"])
+
+    with pytest.raises(splice.SpliceError, match=r"(?s)sha256.*update your checkout.*--base DIR"):
+        splice.published_base(root, video, cache=tmp_path / "cache", download=fetch)
+    body["bytes"] = good
+    base = splice.published_base(root, video, cache=tmp_path / "cache", download=fetch)
+    assert base.mp4.read_bytes() == good and len(got) == 2
+    splice.published_base(root, video, cache=tmp_path / "cache", download=fetch)
+    assert len(got) == 2  # the cached copy has the committed checksum
+    base.mp4.write_bytes(b"a stale cached cut")
+    splice.published_base(root, video, cache=tmp_path / "cache", download=fetch)
+    assert len(got) == 3 and base.mp4.read_bytes() == good
 
 
 # --- helpers --------------------------------------------------------------------------------

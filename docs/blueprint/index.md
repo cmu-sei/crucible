@@ -5,11 +5,11 @@
 Watch a 4-minute demonstration of how you use Blueprint.
 
 <video class="demo-video" controls preload="metadata" poster="../assets/videos/blueprint/poster.jpg">
-  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-blueprint.mp4" type="video/mp4">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-blueprint.mp4" type="video/mp4">
   <track kind="captions" src="../assets/videos/blueprint/crucible-blueprint.vtt" srclang="en" label="English">
 </video>
 
-If the video doesn't play in your browser, [download the Blueprint demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-blueprint.mp4).
+If the video doesn't play in your browser, [download the Blueprint demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-blueprint.mp4).
 
 <!-- demo-video-versions: blueprint -->
 

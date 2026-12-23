@@ -777,6 +777,38 @@ def cmd_revoice(args: argparse.Namespace) -> int:
         print(f"  warning: {w}")
     return 0
 
+
+def cmd_stage(args: argparse.Namespace) -> int:
+    """A build's MP4 into the library draft release, and its captions, poster and timeline into
+    docs/assets/videos/<id>/: demo_videos/stage.py."""
+    from . import stage
+
+    root = paths.find_root()
+    video = _load_video(root, args.video)
+    build = Path(args.build) if args.build else stage.default_build(root, video.id)
+    repo = args.repo or stage.default_repo()
+    try:
+        res = stage.stage_video(root, video, build, repo, dry_run=args.dry_run)
+    except stage.StageError as e:
+        print(f"demo-videos stage: {e}", file=sys.stderr)
+        return 1
+    docs = stage.docs_dir(root, video.id)
+    where = f"the {stage.LIBRARY_TAG} draft release of {repo}"
+    if args.dry_run:
+        print(f"demo-videos stage: dry run: {paths.display(build, root)} is a whole build; its MP4 would go to "
+              f"{where} as {res.asset} ({res.size} bytes, sha256 {res.sha256}), and its captions, poster and "
+              f"timeline.json to {paths.display(docs, root)}/. Nothing was uploaded or copied.")
+        return 0
+    print(f"demo-videos stage: {res.asset} {'uploaded to' if res.uploaded else 'is already in'} {where}")
+    print("Copied into the docs; commit these files:")
+    for f in res.copied:
+        print(f"  {paths.display(f, root)}")
+    print("Next: commit them with your changes under demo-videos/, and open a draft pull request. When it "
+          "merges, the deploy copies the MP4 onto the docs release (demo-videos/README.md, Publish a Video "
+          "to the Docs Site).")
+    return 0
+
+
 def cmd_seed(args: argparse.Namespace) -> int:
     from . import seeding, seedretry
     from .stack import StackConfigError, load
@@ -936,10 +968,11 @@ def build_parser() -> argparse.ArgumentParser:
                     help="re-assemble this scene: an app scene from its latest take, or a slide scene (repeatable)")
     sp.add_argument("--base", metavar="DIR",
                     help="the build to reuse: a directory with its MP4 and timeline.json (default: the published "
-                         "video, its MP4 from the Release and its timeline from docs/assets/videos/<video>/)")
+                         "video, its MP4 from the latest docs release and its timeline from "
+                         "docs/assets/videos/<video>/)")
     sp.add_argument("--release-url", metavar="URL",
                     help="without --base: where the published MP4s are (default: $DEMO_VIDEOS_RELEASE_URL, "
-                         "else the demo-videos Release of cmu-sei/crucible)")
+                         "else the latest docs release of cmu-sei/crucible)")
     sp.add_argument("--refresh", action="store_true", help="without --base: download the published MP4 again")
     sp.add_argument("--out", help="output directory (default: $DEMO_VIDEOS_DATA/splice/<video>)")
     sp.add_argument("--takes", help="takes directory (default: $DEMO_VIDEOS_TAKES_DIR or <repo>/.takes)")
@@ -972,6 +1005,18 @@ def build_parser() -> argparse.ArgumentParser:
     rv.add_argument("--fake-narration", action="store_true", help="test aid: sine tones instead of Kokoro")
     rv.add_argument("-v", "--verbose", action="store_true")
     rv.set_defaults(func=cmd_revoice)
+
+    sg = sub.add_parser("stage", help="upload a build's MP4 to the library draft release (by checksum), and copy "
+                        "its captions, poster and timeline into docs/assets/videos/<video>/")
+    sg.add_argument("--video", required=True, help="video id (or a path to a video directory)")
+    sg.add_argument("--build", metavar="DIR",
+                    help="the build: <output_name>.mp4, its .vtt, poster.jpg and timeline.json (default: "
+                         "$DEMO_VIDEOS_DATA/splice/<video>/ when it exists, else "
+                         "$DEMO_VIDEOS_DATA/published/<video>/latest/)")
+    sg.add_argument("--repo", metavar="OWNER/NAME",
+                    help="the repository whose library to use (default: $GITHUB_REPOSITORY, else cmu-sei/crucible)")
+    sg.add_argument("--dry-run", action="store_true", help="only check the build; upload and copy nothing")
+    sg.set_defaults(func=cmd_stage)
 
     tk = sub.add_parser("takes", help="each app scene's footage fingerprint, and whether a take has it")
     tk.add_argument("--video", action="append", help="video id (repeatable; default: every video)")

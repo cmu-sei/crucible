@@ -7,11 +7,11 @@ This documentation introduces users to the TopoMojo environment and provides inf
 Watch a 3-minute demonstration of how you use TopoMojo.
 
 <video class="demo-video" controls preload="metadata" poster="../assets/videos/topomojo/poster.jpg">
-  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-topomojo.mp4" type="video/mp4">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-topomojo.mp4" type="video/mp4">
   <track kind="captions" src="../assets/videos/topomojo/crucible-topomojo.vtt" srclang="en" label="English">
 </video>
 
-If the video doesn't play in your browser, [download the TopoMojo demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-topomojo.mp4).
+If the video doesn't play in your browser, [download the TopoMojo demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-topomojo.mp4).
 
 <!-- demo-video-versions: topomojo -->
 
