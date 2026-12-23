@@ -799,7 +799,9 @@ The CITE Dashboard shows exercise details like date and time, incident summary, 
 
 The name of the active event and the move number currently displayed, shown as **Move: \<n\> of \<total\>**. The arrows either side move between moves.
 
-If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Owner**, **Facilitator**, or **Advancer** evaluation role, or the **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows. The button is hidden on the last move. Clicking it advances the current move for all participants.
+If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Owner**, **Facilitator**, or **Advancer** evaluation role, or the **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows.
+
+The button is hidden on the last move. Clicking it advances the current move for all participants.
 
 ![CITE Advance Move OE](img/advanceMoveButton-v2.png)
 
