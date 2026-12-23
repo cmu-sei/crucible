@@ -236,7 +236,7 @@ The available roles are:
 
 - **None Locally**: No Gallery-specific permissions assigned.
 - **Administrator**: Full administration privileges across all Gallery pages.
-- **Content Developer**: Can create collections and exhibits, and view roles and groups.
+- **Content Developer**: Can create collections and exhibits, manage the ones they create, and view roles and groups.
 - **Observer**: Can view collections, exhibits, users, roles, and groups.
 
 Most users won't have any role assigned in this application.
@@ -274,7 +274,7 @@ The Roles page defines the permissions for application-level roles and collectio
 The **Roles** tab defines application-wide roles and their permissions. Gallery has three application-wide roles:
 
 - **Administrator**: Has all permissions.
-- **Content Developer**: Can create collections and exhibits, and view roles and groups.
+- **Content Developer**: Can create collections and exhibits, manage the ones they create, and view roles and groups.
 - **Observer**: Can view collections, exhibits, users, roles, and groups.
 
 Administrators can add custom roles using **+** and edit or delete existing roles using the pencil and trash can icons.
@@ -420,7 +420,7 @@ This glossary defines key terms and concepts used in the Gallery application.
 
 **Collection**: A set of articles.
 
-**Content Developer Permission**: Grants a user the ability to create collections and exhibits, and view roles and groups.
+**Content Developer Permission**: Grants a user the ability to create collections and exhibits, manage the ones they create, and view roles and groups.
 
 **Email Filter**: Information gathered from messages distributed by electronic means.
 

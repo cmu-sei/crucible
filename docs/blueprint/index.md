@@ -26,12 +26,12 @@ Blueprint grants access at two levels: a *system role* that applies to every MSE
 Blueprint comes with these system roles:
 
 - **Administrator:** Can perform every action, including managing users, roles, groups, and the shared templates in the Administration View.
-- **Content Developer:** Can create MSELs, and view, edit, and push integrations for any MSEL.
+- **Content Developer:** Can create MSELs, and view and copy MSEL templates. A MSEL's creator counts as its Owner, so Content Developers can edit, manage, and push integrations for the MSELs they create. For any other MSEL, they need a MSEL role.
 - **Observer:** Can view every MSEL, but can't change anything.
 
-An administrator can add more system roles. Most people who build MSELs hold the Content Developer role, or no system role and a MSEL role on the MSELs they work on.
+An administrator can add more system roles. Most people who build MSELs hold the Content Developer role to create their own, or a MSEL role on the MSELs they work on.
 
-MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's Owner, or a user with the Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
 A user on one of the MSEL's teams with no MSEL role is a participant, and sees the [Exercise View](#exercise-view) once the MSEL is pushed, and the [Tasks page](#tasks-page) when it is added to Player as an app.
 
@@ -1087,7 +1087,7 @@ The Facilitator View is also available outside the MSEL editor, at `/facilitate/
 | **Owner**, **Facilitator** | Follow the exercise, run tasks, start moves and groups, and pause the automation |
 | **Editor**, **Approver** | Follow the exercise |
 
-A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both, and so do Content Developers by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
 
 ##### Choose What Facilitators See
 
@@ -1170,7 +1170,7 @@ Audio and video don't print: each player prints as a line saying the clip plays 
 
 #### Invitations
 
-Users with Administrator, Content Developer, or designated MSEL contributor roles can create invitations from the Invitations tab. These invitations allow others to join or start the MSEL event.
+The MSEL's Owner (including its creator), or a user with the Administrator system role, can create invitations from the **Invitations** tab. These invitations allow others to join or start the MSEL event.
 
 You can specify email domains and a maximum number of users on the invitations. Invitations link to specific teams added to the MSEL. When users join the event using an invitation, the system assigns them to the corresponding team for the duration of the event.
 
@@ -1671,7 +1671,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Competency Framework:** A named collection of competencies (for example, NICE Framework) defined in Administration → Competencies and linked to a proficiency scale.
 
-**Content Developer:** System role that can create MSELs, and view, edit, and push integrations for any MSEL.
+**Content Developer:** System role that can create MSELs, and edit, manage, and push integrations for the MSELs its holder creates.
 
 **Data Fields:** Structured components containing essential information about the event's characteristics, context, and implications.
 
