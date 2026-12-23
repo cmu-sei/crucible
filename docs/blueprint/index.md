@@ -299,7 +299,7 @@ The **Build** card (*Design & Planning*) counts the user's MSELs and templates. 
 
 #### Assess an Event
 
-The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any MSEL with the `CreateMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
+The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any of the card's MSELs with the `EditMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
 
 #### Facilitate an Event
 
@@ -1007,10 +1007,10 @@ The Assessor View is also available outside the MSEL editor via the **Assessor V
 
 | MSEL Role | Access |
 | --- | --- |
-| **Owner**, **Evaluator** | View the Assessor View and check or clear **Checkbox** data fields |
+| **Owner**, **Evaluator** | View the Assessor View, rate teams, and check or clear **Checkbox** data fields |
 | **Editor**, **Approver** | View the Assessor View |
 
-A MSEL's creator counts as its Owner. System Admins have full access to every MSEL's Assessor View. Users with no role on the MSEL see **Access Denied**.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can open any MSEL's Assessor View, and users with `EditMsels` can also rate teams and change **Checkbox** data fields; Administrators have both. Everyone else sees **Access Denied** at its URL. If you can open the Assessor View but not rate teams, the rating controls are disabled and say why.
 
 ##### Choose What Assessors See
 
