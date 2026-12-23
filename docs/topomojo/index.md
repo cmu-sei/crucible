@@ -45,6 +45,60 @@ A *lab* or *challenge* is a TopoMojo workspace built to teach or test hands-on c
 
 Third-party consumers of TopoMojo content, like [Gameboard](../gameboard/index.md) and [Moodle](../integrations/index.md#moodle), can deploy labs and challenges.
 
+### Audience, Scope, and Publishing
+
+TopoMojo controls who can launch a workspace, and which templates a workspace can add, by matching two lists of tokens against each other. A token is any word an administrator chooses, such as `cyber-cup` or `blue-team`. Separate tokens with spaces, commas, or semicolons. Two lists match when they share at least one token. Matching isn't case-sensitive.
+
+| Pair | Where It's Set | What It Controls |
+| --- | --- | --- |
+| User **Scope** and workspace **Audience** | **Scope**: Admin [Users Tab](#users-tab). **Audience**: workspace [Settings](#settings), or Admin [Workspaces Tab](#workspaces-tab) **View**. | Which users can find a workspace and launch it as a gamespace, and which gamespaces an observer can see. |
+| Workspace **Template Scope** and template **Audience** | **Template Scope**: Admin [Workspaces Tab](#workspaces-tab) **View**. **Audience**: Admin [Templates Tab](#template-properties). | Which unpublished templates a workspace can add from **Add Templates**. |
+
+Any collaborator can set a workspace's **Audience**. Only administrators can set a user's **Scope**, a workspace's **Template Scope**, or a template's **Audience**.
+
+#### Launching a Workspace
+
+A user can launch a workspace as a gamespace when either of these is true:
+
+- The user is a collaborator on the workspace.
+- The workspace **Audience** shares a token with the user's **Scope**.
+
+Every user also has the default scope `everyone`, even when their **Scope** is empty. A workspace with an **Audience** of `everyone` is open to all users. A workspace with an empty **Audience** can only be launched by its collaborators.
+
+The same match decides which workspaces appear under the **gamespace** filter in the left panel, and which gamespaces an **Observer** sees on the *Observe* tab. The **workspace** filter doesn't use audience or scope; it only lists workspaces you collaborate on. The observer list uses only the observer's own **Scope**, without the default `everyone`. To let an observer see gamespaces from `everyone` workspaces, add `everyone` to the observer's **Scope**.
+
+To limit a workspace to one group of users:
+
+1. Pick a token for the group, for example `cyber-cup`.
+2. In the Admin **Users** tab, add `cyber-cup` to each user's **Scope**.
+3. In the workspace **Settings** tab, set **Audience** to `cyber-cup`. To open the workspace to more than one group, list each token, for example `cyber-cup blue-team`.
+
+Users already in other groups keep their tokens. A user's **Scope** can hold several tokens, for example `cyber-cup blue-team`.
+
+#### Adding Templates to a Workspace
+
+**Add Templates** in a workspace lists a template when either of these is true:
+
+- The template is *published*. Published templates are available to every workspace. See [Publishing a Template](#publishing-a-template).
+- The template's **Audience** shares a token with the workspace's **Template Scope** or with the **Scope** of the user adding it.
+
+**Template Scope** doesn't limit published templates; it only adds unpublished templates with a matching **Audience**. Workspaces that builders create start with an empty **Template Scope**.
+
+To share a set of templates with some workspaces, but not all of them:
+
+1. Pick a token, for example `cyber-cup`.
+2. In the Admin **Templates** tab, expand each template, set **Audience** to `cyber-cup`, leave **Published** on **Hidden**, and click **Save Settings**.
+3. In the Admin **Workspaces** tab, click **View** on each workspace that needs the templates and set **Template Scope** to `cyber-cup`.
+
+Builders in those workspaces now see the templates in **Add Templates**. A user whose own **Scope** contains `cyber-cup` sees them in any workspace they edit.
+
+#### What "Published" Means
+
+*Published* means different things for templates and workspaces.
+
+- **Template:** A template is published when an administrator sets **Published** to **Visible** in the Admin **Templates** tab. Every template starts unpublished. A published template is available in every workspace's **Add Templates**.
+- **Workspace:** A workspace has no publish setting. TopoMojo treats a workspace as published when its **Audience** isn't empty. The [Janitor](#janitor) uses this to choose between the **UnpublishedWorkspace** and **InactiveWorkspace** reasons.
+
 ## Getting Started
 
 The following sections cover how to install TopoMojo and configure it for your environment.
@@ -59,20 +113,30 @@ Install TopoMojo using the [Helm chart](https://github.com/cmu-sei/helm-charts/t
 
 **`TopoMojo values.yaml`:** Contains default configurations for the `api` and the `ui`. To deploy TopoMojo, configure the **`Values.yaml`** file according to your needs then `helm install`. More details on how to configure the values file is [available in the helm charts repository](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo).
 
+For hypervisor settings, see the TopoMojo repository: [Using Proxmox with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/Proxmox.md) covers network setup, ISO storage, guest settings, and High Availability, and [Using vSphere with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/vSphere.md) covers vSphere.
+
+!!! warning "Proxmox certificate validation"
+
+    Recent TopoMojo releases check the Proxmox server's certificate; earlier releases accepted any certificate. A Proxmox server with a self-signed or otherwise untrusted certificate now fails to connect. Install a certificate the TopoMojo host trusts, or turn off certificate checking in TopoMojo's hypervisor settings. See [Proxmox Configuration](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#proxmox-configuration) in the Helm chart README.
+
 ### Persistent/Shared Networks
 
 We recommend having a persistent/shared network available to all TopoMojo workspaces/gamespaces. The administrator defines a persistent/shared network at the time they deploy the TopoMojo API.
 
 For example, you could create a persistent/shared network that provides internet access to TopoMojo VMs connected to the network named `bridge-net`.
 
-Use the `Pod**Vlan**Reservations` environment variable to define the name of a persistent/shared network.
-
-- `Pod**Vlan**Reservations**0**Id:` defines the vlan Id (from the hypervisor) that corresponds to the shared/persistent network.
-- `Pod**Vlan**Reservations**0**Name:` defines the name of the persistent/shared network.
+Each persistent/shared network is a VLAN reservation in TopoMojo's hypervisor settings: the VLAN ID from the hypervisor, and the network name users see. See [vSphere Configuration](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#vsphere-configuration) in the Helm chart README.
 
 ![bridge-net vlan reservation](img/bridge-net.png)
 
-You can define more than one shared/persistent network by incrementing the variable name (`Pod**Vlan**Reservations**1**Id` and `Pod**Vlan**Reservations**1**Name`). To connect VMs to shared/persistent networks, users must have at least **Builder** permissions.
+An administrator can reserve more than one shared/persistent network. To connect VMs to shared/persistent networks, users must have at least **Builder** permissions.
+
+Two optional settings, both off by default, relax those network restrictions:
+
+- One lets users below **Builder** move a VM's network adapter onto shared/persistent networks.
+- One lets **Builders** on vSphere connect a VM to any hypervisor network, not only the workspace's networks and the shared/persistent networks.
+
+See [Core Application Settings](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#core-application-settings) in the Helm chart README.
 
 !!! note "A note about bridge-net"
 
@@ -93,9 +157,11 @@ TopoMojo provides web-based consoles for interacting with virtual machines using
 - **Record (<span class="fa-stack" aria-label="record-icon" role="img" style="font-size: 0.75em;"><i class="fa-solid fa-expand fa-stack-2x"></i><i class="fa-solid fa-circle fa-stack-1x"></i></span>):** Record the VMs screen and save the recording to your computer.
 - **Fullscreen ( <i class="fa-solid fa-expand" aria-label="fullscreen-icon" role="img"></i> ):** Maximize the console's screen.
 
+The console also shows the VM's state. When the VM is powered off, suspended, or unavailable, the console says so instead of showing a blank screen, and it shows progress while the VM starts or migrates. For a stopped VM, click **Power On** to start it from the console; the console connects once the VM is ready. If the connection drops, the console retries automatically.
+
 ## Finding a Space
 
-You can browse for existing TopoMojo workspaces and gamespaces using the **Search** field in left panel. Enter search terms then click **workspace** or **gamespace** to filter results. The **workspace** section shows workspaces where you are an editor. The **gamespace** section shows spaces that you have permission to deploy as a gamespace (more information on permissions)
+You can browse for existing TopoMojo workspaces and gamespaces using the **Search** field in left panel. Open the left panel from the menu button or by clicking **Find A Space** on the homepage. Click the pin to keep it open beside the page; unpinned, it closes when you click outside it. Enter search terms then click **workspace** or **gamespace** to filter results. The **workspace** section shows workspaces where you are an editor. The **gamespace** section shows spaces that you have permission to deploy as a gamespace (more information on permissions)
 
 Select a gamespace, then click **Start** to "play" the lab -- start by reading the instructions and launching a gamespace resource. You can invite others to play in your gamespace. Click **Invite** to copy an invitation link for sharing. When you're finished, click **End** to destroy your gamespace. The timer counts down how much time remains before the gamespace expires.
 
@@ -104,6 +170,17 @@ Select a gamespace, then click **Start** to "play" the lab -- start by reading t
 Users can **Favorite** a workspace or gamespace using the **Star ( <i class="fa-solid fa-star" aria-label="fullscreen-icon" role="img"></i> )** button next to the title. Favorites appear at the top of the list.
 
 ![workspace favorite](img/favorite.png)
+
+While playing, the **Gamespace Resources** list shows the gamespace's VMs. Use **Deploy** to create them and **Destroy** to delete them.
+
+The **About** page lists the UI and API versions and these keyboard shortcuts:
+
+| Key | Action |
+| --- | --- |
+| `Ctrl-O` | Open workspace |
+| `Ctrl-L` | Toggle left panel |
+| `Ctrl-H` | Navigate home |
+| `Ctrl-1` to `Ctrl-6` | Open the workspace **Settings**, **Templates**, **Document**, **Challenge**, **Files**, and **Play** tabs |
 
 ## Building a New Workspace
 
@@ -121,15 +198,17 @@ The Settings tab holds configuration metadata for your lab.
 
 **Authorship:** The names of the challenge authors.
 
-**Audience:** A space-delimited list of administrator-defined groups that have permission to deploy gamespaces from the workspace. Administrators define an *audience* with any name here. Users can deploy gamespaces from the workspace only if their *scope* matches one of the provided *audiences*. `Everyone` is the global audience that allows all users to deploy gamespaces from the workspace.
+**Audience:** A space-delimited list of groups that can launch the workspace as a gamespace. Users can launch a gamespace when their *scope* shares a token with the workspace **Audience**. `everyone` is the global audience that allows all users to launch the workspace. Leave **Audience** empty to limit the workspace to its collaborators. A workspace with an **Audience** counts as *published* for the [Janitor](#janitor). See [Audience, Scope, and Publishing](#audience-scope-and-publishing).
 
 **Duration:** Recommended length of time, in minutes, that it takes to play through the challenge/lab.
 
-**Collaboration:** To share your workspace with others, click **Generate invitation** and send the link to collaborators. TopoMojo shows Collaborators alongside the author. When a collaborator connects to your workspace, you'll see them `connected` in the top right corner of the workspace.
+**Collaboration:** To share your workspace with others, click **Generate invitation** and send the link to collaborators. Generating a new link invalidates the previous one. Click **Remove** next to a collaborator to take away their access. TopoMojo shows Collaborators alongside the author. When a collaborator connects to your workspace, you'll see them `connected` in the top right corner of the workspace.
 
 **Clone:** Create a copy of your workspace. TopoMojo **links** the cloned workspace VMs to the parent workspace's VMs. The clone inherits all other settings from the parent. TopoMojo appends `-CLONE` to the title of the new workspace, but you can change this title.
 
-**Delete:** Delete the workspace.
+**Delete:** Delete the workspace. Deleting a workspace also deletes its document and every image uploaded to it. If another workspace's document links to one of those images, that image stops loading there.
+
+The top of the **Settings** tab shows the workspace's **Launch Count** and **Last Activity**. It also warns that inactive workspaces ("unpublished and idle" or "published and unused") may be deleted by the janitor. In the current release, the [Janitor](#janitor) only reports such workspaces; it doesn't delete them.
 
 ### Templates
 
@@ -143,7 +222,7 @@ A typical TopoMojo deployment contains several types of templates.
 
 Administrators can publish individual templates (e.g., a stand-alone base install of Kali Linux). They can also publish a "template set" of multiple VMs serving as a single "stock topology" (e.g., a full enterprise network with routers, firewalls, services, etc.).
 
-TopoMojo templates are either *published* (stock) or *unpublished*. **Published** templates are available to all workspaces and appear in the **Add Templates** search across TopoMojo. **Unpublished** templates are workspace-specific and only available within the workspace where the user created them. Administrators manage published templates from the [Templates Tab](#templates-tab) in the Administrator Guide.
+TopoMojo templates are either *published* (stock) or *unpublished*. **Published** templates are available to all workspaces and appear in the **Add Templates** search across TopoMojo. **Unpublished** templates are only available within the workspace that owns them, unless an administrator shares them with other workspaces through the template's **Audience**. Only administrators can publish or share a template; see [Publishing a Template](#publishing-a-template) and [Audience, Scope, and Publishing](#audience-scope-and-publishing).
 
 #### Adding and Editing Templates
 
@@ -154,6 +233,25 @@ To add a template to your workspace:
 3. Click the **edit** icon to expand the template metadata and make changes. Making changes inside the VM requires [deploying the VM](#refresh-and-deploy).
    ![edit a vm template](img/templates-edit.png)
 
+#### Templates Tab Notices
+
+The **Templates** tab shows notices about the workspace's state:
+
+- **Idle VMs:** Any workspace VM left idle for a day may be deleted by the [Janitor](#janitor). Delete template VMs you aren't using.
+- **Running gamespaces:** When gamespaces launched from this workspace are still running, TopoMojo can't save changes to its VMs. The **Delete N Gamespaces** button ends them so you can save again. Use it with care; it ends other people's sessions too.
+- **Deployed template:** While a template's VM is deployed, the template's fields are read-only. Delete the VM to edit them.
+
+The **Template Manager (admin)** link opens the admin [Templates Tab](#templates-tab) filtered to this workspace; it only works for administrators. When you search **Add Templates**, a published *template set* shows **Add (N)**, where *N* is the number of templates it adds.
+
+#### Template Revisions
+
+When an administrator publishes a new revision of a template, the **Templates** tab offers to move your copy onto it:
+
+- **Change parent to *name*?** appears on a linked template. Click **Resolve** to relink it to the new revision. Your template then uses the new revision's disk.
+- **Manually updated to match *name*?** appears on an unlinked template that came from the same parent. Click **Resolve** to record the new revision as its parent. This doesn't change the template's own disk.
+
+TopoMojo only offers revisions that are published or whose **Audience** matches the workspace's template scope.
+
 #### Template Field Definitions
 
 The list below explains the fields in the VM template.
@@ -163,23 +261,33 @@ The list below explains the fields in the VM template.
 - **Networks:** A space-delimited list of networks on which the VM will have a network interface. These names should be the same for all systems in your lab that need to connect to the same network. TopoMojo creates the networks on the hypervisor when it deploys the VM/lab.
 - **Guest Settings:** Key-value pairs in the form of `key=value` to pass data into deployed VMs via [VMware guestinfo variables](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/tools/12-5-0/vmware-tools-administration-12-5-0/configuring-vmware-tools-components/using-vmware-tools-configuration-utility/view-virtual-machine-status-information/query-information-using-guestinfo-variable.html) or the [QEMU Firmware Configuration Device](https://www.qemu.org/docs/master/specs/fw*cfg.html) for Proxmox. The *key* is the name of the guest setting. For example, `var1=test` is a guest setting named "var1" with a value of "test". You can randomize guest settings values using [TopoMojo Transforms](#transforms).
 
-  When using VMware as a backing hypervisor, use [VMware Tools](https://helpmanual.io/help/vmtoolsd/), such as the `vmtoolsd` command from the [open-vm-tools package](https://docs.vmware.com/en/VMware-Tools/12.3.0/com.vmware.vsphere.vmwaretools.doc/GUID-8B6EA5B7-453B-48AA-92E5-DB7F061341D1.html), to access guest info variables from a VM.
+    Guest Settings don't set firmware. An administrator sets it on the template; see [Template Properties](#template-properties). A `vhv.enable=true` line here still turns on nested virtualization, but administrators should use the template's **Nested Virtualization** control instead.
 
-  ![using the vmtoolsd command](img/vmware-tools.png)
+    When using VMware as a backing hypervisor, use [VMware Tools](https://helpmanual.io/help/vmtoolsd/), such as the `vmtoolsd` command from the [open-vm-tools package](https://docs.vmware.com/en/VMware-Tools/12.3.0/com.vmware.vsphere.vmwaretools.doc/GUID-8B6EA5B7-453B-48AA-92E5-DB7F061341D1.html), to access guest info variables from a VM.
 
-  When using Proxmox as a backing hypervisor, use the [QEMU Firmware Configuration (`fw_cfg`) Device](https://www.qemu.org/docs/master/specs/fw_cfg.html) with a command similar to the following, where `variable` is the key of the guest setting to read:
+    ![using the vmtoolsd command](img/vmware-tools.png)
 
-  ```bash
-  sudo cat /sys/firmware/qemu_fw_cfg/by_name/opt/guestinfo.variable/raw
-  ```
+    When using Proxmox as a backing hypervisor, use the [QEMU Firmware Configuration (`fw_cfg`) Device](https://www.qemu.org/docs/master/specs/fw_cfg.html) with a command similar to the following, where `variable` is the key of the guest setting to read:
+
+    ```bash
+    sudo cat /sys/firmware/qemu_fw_cfg/by_name/opt/guestinfo.variable/raw
+    ```
 
 - **Replicas:** Set this number to deploy copies of the same VM template. For example: to deploy three copies of a VM template when TopoMojo starts a *gamespace*, set **Replicas** to "3". To deploy one copy of the VM template for each member of the team owning the gamespace, set **Replicas** to "-1".
 - **Variant:** Specify that TopoMojo should deploy the VM template only for a particular variant. For example, if the Variant is "2", TopoMojo deploys the VM template only when it launches variant 2 of the challenge.
-- **ISO:** Use the ISO Selector to attach an ISO image to your virtual machine. Common use: attach an OS installer ISO for a blank disk template, or mount utilities during setup. See [Installing an Operating System from an ISO](../tutorials/topomojo-challenge/index.md#installing-an-operating-system-from-an-iso).
+- **ISO:** Use the ISO Selector to attach an ISO image to your virtual machine. Common use: attach an OS installer ISO for a blank disk template, or mount utilities during setup. See [Installing an Operating System from an ISO](#installing-an-operating-system-from-an-iso).
+
+    To detach an ISO, click **Remove** in the **ISO** field. TopoMojo only reads this field when it deploys the VM, and TopoMojo locks the template while its VM exists. Delete the deployed VM first (after saving any changes you want to keep), remove the ISO, then deploy again.
+
+    !!! warning "Proxmox: removing the ISO doesn't clear the CD drive"
+
+        On Proxmox, a template with an empty **ISO** field doesn't get an empty CD drive. The deployed VM keeps whatever CD-ROM the underlying Proxmox template VM has, so clicking **Remove** doesn't detach an ISO that the Proxmox template already carries. To clear it, a Proxmox administrator sets the template VM's **CD/DVD Drive** to **Do not use any media** in Proxmox.
+
 - **Console Access:** Toggle **Hidden** to hide a specific VM from view while completing the lab. This is useful for back-end systems like a DHCP server that do not require user interaction or other systems where the user should not have direct console access.
 
-  !!! note
-      These VMs may still be accessible over the network; participants just cannot open a console via the lab interface.
+    !!! note
+        These VMs may still be accessible over the network; participants just cannot open a console via the lab interface.
+
 - **Linked:** *Unlinking* creates a new clone of the template which you can save and customize. **Unlink** any virtual machine that will not use the default disk included with the template (i.e., you need to save changes to the VM).
 - **Delete Template:** Deletes the template from the workspace.
 
@@ -189,6 +297,7 @@ The list below explains the fields in the VM template.
 
 Once the template is in the appropriate state:
 
+- **Initialize ( <i class="fa-solid fa-gear" aria-label="initialize-icon" role="img"></i> ):** Creates the template's disk. Appears only on an unlinked template whose disk doesn't exist yet, such as right after you click **Unlink**. **Deploy** appears once initialization finishes.
 - **Refresh ( <i class="fa-solid fa-arrows-rotate" aria-label="refresh-icon" role="img"></i> ):** Refresh queries the state of the VM from the hypervisor. This is useful if you run a `shutdown` command in the VM and the TopoMojo UI icons haven't updated to reflect the powered-off state of the VM yet.
 - **Deploy ( <i class="fa-solid fa-bolt" aria-label="deploy-icon" role="img"></i> ):** Deploys that virtual machine into your workspace.
 
@@ -199,10 +308,31 @@ The deployed virtual machine displays the following additional icons from left t
 
 - **Console ( <i class="fa-solid fa-tv" aria-label="console-icon" role="img"></i> ):** Opens the console for the virtual machine.
 - **Stop/Start ( <i class="fa-solid fa-stop" aria-label="stop-icon" role="img"></i> / <i class="fa-solid fa-play" aria-label="play-icon" role="img"></i> ):** Power off/on the VM, but leaves the resource deployed on the hypervisor. Clicking **stop** results in the hypervisor showing a deployed VM in a powered-off state. Clicking **start** powers on the deployed VM.
-- **Revert ( <i class="fa-solid fa-backward-step" aria-label="revert-icon" role="img"></i> ):** Reverts the VM to its last saved state. You lose all changes made since the last commit. TopoMojo can only revert VMs to their last saved state - there is no history of all previous saved states.
+- **Revert ( <i class="fa-solid fa-backward-step" aria-label="revert-icon" role="img"></i> ):** Reverts the VM to its last saved state. You lose all changes made since the last commit. TopoMojo can only revert VMs to their last saved state - there is no history of all previous saved states. **Revert** is only available on vSphere; TopoMojo doesn't support it on Proxmox, so the icon doesn't appear there. On Proxmox, delete the VM and deploy it again to return to the saved state.
 - **Delete ( <i class="fa-solid fa-trash" aria-label="delete-icon" role="img"></i> ):** Deletes a running VM instance. Before you click **delete**, make sure you have saved any changes to the disk.
-- **Save ( <i class="fa-solid fa-save" aria-label="save-icon" role="img"></i> ):** Save any changes made to the VM. Sometimes called "taking a snapshot", though the technical implementation of this feature may not resemble a true "snapshot" on the hypervisor. The **save** icon is only available when you're using an unlinked disk, since you can't save changes to a linked disk. Clicking **save** removes the last saved state and creates a new one with all VM changes.
-  ![save a vm template](img/templates-save.png)
+- **Save ( <i class="fa-solid fa-save" aria-label="save-icon" role="img"></i> ):** Save any changes made to the VM. Sometimes called "taking a snapshot", though the technical implementation of this feature may not resemble a true "snapshot" on the hypervisor. The **save** icon is only available when you're using an unlinked disk, since you can't save changes to a linked disk.
+
+    Saving replaces the previous saved state. TopoMojo keeps only one saved state per template, so after a save you can't return to the state before it.
+
+    TopoMojo doesn't require a stopped VM, but saving a running VM is like pulling the power cord mid-write. Shut down from inside the guest operating system before you save, especially after installing software or an operating system.
+
+    TopoMojo refuses to save a workspace VM while any gamespace launched from the workspace is still running.
+
+    ![save a vm template](img/templates-save.png)
+
+#### Installing an Operating System from an ISO
+
+To build a VM from an operating system installer, combine the steps above in this order:
+
+1. Upload the ISO on the [Files](#files) tab.
+2. Add a blank disk template on the **Templates** tab.
+3. **Unlink** the template so it gets its own disk.
+4. Select the ISO in the template's **ISO** field.
+5. **Initialize**, then **Deploy**, and install the operating system from the console.
+6. Shut down the VM from inside the guest and click **Save**.
+7. Delete the VM, click **Remove** in the **ISO** field, and deploy again to confirm the VM boots from its own disk.
+
+For the full walkthrough, see [Installing an Operating System from an ISO](../tutorials/topomojo-challenge/index.md#installing-an-operating-system-from-an-iso) in the *Creating a TopoMojo Challenge* tutorial.
 
 ## Lab Document
 
@@ -234,11 +364,31 @@ and
 
 The *Challenge* tab in the TopoMojo workspace is where engineers configure randomized challenge configuration (*transforms*) and questions for the lab/challenge.
 
+Unlike template fields, the Challenge tab doesn't save as you type. Click **Save** when you finish editing.
+
 ### Transforms
 
 **Transforms** allow you to define dynamic variables that TopoMojo generates at *gamespace* deploy time. Transforms are key/value pairs –- the **key** is the name of your transform and the **value** is the type of the transform. Expand the tooltip under the transforms text box to see details about the available transform data types. The screenshot below shows a transform named "token1" that will have a value of 8 random hexadecimal characters.
 
 ![configuring transforms](img/transforms.png)
+
+Values use the format `type:range`, where the range is optional:
+
+| Value | Result |
+| --- | --- |
+| `hex` | 8 random hexadecimal characters. `hex:12` yields 12. |
+| `b64` | 24 random base64 characters. `b64:16` yields 16. |
+| `int` | A random decimal number. `int:99-999` yields one between 99 and 999. |
+| `uid` | A random GUID. |
+| `list:one two three four` | One word picked at random from the list. |
+| `list:2:one two three four five` | Two words picked at random. Also creates indexed keys, `##key_1##` and `##key_2##`, for each word. |
+| `index:3:zero one two three four` | The word at that zero-based position; this example yields `three`. |
+| `ipv4:192.168.22.0/24` | A random IP address in the Classless Inter-Domain Routing (CIDR) range, such as `192.168.22.137`. |
+| `id` | The gamespace ID. |
+| `variant` | The gamespace's variant index. |
+| `app_url`, `topomojo_url` | TopoMojo's URL, without a path. |
+| `grader_url` | The grading endpoint URL. |
+| `api_key`, `grader_key` | The gamespace's API key, for grading scripts inside the lab. Never expose it to participants. |
 
 To access transforms in the challenge, use the referenced "*double-pounder-key* (`##key##`)" notation. When TopoMojo deploys a gamespace, the engine generates random values for all transforms, looks for double-pounder-keys, then replaces them with the randomly generated values for that deployment.
 
@@ -260,7 +410,21 @@ A *variant* describes a different version of a challenge. Variants can contain d
 
 Use the **Clone ( <i class="fa-solid fa-copy"  aria-label="copy-icon" role="img"></i> )** button to create a new variant that is a copy of an existing variant. This makes minor edits between variants easy to facilitate.
 
+Click **Show Variant Detail** to expand each variant's settings:
+
+- **Markdown:** Variant-specific text, appended to the challenge text for players who get this variant.
+- **ISO:** A variant-specific ISO **File** and the **Targets** (space-delimited template names) to attach it to. See [Files](#files).
+
 ### Question Set
+
+A variant can have more than one *question set*, for grouped tasks or a challenge that unlocks in stages. Each set has a name (shown to players; it defaults to "Question Set N"), optional **Markdown** with instructions for that set, and its own questions. Use the set's controls to move it up or down, clone it, or remove it, and click **Add Question Set** to add another.
+
+To make a set unlock only after players score enough on earlier ones, set its prerequisites:
+
+- **Prerequisite Total Weight:** The weight players must score across all challenge questions.
+- **Prerequisite Prev. Section Weight:** The weight players must score in the previous set.
+
+Enter both as fractions of the total score, from `0` to `1`. For example, `0.5` requires half the available points. TopoMojo compares them against normalized question weights, so a value such as `50` never unlocks the set. `0` means no prerequisite. The first set can't have prerequisites. Players see locked sets as a note listing what they must score to unlock the next one.
 
 **Move Up, Move Down, Remove:** Use these functions to position the question in the sequence of questions for that set or remove it.
 
@@ -295,7 +459,18 @@ The **Files** tab in the TopoMojo workspace allows you to upload files from your
 
 !!! note
 
-    For ISO uploads to work, TopoMojo needs an NFS (Network File System) datastore presented to the hypervisor.
+    The **Files** tab only appears when the TopoMojo UI settings include `"enable_upload": true`. If you don't see it, ask your administrator to enable it.
+
+    TopoMojo stores uploads in one of two ways. By default, it writes them to a folder that the hypervisor also mounts, such as an NFS (Network File System) datastore. On Proxmox, that path must end in `/template/iso`. Alternatively, TopoMojo can upload to hypervisor storage through the vSphere or Proxmox API, and no shared mount is needed. See [File Storage](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#file-storage) in the Helm chart README.
+
+ISOs you upload on the **Files** tab are *local* to the workspace: only the workspace that holds them can attach them. Administrators manage *global* ISOs, which every workspace can use.
+
+Your TopoMojo administrator controls upload limits:
+
+- **Maximum file size:** By default TopoMojo itself sets no limit, but a reverse proxy or ingress in front of TopoMojo may still cap the request size.
+- **Upload time-out:** Defaults to 60 minutes. This applies when TopoMojo uploads the file to hypervisor storage through the vSphere or Proxmox API.
+
+If a large ISO fails to upload, ask your administrator to check these settings.
 
 By default, the **Local** filter displays only ISOs available to the current workspace. When you upload a local ISO file, TopoMojo creates a folder named by the workspace GUID--highlighted in green below--in the NFS datastore. Only the current workspace has access to local ISO files in the workspace-named folder.
 
@@ -307,6 +482,15 @@ You can attach an ISO to a VM in the challenge workspace **Templates** tab. See 
 
 You can also attach an ISO to a VM using the workspace **Challenge** tab's **Variant Detail** function. This "dynamic ISO attachment" gives you the ability to attach a variant-specific ISO file to a template. You *must* specify a target(s) here. See the [Variants](#variants) section of this guide.
 
+### Deleting an ISO
+
+To delete a local ISO, click **Delete** next to it in the ISO list and confirm. Any editor of the workspace can delete its local ISOs; only administrators can delete global ISOs, from the [Files Tab](#files-tab) in the Administrator Guide.
+
+Before deleting, TopoMojo checks whether anything uses the ISO. If nothing does, it deletes the file right away. Otherwise, the **Delete ISO** dialog lists the **Templates** and **Active Gamespaces** that use it:
+
+- **Active gamespaces:** You can't delete the ISO until those gamespaces end. Click **Close**.
+- **Templates only:** Deleting leaves those templates with a broken ISO reference. Click **Delete Anyway** to continue, or **Cancel**.
+
 ## Play
 
 The **Play** tab is where you can interact with your lab in the same way others will when they launch your content or "play" through your challenge. Play deploys a *gamespace*, a read-only copy of all virtual machines in the *workspace*. See more about *gamespaces* in the [Workspace and Gamespace](#workspace-and-gamespace) section.
@@ -317,7 +501,7 @@ The **Play** tab is where you can interact with your lab in the same way others 
 
 **Max Minutes:** The maximum number of minutes permitted to play before the gamespace expires.
 
-**Point Value:** Suggested number of points earned for successfully answering all questions. Consumers (e.g., [Gameboard](../gameboard/index.md) and [Moodle](../integrations/index.md#moodle)) can request any point value when they deploy a gamespace.
+**Points:** Suggested number of points earned for successfully answering all questions. Consumers (e.g., [Gameboard](../gameboard/index.md) and [Moodle](../integrations/index.md#moodle)) can request any point value when they deploy a gamespace.
 
 **Start:** Starts the gamespace by deploying virtual machines, displaying the Markdown document, making challenge questions available, and starting the timer for the user that clicked **Start**.
 
@@ -326,6 +510,8 @@ The **Play** tab is where you can interact with your lab in the same way others 
 ## Administrator Guide
 
 Access the **Admin Dashboard** by clicking **Admin** in the top right corner of the navigation bar. You need the `admin` role assigned to your user to see the **Admin** navigation option.
+
+The admin area has these tabs: **Dashboard**, **Gamespaces**, **Workspaces**, **Templates**, **Files**, **Disks** (when it's turned on), **Machines**, **Users**, **Settings**, and **Log**. The **Dashboard** tab holds the Hub Connections, Announcement, and Janitor tools described next.
 
 ### Hub Connections
 
@@ -337,13 +523,25 @@ The **Announcement** feature allows TopoMojo admins to broadcast important messa
 
 ### Janitor
 
-The **Janitor** service cleans up unused resources (e.g., a workspace VM that has been idle for a long time) in TopoMojo.
+The **Janitor** service cleans up unused resources (e.g., a workspace VM that has been idle for a long time) in TopoMojo. It runs in the background on two schedules:
 
-**Cleanup Report:** Provides a log of the Janitor's activity.
+- About every minute, it ends gamespaces that have passed their expiration time plus their cleanup grace time, then deletes the VMs of ended gamespaces.
+- About every one to two hours, it runs a full cleanup pass over workspaces, workspace VMs, and orphaned workspace documents.
+
+**Cleanup Report:** Runs the full cleanup pass immediately and lists what it found, with sortable **Reason**, **Name**, **Owner**, **VMs**, and **Last Activity** columns. Click a workspace name to open it. This button doesn't just show a log: if the Janitor isn't in dry-run mode, clicking it deletes the VMs and orphaned documents it reports.
+
+The full cleanup pass reports four kinds of items, shown in the **Reason** column:
+
+- **IdleWorkspaceVms:** Workspaces whose VMs have been idle longer than a day. When dry run is off, the Janitor deletes these workspace VMs. Saved template disks aren't affected.
+- **UnpublishedWorkspace:** Unpublished workspaces idle longer than a week.
+- **InactiveWorkspace:** Published workspaces with no launches for longer than a year.
+- **OrphanedDocument:** Documents and image folders in TopoMojo's document folder that belong to a workspace that no longer exists. Workspaces deleted before TopoMojo started removing their documents left these files behind. **Name** lists the files found, named for the missing workspace's ID: `{id}.md`, `{id}/`, or both. **Last Activity** shows when they were last modified. The Janitor only considers files and folders named for a workspace ID and leaves everything else in the document folder alone. When dry run is off, the Janitor deletes them.
+
+By default the Janitor runs in dry-run mode, which reports idle workspace VMs and orphaned documents without deleting them. The Janitor never deletes workspaces themselves: the two workspace reasons are always report-only. An administrator can change dry-run mode and each time limit in TopoMojo's configuration; see [Core Application Settings](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#core-application-settings) in the Helm chart README.
 
 ### Gamespaces Tab
 
-The **Gamespaces** tab is where admins search for gamespaces. Use the table headers to sort results by ID, time remaining before expiration, and parent workspace. Use filters to show **active** and **inactive** gamespaces. By default, the search is for *active* gamespaces. Green indicates *active* gamespaces and gray indicates *inactive* gamespaces. An *active* gamespace is one where the player can still interact with VMs and answer questions. An *inactive* gamespace is one the player has completed (answered all questions) or that has expired.
+The **Gamespaces** tab is where admins search for gamespaces. **Search** matches the gamespace ID, the manager's name, or the workspace title. Use the table headers to sort results by **ID**, **Time Left**, **Created Date**, and **Manager / Workspace**. Use filters to show **active** and **inactive** gamespaces. By default, the search is for *active* gamespaces. Green indicates *active* gamespaces and gray indicates *inactive* gamespaces. An *active* gamespace is one where the player can still interact with VMs and answer questions. An *inactive* gamespace is one the player has completed (answered all questions) or that has expired.
 
 **Refresh:** Refreshes your search.
 
@@ -351,10 +549,14 @@ The **Gamespaces** tab is where admins search for gamespaces. Use the table head
 
 Gamespaces in the table show the following information:
 
-- Gamespace id (e.g. `e9416013`)
-- Time remaining (if active)
-- User who owns the gamespace
-- Title of the *workspace* that the *gamespace* corresponds to
+- **ID:** The first eight characters of the gamespace ID (e.g. `e9416013`).
+- **Time Left:** Time remaining, for active gamespaces.
+- **Created Date:** When the gamespace was created.
+- **Manager / Workspace:** The user who manages the gamespace, and the title of the *workspace* it was launched from.
+
+In the **active** view, click the star next to a gamespace to favorite it and pin it to the top of the list.
+
+When you view a gamespace that has ended but still has VMs on the hypervisor, an **Admin Notice** reports how many VMs remain, with links to the [Machines Tab](#machines-tab) and the **Gamespaces** tab where you can delete them.
 
 The screenshot below shows several active and inactive gamespaces (usernames redacted).
 
@@ -367,7 +569,7 @@ The screenshot below shows several active and inactive gamespaces (usernames red
 - **Refresh ( <i class="fa-solid fa-arrows-rotate" aria-label="refresh-icon" role="img"></i> ):** Refresh the state of the VM from the hypervisor.
 - **Console ( <i class="fa-solid fa-tv" aria-label="console-icon" role="img"></i> ):** Opens the console for the virtual machine, allowing interaction.
 - **Stop/Start ( <i class="fa-solid fa-stop" aria-label="stop-icon" role="img"></i> / <i class="fa-solid fa-play" aria-label="play-icon" role="img"></i> ):** Power off/on the VM, but leaves the resource deployed on the hypervisor. Clicking **stop** results in the hypervisor showing a deployed VM in a powered-off state. Clicking **start** powers on the deployed VM.
-- **Revert ( <i class="fa-solid fa-backward-step" aria-label="revert-icon" role="img"></i> ):** Reverts the VM to its last saved state.
+- **Revert ( <i class="fa-solid fa-backward-step" aria-label="revert-icon" role="img"></i> ):** Reverts the VM to its last saved state. vSphere only; the icon doesn't appear on Proxmox.
 - **Delete ( <i class="fa-solid fa-trash" aria-label="delete-icon" role="img"></i> ):** Deletes a running VM instance.
 - **JSON ( <i class="fa-solid fa-code" aria-label="code-icon" role="img"></i> ):** Shows detailed information about the gamespace, including: answers to questions, variables associated with the challenge, submitted answers, challenge questions and expected answers, and if the participant answered questions correctly or incorrectly.
 - **Dispatcher ( <i class="fa-solid fa-keyboard" aria-label="keyboard-icon" role="img"></i> ) :** Used to issue commands to a VM from TopoMojo provided that the [TopoMojo agent program](https://github.com/cmu-sei/TopoMojo/tree/main/src/TopoMojo.Agent) is running on that VM. The VM requires an internet connection which allows the agent program to establish a connection with TopoMojo. `target` is the hostname of the VM that you want to run the command on. `command` is any command you wish to run. See TopoMojo's [GitHub repository](https://github.com/cmu-sei/TopoMojo/tree/main/src/TopoMojo.Agent) for more information on TopoMojo's agent.
@@ -378,17 +580,18 @@ The screenshot below shows several active and inactive gamespaces (usernames red
 
 ### Workspaces Tab
 
-The **Workspaces** tab is where the admin can search for workspaces. Use the table headers to sort results by title, created date, and last activity.
+The **Workspaces** tab is where the admin can search for workspaces by name or ID. Use the table headers to sort results by **Workspace Name**, **Created Date**, and **Last Activity**. Click the star next to a workspace to favorite it and pin it to the top of the list.
 
 An admin can view every workspace using this menu, even without being a collaborator. Admins and non-admins use the search feature in the left navigation pane to view workspaces where they are a collaborator. See [Finding a Space](#finding-a-space) for more details.
 
-- **Create ( <i class="fa-solid fa-plus" aria-label="create-icon" role="img"></i> ):** Create a new workspace from the Admin Workspaces panel. For additional help, see [Building a new workspace](#building-a-new-workspace).
-- **Upload Zip ( <i class="fa-solid fa-file" aria-label="file-icon" role="img"></i> ):** Upload a workspace export zip to import workspaces into TopoMojo.
-- **Download ( <i class="fa-solid fa-download" aria-label="download-icon" role="img"></i> ):** Download a zipped workspace export. Workspace exports can contain one or more workspaces. TopoMojo will automatically include additional dependent workspaces and templates for workspaces that contain linked resources.
+- **Create:** Create a new workspace from the Admin Workspaces panel. For additional help, see [Building a new workspace](#building-a-new-workspace).
+- **UploadZip:** Upload a workspace export (`.zip` or `.json`) to import workspaces into TopoMojo. An **Upload Results** message lists what TopoMojo imported.
+- **Download:** Switches the list into selection mode. Check the workspaces to export, then click **Download (N)** to download a zipped export, or click **Cancel**. Workspace exports can contain one or more workspaces. TopoMojo will automatically include additional dependent workspaces and templates for workspaces that contain linked resources.
+- **Delete:** Delete a single workspace from its row.
 
 Selecting a workspace takes you the **Settings** tab of that workspace. For additional help on the **Settings** tab, see [Building a new workspace](#building-a-new-workspace).
 
-The *workspace id* is visible below the workspace title. The workspace identifier matches the directory name used to track the workspace in the database, store files on the file system, and track associated VMs. Click the ID to copy it to your clipboard.
+The *workspace id* is visible above the workspace title, labeled **Workspace ID**. The workspace identifier matches the directory name used to track the workspace in the database, store files on the file system, and track associated VMs. Click the ID to copy it to your clipboard.
 
 ![workspace identifier](img/wksp-iden.png)
 
@@ -396,9 +599,9 @@ The *workspace id* is visible below the workspace title. The workspace identifie
 
 **Template Limit:** Defines the number of VM templates you can add to the workspace.
 
-**Template Scope:** Limits a workspace to using templates that have the given scope.
+**Template Scope:** Space-delimited tokens that let the workspace add unpublished templates whose **Audience** contains a matching token. Published templates are always available, whatever this is set to. See [Adding Templates to a Workspace](#adding-templates-to-a-workspace).
 
-**Audience:** Limits who can deploy a gamespace as a workspace.
+**Audience:** Space-delimited tokens that decide which users can launch the workspace as a gamespace. Same as **Audience** on the workspace [Settings](#settings) tab. See [Launching a Workspace](#launching-a-workspace).
 
 **VMs:** Refresh, deploy, view the console, start/stop, revert and delete from here. Functions are the same as [previously described](#view-expanded).
 
@@ -418,12 +621,46 @@ Filter for all templates from a workspace by clicking the *name* of the of the w
 
     Unlinked VMs are marked with the unlinked icon ( <i class="fa-solid fa-unlink" aria-label="unlink-icon" role="img"></i> ) and show the parent template name.
 
+The **Templates** tab also has these tools:
+
+- **Create:** Create a new template that isn't in any workspace.
+- **published:** Filter the list to published templates.
+- **parent[...]:** Click the parent name on a template to filter to templates derived from that parent. Click the filter to clear it.
+- **Workspace name:** Click a template's workspace to filter to that workspace's templates. Templates outside any workspace show **Stock Template**.
+- **Favorite:** Click the star next to a template to pin it to the top of the list.
+- **Clone:** Create an unlinked, unpublished copy of a template, with the original as its parent. If the name ends in a version such as `v1`, TopoMojo names the copy `v2`; otherwise it appends `-CLONE`. The copy gets its own disk, which TopoMojo copies from the original's when you click **Initialize** on the copy. On vSphere, each disk's `Path` points to a new file, and its `Source` points to the original's disk. On Proxmox, `Template` names a new template VM, and `ParentTemplate` names the original's. **Initialize** holds the request open until the copy finishes. If you reload the page during that, **Initialize** reappears, but clicking it again fails with an **InvalidOperation** error because the copy is already in progress or finished. Wait for the copy to finish, then reload. Administrators can see the reason on the **Log** tab. Saving the copy never changes the original. Once you publish the copy, workspace templates derived from the same parent see a [Resolve](#template-revisions) prompt.
+- **Delete:** Delete a template. TopoMojo also deletes the template's disk, but only a disk the template owns. A disk in a workspace's folder (vSphere), or a template VM named by the template's ID (Proxmox), belongs to that template. A stock template's disk or Proxmox template VM stays on the hypervisor, since other templates may clone from it.
+
+!!! warning "No isolation checking outside a workspace"
+
+    Templates you edit from this tab aren't inside a workspace, so TopoMojo doesn't apply its usual isolation checks.
+
 #### Template Properties
 
-The **Templates** tab in the Administrator Guide displays template metadata and configuration. The **Detail** field contains the raw JSON configuration TopoMojo passes to the hypervisor when deploying the VM.
+The **Templates** tab in the Administrator Guide displays template metadata and configuration. The **Detail** field contains the raw JSON configuration TopoMojo passes to the hypervisor when deploying the VM. Linked templates show the read-only **Parent Detail** instead, since they inherit their configuration from the parent.
+
+Expand a template to edit these fields, then click **Save Settings**:
+
+- **Name:** A short, unique identifier for the VM template, up to 64 characters. TopoMojo uses it to build VM names and disk filenames.
+- **Published:** Toggle between **Hidden** and **Visible**. **Visible** makes the template available in every workspace's **Add Templates**. Only unlinked templates show this toggle. See [Publishing a Template](#publishing-a-template).
+- **Description:** Up to 255 characters. Include login credentials and what the VM is for.
+- **Audience:** Space-delimited tokens, up to 64 characters, that share an unpublished template with workspaces whose **Template Scope** has a matching token. See [Adding Templates to a Workspace](#adding-templates-to-a-workspace).
+- **Networks:** Space-delimited network names, up to 64 characters, such as `lan wan`. Same as **Networks** in [Template Field Definitions](#template-field-definitions).
+- **Guest Settings:** One `key=value` per line, up to 1024 characters. TopoMojo ignores lines that start with `#`. Same as **Guest Settings** in [Template Field Definitions](#template-field-definitions).
+- **Detail:** The template's JSON configuration. Only unlinked templates show this field. See [Template Detail JSON](#template-detail-json).
+- **Parent Detail:** Read-only. Shown on linked templates in place of **Detail**.
+
+Only administrators can see this form. Workspace builders edit a template's **Name**, **Description**, **Networks**, **Guest Settings**, **Replicas**, **Variant**, and **ISO** from the workspace's **Templates** tab, but can't change **Published**, **Audience**, or **Detail**.
 
 !!! note
-    The Detail field hint text reads: "Advanced configuration. Keep valid JSON to avoid errors."
+    The Detail field hint text reads: "Advanced configuration. Keep valid JSON to avoid errors. Firmware and Nested Virtualization are disabled while it isn't valid JSON."
+
+Unlinked templates also have two vSphere-only controls above **Detail**. Each one writes its top-level Detail field, so you don't edit the JSON by hand:
+
+- **Firmware:** Basic Input/Output System (BIOS) or Extensible Firmware Interface (EFI), shown as **BIOS** and **EFI**. Windows 11 needs **EFI**. Match how the disk was installed: a disk installed under BIOS won't boot as EFI, and the reverse.
+- **Nested Virtualization:** Lets the VM run its own hypervisor, such as Hyper-V or Windows Subsystem for Linux (WSL) 2.
+
+Both controls show what the template deploys with today, including older templates that set these values as `GuestSettings` entries. Changing a control moves the value to the top-level field and removes the matching `GuestSettings` entry. Both controls are disabled while **Detail** isn't valid JSON, and when the template has no Detail of its own.
 
 ##### Template Detail JSON
 
@@ -453,6 +690,8 @@ The **Templates** tab in the Administrator Guide displays template metadata and 
 | `Adapters` | integer | `1` | `1` | Number of network adapters. Should match the number of entries in `Eth`. |
 | `Delay` | integer | `0` | `0` | Boot delay in seconds before this VM powers on. The hypervisor enforces a minimum of 10 seconds when a delay applies. |
 | `AutoStart` | Boolean | `true` | `true` | When `true`, the VM powers on automatically when its deployment starts. |
+| `Firmware` | string | Not present | `efi` | vSphere only. `bios` or `efi`. When not present, a `firmware` entry in `GuestSettings` applies, and otherwise vSphere's default applies. Set it with the **Firmware** control. A Proxmox VM keeps the firmware of the template it's cloned from. |
+| `NestedVirtualization` | Boolean | Not present | `true` | vSphere only. When `true`, exposes hardware-assisted virtualization to the guest. When not present, a `vhv.enable` entry in `GuestSettings` applies. Set it with the **Nested Virtualization** control. |
 | `Eth` | array | One `e1000` adapter on `lan` | See `Eth[]` table | Array of network adapter definitions. |
 | `Disks` | array | One 10 GB `lsilogic` disk | See `Disks[]` table | Array of virtual disk definitions. |
 | `GuestSettings` | array | `null` | `[{"Key": "token1", "Value": "##token1##"}]` | Array of key/value pairs injected as VMware `guestinfo.*` properties. `null` when not configured. |
@@ -493,8 +732,8 @@ Special `Key` values:
 
 | Key | Value | Behavior |
 | --- | --- | --- |
-| `firmware` | `efi` | Boots the VM with Extensible Firmware Interface. |
-| `vhv.enable` | `true` | Enables nested virtualization. |
+| `firmware` | `efi` | Legacy; use the top-level `Firmware` field. vSphere still honors it when `Firmware` isn't present. Only works as a Detail entry: typing `firmware=efi` in **Guest Settings** has no effect. |
+| `vhv.enable` | `true` | Legacy; use the top-level `NestedVirtualization` field. vSphere still honors it when `NestedVirtualization` isn't present, including when it's typed as `vhv.enable=true` in **Guest Settings**. |
 | `iftag.*` | any string | A setting that applies when the value contains the VM's IsolationTag. For example: `iftag.example = abcd1234:value` is only applied if the VM's isolation tag is `abcd1234`. |
 | `guestinfo.metadata` | encoded cloud-init metadata | Provides cloud-init metadata for cloud-init enabled images. |
 | `guestinfo.metadata.encoding` | `base64` | Declares the encoding used for `guestinfo.metadata`. |
@@ -503,37 +742,143 @@ Special `Key` values:
 | `guestinfo.network` | encoded cloud-init network config | Provides cloud-init network configuration for cloud-init enabled images. |
 | `guestinfo.network.encoding` | `base64` | Declares the encoding used for `guestinfo.network`. |
 
+#### Publishing a Template
+
+Every template starts *unpublished*. Unpublished templates are only available in the workspace that owns them. Workspace builders can't publish their own templates.
+
+To publish a template so other workspaces can add it from **Add Templates**:
+
+1. Save the template's final state in its workspace. See [Deployed VM Actions](#deployed-vm-actions).
+2. In the Administrator Guide, click the **Templates** tab and search for the template.
+3. Expand the template.
+4. Set **Published** to **Visible**. The toggle only appears on unlinked templates.
+5. Click **Save Settings**.
+
+Workspaces that add a published template get a *linked* copy that uses the published template's disk. To share a template with only some workspaces instead of all of them, leave it unpublished and use **Audience** and **Template Scope**. See [Adding Templates to a Workspace](#adding-templates-to-a-workspace).
+
+#### Bringing In an Existing Disk
+
+You can build a template around a disk created outside TopoMojo, such as an exported appliance or a VM built by hand on the hypervisor.
+
+On **vSphere**:
+
+1. Copy the `.vmdk` disk to TopoMojo's disk datastore, in a folder that isn't a workspace GUID. Stock disks conventionally go in the `00000000-0000-0000-0000-000000000000` folder. TopoMojo doesn't save over or delete disks outside a workspace's own folder.
+2. On the **Templates** tab, click **Create a new template**, or expand an existing template.
+3. In **Detail**, set the disk's `Path` to the disk's location relative to the disk datastore. The disk datastore is part of TopoMojo's hypervisor settings; see [vSphere Configuration](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#vsphere-configuration) in the Helm chart README. For example, if the disk datastore is `[datastore1] topomojo` and the disk is at `[datastore1] topomojo/00000000-0000-0000-0000-000000000000/router.vmdk`, enter:
+
+    ```json
+    "Disks": [
+      {
+        "Path": "[ds] 00000000-0000-0000-0000-000000000000/router.vmdk",
+        "Controller": "lsilogic"
+      }
+    ]
+    ```
+
+    TopoMojo replaces the bracketed datastore name with the disk datastore's, so `[ds]` works as a placeholder.
+
+    To check the path, find the disk on the [Disks Tab](#disks-tab) and click its name to copy it.
+
+    !!! warning "Hosted VMDK disks"
+        VMware Workstation, Fusion, VirtualBox, and Open Virtual Appliance (OVA) exports write *hosted* VMDK formats, such as `monolithicSparse` and `streamOptimized`. ESXi can't attach these disks where they sit. When a template uses a hosted disk directly, **Initialize** stops and the user sees "This template's disk is in a format the hypervisor can't use. Ask an administrator to convert it." The [Log Tab](#log-tab) names the disk and its format.
+
+        To convert the disk, set its `Source` to the uploaded file and its `Path` to a new file, then click **Initialize** again. TopoMojo copies the disk through vCenter, which converts it to a format ESXi can attach, so you don't need shell access to an ESXi host:
+
+        ```json
+        "Disks": [
+          {
+            "Source": "[ds] 00000000-0000-0000-0000-000000000000/router.vmdk",
+            "Path": "[ds] 00000000-0000-0000-0000-000000000000/router-esx.vmdk",
+            "Controller": "lsilogic"
+          }
+        ]
+        ```
+
+4. Set `Cpu`, `Ram`, `Guest`, and the `Disks` `Controller` to match the disk. A wrong controller or guest type can keep the operating system from booting.
+5. Click **Save Settings**, then [publish the template](#publishing-a-template) if other workspaces need it.
+
+On **Proxmox**, TopoMojo deploys by cloning a Proxmox template VM rather than by disk path. Import the disk into a VM on Proxmox, convert that VM to a template, and set `Template` in **Detail** to the Proxmox template's name exactly. The [Disks Tab](#disks-tab) lists the Proxmox template VMs by name.
+
 #### Common Template Errors
 
 | Error | Likely Cause | Solution |
 | --- | --- | --- |
 | Generic "Error" with no details | Invalid RAM value (decimal such as `0.5` or `1.5`) | Use a whole number integer: `1`, `2`, `4` |
 | Generic "Error" with no details | Invalid CPU format (numeric value such as `1` or `2`) | Use string format: `1x1`, `1x2` |
-| `invalid token value!` | Hypervisor authentication failed | Check `Pod__AccessToken` configuration |
+| `invalid token value!` | Hypervisor authentication failed | Check the hypervisor access token in TopoMojo's configuration |
 | HTTP 405 Method Not Allowed | Wrong endpoint for the operation | Use `POST /api/template-detail` for new templates |
 | HTTP 500 Internal Server Error | Hypervisor template not found | Verify the `Template` name matches the VM name on the hypervisor |
+| This template's disk is in a format the hypervisor can't use. Ask an administrator to convert it. | vSphere only. The disk is a hosted VMDK, exported by VMware Workstation, Fusion, VirtualBox, or an OVA. The [Log Tab](#log-tab) shows which disk. | Convert it through `Source` as described in [Bringing In an Existing Disk](#bringing-in-an-existing-disk) |
+
+### Files Tab
+
+The **Files** tab, titled **Global Files**, is where administrators upload *global* ISOs, which every workspace can attach. Uploading works the same way as the workspace [Files](#files) tab. As there, TopoMojo wraps non-ISO files in an ISO, and large files (over 1 GB) can take extra time to process after the upload finishes.
+
+The list shows every ISO in TopoMojo, global and local, with **Name** and **Workspace** columns:
+
+- **Workspace:** Shows a **Global** badge for global ISOs, or the owning workspace's name and ID for local ones. A **(deleted)** badge marks a local ISO whose workspace no longer exists. Use these to find and remove leftover files.
+- **Global Only:** Filter the list to global ISOs.
+- **Refresh:** Reload the list.
+- **Delete:** Delete any global or local ISO. The same usage check applies as in [Deleting an ISO](#deleting-an-iso).
+
+How TopoMojo lays out ISO files depends on the hypervisor:
+
+- **vSphere:** Each workspace's local ISOs are in a folder named with the workspace GUID. Global ISOs are in the folder named with a GUID of all zeros.
+- **Proxmox:** Proxmox storage keeps all ISOs in one flat list. TopoMojo encodes the scope in the filename, as the workspace GUID (or the all-zeros GUID for global ISOs), then a separator (`__` by default), then the original filename. ISOs uploaded by older releases with `#` as the separator still work.
+
+For hypervisor storage settings, see [Using Proxmox with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/Proxmox.md) and [Using vSphere with TopoMojo](https://github.com/cmu-sei/TopoMojo/blob/main/docs/vSphere.md) in the TopoMojo repository.
+
+### Disks Tab
+
+The **Disks** tab lists what a template can deploy from, so you can find the value to put in a template's [Detail](#template-detail-json) without browsing the hypervisor.
+
+The **Disks** tab is off by default, so it doesn't appear on the admin dashboard and the template **Detail** field doesn't link to it. An administrator turns it on in TopoMojo's configuration; see [Core Application Settings](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#core-application-settings) in the Helm chart README. On vSphere, the tab searches the whole disk store each time it loads.
+
+What it lists depends on the hypervisor:
+
+- **vSphere:** The tab's heading reads **Disks**, and the tab lists the VMDK disk files in the disk store. Each name is the path to enter as a `Disks[].Path` value, such as `[ds] 00000000-0000-0000-0000-000000000000/router.vmdk`. Disks of deployed VMs and the extent and snapshot files behind each disk (`-flat`, `-delta`, `-000001`, and similar) aren't listed.
+- **Proxmox:** The tab's heading reads **Template VMs**, and the tab lists the Proxmox template VMs a template can clone. Each name is the value to enter as `Template`. Copies tagged for deletion aren't listed.
+
+Click a name to copy it. The list has these columns:
+
+- **Name:** The value to enter in the template's Detail.
+- **Workspace:** Shows a **Global** badge for disks and template VMs every workspace can use. Otherwise shows the workspace the entry belongs to, with the template TopoMojo copied it for underneath. A **(deleted)** badge marks an entry whose workspace no longer exists, and "Template: (deleted)" marks a copy whose template no longer exists.
+- **Modified** (vSphere) or **Created** (Proxmox): When the disk last changed, or when Proxmox created the template VM's disk.
+
+Use the controls above the list:
+
+- **Search:** Match the name, workspace, or template.
+- **Global Only:** Filter the list to global entries. This is on by default. Turn it off to see the copies TopoMojo makes in a workspace when you unlink a template.
+- **Refresh:** Reload the list.
+
+Click a column header to sort by it.
 
 ### Machines Tab
 
-This tab lists VMs TopoMojo is tracking for all workspaces and gamespaces.
+This tab lists VMs TopoMojo is tracking for all workspaces and gamespaces. The list is read-only; manage VMs from the [Gamespaces Tab](#gamespaces-tab) or [Workspaces Tab](#workspaces-tab).
 
 ![admin machine example](img/admin-machine.png)
 
-- `gamespace` indicates this VM belongs to a *gamespace*.
-- `pc5-ubuntu-server-2204-594` is the name of the VM.
-- `#d9b090c92728424781537c66b3ee2f4b` is the gamespace GUID appended to the VM name for ease of tracking.
+**Search** matches the VM name, the workspace or gamespace it belongs to, the host, or a pasted gamespace GUID. The tab shows at most 100 results; if it reaches that limit, refine the search term.
+
+Use the table headers to sort by:
+
+- **Machine Name:** The VM name.
+- **Gamespace / Group:** The workspace or gamespace the VM belongs to, linked so you can open it, with its GUID underneath. Click the GUID to copy it.
+- **State:** The VM's power state.
+- **Host:** The hypervisor host the VM runs on.
 
 #### "Orphaned" VMs
 
-VMs tagged with `**orphaned` are VMs that still exist but are not associated with a workspace or gamespace. VMs can become orphaned when there is an error or disconnection from the hypervisor during TopoMojo's cleanup process. Orphaned VMs should be manually removed from the hypervisor.
+VMs labeled **Orphaned** in the **Gamespace / Group** column are VMs that still exist but are not associated with a workspace or gamespace. VMs can become orphaned when there is an error or disconnection from the hypervisor during TopoMojo's cleanup process. Orphaned VMs should be manually removed from the hypervisor.
 
 To quickly identify orphaned VMs, search for "orphaned" in the Search field.
 
 ### Users Tab
 
-The **Users** tab shows all TopoMojo users. You can create new users and assign users permissions here. To search for a user, enter the term into the **Search** field or filter by *role* or *audience*. Recall from [workspace Settings](#settings) that *audience* is a list of clients who can launch the workspace as a gamespace.
+The **Users** tab shows all TopoMojo users. You can create new users and assign users permissions here. To search for a user, enter the term into the **Search** field or filter by role (**admins**, **observers**, **creators**, **builders**), by **service accounts**, or by *scope*. TopoMojo matches a user's *scope* against each workspace's *audience*; see [Audience, Scope, and Publishing](#audience-scope-and-publishing).
 
-- **View ( <i class="fa-solid fa-list" aria-label="list-icon" role="img"></i> ):** Select **View** to see the properties for the user.
+- **View ( <i class="fa-solid fa-list" aria-label="list-icon" role="img"></i> ):** Select **View** to see the properties for the user. Users with a service account client ID are marked **Service Account**.
 - **Delete ( <i class="fa-solid fa-trash" aria-label="delete-icon" role="img"></i> ):** Deletes the user.
 
 #### Roles
@@ -541,28 +886,39 @@ The **Users** tab shows all TopoMojo users. You can create new users and assign 
 - **User:** No extra permissions in TopoMojo. This is the TopoMojo default.
 - **Builder:** Can connect to [reserved networks](#persistentshared-networks) such as `bridge-net`.
 - **Creator:** Same permissions as *builder* with additional permissions to bypass building limits such as the number of owned workspaces and workspace template limits.
-- **Observer:** Allows a user to view and use the *Observe* tab for viewing gamespaces. The *scope* of the user (see below) limits access to gamespaces with a matching *audience*.
+- **Observer:** Allows a user to view and use the *Observe* tab for viewing gamespaces. The *scope* of the user (see below) limits the list to gamespaces whose workspace has a matching *audience*. See [Launching a Workspace](#launching-a-workspace).
 - **Admin:** Full administrative access to TopoMojo.
 - **Disabled:** No permissions in TopoMojo.
 
 Grant the *Creator* role to users who need to build workspaces and troubleshoot deployed gamespaces.
 
+Some applications call TopoMojo as a user, with a service account client ID or an API key. Give that user the lowest role the application needs. An application that registers gamespaces for other players needs the **Admin** role.
+
 An administrator can configure TopoMojo to inherit user roles from the Identity Provider (IdP). For example, an IdP administrator can add roles like *administrator*, *builder*, or a custom role then configure TopoMojo to map those IdP roles to TopoMojo roles. Inheriting roles reduces the need for redundant setup if you're already managing user roles on the identity provider across multiple Crucible apps. See the [Helm deployment documentation](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#authentication-oidc) for more information on how to configure this setting.
+
+By default, TopoMojo reads Keycloak realm roles and maps the IdP roles `administrator`, `builder`, `creator`, `observer`, and `user` to the matching TopoMojo roles. The IdP can't assign **Disabled**.
+
+A user's *effective role* is the strongest of their TopoMojo role and every role mapped from their IdP roles. When the two differ, the user's row shows an **Identity Role / Effective Role** badge. Click it to see both assigned roles and which one wins. Disabling a user in TopoMojo blocks them regardless of IdP roles.
 
 #### Create a New User
 
 - **Name:** Enter a new user name here.
-- **Scope:** A space-delimited list of administrator-defined groups the user belongs to. Administrators can define a *scope* with any name here. A user's scope determines which workspaces they have permission to deploy gamespaces from. Users can only deploy a gamespace from a workspace if the user has a *scope* that matches an *audience* defined in the workspace. See also: [Building a new workspace](#building-a-new-workspace).
+- **Scope:** A space-delimited list of administrator-defined groups the user belongs to. Administrators can define a *scope* with any name here. A user can launch a workspace when their *scope* shares a token with the workspace's **Audience**, and can add unpublished templates whose **Audience** shares a token with their *scope*. See [Audience, Scope, and Publishing](#audience-scope-and-publishing).
 - **Workspace Limit:** The maximum number of workspaces this user can manage.
 - **Gamespace Limit:** The maximum number of concurrent active gamespaces allowed for this user.
 - **Gamespace Max Duration:** The maximum amount of minutes allowed for a gamespace.
 - **Gamespace Cleanup Grace time:** The number of minutes between gamespace expiration and when TopoMojo tears down the associated VMs.
+- **Service Account Client Id:** Lets an OAuth client authenticate as this user with the client credentials flow, for automation. TopoMojo matches it against the `client_id` claim in the access token. An administrator can change the claim name, or turn off service accounts, in TopoMojo's identity settings. See [Roles](#roles) for the role to give a service account.
 - **Generate ApiKey:** Generate API keys for users to programmatically interact with the TopoMojo API without needing to log in interactively.
+
+For regular users, TopoMojo may update **Name** from the identity token at sign-in.
+
+TopoMojo creates users automatically the first time they sign in. Administrators set the default limits for new users in TopoMojo's configuration; see the [TopoMojo Helm chart README](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo).
 
 ### Settings Tab
 
-Upload a custom background image to change TopoMojo's theme.
+Upload a custom background image to change TopoMojo's theme. Wide images usually work best. Click **Clear background** to return to the default. An administrator can also set the background in TopoMojo's configuration; see [UI Branding](https://github.com/cmu-sei/helm-charts/tree/main/charts/topomojo#ui-branding) in the Helm chart README.
 
 ### Log Tab
 
-The **Log** tab is useful from the admin point of view when trying to troubleshoot. The Log tab only shows errors here, not every log line.
+The **Log** tab is useful from the admin point of view when trying to troubleshoot. The Log tab only shows errors here, not every log line. Click an entry to expand its stack trace, and click it again to collapse it. Use the copy button to copy an entry, for example into a bug report.

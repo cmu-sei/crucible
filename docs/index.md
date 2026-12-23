@@ -81,6 +81,8 @@ Caster supports the design and deployment of virtual environments to a variety o
 
 [![GHOSTS Logo](assets/ghosts_new.png){: style="height:75px;width:75px"}](https://cmu-sei.github.io/GHOSTS/) Crucible's [**GHOSTS**](https://cmu-sei.github.io/GHOSTS/) Non-Player Character (NPC) automation and orchestration framework deploys and shapes the activities of NPCs using generative AI.
 
+[**Ranger**](https://github.com/cmu-sei/rangerai) AI infrastructure automates and orchestrates cyber range tasks. Describe the activity or threats you want in natural language, and Ranger proposes an exercise plan and calls range APIs to carry it out, such as launching GHOSTS NPCs.
+
 #### Open Source Integrations
 
 - **Ollama**, a platform designed to run LLaMA, Mistral, and other open source large language models locally.
@@ -94,6 +96,10 @@ Caster supports the design and deployment of virtual environments to a variety o
 [![Gallery Logo](assets/gallery-logo.png)](gallery/index.md) Crucible's [**Gallery**](gallery/index.md) application enables participants to review cyber incident information by source type (intelligence, reporting, orders, news, social media, telephone, email). Gallery groups that information by critical infrastructure sector or any other organization.
 
 ### Assessing Performance
+
+[![Blueprint Logo](assets/blueprint-logo.png)](blueprint/index.md) Crucible's [**Blueprint**](blueprint/index.md) application enables assessment against competency frameworks. Attach a framework, such as the NICE Framework, to a MSEL. Then select the work roles, tasks, knowledge, skills, and abilities that apply and associate them with teams and scenario events. See [Competencies](blueprint/index.md#competencies).
+
+During a live exercise, Evaluators use the [Assessor View](blueprint/index.md#assessor-view) to record assessment outcomes against those competencies.
 
 ![SEER Logo](assets/seer-logo.svg){: style="height:75px;width:75px"} Crucible's **SEER** application enables assessment of team performance. During events, participants tackle mission-essential tasks and individual qualification requirements. Map performance assessments to training objectives to scenario events.
 

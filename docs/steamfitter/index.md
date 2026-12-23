@@ -87,6 +87,38 @@ After adding the new scenario template, you can **Create a Scenario**, **Copy** 
 
 Add tasks in the Scenario Templates screen by clicking the **+** icon. Complete the same task information as you did to create a new task.
 
+##### Export Scenario Templates
+
+Export saves scenario templates to a `.json` file that you can import into this or another Steamfitter.
+
+1. In the scenario template list, select the checkbox of each scenario template to export. To export every template in the list, leave all checkboxes clear.
+2. Click **Export Scenario Templates** (file export icon). With a selection, the button shows how many templates you selected, such as **Export 2 Selected Scenario Templates**.
+3. Click **Export**.
+
+One template downloads as `<template name>.json`, holding a JSON object. Several download as `scenario-templates.json`, holding a JSON array. The file holds each template's name, description, and duration, its tasks with their subtasks, and its VM credentials.
+
+!!! warning
+
+    The file includes VM credential passwords. Store and share it as you would the passwords themselves.
+
+Memberships aren't exported. A task that selects VMs by ID keeps those IDs, which only match VMs in the environment you exported from.
+
+##### Import Scenario Templates
+
+Import creates scenario templates from a `.json` file written by **Export**, or from a `.zip` file that holds one. You need the `CreateScenarioTemplates` permission.
+
+1. Click **Import Scenario Templates** (file import icon).
+2. Click **Choose File** and select the `.json` or `.zip` file.
+3. Click **Import**.
+
+Each imported template is a new scenario template with new IDs for it, its tasks, and its VM credentials. Import never changes an existing template. When a template with the same name already exists, Steamfitter appends a hyphen and your name, such as `Range Day 1 - Jane Smith`, the same name **Copy** gives.
+
+After the import, Steamfitter lists:
+
+- **Imported:** each template created.
+- **Notes:** each template that Steamfitter renamed, and each task that selects VMs by ID. Check those tasks' VMs before you run them.
+- **The following could not be imported:** each template that Steamfitter didn't import, such as one whose subtasks form a loop, and why.
+
 #### Scenarios
 
 ![scenarios](img/scenarios.png)
@@ -178,11 +210,20 @@ Start the scenario to execute its tasks.
 
 When you start the scenario, Steamfitter marks it **Active** and adds a new **Execute** option to the Task context menu.
 
+Steamfitter ends an active scenario when its end time passes. If you start a scenario more than a minute after its planned start, Steamfitter shows how much of its planned runtime remains and asks how to start it:
+
+- **Start and keep** moves the start to now and the end so that the scenario runs its full planned length.
+- **Start, end at** keeps the planned end, so the scenario runs only for the remaining time.
+
+If the planned end has already passed, Steamfitter offers only **Start and keep** and **Cancel**, because the scenario would otherwise end within a minute. **Start and keep** needs permission to edit the scenario. Without it, ask someone who can edit the scenario to move its end.
+
+On-demand scenarios, scenarios with no end, and scenarios started on time show the usual confirmation.
+
 After you execute tasks, the results display in the task details. Each task is expandable. You will see a result listed for every execution of the task.
 
 ##### Ending a Scenario
 
-You can also end scenarios. After you start a scenario, the **Start Scenario** button changes to **End Scenario Now**.
+You can also end scenarios. After you start a scenario, its menu offers **End** in place of **Start**. Select **End**, then select **Yes** in the **End Scenario** confirmation.
 
 #### Tasks
 

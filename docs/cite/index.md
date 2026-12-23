@@ -28,56 +28,45 @@ CITE UI supports an optional, customizable classification banner that displays p
 
 ## Permissions and Roles
 
-CITE controls access through roles. Each role bundles a set of permissions, and an administrator assigns roles at four scopes: system, evaluation, scoring model, and team.
+CITE grants access at three levels: a *system role* that applies to every evaluation, an *evaluation role* that applies to one evaluation, and a *team role* that applies to one team.
 
-### Team Roles
+CITE comes with these system roles:
 
-A user's team role shapes how they collaborate on and edit a score.
+- **Administrator:** Can perform every action, including managing users, roles, groups, and team types.
+- **Content Developer:** Can create scoring models and evaluations, and view every scoring model. The creator of a scoring model or evaluation becomes its **Owner**, so Content Developers can manage the ones they create. They can't open or change other users' evaluations, or change other users' scoring models, unless they're given access.
+- **Observer:** Can view every scoring model and evaluation, but can't change anything.
 
-| Role                     | Permissions                                          | Description                             |
-| ------------------------ | ---------------------------------------------------- | --------------------------------------- |
-| [Member](#glossary)      | ViewTeam                                             | View the team score.                    |
-| [Contributor](#glossary) | ViewTeam, EditTeamScore                              | View and edit the team score.           |
-| [Submitter](#glossary)   | ViewTeam, EditTeamScore, SubmitTeamScore             | View, edit, and submit the team score.  |
-| [Owner](#glossary)       | ViewTeam, EditTeamScore, SubmitTeamScore, ManageTeam | All of the above, plus manage the team. |
+CITE comes with these evaluation roles:
 
-Three further team permissions govern access to the official score: `ViewPastOfficialScore`, `ViewCurrentOfficialScore`, and `EditOfficialScore`.
+| Role | Can do in the evaluation |
+| --- | --- |
+| **Owner** | Perform every action on the evaluation in administration |
+| **Editor** | View and edit the evaluation in administration |
+| **Viewer** | View the evaluation in administration |
+| **Facilitator** | Observe all teams and advance moves |
+| **Advancer** | Advance moves |
+| **Observer** | View all teams, read-only, up to the current move |
+| **Member** | View the evaluation, read-only, up to the current move |
 
-Most users hold the Contributor role; however, one or two users per team hold the Submitter role, enabling them to edit and submit the team score.
+CITE comes with these team roles:
 
-Additionally, participants who can submit scores on behalf of their team can also add suggested actions and [duties](#glossary) to the CITE Dashboard.
+| Role | Can do on the team |
+| --- | --- |
+| **Owner** | View the team, answer, submit the team's score, and manage the team |
+| **Submitter** | View the team, answer, and submit the team's score |
+| **Contributor** | View the team and answer |
+| **Member** | View the team |
+| **Official Scorer** | View the team, view the current official score, and enter the official score |
 
-Refer to the [Actions to Consider](#actions-to-consider) section for more information.
+Every team role can see the official score for earlier moves. Among team roles, only the **Official Scorer** sees the current move's official score and can enter the official score. Users who can observe the evaluation (the **Owner**, **Facilitator**, and **Observer** evaluation roles, and the **Administrator** system role) also see it. Most participants hold the **Contributor** role, and one or two per team hold **Submitter** so they can submit the team's score. Owners and Submitters can also add suggested actions and duties to the CITE Dashboard.
 
-### System Roles
+An administrator can add more system roles. The evaluation and team roles are fixed. When Blueprint pushes a MSEL, it assigns the evaluation roles from each contributor's **CITE Role** and the team roles from each team member's **Type**.
 
-System roles grant application-wide privileges. CITE ships three, and an administrator can add more.
-
-| Role              | Description                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Administrator     | Grants all permissions. This role is immutable.                                                                        |
-| Content Developer | Create scoring models and evaluations, and manage their own; view every scoring model, role, and group.                |
-| Observer          | View-only access to scoring models, evaluations, users, roles, groups, and team types.                                 |
+A single scoring model has roles of its own: **Owner** can view, edit, and delete the scoring model and manage its members, **Editor** can view and edit it, and **Viewer** can view it.
 
 The full set of system permissions is `CreateScoringModels`, `ViewScoringModels`, `EditScoringModels`, `ManageScoringModels`, `CreateEvaluations`, `ViewEvaluations`, `EditEvaluations`, `ManageEvaluations`, `ExecuteEvaluations`, `ObserveEvaluations`, `ViewUsers`, `ManageUsers`, `ViewRoles`, `ManageRoles`, `ViewGroups`, `ManageGroups`, `ViewTeamTypes`, and `ManageTeamTypes`.
 
-### Evaluation Roles
-
-Evaluation roles scope a user to a single evaluation.
-
-| Role        | Permissions                          |
-| ----------- | ------------------------------------ |
-| Owner       | All evaluation permissions           |
-| Editor      | ViewEvaluation, EditEvaluation       |
-| Facilitator | ObserveEvaluation, ExecuteEvaluation |
-| Advancer    | ExecuteEvaluation                    |
-| Observer    | ObserveEvaluation                    |
-| Viewer      | ViewEvaluation                       |
-| Member      | ParticipateInEvaluation              |
-
-### Scoring Model Roles
-
-Scoring model roles scope a user to a single scoring model and carry `ViewScoringModel`, `EditScoringModel`, and `ManageScoringModel`.
+Refer to the [Actions to Consider](#actions-to-consider) section for more information.
 
 ## Administrator Guide
 
@@ -126,6 +115,8 @@ If the exercise administrator grants the appropriate permissions, follow these s
 | **Situation Date / Time**  | Date          | Evaluation situation date                                             | `11/12/2025`                                               |
 | **Situation Description**  | Rich Text     | Additional details, characteristics and information of the evaluation | `Regional partners are tracking a coordinated campaign...` |
 | **Show Advance Button**    | Boolean       | Show the Advance Move button on the CITE Dashboard                    | `False`                                                    |
+
+Select **Hide individual names from observers** to keep observers from seeing who answered or commented. The setting is off by default, and you can change it at any time, including after the evaluation starts. With it on, an observer or facilitator who isn't on a team sees that team's responses and comments, but not its members' own scores. CITE signs each of those comments **Team member**. The evaluation's owners, users whose system role can view all evaluations (including the default system Observer role), and the team's own members still see the names. Team rosters, duties, and roles stay visible, and the official score keeps its names.
 
 To save these settings, click **Save**.
 
@@ -267,7 +258,7 @@ To grant a user access to an evaluation:
 3. Search for the desired user and add them.
 4. Choose the evaluation role to assign. To make a user an [observer](#glossary), assign the **Observer** role, which carries `ObserveEvaluation`.
 
-Refer to the [Evaluation Roles](#evaluation-roles) section for what each role grants.
+Refer to the [Permissions and Roles](#permissions-and-roles) section for what each role grants.
 
 #### Scoring Models
 
@@ -310,6 +301,7 @@ If the exercise administrator grants the appropriate permissions, follow these s
 | **Right Side Display**                              | Dropdown Text | What to show in the right-hand pane of the Dashboard                                        | `ScoreSummary`                  |
 | **Right Side HTML Block**                           | Rich Text     | Content for the right-hand pane; appears only when Right Side Display is `HtmlBlock`        | `<h2>Reporting thresholds</h2>` |
 | **Right Side URL**                                  | String        | Page to frame in the right-hand pane; appears only when Right Side Display is `EmbeddedUrl` | `https://example.org/playbook`  |
+| **Severity Levels**                                 | List          | The levels that scores fall in; see [Severity Levels](#severity-levels)                     | `Customize Levels`              |
 
 To save these settings, click **Save**.
 
@@ -361,6 +353,23 @@ Aside from these variables, use **>** to set clipping values for the equation.
 
 - **Example:** 100 > equation > 20 will constrain the value of the submission between 100 and 20.
 
+##### Severity Levels
+
+Severity levels are the bands the Score Summary and the Scoresheet place a score in, such as **Level 4 - Severe**. A score falls in the level with the highest **Minimum Score** at or below it, so the levels never overlap or leave gaps. A score below every minimum falls in the lowest level. The lowest level is Level 0.
+
+A new scoring model uses the default levels from the CISA National Cyber Incident Scoring System: Baseline (0), Low (35), Medium (50), High (65), Severe (75), and Emergency (90).
+
+To change the levels:
+
+1. In the scoring model's edit dialog, under **Severity Levels**, click **Customize Levels**. The default levels appear as editable rows.
+2. For each level, set the **Name**, **Minimum Score**, **Color**, and **Description**. The Score Summary shows the description under the level's name, and the color on the level's badge and the Scoresheet's score.
+3. Click **Add Level** to add a level, or the trash icon to remove one. Each level needs a different **Minimum Score**.
+4. Click **Save**.
+
+To go back to the default levels, click **Use Default Levels**, then click **Save**.
+
+Copying a scoring model, creating an evaluation from it, and downloading or uploading it keep its severity levels.
+
 ##### Edit a Scoring Model
 
 To edit a scoring model, follow these steps:
@@ -408,7 +417,7 @@ To delete a scoring model, follow these steps:
 
 To configure a Scoring Model to use for an exercise, administrators will need to add [Scoring Categories](#glossary).
 
-To reach the Scoring Categories of a scoring model, click the model's **Scoring Model Description** in the Scoring Models list. The model expands in place to reveal **Scoring Categories** and **Memberships**. Memberships works the same way as it does for an evaluation, pairing a user or group with a [scoring model role](#scoring-model-roles).
+To reach the Scoring Categories of a scoring model, click the model's **Scoring Model Description** in the Scoring Models list. The model expands in place to reveal **Scoring Categories** and **Memberships**. Memberships works the same way as it does for an evaluation, pairing a user or group with a [scoring model role](#permissions-and-roles).
 
 ![Configure Scoring Model OE](img/configureScoringModel-v2.png)
 
@@ -663,7 +672,7 @@ The page has three tabs.
 
 Use **Rename Role** and **Delete Role** to maintain a role. The Administrator role is immutable and an administrator cannot change it.
 
-Team roles have no tab here. CITE ships four of them, `Owner`, `Submitter`, `Contributor`, and `Member`, and a team assigns them to its own members from the **Roles:** panel on the Dashboard.
+Team roles have no tab here. CITE ships five of them, `Owner`, `Submitter`, `Contributor`, `Member`, and `Official Scorer`, and a team assigns them to its own members from the **Roles:** panel on the Dashboard.
 
 Refer to the [Permissions and Roles](#permissions-and-roles) section for what each shipped role grants.
 
@@ -698,7 +707,7 @@ If the exercise administrator grants the appropriate permissions, follow these s
 | ------------------------------ | --------- | --------------------------------------------------------------------- | ----------------------- |
 | **Name**                       | String    | Name of the team type                                                 | Individual Organization |
 | **Official Score Contributor** | Boolean   | Select this option for teams that contribute to CITE's official score | True                    |
-| **Show TeamType Average**      | Boolean   | Select this option to make the score average available to the team    | True                    |
+| **Show Team Type Average**     | Boolean   | Select this option to make the score average available to the team    | True                    |
 
 To save these settings, click **Save**.
 
@@ -723,7 +732,7 @@ The following image shows the Users Administration page. Here, administrators ca
 
 The list shows ID, Name, and Role. Filter it with the **Search** box, and use the role dropdown to show users by assigned role. Each row also carries a **Copy** button that copies the user's ID to the clipboard.
 
-Refer to the [System Roles](#system-roles) section for what each role grants.
+See [Permissions and Roles](#permissions-and-roles) for what each role can do. Evaluation and team roles are set on the evaluation, not here.
 
 ![Users Admin OE](img/usersAdmin-v3.png)
 
@@ -790,7 +799,7 @@ The CITE Dashboard shows exercise details like date and time, incident summary, 
 
 The name of the active event and the move number currently displayed, shown as **Move: \<n\> of \<total\>**. The arrows either side move between moves.
 
-The **Advance Move** button appears only when the evaluation has **Show Advance Button** enabled and the user holds a role carrying `ExecuteEvaluation`. The button also hides when the displayed move is not the current move, or when the current move is the last one. Clicking it advances the current move for all participants.
+If the evaluation has **Show Advance Button** selected and the user can advance moves (the **Owner**, **Facilitator**, or **Advancer** evaluation role, or the **Administrator** system role), the **Advance Move** button appears on the current move. This enables the user to advance CITE's current move, and go back and forth between moves using the arrows. The button is hidden on the last move. Clicking it advances the current move for all participants.
 
 ![CITE Advance Move OE](img/advanceMoveButton-v2.png)
 
@@ -824,17 +833,19 @@ Each duty carries a dropdown listing the team's members, and one duty can hold s
 
 #### Roles
 
-The **Roles:** panel lists every member of the active team beside the team role they hold: `Owner`, `Submitter`, `Contributor`, or `Member`. These are team permissions rather than duties, and they decide who can edit and submit the team's score. Refer to [Team Roles](#team-roles) for what each one grants.
+The **Roles:** panel lists every member of the active team beside the team role they hold: `Owner`, `Submitter`, `Contributor`, `Member`, or `Official Scorer`. These are team permissions rather than duties, and they decide who can edit and submit the team's score. Refer to [Permissions and Roles](#permissions-and-roles) for what each one grants.
 
 This is where a team assigns its own roles, so only a user holding **Owner** may change them. Nobody can change their own, so a team cannot lock itself out of its own score.
 
 #### Score Summary
 
-Displays the various scores at the appropriate severity level for the displayed move. Here, scores are always visible.
+Displays the displayed move's scores under the severity level each falls in, using the scoring model's [severity levels](#severity-levels). A highlight marks the level holding the score shown on the Scoresheet. Here, scores are always visible.
 
 #### Team Selection
 
 This feature enables a user who is part of a team, as well as an observer, to toggle back and forth between teams. When assigned an observer role, the user can see other teams' progress during the exercise, as well as participate on their own team.
+
+When the evaluation hides individual names from observers, another team's responses show the observer only the team, not who answered. Comments show **Team member** instead of a name, and the members' own scores don't appear. On their own team, an observer still sees their teammates' names.
 
 #### Submission Review Toggle
 
@@ -895,7 +906,7 @@ How comments are entered depends on the scoring model. When **Display Comments a
 
 - To add a comment, click **Add Comment** beneath the option. Enter the comment and click Save.
 - To edit an existing comment, click **Edit Comment** next to it. Make any changes, then click Save.
-- To delete an existing comment, click **Delete Comment** next to it. Click Yes to delete the comment.
+- To delete an existing comment, click **Delete Comment** next to it. Click **Delete** to delete the comment.
 
 Each of these is a small icon button, so hover over it to confirm the name.
 
@@ -903,7 +914,7 @@ When finished scoring the categories and adding comments, click Submit to submit
 
 #### Score Summary
 
-The Score Summary panel displays the various scores at the appropriate severity level for the displayed move, keeping the data visible at all times.
+The Score Summary panel displays the displayed move's scores under the severity level each falls in, keeping the data visible at all times. The levels come from the scoring model; see [Severity Levels](#severity-levels).
 
 #### Team Selection
 

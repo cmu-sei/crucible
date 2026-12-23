@@ -168,14 +168,29 @@ In the dropdown next to your username, select **Administration**.
 ![player new Application Template](img/player-new-application-template.png)
 
 1. Under the Administration nav panel, select **Application Templates**.
-2. Click **Add Application Template**.
+2. Click **Add a new Application Template**. Player creates a template named **New Template**.
 
-      - Enter a **Name** for the Application Template.
+      - Change the **Name** of the Application Template.
       - Enter a **URL** for the Application Template.
       - Enter the path for the icon.
 
 3. Enable **embeddable** if desired. Embeddable is a true/false attribute that tells Player whether iFrames supports the app. For example, the Mattermost chat doesn't support embedding, so users must open it in a separate browser tab.
 4. Enable **Load in background** if desired. Load in background is a true/false attribute that tells Player to load the app in a hidden iFrame when Player loads. This is important for some apps that may require some initialization.
+
+Each Application Template needs its own name. Player compares names without regard to case or leading and trailing spaces, so it refuses a new template, or a rename, that matches an existing name. Clicking **Add a new Application Template** again creates **New Template 2**, then **New Template 3**, and so on.
+
+Only users with the **ManageApplications** permission can add, import, edit, or delete Application Templates. Users with only **ViewApplications** see the templates read-only and can export them.
+
+#### Delete an Application Template
+
+1. Under the Administration nav panel, select **Application Templates**.
+2. Click the template's URL to expand its details.
+3. If any view still uses the template, select a template in **Move its applications to**. The list shows each template's name and URL.
+4. Click **Delete Application Template**, then **Delete** to confirm.
+
+Player moves the applications to the chosen template and then deletes this one. If you didn't choose a template to move them to, Player keeps the template. It reports how many applications in how many views still use it.
+
+In a view's **Applications**, the **Application Template** dropdown shows the URL next to any templates that share a name.
 
 ### Subscriptions
 
@@ -201,11 +216,15 @@ When adding a Subscription, you must specify:
 
 The top bar displays the current *view name*, *team*, and the *menu select* dropdown (your username in the top right).
 
+When a view name or team name is too long to fit, the top bar shortens it. Hover over it to see the full name. On narrow screens, the menu select dropdown shows only its arrow. Hover over the arrow to see your username.
+
 Player fully supports users who are on multiple teams. Any such user, when logged in, can switch their team by using the *team* dropdown.
 
 ### Application Navigation Bar
 
 In the view, the navigation bar on the left contains applications.
+
+The navigation bar updates on its own for your primary team. When an administrator adds, removes, edits, or reorders your team's applications, edits an Application Template they use, or renames your team or view, the change appears without reloading the page. The open application stays open. If its URL changes, Player reopens it at the new URL. If it's removed or can no longer be embedded, Player opens the first application that can be embedded, or a blank page if none remain, even when the list still has applications that can't be embedded.
 
 #### Documentation
 
@@ -237,7 +256,7 @@ Assuming you have View Administrator permissions in Player, add the map applicat
 
 2. Complete the following fields:
    - **Name:** the name of the map.
-   - **Select Image:** from the dropdown, select an image. The images you see here are images that have been previously uploaded to the view by the View Admin and assigned to a team.
+   - **Select Image:** from the dropdown, select an image. The images you see here are images that have been previously uploaded to the view by the View Admin and assigned to a team. The list shows `.png`, `.jpg`, `.jpeg`, `.gif`, and `.svg` files. An `.svg` file must be self-contained: the map does not load images, fonts, or styles that the file links to.
    - **External Image URL:** enter the URL of an external image if the view has no image attached or if you want to use a different image than what is available.
    - **Teams:** only the teams selected here will see the new map. You can select more than one team.
 3. Click **Submit**. The image of the new map appears in the right pane.
@@ -413,7 +432,7 @@ Procedures assume you are in the Player VM Console app.
 The procedures below show you how to remotely power a VM on or off from within the Player VM Console app. These procedures assume you are in the Player VM Console app.
 
 1. In the Player VM Console app, select the virtual machine that you want.
-2. On the VM tab, click the **gear icon**, then **Power**. You have the menu options to Power On, Power Off, and Reboot.
+2. On the VM tab, click the **gear icon**, then **Power**. You have the menu options to **Power On**, **Power Off**, **Reboot**, and **Shutdown OS**. **Shutdown OS** shuts down the guest operating system cleanly and needs VMware Tools running in the VM. Without VMware Tools, the console grays out the option.
 
 ### Uploading Files
 
@@ -421,18 +440,18 @@ Player's VM Console app supports file transfers between your local machine and v
 
 #### Upload from Local to VM
 
-These procedures describe how to upload files from a local machine (an *out-of-game* computer) to a virtual machine in the Player VM Console app. You should use the **Send File to VM** option to upload small files.
+These procedures describe how to upload files from a local machine (an *out-of-game* computer) to a virtual machine in the Player VM Console app. You should use the **Send File To VM** option to upload small files.
 
 These procedures assume you are in the Player VM Console app.
 
 1. In the Player VM Console app, in the VM List, launch the virtual machine that you want.
-2. On the VM tab, click the **gear icon**, and then select **Files**, **Send File to VM**.
+2. On the VM tab, click the **gear icon**, and then select **Files**, **Send File To VM**.
 
 !!! note
 
-    If the **Send File to VM** option is grayed out, you will have to enter the credentials used to log in to the virtual machine. Select **Enter VM Credentials**. In the VM Send File Settings window, enter the **Destination File Path**, **Username**, and **Password**. Then click **Done**. Any user registered for the exercise will have the virtual machine credentials.
+    If the **Send File To VM** option is grayed out, you will have to enter the credentials used to log in to the virtual machine. Select **Enter VM Credentials**. In the VM Send File Settings window, enter the **Destination File Path**, **Username**, and **Password**. Then click **Done**. Any user registered for the exercise will have the virtual machine credentials.
 
-3. After entering your credentials, select the **Send File to VM** option (this should no longer appear grayed out).
+3. After entering your credentials, select the **Send File To VM** option (this should no longer appear grayed out).
 4. Select the file from your local machine that you want to upload.
 5. Click **Open**. This will copy the file to the destination folder specified in the VM Send File Settings window.
 
@@ -443,7 +462,7 @@ These procedures describe how to upload files from a local machine to mount as a
 1. In the VM List screen, click **Upload File**.
 2. On your local machine, select the file you want to upload (the upload may take some time depending upon the file size, so you will see a progress bar highlighting the upload progress).
 3. Click **Open**.
-4. On the VM tab, click the **gear icon**, and then select **Files**, **Mount File to DVD**.
+4. On the VM tab, click the **gear icon**, and then select **Files**, **Mount ISO**.
 5. In the Search box that opens, look for and select the uploaded file that you want to mount.
 
     !!! note
@@ -452,6 +471,68 @@ These procedures describe how to upload files from a local machine to mount as a
 
 6. Click **Mount**. This process automatically mounts the file as a DVD Drive ISO.
 7. After you have mounted/used the ISO for file copy, right-click the DVD Drive ISO and select **Eject** to eject the ISO.
+
+### Use the Proxmox VM Console
+
+Proxmox VMs open in a console laid out like the vSphere console. The **gear icon** menu is on the left, toolbar buttons are in the center, and connected users are on the right. Most options work the same way. This section covers what the Proxmox console offers and where it differs.
+
+#### Console Options Menu
+
+Click the **gear icon** next to the VM name to open the console options. A read-only console shows only the options from **Fullscreen** through **Resolution**.
+
+| Option | What It Does |
+| --- | --- |
+| **Fullscreen** | Fills the screen with the console. |
+| **Open In New Tab** | Opens the console in its own browser tab. Appears only when the console is open inside Player. |
+| **Reconnect** | Reconnects the console to the VM. |
+| **Read Only** | Turns read-only mode on or off. Appears only if your permissions let you control the VM. While read-only mode is on, `(Read Only)` follows the VM name and the console ignores your keyboard and mouse. |
+| **Dark Theme** | Switches the console between dark and light themes. |
+| **Resolution**, **Scale to Fit** | Scales the VM display to fit the window. This is the default. |
+| **Resolution**, **Match Window Size** | Changes the VM's screen resolution to match the window. Unavailable when the VM's display adapter can't change resolution (see [What the VM Needs](#what-the-vm-needs)), and on a read-only console; hover over it to see why. |
+| **Power**, **Power On** | Starts the VM. |
+| **Power**, **Power Off** | Turns the VM off immediately without shutting down the guest OS. Asks you to confirm first. |
+| **Power**, **Reboot** | Asks the guest OS to restart through the Advanced Configuration and Power Interface (ACPI) or the QEMU guest agent. Asks you to confirm first. If the guest doesn't respond, the error message suggests **Power Off** instead. |
+| **Power**, **Shutdown OS** | Asks the guest OS to shut down, the same way as **Reboot**. Asks you to confirm first. If the guest doesn't respond, the error message suggests **Power Off** instead. |
+| **Snapshots** | Opens a list of the VM's snapshots, with the one the VM is running from marked as current. Select one to revert the VM to it. Requires the `RevertVms` permission. Unavailable when the VM has no snapshots. |
+| **Files**, **Send File To VM** | Choose one or more files, then enter the destination folder in the guest as an absolute path. Requires the `UploadVmFiles` permission. The console refuses a file over the size limit before sending it (see [Differences From the vSphere Console](#differences-from-the-vsphere-console)). |
+| **Files**, **Download File From VM** | Enter the absolute path of a file in the guest. Your browser downloads it. Requires the `DownloadVmFiles` permission. |
+| **Files**, **Mount ISO** | Choose an ISO to mount in the VM's optical drive. |
+| **Keyboard**, **Ctrl-Alt-Del** | Sends Ctrl+Alt+Delete to the VM. |
+| **Keyboard**, **Text** | Opens a window for text to type into the VM as key presses. Works on any VM, with no clipboard setup. |
+| **Clipboard**, **Copy** | Copies the last text copied inside the VM from the VM's clipboard to your local clipboard. |
+| **Clipboard**, **Paste** | Places your local clipboard text on the VM's clipboard without typing it. Then press Ctrl+V in the VM to paste it. |
+| **Network Cards** | Moves a network adapter to another network. Appears only if you have permission to change the VM's networks. |
+
+**Clipboard**, **Copy** and **Clipboard**, **Paste** need a Virtual Network Computing (VNC) clipboard on the VM (see [What the VM Needs](#what-the-vm-needs)). Without one, both are unavailable; hover over them to see why. If your browser blocks access to your local clipboard, they say so instead of falling back to another method.
+
+**Keyboard**, **Text** types as if on a US keyboard. If the VM uses another keyboard layout, some characters arrive as different ones. For example, on a UK layout `@` arrives as `"`. To avoid this, use **Clipboard**, **Paste** on a VM that has a VNC clipboard.
+
+#### Toolbar and Status
+
+- **Copy:** Does the same as **Clipboard**, **Copy**. If your browser blocks writing to your local clipboard, the console shows the text so you can copy it by hand.
+- **Paste:** On a VM with a VNC clipboard, does the same as **Clipboard**, **Paste**. If your browser blocks reading your local clipboard, it opens the **Keyboard**, **Text** window instead. On a VM without a VNC clipboard, the button reads **Paste \*** and always opens the **Keyboard**, **Text** window, which types the text.
+- **Ctrl-Alt-Del:** Does the same as **Keyboard**, **Ctrl-Alt-Del**.
+- A read-only console doesn't show the **Copy**, **Paste**, and **Ctrl-Alt-Del** buttons. Hover over any button to see what it does or, when it's unavailable, why.
+- **Connected users:** The right side of the toolbar lists who has the console open, for example `Connected: alice, bob and 3 others`. Hover over it to see everyone.
+- **Task progress:** While a task runs on the VM, such as a power action or a revert, its name and progress appear next to the VM name. A task without a percentage shows `(in progress)`.
+
+#### Differences From the vSphere Console
+
+- **Files:** File transfers use the QEMU guest agent, so you don't enter VM credentials. **Send File To VM** accepts files up to 45 KB each, or less if your administrator set a lower limit. For larger files, use **Mount ISO** or the VM List's **Upload File**.
+- **Copy:** **Copy** returns only text you copied inside the VM after the console connected. If nothing has arrived from the VM's clipboard, the error message says the guest needs `spice-vdagent` running.
+- **Paste:** **Clipboard**, **Paste** fills the VM's clipboard rather than typing, so you paste inside the VM yourself. The vSphere console's **Paste** types the text instead.
+- **Resolution:** Instead of a list of fixed resolutions, the Proxmox console offers **Scale to Fit** and **Match Window Size**.
+
+#### What the VM Needs
+
+Some console features depend on how you build the VM template. Template authors can use this table to decide what to include.
+
+| Feature | Requirement |
+| --- | --- |
+| IP addresses in the VM List, **Send File To VM**, **Download File From VM** | QEMU guest agent installed and running in the guest, with the guest agent turned on in the VM's Proxmox options. When the agent isn't running, the file options are unavailable and their tooltip says `Requires the QEMU guest agent`. |
+| **Reboot** and **Shutdown OS** | Guest OS that handles ACPI power requests, or the QEMU guest agent. |
+| **Clipboard**, **Copy** and **Clipboard**, **Paste**, and the toolbar's **Copy** | `clipboard=vnc` in the VM's display (`vga`) setting, and `spice-vdagent` running in the guest. The console can't detect `spice-vdagent`. |
+| **Match Window Size** | The VM's display (`vga`) set to `virtio` or `virtio-gl`, with its driver installed in the guest. The default `std` Video Graphics Array (VGA) adapter and the others can't resize. |
 
 ### Follow Another Player
 
