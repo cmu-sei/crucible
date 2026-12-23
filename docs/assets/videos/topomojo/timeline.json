@@ -1,0 +1,1109 @@
+{
+  "format": 1,
+  "video": "topomojo",
+  "output": "crucible-topomojo.mp4",
+  "duration_s": 203.6,
+  "fps": 30,
+  "scenes": [
+    {
+      "scene": "title",
+      "kind": "slide",
+      "title": "TopoMojo",
+      "take": null,
+      "out_start": 0.0,
+      "out_end": 10.4
+    },
+    {
+      "scene": "intro",
+      "kind": "slide",
+      "title": "How TopoMojo works",
+      "take": null,
+      "out_start": 10.4,
+      "out_end": 25.7667
+    },
+    {
+      "scene": "workspace",
+      "kind": "app",
+      "title": "The workspace and its templates",
+      "take": "20261221T193603Z-e07984",
+      "out_start": 25.7667,
+      "out_end": 61.1667
+    },
+    {
+      "scene": "document",
+      "kind": "app",
+      "title": "The challenge document",
+      "take": "20261221T193646Z-cced9c",
+      "out_start": 61.1667,
+      "out_end": 78.9333
+    },
+    {
+      "scene": "challenge",
+      "kind": "app",
+      "title": "Questions, answers and variants",
+      "take": "20261221T193722Z-b651a9",
+      "out_start": 78.9333,
+      "out_end": 102.0
+    },
+    {
+      "scene": "gamespace",
+      "kind": "app",
+      "title": "A player's gamespace",
+      "take": "20261221T193752Z-712e55",
+      "out_start": 102.0,
+      "out_end": 151.9667
+    },
+    {
+      "scene": "transforms",
+      "kind": "app",
+      "title": "Transforms",
+      "take": "20261221T193856Z-42063e",
+      "out_start": 151.9667,
+      "out_end": 183.2667
+    },
+    {
+      "scene": "reuse",
+      "kind": "slide",
+      "title": "Reuse in Gameboard and Moodle",
+      "take": null,
+      "out_start": 183.2667,
+      "out_end": 196.2
+    },
+    {
+      "scene": "outro",
+      "kind": "slide",
+      "title": "Learn more",
+      "take": null,
+      "out_start": 196.2,
+      "out_end": 203.6
+    }
+  ],
+  "segments": [
+    {
+      "out_start": 0.0,
+      "out_end": 3.9,
+      "scene": "title",
+      "beat": "entry",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 3.9,
+      "speed": 1.0
+    },
+    {
+      "out_start": 3.9,
+      "out_end": 4.4,
+      "scene": "title",
+      "beat": "card",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 4.4,
+      "out_end": 10.4,
+      "scene": "title",
+      "beat": "card",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.5,
+      "src_end": 6.5,
+      "speed": 1.0
+    },
+    {
+      "out_start": 10.4,
+      "out_end": 25.7667,
+      "scene": "intro",
+      "beat": "concepts",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 15.3667,
+      "speed": 1.0
+    },
+    {
+      "out_start": 25.7667,
+      "out_end": 33.3667,
+      "scene": "workspace",
+      "beat": "open",
+      "kind": "footage",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 0.007,
+      "src_end": 7.607,
+      "speed": 1.0,
+      "beat_src_start": 0.007
+    },
+    {
+      "out_start": 33.3667,
+      "out_end": 34.6,
+      "scene": "workspace",
+      "beat": "open",
+      "kind": "hold",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 7.5887,
+      "src_end": 7.5887,
+      "speed": 0.0,
+      "beat_src_start": 0.007
+    },
+    {
+      "out_start": 34.6,
+      "out_end": 34.8667,
+      "scene": "workspace",
+      "beat": "templates",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 34.8667,
+      "out_end": 35.0667,
+      "scene": "workspace",
+      "beat": "templates",
+      "kind": "footage",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 7.8887,
+      "src_end": 8.0887,
+      "speed": 1.0,
+      "beat_src_start": 7.622
+    },
+    {
+      "out_start": 35.0667,
+      "out_end": 35.5667,
+      "scene": "workspace",
+      "beat": "templates",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 35.5667,
+      "out_end": 45.7667,
+      "scene": "workspace",
+      "beat": "templates",
+      "kind": "footage",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 9.314,
+      "src_end": 19.504,
+      "speed": 1.0,
+      "beat_src_start": 7.622
+    },
+    {
+      "out_start": 45.7667,
+      "out_end": 45.8,
+      "scene": "workspace",
+      "beat": "templates",
+      "kind": "hold",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 19.4707,
+      "src_end": 19.4707,
+      "speed": 0.0,
+      "beat_src_start": 7.622
+    },
+    {
+      "out_start": 45.8,
+      "out_end": 46.0667,
+      "scene": "workspace",
+      "beat": "linked",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 46.0667,
+      "out_end": 52.6,
+      "scene": "workspace",
+      "beat": "linked",
+      "kind": "footage",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 19.7707,
+      "src_end": 26.304,
+      "speed": 1.0,
+      "beat_src_start": 19.504
+    },
+    {
+      "out_start": 52.6,
+      "out_end": 52.6333,
+      "scene": "workspace",
+      "beat": "linked",
+      "kind": "hold",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 26.2787,
+      "src_end": 26.2787,
+      "speed": 0.0,
+      "beat_src_start": 19.504
+    },
+    {
+      "out_start": 52.6333,
+      "out_end": 52.7667,
+      "scene": "workspace",
+      "beat": "network",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 52.7667,
+      "out_end": 60.1,
+      "scene": "workspace",
+      "beat": "network",
+      "kind": "footage",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 26.4453,
+      "src_end": 33.766,
+      "speed": 1.0,
+      "beat_src_start": 26.312
+    },
+    {
+      "out_start": 60.1,
+      "out_end": 61.1667,
+      "scene": "workspace",
+      "beat": "network",
+      "kind": "hold",
+      "take": "20261221T193603Z-e07984",
+      "src_start": 33.7327,
+      "src_end": 33.7327,
+      "speed": 0.0,
+      "beat_src_start": 26.312
+    },
+    {
+      "out_start": 61.1667,
+      "out_end": 68.2333,
+      "scene": "document",
+      "beat": "markdown",
+      "kind": "footage",
+      "take": "20261221T193646Z-cced9c",
+      "src_start": 0.012,
+      "src_end": 7.072,
+      "speed": 1.0,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 68.2333,
+      "out_end": 69.7,
+      "scene": "document",
+      "beat": "markdown",
+      "kind": "hold",
+      "take": "20261221T193646Z-cced9c",
+      "src_start": 7.0387,
+      "src_end": 7.0387,
+      "speed": 0.0,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 69.7,
+      "out_end": 69.9667,
+      "scene": "document",
+      "beat": "edit",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 69.9667,
+      "out_end": 73.4333,
+      "scene": "document",
+      "beat": "edit",
+      "kind": "footage",
+      "take": "20261221T193646Z-cced9c",
+      "src_start": 7.5437,
+      "src_end": 13.6755,
+      "speed": 1.7688,
+      "beat_src_start": 7.072
+    },
+    {
+      "out_start": 73.4333,
+      "out_end": 73.7,
+      "scene": "document",
+      "beat": "preview",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 73.7,
+      "out_end": 78.9333,
+      "scene": "document",
+      "beat": "preview",
+      "kind": "footage",
+      "take": "20261221T193646Z-cced9c",
+      "src_start": 14.4162,
+      "src_end": 19.6998,
+      "speed": 1.0096,
+      "beat_src_start": 14.147
+    },
+    {
+      "out_start": 78.9333,
+      "out_end": 86.1,
+      "scene": "challenge",
+      "beat": "questions",
+      "kind": "footage",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 0.006,
+      "src_end": 7.16,
+      "speed": 1.0,
+      "beat_src_start": 0.006
+    },
+    {
+      "out_start": 86.1,
+      "out_end": 87.0667,
+      "scene": "challenge",
+      "beat": "questions",
+      "kind": "hold",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 7.1267,
+      "src_end": 7.1267,
+      "speed": 0.0,
+      "beat_src_start": 0.006
+    },
+    {
+      "out_start": 87.0667,
+      "out_end": 87.3333,
+      "scene": "challenge",
+      "beat": "answers",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 87.3333,
+      "out_end": 91.2333,
+      "scene": "challenge",
+      "beat": "answers",
+      "kind": "footage",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 7.4267,
+      "src_end": 11.316,
+      "speed": 1.0,
+      "beat_src_start": 7.16
+    },
+    {
+      "out_start": 91.2333,
+      "out_end": 91.9,
+      "scene": "challenge",
+      "beat": "answers",
+      "kind": "hold",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 11.2827,
+      "src_end": 11.2827,
+      "speed": 0.0,
+      "beat_src_start": 7.16
+    },
+    {
+      "out_start": 91.9,
+      "out_end": 92.1667,
+      "scene": "challenge",
+      "beat": "variants",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 92.1667,
+      "out_end": 100.4,
+      "scene": "challenge",
+      "beat": "variants",
+      "kind": "footage",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 11.5827,
+      "src_end": 19.8,
+      "speed": 1.0,
+      "beat_src_start": 11.316
+    },
+    {
+      "out_start": 100.4,
+      "out_end": 102.0,
+      "scene": "challenge",
+      "beat": "variants",
+      "kind": "hold",
+      "take": "20261221T193722Z-b651a9",
+      "src_start": 19.7667,
+      "src_end": 19.7667,
+      "speed": 0.0,
+      "beat_src_start": 11.316
+    },
+    {
+      "out_start": 102.0,
+      "out_end": 103.8333,
+      "scene": "gamespace",
+      "beat": "find",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 0.012,
+      "src_end": 2.0395,
+      "speed": 1.1059,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 103.8333,
+      "out_end": 104.3333,
+      "scene": "gamespace",
+      "beat": "find",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 104.3333,
+      "out_end": 107.8,
+      "scene": "gamespace",
+      "beat": "find",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 3.3649,
+      "src_end": 7.1987,
+      "speed": 1.1059,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 107.8,
+      "out_end": 108.0667,
+      "scene": "gamespace",
+      "beat": "preview",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 107.9667,
+      "out_end": 108.4667,
+      "scene": "gamespace",
+      "beat": "preview",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 108.4667,
+      "out_end": 112.1,
+      "scene": "gamespace",
+      "beat": "preview",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 8.737,
+      "src_end": 12.361,
+      "speed": 1.0,
+      "beat_src_start": 7.482
+    },
+    {
+      "out_start": 112.1,
+      "out_end": 112.2333,
+      "scene": "gamespace",
+      "beat": "preview",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 12.3277,
+      "src_end": 12.3277,
+      "speed": 0.0,
+      "beat_src_start": 7.482
+    },
+    {
+      "out_start": 112.2333,
+      "out_end": 112.5,
+      "scene": "gamespace",
+      "beat": "start",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 112.5,
+      "out_end": 113.7667,
+      "scene": "gamespace",
+      "beat": "start",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 12.6277,
+      "src_end": 13.8943,
+      "speed": 1.0,
+      "beat_src_start": 12.361
+    },
+    {
+      "out_start": 113.7667,
+      "out_end": 114.2667,
+      "scene": "gamespace",
+      "beat": "start",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 114.2667,
+      "out_end": 115.2,
+      "scene": "gamespace",
+      "beat": "start",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 17.257,
+      "src_end": 18.1903,
+      "speed": 1.0,
+      "beat_src_start": 12.361
+    },
+    {
+      "out_start": 115.2,
+      "out_end": 116.7667,
+      "scene": "gamespace",
+      "beat": "start",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 18.1647,
+      "src_end": 18.1647,
+      "speed": 0.0,
+      "beat_src_start": 12.361
+    },
+    {
+      "out_start": 116.7667,
+      "out_end": 117.0333,
+      "scene": "gamespace",
+      "beat": "resources",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 117.0333,
+      "out_end": 121.5333,
+      "scene": "gamespace",
+      "beat": "resources",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 18.4647,
+      "src_end": 22.9647,
+      "speed": 1.0,
+      "beat_src_start": 18.198
+    },
+    {
+      "out_start": 121.5333,
+      "out_end": 121.5667,
+      "scene": "gamespace",
+      "beat": "resources",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 22.9417,
+      "src_end": 22.9417,
+      "speed": 0.0,
+      "beat_src_start": 18.198
+    },
+    {
+      "out_start": 121.5667,
+      "out_end": 121.7,
+      "scene": "gamespace",
+      "beat": "evidence",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 121.7,
+      "out_end": 130.0,
+      "scene": "gamespace",
+      "beat": "evidence",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 23.1083,
+      "src_end": 31.404,
+      "speed": 1.0,
+      "beat_src_start": 22.975
+    },
+    {
+      "out_start": 130.0,
+      "out_end": 131.5,
+      "scene": "gamespace",
+      "beat": "evidence",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 31.3707,
+      "src_end": 31.3707,
+      "speed": 0.0,
+      "beat_src_start": 22.975
+    },
+    {
+      "out_start": 131.5,
+      "out_end": 131.7667,
+      "scene": "gamespace",
+      "beat": "answer",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 131.7667,
+      "out_end": 137.4667,
+      "scene": "gamespace",
+      "beat": "answer",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 31.6707,
+      "src_end": 37.3707,
+      "speed": 1.0,
+      "beat_src_start": 31.404
+    },
+    {
+      "out_start": 137.4667,
+      "out_end": 138.0333,
+      "scene": "gamespace",
+      "beat": "answer",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 37.3437,
+      "src_end": 37.3437,
+      "speed": 0.0,
+      "beat_src_start": 31.404
+    },
+    {
+      "out_start": 138.0333,
+      "out_end": 138.3,
+      "scene": "gamespace",
+      "beat": "graded",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 138.3,
+      "out_end": 139.7,
+      "scene": "gamespace",
+      "beat": "graded",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 37.7568,
+      "src_end": 39.7505,
+      "speed": 1.4241,
+      "beat_src_start": 37.377
+    },
+    {
+      "out_start": 139.7,
+      "out_end": 140.2,
+      "scene": "gamespace",
+      "beat": "graded",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 140.2,
+      "out_end": 144.5,
+      "scene": "gamespace",
+      "beat": "graded",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 41.375,
+      "src_end": 47.4987,
+      "speed": 1.4241,
+      "beat_src_start": 37.377
+    },
+    {
+      "out_start": 144.5,
+      "out_end": 144.7667,
+      "scene": "gamespace",
+      "beat": "retry",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 144.7667,
+      "out_end": 151.3667,
+      "scene": "gamespace",
+      "beat": "retry",
+      "kind": "footage",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 48.1267,
+      "src_end": 54.7267,
+      "speed": 1.0,
+      "beat_src_start": 47.86
+    },
+    {
+      "out_start": 151.3667,
+      "out_end": 151.9667,
+      "scene": "gamespace",
+      "beat": "retry",
+      "kind": "hold",
+      "take": "20261221T193752Z-712e55",
+      "src_start": 54.6997,
+      "src_end": 54.6997,
+      "speed": 0.0,
+      "beat_src_start": 47.86
+    },
+    {
+      "out_start": 151.9667,
+      "out_end": 163.1,
+      "scene": "transforms",
+      "beat": "define",
+      "kind": "footage",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 0.006,
+      "src_end": 12.0801,
+      "speed": 1.0845,
+      "beat_src_start": 0.006
+    },
+    {
+      "out_start": 163.1,
+      "out_end": 163.3667,
+      "scene": "transforms",
+      "beat": "types",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 163.3667,
+      "out_end": 168.4,
+      "scene": "transforms",
+      "beat": "types",
+      "kind": "footage",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 12.6357,
+      "src_end": 17.669,
+      "speed": 1.0,
+      "beat_src_start": 12.369
+    },
+    {
+      "out_start": 168.4,
+      "out_end": 168.4333,
+      "scene": "transforms",
+      "beat": "types",
+      "kind": "hold",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 17.6437,
+      "src_end": 17.6437,
+      "speed": 0.0,
+      "beat_src_start": 12.369
+    },
+    {
+      "out_start": 168.4333,
+      "out_end": 168.7,
+      "scene": "transforms",
+      "beat": "used",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 168.7,
+      "out_end": 177.1667,
+      "scene": "transforms",
+      "beat": "used",
+      "kind": "footage",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 18.0236,
+      "src_end": 29.0277,
+      "speed": 1.2997,
+      "beat_src_start": 17.677
+    },
+    {
+      "out_start": 177.1667,
+      "out_end": 177.4333,
+      "scene": "transforms",
+      "beat": "guest",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 177.4333,
+      "out_end": 179.6667,
+      "scene": "transforms",
+      "beat": "guest",
+      "kind": "footage",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 29.8231,
+      "src_end": 33.5845,
+      "speed": 1.6842,
+      "beat_src_start": 29.374
+    },
+    {
+      "out_start": 179.6667,
+      "out_end": 180.1667,
+      "scene": "transforms",
+      "beat": "guest",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 180.1667,
+      "out_end": 183.2667,
+      "scene": "transforms",
+      "beat": "guest",
+      "kind": "footage",
+      "take": "20261221T193856Z-42063e",
+      "src_start": 35.3581,
+      "src_end": 40.5791,
+      "speed": 1.6842,
+      "beat_src_start": 29.374
+    },
+    {
+      "out_start": 183.2667,
+      "out_end": 196.2,
+      "scene": "reuse",
+      "beat": "reuse",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 12.9333,
+      "speed": 1.0
+    },
+    {
+      "out_start": 196.2,
+      "out_end": 203.6,
+      "scene": "outro",
+      "beat": "outro",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 7.4,
+      "speed": 1.0
+    }
+  ],
+  "narration": [
+    {
+      "beat": "card",
+      "out_start": 3.9,
+      "cache_key": "de005ec9ab657cba286f2ab0f87600a76e7725d3008cf20860a30f2cb5e5c186",
+      "duration_s": 5.715,
+      "scene": "title"
+    },
+    {
+      "beat": "concepts",
+      "out_start": 11.8,
+      "cache_key": "5d9cc67c11cbf3898b94fcffab14c852ee6f984db96710b5fca24c087285d2cd",
+      "duration_s": 13.175,
+      "scene": "intro"
+    },
+    {
+      "beat": "open",
+      "out_start": 27.1667,
+      "cache_key": "aa173d996bae0bff284ff8beae616935f125fe013f3809cb158f7029776e2f07",
+      "duration_s": 7.425,
+      "scene": "workspace"
+    },
+    {
+      "beat": "templates",
+      "out_start": 34.6,
+      "cache_key": "592284b2c1ab9908558b405719abdd4f4529df494fe9d7afdc4f491407462449",
+      "duration_s": 11.195,
+      "scene": "workspace"
+    },
+    {
+      "beat": "linked",
+      "out_start": 45.8,
+      "cache_key": "a7613b4b700dbc319c54cf673eb7f8b139d4f57dd5033808b6d45542893fb250",
+      "duration_s": 6.695,
+      "scene": "workspace"
+    },
+    {
+      "beat": "network",
+      "out_start": 52.6334,
+      "cache_key": "1fb8edaa5c6d2f507d6a898204f3871fa7aa4d56f1a133387942425150c6176c",
+      "duration_s": 7.74,
+      "scene": "workspace"
+    },
+    {
+      "beat": "markdown",
+      "out_start": 62.5667,
+      "cache_key": "70a7b4d6a30ee955d2cfee2df0fc968b15e5e124ac3b73d8c8acc5ed8bc4d3f3",
+      "duration_s": 7.15,
+      "scene": "document"
+    },
+    {
+      "beat": "edit",
+      "out_start": 69.7,
+      "cache_key": "45051f7f00899927a2fe8e49d05a330a2598f9cd4439d3f773a7a156f949ed29",
+      "duration_s": 3.725,
+      "scene": "document"
+    },
+    {
+      "beat": "preview",
+      "out_start": 73.4334,
+      "cache_key": "fdd23c1d09e21d3d6e5d4bd54940959ca7fe640b97f61e6fa3f3c600c84a78b6",
+      "duration_s": 4.715,
+      "scene": "document"
+    },
+    {
+      "beat": "questions",
+      "out_start": 80.3333,
+      "cache_key": "0a903290449b7fa2ebdc1c227a2a6e6da5e11be44a4c4696c2d821f03695521a",
+      "duration_s": 6.735,
+      "scene": "challenge"
+    },
+    {
+      "beat": "answers",
+      "out_start": 87.0666,
+      "cache_key": "c976af4993248b2a34b922d00a825145a2504675d0ffb9a2e570693c1929e25a",
+      "duration_s": 4.825,
+      "scene": "challenge"
+    },
+    {
+      "beat": "variants",
+      "out_start": 91.9,
+      "cache_key": "8fdce31997e416fd34df3f5b4e4870d729866f14bc7b1f2dae9e38ca1e88f09d",
+      "duration_s": 9.29,
+      "scene": "challenge"
+    },
+    {
+      "beat": "find",
+      "out_start": 103.4,
+      "cache_key": "bdc8087d05811f813977a6d3af2559d91527ae231aff11cf00344bec1924c496",
+      "duration_s": 4.405,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "preview",
+      "out_start": 107.8,
+      "cache_key": "1f0e8bb86b47b333336b0db581621fe3a0f0d58f68e4b3fe93d4caff4d43d835",
+      "duration_s": 4.425,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "start",
+      "out_start": 112.2333,
+      "cache_key": "e0fa14644d4ebf4c10e8a4a41d5d9225b6351e2607a4ec7f0aca3e6788be137a",
+      "duration_s": 4.525,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "resources",
+      "out_start": 116.7667,
+      "cache_key": "4c8e2f180f99b729b7d48b45f2229849cc047730ab421b8cf18ab76763bbd78c",
+      "duration_s": 4.65,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "evidence",
+      "out_start": 121.5667,
+      "cache_key": "fd1abc42de2bf8d9266e5bf9b48a0788d13cc316bcf400351a479495f289e229",
+      "duration_s": 9.945,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "answer",
+      "out_start": 131.5,
+      "cache_key": "27dc154d374a3945172fb8d733e8074943e763a71292309e43687818d907d6a5",
+      "duration_s": 6.525,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "graded",
+      "out_start": 138.0333,
+      "cache_key": "47bdcd9b7000e76b2bb577af2f99ac78eb8c6d8b3cd529a97fed13be5cde213d",
+      "duration_s": 6.455,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "retry",
+      "out_start": 144.5,
+      "cache_key": "4276c31babc39c4ee67131c9d0288de7a9233c674c94d175a7c6391ca2b7c592",
+      "duration_s": 6.65,
+      "scene": "gamespace"
+    },
+    {
+      "beat": "define",
+      "out_start": 153.3667,
+      "cache_key": "f1120c67e72a251fa9c62866dc361d819669c682e10003d08b974e9dce978687",
+      "duration_s": 9.745,
+      "scene": "transforms"
+    },
+    {
+      "beat": "types",
+      "out_start": 163.1,
+      "cache_key": "ae882c35012beb57d64371f39e193f7d3d2b24d68b8ea125ce5b1ec912366a30",
+      "duration_s": 5.35,
+      "scene": "transforms"
+    },
+    {
+      "beat": "used",
+      "out_start": 168.4334,
+      "cache_key": "87f8362d40823b23fd31bae1019f6ed03b153639f31098ea763a39da2103c93e",
+      "duration_s": 8.75,
+      "scene": "transforms"
+    },
+    {
+      "beat": "guest",
+      "out_start": 177.1667,
+      "cache_key": "412f44041d4579ecbea49239788bb5e163313f95c6eb64db427c0474714c2468",
+      "duration_s": 5.295,
+      "scene": "transforms"
+    },
+    {
+      "beat": "reuse",
+      "out_start": 184.6667,
+      "cache_key": "e06ecaa17f4c8809cff73e4168a56b295fc3e0f93b3dafaf60ec0abab16f9554",
+      "duration_s": 10.745,
+      "scene": "reuse"
+    },
+    {
+      "beat": "outro",
+      "out_start": 197.6,
+      "cache_key": "f538dceb5604a81648f0f9f183a2760ff942859b4a400a335d65e25e1cf07f7d",
+      "duration_s": 5.185,
+      "scene": "outro"
+    }
+  ],
+  "warnings": [],
+  "splice": {
+    "base": "crucible-topomojo.mp4",
+    "base_sha256": "059258f624cb2eff69479c62316172f6ebbeec53aed7526f03e6a4de0601299f",
+    "fresh": [
+      "transforms"
+    ],
+    "reused": {
+      "title": "copy",
+      "intro": "copy",
+      "workspace": "copy",
+      "document": "copy",
+      "challenge": "copy",
+      "gamespace": "copy",
+      "reuse": "copy",
+      "outro": "copy"
+    },
+    "dropped": []
+  }
+}

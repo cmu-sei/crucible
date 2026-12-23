@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Intro slide (SEI content slide). Vars: heading (required), bullets (list of up to 3 strings,
+     which slide in one after another), kicker (optional small label above the heading, default
+     "Crucible"). footer (from video.yaml) is added by the assembler. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{heading}}</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="intro">
+<div class="logo-box"><img src="sei/assets/Software_Engineering_Institute_Unitmark_Stacked_White.png" alt="Carnegie Mellon University Software Engineering Institute"></div>
+<div class="frame">
+  <p class="kicker a-fade">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}Crucible{{/kicker}}</p>
+  <h1 class="a-rise" style="animation-delay: 0.15s">{{heading}}</h1>
+  <ul>{{#bullets}}
+    <li class="a-slide">{{.}}</li>{{/bullets}}
+  </ul>
+</div>
+<div class="footer"><div class="left">{{#footer}}<span>{{footer}}</span>{{/footer}}</div></div>
+</body></html>

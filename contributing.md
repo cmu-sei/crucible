@@ -52,3 +52,7 @@ Forking the repository creates a copy of the repository under your account, allo
 8. Finally, you'll configure GitHub Pages. Go to **Settings**, **Pages**. Under **Build and Deployment**, select **Deploy from branch**, then choose `gh-pages` as the branch and `root` as the directory. Click **Save**. From now on, GitHub Pages will build a static site whenever you push to the `main` branch. Your site will be available at: `https://[github-username].github.io/crucible`. If updates don't appear, check the *build-mkdocs* workflow for errors.
 
 When you feel confident about your documentation and want to contribute back to the main Crucible project, open a Pull Request. A Crucible maintainer will review your contribution. Thank you!
+
+## Demo Videos
+
+The demo videos in this documentation are defined as code in the [`demo-videos/`](demo-videos/README.md) directory, outside `docs/`. Its README explains how to regenerate a video on CPU, re-cut a single scene, and publish the result to the docs site.

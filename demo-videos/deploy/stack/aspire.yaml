@@ -1,0 +1,101 @@
+# The stack config (pipeline/FORMATS.md section 9) for the Crucible stack that the
+# crucible-development dev container runs with .NET Aspire (github.com/cmu-sei/crucible-development).
+# Every app is on localhost, on the ports the Crucible.AppHost gives it.
+#
+#   export DEMO_VIDEOS_STACK_CONFIG=$PWD/deploy/stack/aspire.yaml
+#   deploy/stack/aspire-setup.sh          # once: import the seed users into the crucible realm
+#
+# The Aspire realm has its own `admin` (Admin User). The seed's admin is "Exercise Admin" at
+# a fixed id, so it signs in as `exercise-admin` (users.usernames). Aspire's own accounts and
+# clients are left as they are.
+format: 1
+chromium:
+  flags:
+    - "--test-type"
+    # Aspire's Keycloak serves https on :8443 with a self-signed certificate.
+    - "--ignore-certificate-errors"
+  host_resolver_rules: null
+  insecure_origins_as_secure: []   # http://localhost is already a secure context
+keycloak:
+  url: https://localhost:8443
+  realm: crucible
+  # The certificate is self-signed and only reachable on this machine.
+  verify_tls: false
+apps:
+  player:
+    base_url: http://localhost:4301
+    client: player.ui
+    vars:
+      api_url: http://localhost:4300
+      # player.ui has no direct access grants in the Aspire realm; player.vm.api does.
+      seed_client: player.vm.api
+      seed_scope: openid player
+  vm:
+    base_url: http://localhost:4303
+    client: player.vm.ui
+    login_path: "/views/00000000-0000-0000-0000-000000000000"
+    vars:
+      api_url: http://localhost:4302
+      console_url: http://localhost:4305   # the VM console UI, opened inside the VM app
+  caster:
+    base_url: http://localhost:4310
+    client: caster.ui
+    vars:
+      api_url: http://localhost:4309
+      # Caster's default Terraform here is 0.12.29, too old for the seed's versions.tf.
+      # 1.17.2 matches the published videos; it must be a tag of the job image (hashicorp/terraform).
+      terraform_version: "1.17.2"
+  alloy:
+    base_url: http://localhost:4403
+    client: alloy.ui
+    vars:
+      api_url: http://localhost:4402
+      seed_client: alloy.api
+      seed_scope: openid alloy player player-vm caster steamfitter
+  steamfitter:
+    base_url: http://localhost:4401
+    client: steamfitter.ui
+    vars:
+      api_url: http://localhost:4400
+      seed_client: steamfitter.api
+      seed_scope: openid steamfitter player player-vm
+  cite:
+    base_url: http://localhost:4721
+    client: cite.ui
+    vars:
+      api_url: http://localhost:4720
+  gallery:
+    base_url: http://localhost:4723
+    client: gallery.ui
+    vars:
+      api_url: http://localhost:4722
+  blueprint:
+    base_url: http://localhost:4725
+    client: blueprint.ui
+    vars:
+      api_url: http://localhost:4724
+  topomojo:
+    base_url: http://localhost:4201
+    client: topomojo.ui
+    login_click: "button[aria-label='identity provider']"
+    vars:
+      api_url: http://localhost:5000
+  gameboard:
+    base_url: http://localhost:4202
+    client: gameboard.ui
+    login_path: "/home"
+    login_click: "[role=button]:has-text('Log in')"
+    vars:
+      api_url: http://localhost:5002
+  ghosts:
+    # Not in the AppHost: deploy/ghosts/ghosts.sh runs GHOSTS from source beside it
+    # (deploy/README.md, "GHOSTS on the Aspire Stack").
+    base_url: http://localhost:4222
+    client: null   # GHOSTS has no sign-in
+    vars:
+      api_url: http://localhost:5010
+users:
+  usernames:
+    admin: exercise-admin
+  passwords_file: passwords.yaml   # written by aspire-setup.sh; gitignored
+  password_env_prefix: DEMO_VIDEOS_PASSWORD_

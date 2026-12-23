@@ -1,0 +1,306 @@
+WEBVTT
+
+00:00:01.420 --> 00:00:05.290
+Player is part of Crucible,
+a framework for cyber exercises.
+
+00:00:05.667 --> 00:00:07.800
+It's the page where
+everyone in an exercise
+
+00:00:07.800 --> 00:00:10.432
+starts, with their team's
+tools side by side.
+
+00:00:13.188 --> 00:00:17.743
+Participants open Player and find their
+exercise's tools as tabs on one page.
+
+00:00:17.743 --> 00:00:21.308
+Facilitators use the same page to
+see what each team is looking at.
+
+00:00:21.843 --> 00:00:23.358
+A view is one exercise.
+
+00:00:23.358 --> 00:00:26.823
+Teams group the people in it, and a
+team's role sets what they can do.
+
+00:00:26.823 --> 00:00:30.373
+An application is a tab that
+opens a web tool inside the page.
+
+00:00:33.000 --> 00:00:35.292
+Here's a ransomware
+exercise at Brightwater
+
+00:00:35.292 --> 00:00:37.215
+Steel Works, a fictional steel mill.
+
+00:00:37.215 --> 00:00:41.190
+The admin starts a new view,
+this one for a short tabletop drill.
+
+00:00:41.677 --> 00:00:44.462
+The admin types a name and
+a one-line description.
+
+00:00:44.462 --> 00:00:47.092
+Player saves each field
+as soon as it changes.
+
+00:00:47.533 --> 00:00:50.066
+You can add an application
+from a template, which fills
+
+00:00:50.066 --> 00:00:52.693
+in the address and icon
+for Crucible's own tools.
+
+00:00:52.693 --> 00:00:57.293
+The VM list, which shows the exercise
+network's machines, takes three clicks.
+
+00:00:57.773 --> 00:01:01.273
+Player has already made an Admin
+team for the people who run the view.
+
+00:01:01.273 --> 00:01:03.788
+Next, you add a team of participants.
+
+00:01:04.200 --> 00:01:06.616
+The admin picks this
+team's tabs from the view's
+
+00:01:06.616 --> 00:01:09.080
+applications, then adds its first member.
+
+00:01:11.733 --> 00:01:14.048
+You build a full exercise
+view the same way.
+
+00:01:14.048 --> 00:01:16.208
+This one has four applications.
+
+00:01:16.673 --> 00:01:19.393
+Gallery shares the
+scenario's news and reports.
+
+00:01:19.393 --> 00:01:21.893
+CITE collects each team's
+assessment of the incident.
+
+00:01:21.893 --> 00:01:25.328
+There's also the VM list, and a
+link to a runbook on another site.
+
+00:01:25.867 --> 00:01:28.730
+The view has three teams of
+participants, and a fourth,
+
+00:01:28.730 --> 00:01:31.942
+Exercise Control, for the
+people who run the exercise.
+
+00:01:32.367 --> 00:01:33.917
+You give each team its own tabs.
+
+00:01:33.917 --> 00:01:35.497
+This one has all four.
+
+00:01:35.900 --> 00:01:37.822
+This team works from the reports and the
+
+00:01:37.822 --> 00:01:40.385
+assessment, so its tabs
+are Gallery and CITE.
+
+00:01:40.935 --> 00:01:42.650
+Each team also has a role.
+
+00:01:42.650 --> 00:01:46.945
+The participants' teams are View Members,
+and Exercise Control is an Observer.
+
+00:01:49.639 --> 00:01:53.489
+The Team Roles page lists every
+permission, with a column for each role.
+
+00:01:53.944 --> 00:01:58.049
+A View Member sees their own team's
+view and can work that team's VMs.
+
+00:01:58.477 --> 00:02:02.687
+An Observer can see every team in the
+view, but can't control their machines.
+
+00:02:03.116 --> 00:02:04.631
+These roles aren't fixed.
+
+00:02:04.631 --> 00:02:07.598
+Admins can change what Observer
+and View Member allow, or
+
+00:02:07.598 --> 00:02:11.121
+create a new role with exactly
+the permissions a team needs.
+
+00:02:11.534 --> 00:02:13.722
+Say one group lets its
+participants download
+
+00:02:13.722 --> 00:02:16.439
+files from their VMs,
+and another group doesn't.
+
+00:02:16.439 --> 00:02:19.064
+Each group gives its own
+teams a role like this one.
+
+00:02:19.064 --> 00:02:21.135
+With separate Player deployments, each one
+
+00:02:21.135 --> 00:02:23.754
+changes the default View
+Member role instead.
+
+00:02:26.511 --> 00:02:28.586
+A team's member list shows who's on it.
+
+00:02:28.586 --> 00:02:30.671
+Every member gets the team's role.
+
+00:02:31.111 --> 00:02:34.881
+You can also give one person a role
+of their own, on top of the team's.
+
+00:02:34.881 --> 00:02:38.596
+The facilitator is an Observer,
+so they can look in on every team.
+
+00:02:41.267 --> 00:02:45.022
+You can also upload files to a view,
+like a shift brief for one team.
+
+00:02:45.022 --> 00:02:48.397
+The admin picks the file and
+chooses which teams can open it.
+
+00:02:48.973 --> 00:02:51.671
+Add as App puts the file
+on those teams' tab bars,
+
+00:02:51.671 --> 00:02:54.553
+so it opens inside Player
+like any other tool.
+
+00:02:57.200 --> 00:02:58.935
+Here's what a participant sees.
+
+00:02:58.935 --> 00:03:03.425
+The view opens on the first tab, Gallery,
+with the reports their team has so far.
+
+00:03:03.877 --> 00:03:08.017
+The people icon opens the team's member
+list, with who's online right now.
+
+00:03:08.438 --> 00:03:10.638
+The CITE tab opens the team's assessment.
+
+00:03:10.638 --> 00:03:13.808
+Player only frames the tool,
+which keeps its own data.
+
+00:03:14.330 --> 00:03:16.657
+The admin's new shift
+brief has its own tab
+
+00:03:16.657 --> 00:03:19.275
+too, and the PDF opens right in the page.
+
+00:03:19.672 --> 00:03:22.529
+An application that isn't
+set to open inside Player,
+
+00:03:22.529 --> 00:03:24.992
+like this runbook,
+opens in place of Player.
+
+00:03:24.992 --> 00:03:27.287
+Ctrl-click it to keep Player open.
+
+00:03:27.748 --> 00:03:29.643
+The participant returns to Gallery.
+
+00:03:29.643 --> 00:03:32.443
+Every tool the team needs
+is on this one page.
+
+00:03:35.066 --> 00:03:38.796
+The Virtual Machines tab lists the
+team's machines on the exercise network.
+
+00:03:38.796 --> 00:03:41.951
+This team has two, a desktop and a server.
+
+00:03:42.443 --> 00:03:46.228
+Clicking a machine opens its console
+in a new tab, right in the browser.
+
+00:03:46.228 --> 00:03:47.908
+There's nothing to install.
+
+00:03:48.366 --> 00:03:51.551
+This is the desktop's own screen,
+waiting at its sign-in.
+
+00:03:51.551 --> 00:03:53.502
+Participants work on
+it with their mouse and
+
+00:03:53.502 --> 00:03:55.676
+keyboard, as if they sat in front of it.
+
+00:03:56.200 --> 00:04:00.040
+The buttons above it paste text into
+the machine and send Control Alt Delete.
+
+00:04:00.040 --> 00:04:03.605
+The VM List tab is still there,
+to open the next machine.
+
+00:04:06.267 --> 00:04:10.517
+A facilitator starts on Exercise
+Control, the team with every tab.
+
+00:04:11.012 --> 00:04:13.812
+The team menu lists every
+team they belong to.
+
+00:04:14.130 --> 00:04:17.800
+Picking a team shows that team's view,
+the same as its members see it.
+
+00:04:17.800 --> 00:04:19.975
+This one has only Gallery and CITE.
+
+00:04:20.477 --> 00:04:23.302
+Another team has three
+tabs, with the VM list.
+
+00:04:23.302 --> 00:04:26.682
+The facilitator can check on any
+team without leaving the page.
+
+00:04:27.100 --> 00:04:30.785
+Here the member list covers every
+team, with a head count for each.
+
+00:04:33.343 --> 00:04:35.346
+To learn more about Player and the other
+
+00:04:35.346 --> 00:04:38.048
+Crucible apps, see the
+Crucible documentation.

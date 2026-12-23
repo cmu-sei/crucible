@@ -1,0 +1,43 @@
+# A deliberately broken manifest. tests/test_manifest.py copies it to videos/broken/ in a
+# temporary repo and checks that `demo-videos validate` reports each problem below.
+id: broken
+title: Broken fixture
+voice: nobody                       # unknown voice preset
+output_name: broken
+budget_total_s: 10                  # less than the scenes' budgets (8 + 5 + 5)
+closing:
+  text: Closing.
+  links:
+    - {label: Docs, url: "ftp://example.org"}   # not http(s)
+scenes:
+  - id: title
+    title: Title
+    kind: slide
+    budget_s: 8
+    beats:
+      - id: card                    # no template
+        text: Hello.
+  - id: demo
+    title: Demo
+    kind: app
+    app: player
+    start_url: /views
+    script: scenes/demo.py
+    budget_s: 5                     # the narration needs far longer
+    expect: Something happened.
+    beats:
+      - id: open
+        text: >-
+          This beat has far too much narration for a five second budget, so the budget check
+          has to reject it with a message that says how long it needs.
+      - id: never-started           # the script never calls demo.beat("never-started")
+        text: ""
+  - id: demo                        # duplicate scene id
+    title: Demo again
+    kind: app
+    app: nonsense                   # unknown app
+    start_url: fixture:missing.html # missing fixture
+    script: scenes/missing.py       # missing script
+    budget_s: 5
+    beats:
+      - id: x

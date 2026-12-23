@@ -1,5 +1,16 @@
 # ![Gallery Logo](../assets/gallery-logo.png) **Gallery:** Keeping You in the Know
 
+## Demo Video
+
+Watch a 3-minute demonstration of how you use Gallery.
+
+<video class="demo-video" controls preload="metadata" poster="../assets/videos/gallery/poster.jpg">
+  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-gallery.mp4" type="video/mp4">
+  <track kind="captions" src="../assets/videos/gallery/crucible-gallery.vtt" srclang="en" label="English">
+</video>
+
+If the video doesn't play in your browser, [download the Gallery demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-gallery.mp4).
+
 ## Overview
 
 [**Gallery**](#glossary) is a web application where participants receive incident information.

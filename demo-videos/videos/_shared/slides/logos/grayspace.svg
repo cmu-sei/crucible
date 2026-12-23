@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- GraySpace's mark: grayspace-web/frontend/public/favicon.svg from cmu-sei/grayspace at 3fb894b
+       (MIT, Copyright 2026 Carnegie Mellon University), unchanged but for this comment. Listed here
+       rather than in SOURCES.md: a scoped shared file (render.SCOPED_SHARED) that only the videos
+       using it hash, and SOURCES.md is hashed by every video. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a98ef7" />
+      <stop offset="1" stop-color="#4a3487" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9" fill="url(#tile)" />
+  <path d="M22 10A8.5 8.5 0 1 0 24.5 16H16.6"
+        fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

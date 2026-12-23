@@ -1,0 +1,60 @@
+# GHOSTS from source, next to the crucible-development Aspire stack, for the GHOSTS scenes
+# (deploy/README.md, "GHOSTS on the Aspire Stack"). Start it with ghosts.sh, which builds the
+# API and UI from a GHOSTS checkout into $GHOSTS_BUILD and runs this file:
+#
+#   UI   http://localhost:4222   (nginx; /api, /server and /swagger go to the API)
+#   API  http://localhost:5010   (Swagger at /swagger)
+#
+# The ports miss the Aspire stack's (TopoMojo's API has 5000, GHOSTS's own default).
+# PostgreSQL has its own volume and no host port. GHOSTS runs without sign-in
+# (Authorization:Mode None, its default): every caller is an administrator. Only for a
+# stack on your own machine.
+name: ghosts-demo-videos
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ghosts
+      POSTGRES_USER: ghosts
+      POSTGRES_PASSWORD: ${GHOSTS_DB_PASSWORD:-ghosts-local}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghosts -d ghosts"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  api:
+    # the API as `dotnet publish` wrote it (ghosts.sh build), on the runtime image its
+    # Dockerfile (src/Dockerfile-api) uses
+    image: mcr.microsoft.com/dotnet/aspnet:11.0
+    working_dir: /app
+    command: ["dotnet", "ghosts.api.dll"]
+    volumes:
+      - ${GHOSTS_BUILD:?set GHOSTS_BUILD (ghosts.sh does)}/api:/app
+    environment:
+      ASPNETCORE_URLS: http://+:5000
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=ghosts;User Id=ghosts;Password=${GHOSTS_DB_PASSWORD:-ghosts-local};"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5010:5000"
+    restart: unless-stopped
+  ui:
+    # the production build of src/Ghosts.Frontend (ghosts.sh build); its assets/config.json
+    # has the relative apiUrl "api", which nginx.conf forwards to the API
+    image: nginx:alpine
+    volumes:
+      - ${GHOSTS_BUILD:?set GHOSTS_BUILD (ghosts.sh does)}/ui:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+    ports:
+      - "4222:80"
+    restart: unless-stopped
+volumes:
+  postgres-data:

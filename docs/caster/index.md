@@ -1,5 +1,16 @@
 # ![Caster Logo](../assets/caster-logo.svg){: style="height:75px;width:75px"} **Caster:** Coding a Topology
 
+## Demo Video
+
+Watch a 4-minute demonstration of how you use Caster.
+
+<video class="demo-video" controls preload="metadata" poster="../assets/videos/caster/poster.jpg">
+  <source src="https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-caster.mp4" type="video/mp4">
+  <track kind="captions" src="../assets/videos/caster/crucible-caster.vtt" srclang="en" label="English">
+</video>
+
+If the video doesn't play in your browser, [download the Caster demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-caster.mp4).
+
 ## Overview
 
 **Caster** is the deployment component of the Crucible framework. It uses [Terraform](https://www.terraform.io/), an open source Infrastructure-as-Code tool, to define and apply infrastructure configurations.

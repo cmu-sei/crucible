@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- The exercise (videos/platform, opening): an SEI content slide with the scenario in one
+     line, then two columns: the three teams (name and a few words) and the three moves.
+     Vars: heading (required, one line of about 40 characters); teams (3 x {name, role});
+     moves (3 x {number, focus}); kicker (optional, default "The exercise"). footer (from
+     video.yaml) is added by the assembler. Teams slide in 0.4 s apart, then the moves. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{heading}}</title>
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="platform.css"></head>
+<body class="content exercise">
+<div class="logo-box"><img src="sei/assets/Software_Engineering_Institute_Unitmark_Stacked_White.png" alt="Carnegie Mellon University Software Engineering Institute"></div>
+<div class="frame">
+  <p class="kicker a-fade">{{#kicker}}{{kicker}}{{/kicker}}{{^kicker}}The exercise{{/kicker}}</p>
+  <h1 class="a-rise" style="animation-delay: 0.15s">{{heading}}</h1>
+  <div class="cols">
+    <div class="col teams">
+      <p class="col-label a-fade" style="animation-delay: 0.5s">Teams</p>
+      <ul>{{#teams}}
+        <li class="a-slide"><span class="team">{{name}}</span><span class="role">{{role}}</span></li>{{/teams}}
+      </ul>
+    </div>
+    <div class="col moves">
+      <p class="col-label a-fade" style="animation-delay: 1.9s">Moves</p>
+      <ul>{{#moves}}
+        <li class="a-slide"><span class="num">{{number}}</span><span class="focus">{{focus}}</span></li>{{/moves}}
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="footer"><div class="left">{{#footer}}<span>{{footer}}</span>{{/footer}}</div></div>
+</body></html>

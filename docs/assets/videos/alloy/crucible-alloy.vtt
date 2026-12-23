@@ -1,0 +1,208 @@
+WEBVTT
+
+00:00:03.910 --> 00:00:06.784
+Alloy puts the pieces of an
+exercise together into one event
+
+00:00:06.784 --> 00:00:10.105
+that people can launch for
+themselves, whenever they need it.
+
+00:00:12.843 --> 00:00:15.892
+An event template says what
+a launch builds: a portal
+
+00:00:15.892 --> 00:00:18.663
+for the exercise, a network,
+and scripted tasks.
+
+00:00:18.663 --> 00:00:22.163
+An event is one launch of a template,
+and whoever started it owns it.
+
+00:00:22.168 --> 00:00:25.378
+Alloy builds it in stages and
+shows each one as it goes.
+
+00:00:28.033 --> 00:00:30.390
+Here's a ransomware
+exercise at Brightwater
+
+00:00:30.390 --> 00:00:32.378
+Steel Works, a fictional steel mill.
+
+00:00:32.378 --> 00:00:36.048
+The admin opens its event template
+on the administration page.
+
+00:00:36.477 --> 00:00:38.622
+The first link is a Player view template.
+
+00:00:38.622 --> 00:00:42.457
+Player is the exercise portal, where
+people find their apps and their team.
+
+00:00:42.457 --> 00:00:45.027
+Alloy copies this view for every launch.
+
+00:00:45.438 --> 00:00:47.548
+The second link is a Caster directory.
+
+00:00:47.548 --> 00:00:50.943
+Caster builds the exercise
+network from Terraform files.
+
+00:00:50.943 --> 00:00:55.133
+Alloy gives each launch its own workspace
+here, a separate copy of the network.
+
+00:00:55.673 --> 00:00:58.688
+The last link is a
+Steamfitter scenario template.
+
+00:00:58.688 --> 00:01:00.741
+Steamfitter runs scripted tasks on the
+
+00:01:00.741 --> 00:01:03.518
+exercise machines,
+on a schedule or by hand.
+
+00:01:04.043 --> 00:01:05.738
+A launch lasts four hours.
+
+00:01:05.738 --> 00:01:08.848
+Public puts the template on
+every signed-in user's list.
+
+00:01:11.477 --> 00:01:15.852
+The plant team runs a shorter version of
+this exercise, aimed at the control room.
+
+00:01:15.852 --> 00:01:19.022
+Clone copies the template,
+with all three links in place.
+
+00:01:19.438 --> 00:01:22.611
+The admin gives the copy its own
+name, and writes a new description,
+
+00:01:22.611 --> 00:01:25.763
+so the plant team can see what
+this shorter version covers.
+
+00:01:26.200 --> 00:01:28.843
+Then the admin cuts the time
+to two hours, and swaps in
+
+00:01:28.843 --> 00:01:31.885
+the Steamfitter template with
+the control-room injects.
+
+00:01:32.343 --> 00:01:36.293
+A clone starts out private, so the
+admin ticks Public before saving it.
+
+00:01:36.810 --> 00:01:38.715
+The list now shows both templates.
+
+00:01:38.715 --> 00:01:42.765
+People can launch each one as often as
+they need, and every launch is separate.
+
+00:01:45.500 --> 00:01:47.870
+Now a member of a security team signs in.
+
+00:01:47.870 --> 00:01:50.935
+Their events page lists every
+template they can launch.
+
+00:01:51.333 --> 00:01:55.258
+The template's page says what the launch
+gives them, and how long it lasts.
+
+00:01:55.667 --> 00:01:58.342
+Launch creates an event
+that belongs to this user.
+
+00:01:58.342 --> 00:02:02.767
+First, Alloy copies the Player view and
+puts the user on a team in the copy.
+
+00:02:03.167 --> 00:02:05.637
+Next, Caster plans the
+network in a new workspace for
+
+00:02:05.637 --> 00:02:08.367
+this launch, and works out
+what it needs to build.
+
+00:02:08.833 --> 00:02:10.083
+Then Caster builds it.
+
+00:02:10.083 --> 00:02:14.078
+Alloy also makes a Steamfitter scenario
+for the new view, and starts it.
+
+00:02:14.633 --> 00:02:16.023
+The event is active.
+
+00:02:16.023 --> 00:02:19.008
+The clock counts down the time
+left before Alloy ends it.
+
+00:02:19.835 --> 00:02:24.525
+Open Event takes the user into Player, to
+their own copy of the view, on their team.
+
+00:02:24.530 --> 00:02:26.643
+Player is where
+participants work during the
+
+00:02:26.643 --> 00:02:29.060
+exercise, with every app their team needs.
+
+00:02:31.677 --> 00:02:34.247
+Admins see every event
+in one list: who owns it,
+
+00:02:34.247 --> 00:02:37.272
+its status, when it started,
+and when it expires.
+
+00:02:37.740 --> 00:02:40.054
+Each event has a members
+list, with each person's
+
+00:02:40.054 --> 00:02:42.580
+role in the event,
+such as who can manage it.
+
+00:02:42.705 --> 00:02:46.265
+To bring teammates into the launch,
+the owner shares an invite link.
+
+00:02:48.933 --> 00:02:52.008
+When the work is done, the owner
+doesn't have to wait for the clock.
+
+00:02:52.008 --> 00:02:53.793
+End Event takes it all apart.
+
+00:02:53.793 --> 00:02:57.363
+Caster destroys the network, and
+Alloy deletes the copy of the view.
+
+00:02:57.872 --> 00:03:00.707
+A few seconds later the user
+can launch the template again.
+
+00:03:00.707 --> 00:03:03.041
+History keeps every
+launch, with who started
+
+00:03:03.041 --> 00:03:05.352
+it, its status, and when it changed.
+
+00:03:08.010 --> 00:03:12.565
+To learn more about Alloy and the rest of
+Crucible, see the Crucible documentation.

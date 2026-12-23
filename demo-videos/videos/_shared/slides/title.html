@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Title card (SEI title slide). Vars: app (required), logo (the app's logo, a file in
+     slides/logos/, e.g. "gallery.png"; Revision 3 videos set it), tagline. The Crucible logo
+     sits in the kicker, the app's logo beside the app name. footer (from video.yaml) is added
+     by the assembler. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{app}}</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="title">
+<div class="panel">
+  <img class="wave" src="sei/assets/tartanwave.png" alt="">
+  <img class="mark" src="sei/assets/White_Unitmark_CarnegieRed_Square.png" alt="Carnegie Mellon University Software Engineering Institute">
+</div>
+<div class="frame">
+  <p class="kicker a-fade"><img class="crucible" src="logos/crucible.svg" alt="">Crucible</p>
+  <div class="name{{#logo}} with-logo{{/logo}}">
+    {{#logo}}<img class="app-logo a-rise" src="logos/{{logo}}" alt="{{app}} logo">{{/logo}}
+    <h1 class="a-rise" style="animation-delay: 0.15s">{{app}}</h1>
+  </div>
+  {{#tagline}}<p class="tagline a-rise" style="animation-delay: 0.5s">{{tagline}}</p>{{/tagline}}
+</div>
+<div class="footer a-fade" style="animation-delay: 0.8s"><div class="left">{{#footer}}<span>{{footer}}</span>{{/footer}}</div></div>
+</body></html>

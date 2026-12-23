@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- A stand-in for an app landing page with a sign-in button (like TopoMojo's or Gameboard's),
+     for testing the login helper's `login_click`. Signed out (no wt_user cookie), it shows a
+     "Log in" button that opens ../keycloak/login.html with this page as redirect_uri; signed in, it greets
+     the user and has no button. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Landing</title></head>
+<body>
+<main id="main"></main>
+<script>
+  const m = document.cookie.match(/(?:^|; )wt_user=([^;]*)/);
+  const main = document.getElementById("main");
+  if (m) {
+    main.textContent = "Signed in as " + decodeURIComponent(m[1]);
+  } else {
+    const b = document.createElement("button");
+    b.id = "sign-in"; b.textContent = "Log in";
+    b.addEventListener("click", () => {
+      location.href = "../keycloak/login.html?client_id=fixture&redirect_uri=" + encodeURIComponent(location.href);
+    });
+    main.appendChild(b);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+# Player: the exercise portal (docs/storyboards/player.md).
+# Revision 3 (v2): Crucible entry slate, title card with the Player logo, logo-only outro;
+# narration describes views, teams, roles and applications in general terms (Brightwater is
+# only the sample data on screen); no line about what the stack lacks.
+# Seeded state (seed/player.py): the view "Brightwater Ransomware Exercise" with the teams SOC,
+# Plant OT and Incident Command (team role View Member) and Exercise Control (Observer, the
+# facilitator's primary team; the facilitator is also on every response team, as an
+# Observer). Its applications: Gallery and CITE (every team), Virtual Machines (SOC, Plant OT,
+# Exercise Control) and SOC Runbook (an outside link, SOC and Exercise Control).
+#
+# Revision 4: a new `vms` scene, after `participant`, opens the SOC's
+# Virtual Machines tab, which lists the team's two real VMs on Proxmox (pl-demo-desktop and
+# pl-demo-server, deployed through Caster by seed/player_vms.py, which the render's seed stage
+# ensures; it needs Proxmox: seed/README.md), and opens pl-demo-desktop's console in the browser (through the VNC proxy).
+# Every earlier scene keeps its take (`demo-videos recut player`): only `vms` is recorded.
+#
+# The storyboard's first two steps are reshaped: the admin creates a *new* view on camera
+# ("Brightwater Tabletop Drill", deleted again by setup and by every seed run) with one
+# application and one team, then opens the seeded view to show the full set of applications
+# and which team sees which. Users and roles are shown on the seeded view's teams.
+#
+# Revision 3d (reviewer feedback): the roles scene says team roles are
+# customizable and creates "Member with Downloads" on camera (the reviewer's VM-downloads
+# example); a new `files` scene uploads a one-page PDF brief to the view for SOC and adds it
+# as a tab, which the participant opens. Setup removes the role, the file and its tab.
+#
+# Only Player is seeded by the render (seed: [player]): the Gallery and CITE tabs show those
+# apps' seeded data as it is, so the narration names no move or score.
+id: player
+title: "Player: the exercise portal"
+voice: puck
+output_name: crucible-player
+budget_total_s: 600
+seed: [player]
+scenes:
+  - id: title
+    title: Player
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars:
+          app: Player
+        text: Player is part of Crucible, a framework for cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Player
+          logo: player.svg
+          tagline: The exercise portal
+        text: It's the page where everyone in an exercise starts, with their team's tools side by side.
+        hold_min_s: 2.0
+
+  - id: intro
+    title: What Player does
+    kind: slide
+    budget_s: 30
+    beats:
+      - id: purpose
+        template: slides/intro.html
+        vars:
+          kicker: Player
+          heading: One page for the whole exercise
+          bullets:
+            - Each team's tools, side by side as tabs
+            - Participants work from one page
+            - Facilitators see what any team sees
+        text: >-
+          Participants open Player and find their exercise's tools as tabs on one page.
+          Facilitators use the same page to see what each team is looking at.
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Player
+          heading: How it fits together
+          bullets:
+            - "View: one exercise, with its teams and tabs"
+            - "Team: a group of participants, with a role"
+            - "Application: a tab that opens another tool"
+        text: >-
+          A view is one exercise. Teams group the people in it, and a team's role sets
+          what they can do. An application is a tab that opens a web tool inside the page.
+
+  - id: create
+    title: Creating a view
+    kind: app
+    app: player
+    login: admin
+    start_url: /admin
+    script: scenes/create.py
+    budget_s: 80
+    expect: >-
+      The admin has created the view "Brightwater Tabletop Drill" with a description, the
+      Virtual Machines application from its template, and a team "Incident Command" with that
+      application and Incident Command Lead 1 as a member.
+    beats:
+      - id: new
+        text: >-
+          Here's a ransomware exercise at Brightwater Steel Works, a fictional steel mill.
+          The admin starts a new view, this one for a short tabletop drill.
+      - id: name
+        text: >-
+          The admin types a name and a one-line description. Player saves each field as
+          soon as it changes.
+      - id: app
+        text: >-
+          You can add an application from a template, which fills in the address and icon
+          for Crucible's own tools. The VM list, which shows the exercise network's machines,
+          takes three clicks.
+      - id: team
+        text: >-
+          Player has already made an Admin team for the people who run the view. Next, you
+          add a team of participants.
+      - id: members
+        text: >-
+          The admin picks this team's tabs from the view's applications, then adds its first
+          member.
+        hold_min_s: 1.5
+
+  - id: exercise
+    title: Applications and teams
+    kind: app
+    app: player
+    login: admin
+    start_url: /admin
+    script: scenes/exercise.py
+    budget_s: 85
+    expect: >-
+      The admin has opened the seeded view "Brightwater Ransomware Exercise": its four
+      applications, then its teams, with SOC (View Member, four applications), Incident
+      Command (two applications) and Exercise Control (Observer) expanded in turn.
+    beats:
+      - id: open
+        text: >-
+          You build a full exercise view the same way. This one has four applications.
+      - id: apps
+        text: >-
+          Gallery shares the scenario's news and reports. CITE collects each team's
+          assessment of the incident. There's also the VM list, and a link to a runbook on
+          another site.
+      - id: teams
+        text: >-
+          The view has three teams of participants, and a fourth, Exercise Control, for the
+          people who run the exercise.
+      - id: soc
+        text: >-
+          You give each team its own tabs. This one has all four.
+      - id: ic
+        text: >-
+          This team works from the reports and the assessment, so its tabs are Gallery and
+          CITE.
+      - id: role
+        text: >-
+          Each team also has a role. The participants' teams are View Members, and Exercise
+          Control is an Observer.
+        hold_min_s: 1.5
+
+  - id: roles
+    title: What a role allows
+    kind: app
+    app: player
+    login: admin
+    start_url: /admin?section=role-perm
+    script: scenes/roles.py
+    budget_s: 75
+    expect: >-
+      The admin's Team Roles page shows View Member (ViewTeam, ControlTeamVms) and Observer
+      (ViewTeam, ViewView) side by side, then a new team role "Member with Downloads" with
+      ViewTeam, ControlTeamVms and DownloadVmFiles checked.
+    beats:
+      - id: table
+        text: >-
+          The Team Roles page lists every permission, with a column for each role.
+      - id: member
+        text: >-
+          A View Member sees their own team's view and can work that team's VMs.
+      - id: observer
+        text: >-
+          An Observer can see every team in the view, but can't control their machines.
+      - id: custom
+        text: >-
+          These roles aren't fixed. Admins can change what Observer and View Member allow,
+          or create a new role with exactly the permissions a team needs.
+      - id: example
+        text: >-
+          Say one group lets its participants download files from their VMs, and another
+          group doesn't. Each group gives its own teams a role like this one. With separate
+          Player deployments, each one changes the default View Member role instead.
+        hold_min_s: 1.5
+
+  - id: members
+    title: Members and their roles
+    kind: app
+    app: player
+    login: admin
+    start_url: /admin
+    script: scenes/members.py
+    budget_s: 45
+    expect: >-
+      The admin has opened the SOC team's users dialog: SOC Analyst 1 and 2 (role None, the
+      team's own) and Exercise Facilitator (Observer).
+    beats:
+      - id: users
+        text: >-
+          A team's member list shows who's on it. Every member gets the team's role.
+      - id: observer
+        text: >-
+          You can also give one person a role of their own, on top of the team's. The
+          facilitator is an Observer, so they can look in on every team.
+        hold_min_s: 1.5
+
+  - id: files
+    title: Files for the teams
+    kind: app
+    app: player
+    login: admin
+    start_url: /admin
+    script: scenes/files.py
+    budget_s: 40
+    expect: >-
+      The admin has uploaded "SOC Shift Brief.pdf" to the seeded view's Files, with SOC as the
+      team with access, and added it as an application on the SOC team.
+    beats:
+      - id: upload
+        text: >-
+          You can also upload files to a view, like a shift brief for one team. The admin
+          picks the file and chooses which teams can open it.
+      - id: app
+        text: >-
+          Add as App puts the file on those teams' tab bars, so it opens inside Player like
+          any other tool.
+        hold_min_s: 1.0
+
+  - id: participant
+    title: A participant's view
+    kind: app
+    app: player
+    login: soc-1
+    start_url: /view/4f3d8904-e23d-5c64-8c5d-1548d86c009e
+    script: scenes/participant.py
+    budget_s: 72
+    expect: >-
+      soc-1 sees the SOC's view with the tabs Gallery, CITE, Virtual Machines, SOC Runbook and
+      SOC Shift Brief.pdf; has opened the team's user list, CITE and the shift brief, pointed
+      at the runbook, and gone back to Gallery.
+    beats:
+      - id: open
+        text: >-
+          Here's what a participant sees. The view opens on the first tab, Gallery, with the
+          reports their team has so far.
+      - id: team
+        text: >-
+          The people icon opens the team's member list, with who's online right now.
+      - id: cite
+        text: >-
+          The CITE tab opens the team's assessment. Player only frames the tool, which keeps
+          its own data.
+      - id: brief
+        text: >-
+          The admin's new shift brief has its own tab too, and the PDF opens right in the
+          page.
+      - id: runbook
+        text: >-
+          An application that isn't set to open inside Player, like this runbook, opens in
+          place of Player. Ctrl-click it to keep Player open.
+      - id: back
+        text: >-
+          The participant returns to Gallery. Every tool the team needs is on this one page.
+        hold_min_s: 1.5
+
+  - id: vms
+    title: Virtual machines and their consoles
+    kind: app
+    app: player
+    login: soc-1
+    start_url: /view/4f3d8904-e23d-5c64-8c5d-1548d86c009e
+    script: scenes/vms.py
+    budget_s: 62
+    expect: >-
+      soc-1 has opened the SOC's Virtual Machines tab, which lists pl-demo-desktop and
+      pl-demo-server, opened pl-demo-desktop's console in the browser (the Ubuntu desktop's
+      sign-in screen, not a black screen), and pointed at the console's Paste and Ctrl-Alt-Del
+      buttons and the VM List tab.
+    beats:
+      - id: list
+        text: >-
+          The Virtual Machines tab lists the team's machines on the exercise network. This
+          team has two, a desktop and a server.
+      - id: console
+        text: >-
+          Clicking a machine opens its console in a new tab, right in the browser. There's
+          nothing to install.
+      - id: desktop
+        text: >-
+          This is the desktop's own screen, waiting at its sign-in. Participants work on it
+          with their mouse and keyboard, as if they sat in front of it.
+      - id: tools
+        text: >-
+          The buttons above it paste text into the machine and send Control Alt Delete. The
+          VM List tab is still there, to open the next machine.
+        hold_min_s: 1.5
+
+  - id: facilitator
+    title: The facilitator's view
+    kind: app
+    app: player
+    login: facilitator
+    start_url: /view/4f3d8904-e23d-5c64-8c5d-1548d86c009e
+    script: scenes/facilitator.py
+    budget_s: 60
+    expect: >-
+      The facilitator opens on Exercise Control (four tabs), picks Incident Command from the
+      team menu (Gallery and CITE only), then Plant OT (three tabs), and opens the user list
+      of every team.
+    beats:
+      - id: control
+        text: >-
+          A facilitator starts on Exercise Control, the team with every tab.
+      - id: menu
+        text: >-
+          The team menu lists every team they belong to.
+      - id: ic
+        text: >-
+          Picking a team shows that team's view, the same as its members see it. This one has
+          only Gallery and CITE.
+      - id: ot
+        text: >-
+          Another team has three tabs, with the VM list. The facilitator can check on any
+          team without leaving the page.
+      - id: users
+        text: >-
+          Here the member list covers every team, with a head count for each.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: Player
+        text: >-
+          To learn more about Player and the other Crucible apps, see the Crucible
+          documentation.
+        hold_min_s: 4
