@@ -6,7 +6,7 @@ Paths are relative to `demo-videos/`. Each theme ends with the review it came fr
 
 ## Narration
 
-- **Write sentences that read aloud smoothly.** Text to speech reads a colon list, a run of short definitions, or a sentence fragment with odd timing and stress. On a concept slide, use full sentences joined by "and", "with", or "so", not "The game is the event: challenges, dates and rules." The bullets on the slide carry the definitions; the narration connects them. (Gameboard, 2026-12-21)
+- **Write sentences that read aloud smoothly.** Text to speech reads a colon list, a run of short definitions, or a sentence fragment with odd timing and stress. On a concept slide, use full sentences joined by "and", "with", or "so", not "The game is the event: challenges, dates, and rules." The bullets on the slide carry the definitions; the narration connects them. (Gameboard, 2026-12-21)
 - **Say it plainly; no idioms that need context.** A line such as "The game center sums it up" makes no sense to someone who doesn't know what "it" is. Name the thing and what it shows: "The game center gives a heads-up dashboard of game stats, like the best score and participation numbers." (Gameboard, 2026-12-21)
 - **Say what the admin did, not how.** "The admin already configured the game" beats "already set it up as a game, and opens it". Don't narrate a click the viewer can see. (Gameboard, 2026-12-21)
 - **Don't open with a part of the app doing a person's action.** "The challenge asks three questions" reads oddly; say what the section of the page does: "The challenge section configures three questions". (TopoMojo, 2026-12-21)

@@ -14,7 +14,7 @@ Target length: about 2-3 minutes
 ## Demo Scenes
 
 1. **Create the MSEL** (`planner`): the planner creates the MSEL "Brightwater Ransomware" with
-   its teams, organizations and collaborators.
+   its teams, organizations, and collaborators.
 2. **Injects on a timeline** (`planner`): injects over three moves on a timeline: data fields,
    delivery method, the assigned team.
 3. **Push to integrations** (`planner`): the MSEL is pushed to the integrations. It creates the

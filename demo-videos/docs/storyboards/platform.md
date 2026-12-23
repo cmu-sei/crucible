@@ -115,9 +115,13 @@ title card and thumbnail), the exercise, and the apps by phase.
   Steel Works, a fictional steel mill, and three teams respond. The SOC, the security operations
   center, watches the network. Plant OT, the operational technology team, runs the control
   systems. Incident Command makes the calls."
+
+  <!-- vale crucible.OxfordComma = NO -->
 - `s1-phases` **The apps by phase** (slide: five columns, Plan, Build, Run, Assess, Train, with each app's
   logo): "Crucible's ten apps cover five phases: plan, build, run, assess and train. This
   exercise passes through all five, in that order."
+
+  <!-- vale crucible.OxfordComma = YES -->
 
 ## 2. Plan, in Blueprint (About 40 Seconds)
 
