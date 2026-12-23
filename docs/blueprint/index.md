@@ -1107,7 +1107,7 @@ When no data field is marked **Facilitate**, the view still lists the events, wi
 
 Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. A move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run.
 
-Pushing the MSEL puts the exercise at move 0, where CITE and Gallery also begin, so move 0 has no **Start Move**. If the MSEL's first move has another number, such as move 1, the top row reads **Now: Move 0 · Group 0** until you click that move's **Start Move**, which it always offers.
+Pushing the MSEL puts the exercise at move 0, where CITE and Gallery also begin, so move 0 has no **Start Move**. If the MSEL's first move has another number, such as move 1, the top row reads **Now: Move 0 · Group 0** until you click that move's **Start Move**, which it always offers, or until its time comes if it runs on its own.
 
 The dialog lists what starting it will do:
 
