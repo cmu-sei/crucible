@@ -1170,7 +1170,7 @@ Audio and video don't print: each player prints as a line saying the clip plays 
 
 #### Invitations
 
-The MSEL's Owner (including its creator), or a user with the Administrator system role, can create invitations from the **Invitations** tab. These invitations allow others to join or start the MSEL event.
+The MSEL's Owner (including its creator), or a user with the `EditMsels` permission, such as an Administrator, can create invitations from the **Invitations** tab. These invitations allow others to join or start the MSEL event.
 
 You can specify email domains and a maximum number of users on the invitations. Invitations link to specific teams added to the MSEL. When users join the event using an invitation, the system assigns them to the corresponding team for the duration of the event.
 

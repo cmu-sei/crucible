@@ -379,7 +379,7 @@ The Gallery Archive is a collection of articles from reporting, intelligence, ne
 
 ### Add Articles During an Exercise
 
-Users with the appropriate Content Developer permissions can add articles to the Gallery Archive throughout the course of an exercise event. To add an article:
+A team member can add articles to the Gallery Archive during an exercise if the team has **Can Post New Articles** selected for at least one card. To add an article:
 
 1. On the Gallery Archive, in the top left corner, click **+** (**Add an Article** icon) to add an article.
 2. In **Name**, enter the article name (for example, `No cell phone connectivity`).
