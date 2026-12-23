@@ -7,7 +7,7 @@ https://cmu-sei.github.io/crucible/), at commit `731f3f0c570b326bc93e7a145a1f6d5
 app in scope has a logo there.
 
 **Licence:** the repo's `LICENSE`, "MIT (SEI)": MIT plus the SEI no-warranty and distribution
-notice, Copyright 2026 Carnegie Mellon University. The licence covers the files, not
+notice, with Carnegie Mellon University's copyright notice dated 2021. The licence covers the files, not
 trademarks: the names and marks are Carnegie Mellon University's. Use them only to identify
 the apps, unaltered (no recolouring, cropping or redrawing).
 
