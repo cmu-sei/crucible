@@ -1010,7 +1010,7 @@ The Assessor View is also available outside the MSEL editor via the **Assessor V
 | **Owner**, **Evaluator** | View the Assessor View, rate teams, and check or clear **Checkbox** data fields |
 | **Editor**, **Approver** | View the Assessor View |
 
-A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can open any MSEL's Assessor View, and users with `EditMsels` can also rate teams and change **Checkbox** data fields; Administrators have both. Everyone else sees **Access Denied** at its URL. If you can open the Assessor View but not rate teams, the rating controls are disabled and say why.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can open any MSEL's Assessor View, and users with `EditMsels` can also rate teams and change **Checkbox** data fields; Administrators have both. Everyone else sees **Access Denied** at its URL. If you can open the Assessor View but not rate teams, the rating controls are disabled and say why. A template's Assessor View is read-only at its URL, but not on the tab in the MSEL editor.
 
 ##### Choose What Assessors See
 
