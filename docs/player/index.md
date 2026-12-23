@@ -224,6 +224,8 @@ Player fully supports users who are on multiple teams. Any such user, when logge
 
 In the view, the navigation bar on the left contains applications.
 
+The navigation bar updates on its own for your primary team. When an administrator adds, removes, edits, or reorders your team's applications, edits an Application Template they use, or renames your team or view, the change appears without reloading the page. The open application stays open. If its URL changes, Player reopens it at the new URL. If it's removed or can no longer be embedded, Player opens the first application that can be embedded, or a blank page if none remain, even when the list still has applications that can't be embedded.
+
 #### Documentation
 
 Any documents or files (PDF, PNG, etc.) that the web can serve set up as an application for viewing. This is particularly helpful for displaying instructions, intel, maps, and other information.
