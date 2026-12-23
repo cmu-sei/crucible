@@ -973,7 +973,7 @@ Remove the integrations of deployed MSELs before the upgrade, or their Steamfitt
 
 #### Exercise View
 
-While the **Events** tab lets the MSEL's Owner and other contributors manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
+While the **Events** tab lets contributors work with events, depending on their MSEL role, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
 
 The Exercise View shows the data fields marked **Display on the Exercise View**. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows on the **Data Fields** tab control those columns the same way. **Integration Target** shows where the push sends each event, for example Gallery. Participants see the column empty, because only contributors and users with the `ViewMsels` permission receive that value.
 

@@ -129,7 +129,7 @@ An exhibit is a scheduled instance of a collection. The Exhibits page lists exhi
 
 #### Add an Exhibit
 
-To add an exhibit to a collection, you need access to the collection: your own, or one you have a [collection role](#collection-roles) on. Administrators can use any collection.
+To add an exhibit to a collection, you need to be able to view the collection: your own, one you have a [collection role](#collection-roles) on, or any collection if your system role has the `ViewCollections` permission.
 
 1. Under the Exhibit Administration View, click **+** (**Add Exhibit**).
 2. In **Name**, enter the exhibit name (for example, `Pittsburgh Cyber Exercise - Run 1`).
