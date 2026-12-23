@@ -40,7 +40,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[2]
 LIBRARY_TAG = "demo-videos-library"
 DEFAULT_REPO = "cmu-sei/crucible"
-README = 'demo-videos/README.md, section "Publish a Video to the Docs Site"'
+README = ('demo-videos/README.md, section "Publish a Video to the Docs Site" (for coding agents: '
+          '.agents/skills/publish-demo-video/SKILL.md)')
 # GitHub lists a just-created draft release only after a moment (about 2 s when measured).
 DRAFT_WAITS_S = (2, 3, 5, 10, 15)
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -141,7 +142,7 @@ def report_missing(missing: list[tuple[str, str]], repo: str) -> None:
               file=sys.stderr)
     print(f"attach_videos: {len(missing)} video(s) missing from the library {LIBRARY_TAG}: "
           f"{', '.join(v for v, _ in missing)}. A maintainer stages each with "
-          f"`uv run demo-videos stage --video <id>` and commits the timeline; see {README}.", file=sys.stderr)
+          f"`uv run demo-videos stage --video <id>`, and a timeline it rewrites goes through a draft pull request; see {README}.", file=sys.stderr)
 
 
 def library_assets(gh, repo: str, lib: dict) -> list[dict]:

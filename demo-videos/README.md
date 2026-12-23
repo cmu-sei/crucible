@@ -111,6 +111,37 @@ To record on the local Aspire stack of the `crucible-development` dev container 
 
 The recorder signs in off camera, through Keycloak, as the scene's `login:` user, with the password from `$DEMO_VIDEOS_PASSWORD_<USER>` or the stack config's passwords file.
 
+## Record at an App Release
+
+Published videos are recorded from released app code only. `releases.yaml` pins the release of each app repository, and the recorder refuses a clone that isn't at its pin, or a build older than its checkout ([`pipeline/FORMATS.md`](pipeline/FORMATS.md), section 12). Each scene's take records the releases it shows, and the docs page lists them under the video. To show a new release, re-record only the scenes it changes, then splice them in. The [`recut-demo-video`](../.agents/skills/recut-demo-video/SKILL.md) skill covers deciding which scenes those are.
+
+1. See what's new. `uv run demo-videos releases --check` lists each pin against the newest release on GitHub. Compare it with each scene's `cut_from` in `docs/assets/videos/<id>/timeline.json`, and read the release notes in between.
+2. Before you change anything, write down each clone's branch and `HEAD`, and check that `git status` is clean. Back up the database of every app whose API changes version, and of every app the video's seed and scenes write to: a release's migrations change the schema, and the seed changes the data. On the Aspire stack, dump each one without printing its password:
+
+    ```bash
+    docker exec crucible-postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U "$POSTGRES_USER" -Fc <db>' \
+        > ~/demo-videos-db-backups/<db>-<date>.dump
+    ```
+
+3. Pin and check out each repository that changes, from `demo-videos/pipeline/`:
+
+    ```bash
+    git -C <clone> fetch --tags
+    uv run demo-videos releases --update Caster.Ui=3.11.0
+    git -C <clone> switch --detach 3.11.0
+    ```
+
+4. Rebuild what runs. A restart doesn't rebuild an Aspire project: run `aspire resource <name> rebuild`, then `aspire resource <name> start` if it shows Finished. A UI in production mode serves its old `dist/`, so delete `dist/`, restart its resource, and wait until a new `dist/` exists. For GHOSTS, run `deploy/ghosts/ghosts.sh build`, then `up`. Open each app, and check that it shows the new release before you record.
+5. Record the scenes, one at a time, as in [Record Just That Scene](#record-just-that-scene), and check with `uv run demo-videos takes --video <id>` that each one has a new take. Then splice them into the published video, as in [Swap a Scene into the Published Video](#swap-a-scene-into-the-published-video).
+6. Put the stack back, even if a recording failed. Switch each clone back to its branch, and rebuild the apps again. Stop each app's API, restore its database (drop and re-create it first when the release added migrations, since `--clean` drops only what the dump has), start the API, and check that every app answers:
+
+    ```bash
+    docker exec -i crucible-postgres sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" pg_restore -U "$POSTGRES_USER" -d <db> --clean --if-exists' \
+        < ~/demo-videos-db-backups/<db>-<date>.dump
+    ```
+
+Never record a video you'll publish with `record --unreleased`: its takes are drafts, and `stage` refuses a draft cut.
+
 ## Render One Whole Video
 
 ```bash
@@ -290,7 +321,7 @@ The pages embed `https://github.com/cmu-sei/crucible/releases/latest/download/cr
 If a deploy fails because a video's MP4 isn't in the library, every later push to `main` fails the same way until it's fixed, and the live site stays as it was. The failed run names each video:
 
 - **Its timeline has an `mp4` checksum, but the library has no MP4 with it:** find the build whose MP4 has that SHA-256 (`sha256sum` the MP4s under `.data/`), and stage it with `--build`. Staging the right build changes no file under `docs/`. Then re-run the most recent failed deploy run, not an older one: re-running an older run would publish that older commit, and later commits would stay off the site until the next push. `gh run list --repo cmu-sei/crucible --workflow deploy.yml --branch main --limit 1` gives its id, and `gh run rerun <run-id> --repo cmu-sei/crucible --failed` re-runs it. If no build has that checksum, open a pull request that restores the video's previous files under `docs/assets/videos/<id>/`, or one that publishes a new cut.
-- **Its timeline has no `mp4` (the video was never staged):** staging writes a new `timeline.json`, so a re-run alone can't fix it. Stage the build, and commit the files it copies through a new draft pull request.
+- **Its timeline has no `mp4` (the video was never staged):** staging writes a new `timeline.json`, so a re-run alone can't fix it. On a new branch from `main`, stage the build, commit the files it copies, and open a draft pull request. Its merge starts a new deploy. Don't commit on `main` or push to it, even to unblock a deploy.
 
 ## Test Your Changes
 
