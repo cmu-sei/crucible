@@ -515,3 +515,64 @@ def test_scoped_shared_files_are_hashed_only_by_the_videos_using_them(env):
     h2 = c2.hash
     (shared / "slides" / "entry-alongside.html").write_text("changed again")
     assert render.find_videos(root)[0].hash != h2
+
+
+def _refuse_releases(monkeypatch):
+    from demo_videos import releases
+
+    seen = []
+
+    def gate(root, apps, source_root, *, unreleased):
+        seen.append(unreleased)
+        raise releases.ReleaseError("not at the pinned releases (releases.yaml): Player.Ui is at 0123abcd")
+
+    monkeypatch.setattr(releases, "release_gate", gate)
+    return seen
+
+
+def test_render_checks_the_release_pins_before_it_resets_any_data(env, tmp_path, monkeypatch):
+    # a clone off its pin must refuse the build before the seed stage resets the demo data
+    root, pub = env
+    seen = _refuse_releases(monkeypatch)
+    (c,) = render.find_videos(root)
+    c.video.seed = ["player"]
+    run = FakeRunner()
+    b = render.render_one(root, pub, c, {}, opts(run, tmp_path / "takes"))
+    assert run.calls == [] and seen == [False]
+    assert b.status["state"] == "failed" and "Player.Ui is at 0123abcd" in b.status["error"]
+    assert "shift-log" in b.status["error"]
+
+
+def test_recut_checks_the_release_pins_before_it_resets_any_data(env, tmp_path, monkeypatch, capsys):
+    root, _ = env
+    seen = _refuse_releases(monkeypatch)
+    video = cli._load_video(root, "_selftest")
+    video.seed = ["player"]
+    monkeypatch.setattr(cli, "_load_video", lambda root, ref: video)
+    calls = []
+    monkeypatch.setattr(cli, "main", lambda argv: calls.append(argv) or 0)
+    args = cli.build_parser().parse_args(["recut", "_selftest", "--takes-dir", str(tmp_path / "takes")])
+    assert cli.cmd_recut(args) == 1
+    assert calls == [] and seen == [False]
+    err = capsys.readouterr().err
+    assert "shift-log" in err and "Player.Ui is at 0123abcd" in err
+
+
+def test_cli_render_changed_takes_the_apps_from_the_environment(env, monkeypatch):
+    seen = {}
+
+    def fake_render(root, *, video=None, changed=False, opts=None):
+        seen["apps"] = opts.apps
+        return 0, []
+
+    monkeypatch.setattr(render, "render", fake_render)
+    monkeypatch.setenv("DEMO_VIDEOS_SEED_APPS", "player, gallery")
+    assert cli.main(["render", "--changed"]) == 0
+    assert seen["apps"] == {"player", "gallery"}
+    assert cli.main(["render", "--changed", "--apps", "cite"]) == 0  # --apps wins
+    assert seen["apps"] == {"cite"}
+    assert cli.main(["render", "--video", "_selftest"]) == 0  # --video renders whatever its apps
+    assert seen["apps"] is None
+    monkeypatch.delenv("DEMO_VIDEOS_SEED_APPS")
+    assert cli.main(["render", "--changed"]) == 0
+    assert seen["apps"] is None

@@ -6,6 +6,8 @@ isn't opened (Revision 3: no empty VM list on screen).
 Reads only. The Gallery and CITE tabs show those apps' seeded data as it is (the Player
 video doesn't seed or reset them), so the narration names no move or score."""
 
+REUSES = ["player/scenes/vms.py"]  # ensure_brief() is loaded from it: in the footage fingerprint
+
 
 #: The stack config (vars["stack"]), set by setup() and run(): frame_sel() finds apps by their URLs.
 _stack = None

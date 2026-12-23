@@ -54,6 +54,18 @@ def cache_dir() -> Path:
     return Path(env) if env else Path.home() / ".cache" / "demo-videos"
 
 
+def ffmpeg_bin() -> str:
+    """The ffmpeg every stage runs: $DEMO_VIDEOS_FFMPEG, else $FFMPEG (the older name), else
+    `ffmpeg` from PATH."""
+    return os.environ.get("DEMO_VIDEOS_FFMPEG") or os.environ.get("FFMPEG") or "ffmpeg"
+
+
+def ffprobe_bin() -> str:
+    """The ffprobe every stage runs: $DEMO_VIDEOS_FFPROBE, else $FFPROBE (the older name), else
+    `ffprobe` from PATH."""
+    return os.environ.get("DEMO_VIDEOS_FFPROBE") or os.environ.get("FFPROBE") or "ffprobe"
+
+
 def data_dir(root: Path) -> Path:
     """Assembly outputs and published builds: $DEMO_VIDEOS_DATA, else `<root>/.data`
     (gitignored). Takes are in `recorder.default_takes_dir`, narration in

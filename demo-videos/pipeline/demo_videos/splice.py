@@ -566,6 +566,23 @@ def _shift(entry: dict[str, Any], by: float) -> dict[str, Any]:
     return out
 
 
+def _beat_cues(old: list[captions.Cue], base_scene: dict[str, Any], entries: list[dict[str, Any]],
+               beats: list[str], to: dict[str, float]) -> list[captions.Cue]:
+    """The base's cues of `beats` (one scene's narration `entries`: a beat's cues are those that
+    start between its `out_start` and the next narrated beat's, or the scene's end), each beat's
+    moved so that it starts at `to[beat]` (output seconds)."""
+    order = sorted(entries, key=lambda e: float(e["out_start"]))
+    out: list[captions.Cue] = []
+    for i, e in enumerate(order):
+        if e["beat"] not in beats:
+            continue
+        a = float(e["out_start"])
+        b = float(order[i + 1]["out_start"]) if i + 1 < len(order) else float(base_scene["out_end"])
+        by = to[e["beat"]] - a
+        out += [captions.Cue(c.start + by, c.end + by, c.lines) for c in old if a - 1e-3 <= c.start < b - 1e-3]
+    return out
+
+
 def splice_video(
     video: Video,
     base: Base,
@@ -626,14 +643,21 @@ def splice_video(
     for n in base.timeline.get("narration") or []:
         narr_by.setdefault(n.get("scene"), []).append(n)
     how: dict[str, str] = {}
+    voiced: dict[str, revoice.RevoicedAudio] = {}
     for p in reused:
         if p.scene in revoiced:
             plan = revoiced[p.scene]
-            audio = revoice.scene_audio(plan.narration, 0.0, narrations, cache, p.scene)
-            if audio is None:
-                raise SpliceError(f"scene {p.scene}: its new narration isn't all synthesized")
             dest = ws.work / "revoiced" / p.scene
-            revoice.render_scene(base.mp4, p.span[0], plan, audio, dest)
+            try:
+                ra = voiced[p.scene] = revoice.revoiced_audio(plan, narr_by.get(p.scene, []), narrations, cache,
+                                                              media.audio,
+                                                              ws.work / "revoiced" / f".{p.scene}.base-audio")
+            except revoice.RevoiceError as e:
+                raise SpliceError(f"scene {e}") from e
+            if ra.from_base:
+                log.info("scene %s: the audio and captions of %s are the base's (the narration cache has no "
+                         "matching WAV)", p.scene, ", ".join(ra.from_base))
+            revoice.render_scene(base.mp4, p.span[0], plan, ra.audio, dest)
             rendered[p.scene], how[p.scene] = dest, "revoice"
             continue
         audio = revoice.scene_audio(narr_by.get(p.scene, []), float(p.base["out_start"]), narrations, cache, p.scene)
@@ -690,14 +714,21 @@ def splice_video(
     markers.annotate(timeline, markers.splice_cut_from(scenes, {sid: t.path for sid, t in takes.items()},
                                                      video_takes))
 
-    # captions: reused scenes keep the base's cues (by where each starts), shifted
+    # captions: reused scenes keep the base's cues (by where each starts), shifted; so do the
+    # beats of revoiced scenes whose audio was cut from the base, each moved to its new start
     cues: list[captions.Cue] = []
     if reused:
         old = base_cues(base, ws.work)
         if not old and any(narr_by.get(p.scene) for p in reused):
             raise SpliceError(f"the base {base.mp4.name} has narration but no caption track, and there is no "
                               "SRT or VTT beside it")
+        out_scene = {sc["scene"]: sc for sc in scenes}
         for i, p in enumerate(parts):
+            if p.scene in voiced:
+                at = float(out_scene[p.scene]["out_start"])
+                now = {x["beat"]: x for x in revoiced[p.scene].narration}
+                cues += _beat_cues(old, p.base, narr_by.get(p.scene, []), voiced[p.scene].from_base,
+                                   {b: at + float(now[b]["out_start"]) for b in voiced[p.scene].from_base})
             if p.fresh or p.scene in revoiced:
                 continue
             a, b = (float(p.base["out_start"]), float(p.base["out_end"]))
@@ -709,8 +740,13 @@ def splice_video(
                     warnings.append(f"{p.scene}: {len(over)} caption cue(s) run past the scene's end into "
                                     f"{nxt.scene}, which was re-assembled; they end where its first cue starts")
             cues += [captions.Cue(c.start + shifts[p.scene], c.end + shifts[p.scene], c.lines) for c in mine]
-    fresh_narr = {"narration": [n for n in narration if n["scene"] in jobs or n["scene"] in revoiced]}
-    cues += captions.build_cues(captions.placements_from_timeline(fresh_narr, narrations))
+    # fresh scenes' captions from their narration; a revoiced scene's other beats from the
+    # narration their audio is (given, or from the cache)
+    placements = captions.placements_from_timeline({"narration": [n for n in narration if n["scene"] in jobs]},
+                                                   narrations)
+    placements += [(float(n["out_start"]), voiced[n["scene"]].spoken[n["beat"]]) for n in narration
+                   if n["scene"] in voiced and n["beat"] in voiced[n["scene"]].spoken]
+    cues += captions.build_cues(placements)
     cues = captions.tidy_cues(cues)
     if not cues:
         warnings.append("no narration: the MP4 has no caption track")

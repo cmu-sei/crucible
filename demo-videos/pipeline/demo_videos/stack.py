@@ -29,7 +29,7 @@ DEFAULT: dict[str, Any] = {
         "fixture": {
             "base_url": "fixture:",
             "client": "fixture",
-            "login_url": "fixture:keycloak/login.html?client_id={client}&redirect_uri={redirect_uri}",
+            "login_url": "fixture:keycloak/realms/{realm}/login.html?client_id={client}&redirect_uri={redirect_uri}",
         },
     },
     "users": {},

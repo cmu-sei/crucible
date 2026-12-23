@@ -5,9 +5,37 @@ approval), and generates a team-up code.
 Enrolls soc-1, so setup() unenrolls the video's team first (gameboard.ensure_video_team
 "none"); a seed run does too."""
 
+import re
+
 from demo_videos import seeding
 
 TEAM = "SOC Day Shift"
+
+#: The seeded game (seed/gameboard.py GAME_NAME): a stack can have games of its own, listed first.
+GAME = "Brightwater Skills Day"
+#: The seeded game's card texts (seed/gameboard.py cardText1 and cardText2): a card shows
+#: these, not the game's name or id.
+CARD_BADGE = "Brightwater"
+CARD_TITLE = "Skills Day"
+
+
+def _exactly(text):
+    return re.compile(rf"^\s*{re.escape(text)}\s*$")
+
+
+def game_card(page):
+    """The seeded game's card on the home page (its first, the Featured one): the one whose
+    badge and title are exactly the seeded game's, so a "Skills Day Archive" listed first
+    isn't it."""
+    return (page.locator(".hover-wrapper")
+            .filter(has=page.locator("app-game-card .game-front .cool-badge", has_text=_exactly(CARD_BADGE)))
+            .filter(has=page.locator("app-game-card .game-tag-bg h1", has_text=_exactly(CARD_TITLE)))
+            .first)
+
+
+def open_button(page):
+    """The Open Game button on the seeded game's card (its overlay shows once it's hovered)."""
+    return game_card(page).get_by_role("button", name="Open Game")
 
 
 def setup(demo, vars):
@@ -16,15 +44,15 @@ def setup(demo, vars):
     gameboard.ensure_video_team(s, "none")
     page = demo.page
     page.reload(wait_until="load")
-    demo.wait(page.locator(".hover-wrapper").first, timeout_s=30)
+    demo.wait(game_card(page), timeout_s=30)
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(1000)
 
 
 def open_game(demo, page):
-    """Hover the first game card on the home page (its overlay shows the dates), and open it."""
-    demo.hover(page.locator(".hover-wrapper").first, dwell_s=1.0)
-    demo.click(page.get_by_role("button", name="Open Game"))
+    """Hover the seeded game's card on the home page (its overlay shows the dates), and open it."""
+    demo.hover(game_card(page), dwell_s=1.0)
+    demo.click(open_button(page))
     with demo.hidden():
         demo.wait(page.get_by_role("heading", name="Enrollment"), timeout_s=20)
         page.wait_for_load_state("networkidle")

@@ -15,13 +15,15 @@ Writes into OUT_DIR:
 - picks/: `--pick` of the beat-start frames spread over the video (named by time, scene and
   beat), the set to commit as representative frames.
 
-Needs ffmpeg on PATH. Apart from --video-yaml, standard library only.
+Needs ffmpeg ($DEMO_VIDEOS_FFMPEG, as every stage of the pipeline; default, the one on PATH).
+Apart from --video-yaml, standard library only.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -32,8 +34,14 @@ def mmss(t: float) -> str:
     return f"{tenths // 600}:{tenths % 600 / 10:04.1f}"
 
 
+def ffmpeg_bin() -> str:
+    """The ffmpeg the pipeline runs, as demo_videos.paths.ffmpeg_bin finds it (this script runs
+    without the package): $DEMO_VIDEOS_FFMPEG, else $FFMPEG, else `ffmpeg` from PATH."""
+    return os.environ.get("DEMO_VIDEOS_FFMPEG") or os.environ.get("FFMPEG") or "ffmpeg"
+
+
 def frame(mp4: Path, t: float, out: Path, width: int = 1280) -> None:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.3f}", "-i", str(mp4), "-frames:v", "1",
+    subprocess.run([ffmpeg_bin(), "-loglevel", "error", "-y", "-ss", f"{t:.3f}", "-i", str(mp4), "-frames:v", "1",
                     "-vf", f"scale={width}:-2", "-q:v", "3", str(out)], check=True)
 
 

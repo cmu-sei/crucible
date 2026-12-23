@@ -113,7 +113,7 @@ The recorder signs in off camera, through Keycloak, as the scene's `login:` user
 
 ## Record at an App Release
 
-Published videos are recorded from released app code only. `releases.yaml` pins the release of each app repository, and the recorder refuses a clone that isn't at its pin, or a build older than its checkout ([`pipeline/FORMATS.md`](pipeline/FORMATS.md), section 12). Each scene's take records the releases it shows, and the docs page lists them under the video. To show a new release, re-record only the scenes it changes, then splice them in. The [`recut-demo-video`](../.agents/skills/recut-demo-video/SKILL.md) skill covers deciding which scenes those are.
+Published videos are recorded from released app code only. `releases.yaml` pins the release of each app repository, and the recorder refuses a clone that isn't at its pin, or a build older than its checkout ([`pipeline/FORMATS.md`](pipeline/FORMATS.md), section 12). `render` and `recut` check that for every scene they will record before they reset any demo data. Each scene's take records the releases it shows, and the docs page lists them under the video. To show a new release, re-record only the scenes it changes, then splice them in. The [`recut-demo-video`](../.agents/skills/recut-demo-video/SKILL.md) skill covers deciding which scenes those are.
 
 1. See what's new. `uv run demo-videos releases --check` lists each pin against the newest release on GitHub. Compare it with each scene's `cut_from` in `docs/assets/videos/<id>/timeline.json`, and read the release notes in between.
 2. Before you change anything, write down each clone's branch and `HEAD`, and check that `git status` is clean. Back up the database of every app whose API changes version, and of every app the video's seed and scenes write to: a release's migrations change the schema, and the seed changes the data. On the Aspire stack, dump each one without printing its password:
@@ -131,7 +131,7 @@ Published videos are recorded from released app code only. `releases.yaml` pins 
     git -C <clone> switch --detach 3.11.0
     ```
 
-4. Rebuild what runs. A restart doesn't rebuild an Aspire project: run `aspire resource <name> rebuild`, then `aspire resource <name> start` if it shows Finished. A UI in production mode serves its old `dist/`, so delete `dist/`, restart its resource, and wait until a new `dist/` exists. For GHOSTS, run `deploy/ghosts/ghosts.sh build`, then `up`. Open each app, and check that it shows the new release before you record.
+4. Rebuild what runs. A restart doesn't rebuild an Aspire project: run `aspire resource <name> rebuild`, then `aspire resource <name> start` if it shows Finished. A UI in production mode serves its old `dist/`, so delete `dist/`, restart its resource, and wait until a new `dist/` exists. For GHOSTS, run `deploy/ghosts/ghosts.sh build`, then `up`. Open each app, and check that it shows the new release before you record. The recorder checks the checkouts and the UI builds, not the processes that serve them: an API still running an older build is recorded as the pinned release, so rebuild and restart every app whose checkout moved.
 5. Record the scenes, one at a time, as in [Record Just That Scene](#record-just-that-scene), and check with `uv run demo-videos takes --video <id>` that each one has a new take. Then splice them into the published video, as in [Swap a Scene into the Published Video](#swap-a-scene-into-the-published-video).
 6. Put the stack back, even if a recording failed. Switch each clone back to its branch, and rebuild the apps again. Stop each app's API, restore its database (drop and re-create it first when the release added migrations, since `--clean` drops only what the dump has), start the API, and check that every app answers:
 
@@ -169,7 +169,7 @@ A video is a sequence of scenes, and each scene is a sequence of *beats*: one na
 uv run demo-videos locate gallery 1:23
 ```
 
-It reads the `timeline.json` of the video's latest output. Its `beat_offset_s` is the time from the start of the beat in the take, the form `edits/<scene>.json` uses.
+It reads the newest of the video's `timeline.json` files: the `assemble` or `recut` output (`.data/out/<id>/`), the `splice` or `revoice` output (`.data/splice/<id>/`), the latest `render` build (under `$DEMO_VIDEOS_PUBLISHED`, default `.data/published/`), and the committed `docs/assets/videos/<id>/timeline.json`. It prints which file it read, and `--timeline` reads another. Its `beat_offset_s` is the time from the start of the beat in the take, the form `edits/<scene>.json` uses.
 
 ### Record Just That Scene
 
@@ -247,7 +247,7 @@ If you splice a video again before its last splice is uploaded, the docs' `timel
 
 The output goes to `.data/splice/<id>/` (`--out` changes it), with the same files as a published build: the MP4, captions, transcript, chapters, `timeline.json`, and `poster.jpg`. The video of each reused scene is a stream copy of the base, checked packet by packet. A scene that doesn't start on a key frame is re-encoded. Its captions keep their original timing, shifted to the scene's new start. Its audio is mixed again from the narration cache when every line it speaks is there, so splicing a video many times loses nothing; otherwise it's decoded from the base's audio.
 
-`splice` stops with an error when `video.yaml` no longer matches the base. A scene the base doesn't have needs `--scene`, and the other scenes must stay in the base's order. A scene you delete from `video.yaml` is cut from the output. A reused scene whose narration changed since the base build also needs `--scene`, because its footage timing follows its narration. When only the narrator's cut changed (`prosody.CUT_REVISION`) and the words didn't, splice reuses the scene with a warning: the base's audio and footage still match, but the audio is the older cut's. To re-synthesize it, name it with `--scene` (from a take), or revoice it without one, as in the next section.
+`splice` stops with an error when `video.yaml` no longer matches the base. A scene the base doesn't have needs `--scene`, and the other scenes must stay in the base's order: to reorder the scenes, use `recut` or `render`. A scene you delete from `video.yaml` is cut from the output. A reused scene whose narration changed since the base build also needs `--scene`, because its footage timing follows its narration. When only the narrator's cut changed (`prosody.CUT_REVISION`) and the words didn't, splice reuses the scene with a warning: the base's audio and footage still match, but the audio is the older cut's. To re-synthesize it, name it with `--scene` (from a take), or revoice it without one, as in the next section.
 
 ### Swap New Narration into the Published Video
 
@@ -260,7 +260,7 @@ uv run demo-videos revoice --video gallery --scene teams
 
 `revoice` compares each beat's narration with what the base spoke, and synthesizes only the beats that changed. It keeps the base's picture: when a new line is longer than the room it had, the picture holds on the frame before the next beat starts while the extra words play. A shorter line drops frames of the beat's trailing hold, which are all the same picture, so nothing visibly cuts. It never drops footage, or shortens a beat below its `hold_min_s`; a beat with no hold ends in silence. It prints each changed beat with the frames it held or dropped. `--scene` limits the run to the named scenes, and also re-synthesizes beats that the base spoke under an older narration cut.
 
-Only the revoiced scenes are re-encoded; every other scene is the base's video, packet for packet. The audio is mixed from the narration cache. The output goes where `splice` writes it, `.data/splice/<id>/`, with the same files. A change that adds, removes or silences a beat changes what the footage needs, so `revoice` stops and points you at `splice --scene` with a take.
+Only the revoiced scenes are re-encoded; every other scene is the base's video, packet for packet. The audio is mixed from the narration cache. An unchanged line whose audio isn't in the cache, or doesn't match the base's (a fresh cache, or a line synthesized on another machine), is cut from the base's audio instead, and its captions are the base's cues for that line, moved to where the line starts now. That way only the changed lines need synthesizing. The output goes where `splice` writes it, `.data/splice/<id>/`, with the same files. A change that adds, removes or silences a beat changes what the footage needs, so `revoice` stops and points you at `splice --scene` with a take. It also stops when `video.yaml` doesn't have the base's scenes in the base's order: cutting or adding a scene is a job for `splice`.
 
 ## Where Outputs Land
 
@@ -273,7 +273,7 @@ Git ignores all of these (`.gitignore`).
 | Published builds from `render` | `demo-videos/.data/published/<id>/<hash>/`, with a `latest` link: the files above, plus `poster.jpg`, `build.log`, `build.json`, and `status.json`; `index.html` and `index.json` list them | `$DEMO_VIDEOS_PUBLISHED`, `$DEMO_VIDEOS_DATA` |
 | Narration cache, Kokoro environment, and model weights | `~/.cache/demo-videos/`: `tts/`, `kokoro-venv/`, and `models/` | `$DEMO_VIDEOS_CACHE`, `$DEMO_VIDEOS_KOKORO_VENV`, `$DEMO_VIDEOS_KOKORO_MODELS` |
 
-Other settings: `$DEMO_VIDEOS_TTS_THREADS` (torch threads; default, every CPU core available), `$DEMO_VIDEOS_FFMPEG` (the ffmpeg binary), and `$DEMO_VIDEOS_STACK_CONFIG` (the stack config).
+Other settings: `$DEMO_VIDEOS_TTS_THREADS` (torch threads; default, every CPU core available), `$DEMO_VIDEOS_FFMPEG` and `$DEMO_VIDEOS_FFPROBE` (the ffmpeg and ffprobe binaries every stage runs; default, the ones on `PATH`), and `$DEMO_VIDEOS_STACK_CONFIG` (the stack config).
 
 ## GPU Options
 

@@ -449,9 +449,9 @@ class ScriptInfo:
     beat_ids: list[str]  # literal ids passed to demo.beat(...), in source order
     dynamic_beats: int  # demo.beat(...) calls with a non-literal argument
     functions: dict[str, int]  # top-level function name -> positional parameter count
-    #: a module-level `REUSES = ["<video>/scenes/<file>.py", ...]`: other videos' scene files
-    #: the script loads (helpers), paths relative to videos/. None: no REUSES; a non-literal
-    #: REUSES gives `reuses_error`.
+    #: a module-level `REUSES = ["<video>/scenes/<file>.py", ...]`: the scene files, of this
+    #: video or another, that the script loads (helpers), paths relative to videos/. None: no
+    #: REUSES; a non-literal REUSES gives `reuses_error`.
     reuses: list[str] | None = None
     reuses_error: str | None = None
 
@@ -795,8 +795,8 @@ def _check_script(ctx: _Ctx, loc: str, video: Video, scene: Scene, root: Path) -
     for ref in info.reuses or []:
         target = paths.videos_dir(root) / ref
         if reused_scenes_dir(root, target, video.directory) is None and not _inside(target, video.directory):
-            ctx.issues.append(Issue("error", sfile, f"REUSES {ref!r} must be <video>/scenes/<file> of another video "
-                                                    "(relative to videos/; not _shared or _selftest)"))
+            ctx.issues.append(Issue("error", sfile, f"REUSES {ref!r} must be <video>/scenes/<file> of this video "
+                                                    "or another (relative to videos/; not _shared or _selftest)"))
         elif not target.is_file():
             ctx.issues.append(Issue("error", sfile, f"REUSES {ref!r}: no such file under videos/"))
     if info.functions.get("run") != 2:

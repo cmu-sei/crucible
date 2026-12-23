@@ -654,8 +654,8 @@ is deprecated: only videos not yet moved to Revision 3 still use it. Rules:
 ## 10. Platform Video
 
 `videos/platform` tells one exercise across every app, re-recording scenes with the app
-videos' own scene scripts. These `video.yaml` options exist for it (any video may use them;
-no app video does, so their validation and content hashes are unchanged):
+videos' own scene scripts. These options exist for it. Any video may use them; the app
+videos use only `REUSES`, for scene files of their own video:
 
 - **Another video's scene script:** `script: ../<video>/scenes/<file>.py`. It must be in
   another video's `scenes/` directory (never `_shared/` or outside `videos/`);
@@ -664,6 +664,12 @@ no app video does, so their validation and content hashes are unchanged):
   `REUSES = ["player/scenes/facilitator.py"]` (paths relative to `videos/`). The content
   hash then includes every file of each reused video's `scenes/` (labeled
   `reused/<video>/scenes/<file>`), so a change to the app's script re-renders this video.
+  A scene file of the same video that a script loads, other than a `_*` helper, goes in
+  `REUSES` too (`REUSES = ["gameboard/scenes/scoreboard.py"]` in the Gameboard video's
+  `game.py`): the footage fingerprint covers the `_*` files next to a script, and the
+  scripts `REUSES` names, nothing else. A test
+  (`test_every_scene_declares_the_scene_files_it_loads_in_reuses`) fails on a load that
+  `REUSES` doesn't name.
 - **Cut beats:** `cut: true` on a beat of a reused script leaves it out of this video. A cut
   beat has only `id` and `cut` (no `text`, `hold_min_s`, `template`, `vars`). Its actions
   still run, off camera: its footage up to the next beat is a hidden span. A run of cut beats

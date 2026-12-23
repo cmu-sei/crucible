@@ -26,7 +26,7 @@ import os
 import shutil
 import tempfile
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -294,10 +294,12 @@ def narrate_video(
     cache_dir: Path | None = None,
     *,
     scenes: list[str] | None = None,
+    beats: Collection[tuple[str, str]] | None = None,
     engine: "tts.Engine | None" = None,
     progress: Callable[[BeatReport], None] | None = None,
 ) -> VideoNarration:
-    """Narrate every beat of `video` (or of `scenes`), in manifest order."""
+    """Narrate every beat of `video` (or of `scenes`; or only `beats`, (scene, beat) ids), in
+    manifest order."""
     voice = load_preset(root, video.voice)
     table = load_table(root)
     cache = Path(cache_dir) if cache_dir else paths.cache_dir()
@@ -313,6 +315,8 @@ def narrate_video(
         if scenes and scene.id not in scenes:
             continue
         for beat in scene.kept_beats:
+            if beats is not None and (scene.id, beat.id) not in beats:
+                continue
             t0 = time.monotonic()
             n = narrate_beat(beat, voice, table, cache, engine=engine)  # type: ignore[arg-type]
             rep = BeatReport(scene.id, beat.id, n, time.monotonic() - t0)

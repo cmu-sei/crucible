@@ -315,8 +315,7 @@ def record_scene(
     from .releases import ReleaseError, release_gate
 
     try:  # before anything starts, so a refused scene costs no recording
-        src = os.environ.get("DEMO_VIDEOS_SOURCE_ROOT") or stack.source_root
-        apps_meta, draft = release_gate(root, release_apps(scene), Path(src) if src else None,
+        apps_meta, draft = release_gate(root, release_apps(scene), clones_root(stack),
                                         unreleased=unreleased or dry_run)
     except ReleaseError as e:
         raise RecordError(f"{scene.id}: {e}") from None
@@ -468,6 +467,38 @@ def record_scene(
 
             link_take(take_dir, fp, "record")
     return take
+
+
+def clones_root(stack) -> Path | None:
+    """Where the app clones are, for the release gate: $DEMO_VIDEOS_SOURCE_ROOT, else the stack
+    config's `source_root`."""
+    src = os.environ.get("DEMO_VIDEOS_SOURCE_ROOT") or stack.source_root
+    return Path(src) if src else None
+
+
+def release_preflight(root: Path, video: Video, scene_ids: list[str], stack_config: str | None = None) -> list[str]:
+    """Before `render` or `recut` resets any demo data: the release gate that `record_scene`
+    runs for each scene (`releases.release_gate`: each clone at its pin, and its build newer
+    than its checkout), for every scene in `scene_ids`. One problem per scene the recorder
+    would refuse; [] when all of them can record. `record_scene` still checks each scene."""
+    from . import stack as stackmod
+    from .fingerprint import release_apps
+    from .releases import ReleaseError, release_gate
+
+    apps = {sid: release_apps(video.scene(sid)) for sid in scene_ids}
+    src = None
+    if any(apps.values()):  # a scene on a fixture page shows no app: nothing to check, no stack needed
+        try:
+            src = clones_root(stackmod.load(stack_config))
+        except stackmod.StackConfigError as e:
+            return [str(e)]
+    problems = []
+    for sid, a in apps.items():
+        try:
+            release_gate(root, a, src, unreleased=False)
+        except ReleaseError as e:
+            problems.append(f"{sid}: {e}")
+    return problems
 
 
 def should_link(*, dry_run: bool, draft: bool, fp) -> bool:

@@ -354,7 +354,7 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   `--timeline` names one.
 - `demo-videos splice` (`demo_videos/splice.py`) writes the same file, with the entries of each
   reused scene copied from the base build's timeline.json and shifted to the scene's new start,
-  and one more key, `splice`: `base` (the cmu-sei/crucible release URL of the base MP4, or only its filename: never a local path or another download address),
+  and one more key, `splice`: `base` (the `cmu-sei/crucible` release URL of the base MP4, or only its filename: never a local path or another download address),
   `base_sha256` (of the base MP4), `fresh` (the re-assembled scene ids), `reused` (scene id ->
   `copy` when its video is the base's packets, `encode` when it was re-encoded, or `revoice`)
   and `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
@@ -464,6 +464,10 @@ users:
   `pipeline/demo_videos/fixtures/` on 127.0.0.1.
 - Passwords are looked up in the environment first, then in `passwords_file` (a relative path is
   relative to the stack config file). They never go in this file or in git.
+- The recorder types a password only into a sign-in form in `keycloak.realm` on
+  `keycloak.url`: the same scheme, host and port (`:443` or `:80` spelled out or not), and a
+  path under `<its path>/realms/<realm>/`. A form anywhere else, another realm on the same
+  Keycloak included, fails the sign-in (`login.LoginFailed`) before anything is filled in.
 - The host-resolver rules and insecure origins become Chromium flags, which meta.json leaves
   out. Kiosk mode hides the URL bar, so the stack's hostnames don't appear on camera.
 - **Usernames.** Seed users keep their seed names everywhere else: in `passwords_file`, the
@@ -646,6 +650,9 @@ repos:
   recorder refuses a scene when no file there is newer than the clone's checkout (its newest
   reflog entry): a prod UI isn't rebuilt by a restart, so delete its `dist/` and restart the
   app.
+- `render` and `recut` run the same checks for every scene they will record before they
+  seed (`recorder.release_preflight`), so a clone off its pin, or a stale build, stops them
+  before any demo data is reset. The recorder still checks each scene as it starts.
 - A change to a repository counts as **shipping** unless every changed file is CI
   (`.github/**`), a test (`*.spec.ts`, `*.test.*`, `test/`, `tests/`, `*.Tests/`) or Markdown
   outside the directories an app serves (`src`, `assets`, `wwwroot`, `public`, `static`)

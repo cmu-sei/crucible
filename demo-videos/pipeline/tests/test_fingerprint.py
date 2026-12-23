@@ -20,7 +20,7 @@ from demo_videos.manifest import SeedCall, load_video
 from demo_videos.shared import Pronunciation
 from demo_videos.text import PronunciationTable
 
-from .conftest import FIXTURES
+from .conftest import FIXTURES, REPO
 
 SCENES = ["first", "second", "third"]
 TAKE_NO = itertools.count(1)
@@ -620,3 +620,67 @@ def test_release_apps_skip_fixture_pages(multi):
     on_stack = dataclasses.replace(sc, app="caster", start_url="/projects")
     assert "caster" in release_apps(on_stack)
     assert release_apps(dataclasses.replace(on_stack, start_url="fixture:selftest/index.html")) == set()
+
+
+# -- REUSES covers every scene file a scene loads ----------------------------------------------
+
+def _loaded_scene_files(script: Path) -> set[str]:
+    """The scene files (not `_*` helpers, which the fingerprint covers anyway) that `script`
+    loads, relative to videos/: `Path(__file__).with_name("<file>.py")` (its own video), a path
+    built as `... / "<video>" / "scenes" / "<file>.py"`, or any string that is exactly the name
+    of a scene file next to it."""
+    import ast
+
+    video = script.parent.parent.name
+    siblings = {p.name for p in script.parent.glob("*.py")}
+    out: set[str] = set()
+    for node in ast.walk(ast.parse(script.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value in siblings:
+            out.add(f"{video}/scenes/{node.value}")
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+            parts, n = [], node
+            while isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div):
+                parts.insert(0, n.right)
+                n = n.left
+            names = [p.value if isinstance(p, ast.Constant) and isinstance(p.value, str) else None for p in parts]
+            if len(names) >= 3 and names[-2] == "scenes" and names[-3] and str(names[-1]).endswith(".py"):
+                out.add(f"{names[-3]}/scenes/{names[-1]}")
+    return {r for r in out if not Path(r).name.startswith("_") and r != f"{video}/scenes/{script.name}"}
+
+
+def _undeclared_loads(videos: Path) -> dict[str, list[str]]:
+    from demo_videos.manifest import scan_script
+
+    out = {}
+    for script in sorted(videos.glob("*/scenes/*.py")):
+        declared = set(scan_script(script.read_text(encoding="utf-8")).reuses or [])
+        missing = sorted(_loaded_scene_files(script) - declared)
+        if missing:
+            out[script.relative_to(videos).as_posix()] = missing
+    return out
+
+
+def test_every_scene_declares_the_scene_files_it_loads_in_reuses():
+    """A scene that loads another scene file (its own video's or another's) without naming it
+    in REUSES leaves that file out of its footage fingerprint: a change to it wouldn't re-record."""
+    videos = REPO / "videos"
+    # the detector sees the loads the committed scenes make (so an empty result means something)
+    assert "player/scenes/vms.py" in _loaded_scene_files(videos / "player" / "scenes" / "participant.py")
+    assert "gameboard/scenes/scoreboard.py" in _loaded_scene_files(videos / "gameboard" / "scenes" / "game.py")
+    assert "gallery/scenes/participant.py" in _loaded_scene_files(videos / "platform" / "scenes" / "wall_feed.py")
+    assert _loaded_scene_files(videos / "caster" / "scenes" / "edit.py") == set()  # loads only _tree.py
+    assert _undeclared_loads(videos) == {}
+
+
+def test_an_undeclared_scene_file_load_is_found(tmp_path):
+    scenes = tmp_path / "videos" / "app" / "scenes"
+    scenes.mkdir(parents=True)
+    for name in ("a.py", "b.py", "_helper.py"):
+        (scenes / name).write_text("def run(demo, vars):\n    pass\n")
+    (scenes / "c.py").write_text(
+        "from pathlib import Path\n"
+        "B = Path(__file__).with_name('b.py')\n"
+        "H = Path(__file__).with_name('_helper.py')\n"
+        "O = Path(__file__).resolve().parents[2] / 'other' / 'scenes' / 'x.py'\n"
+        "REUSES = ['other/scenes/x.py']\n")
+    assert _undeclared_loads(tmp_path / "videos") == {"app/scenes/c.py": ["app/scenes/b.py"]}

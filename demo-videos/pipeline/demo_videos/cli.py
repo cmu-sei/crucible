@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -370,19 +371,26 @@ def cmd_locate(args: argparse.Namespace) -> int:
     elif args.video.endswith(".json"):
         candidates = [Path(args.video)]
     else:
-        data = paths.data_dir(root)
+        from .render import published_dir
+        from .splice import published_timeline
+
+        # the newest of: assemble/recut, splice/revoice, render's latest build, the committed docs
         candidates = [
             paths.out_dir(root, args.video) / "timeline.json",
-            data / "published" / args.video / "latest" / "timeline.json",
-            Path("/data/published") / args.video / "latest" / "timeline.json",
+            paths.data_dir(root) / "splice" / args.video / "timeline.json",
+            published_dir(root) / args.video / "latest" / "timeline.json",
+            published_timeline(root, args.video),
         ]
-    found = next((c for c in candidates if c.is_file()), None)
+    have = [c for c in candidates if c.is_file()]
+    found = max(have, key=lambda c: c.stat().st_mtime) if have else None
     if found is None:
         print("demo-videos locate: no timeline.json; looked in:\n  " + "\n  ".join(map(str, candidates)), file=sys.stderr)
         return 1
     try:
         t = parse_time(args.time)
-        print(describe(locate(found, t)))
+        loc = locate(found, t)
+        print(f"timeline: {found}")
+        print(describe(loc))
     except ValueError as e:
         print(f"demo-videos locate: {e}", file=sys.stderr)
         return 1
@@ -412,10 +420,12 @@ def cmd_render(args: argparse.Namespace) -> int:
         return 2
     from .recorder import default_takes_dir
 
+    # --changed: the apps that are up, from --apps, else $DEMO_VIDEOS_SEED_APPS (unset: all of them)
+    apps = args.apps if args.apps is not None or not args.changed else os.environ.get("DEMO_VIDEOS_SEED_APPS")
     opts = RenderOptions(takes_dir=Path(args.takes_dir) if args.takes_dir else default_takes_dir(root),
                          stack_config=args.stack_config, record_parallel=args.parallel, jobs=args.jobs,
                          stop_file=Path(args.stop_file) if args.stop_file else None,
-                         rerecord=bool(args.rerecord), apps=parse_apps(args.apps))
+                         rerecord=bool(args.rerecord), apps=parse_apps(apps))
     if args.dry_run:
         return dry_run(root, video=args.video, changed=args.changed, opts=opts)
     rc, _ = render(root, video=args.video, changed=args.changed, opts=opts)
@@ -491,6 +501,14 @@ def cmd_recut(args: argparse.Namespace) -> int:
         return 0
     common = ["--stack-config", args.stack_config] if args.stack_config else []
     if to_record:
+        from .recorder import release_preflight
+
+        problems = release_preflight(root, video, to_record, args.stack_config)  # before the seed resets data
+        if problems:
+            for p in problems:
+                print(f"demo-videos recut: {p}", file=sys.stderr)
+            print("demo-videos recut: nothing was seeded or recorded", file=sys.stderr)
+            return 1
         if video.seed and not args.no_seed:
             from .seedretry import ensure_for
 
@@ -646,6 +664,12 @@ def cmd_revoice(args: argparse.Namespace) -> int:
         else:
             base = splice.published_base(root, video, url=args.release_url, cache=cache, refresh=args.refresh)
         splice.plan_splice(video, base.timeline, [])
+        base_ids = [s.get("scene") for s in base.timeline.get("scenes") or []]
+        if splice.manifest_ids(video) != base_ids:  # plan_splice lets a scene go: that is splice's job
+            raise splice.SpliceError(
+                f"video.yaml's scenes aren't the base's: base {', '.join(map(str, base_ids))}; video.yaml "
+                f"{', '.join(splice.manifest_ids(video))}. Revoice changes only narration; cutting or adding a scene "
+                "is a job for demo-videos splice --scene")
     except splice.SpliceError as e:
         print(f"demo-videos revoice: {e}", file=sys.stderr)
         return 2
@@ -694,7 +718,8 @@ def cmd_revoice(args: argparse.Namespace) -> int:
         from .narrate import narrate_video
 
         try:
-            narrations = narrate_video(video, root, cache, scenes=list(changed)).narrations
+            narrations = narrate_video(video, root, cache, scenes=list(changed),
+                                       beats={(sid, b) for sid, bs in changed.items() for b in bs}).narrations
         except Exception as e:  # noqa: BLE001
             print(f"demo-videos revoice: narration failed: {e}", file=sys.stderr)
             return 1
@@ -1032,7 +1057,8 @@ def build_parser() -> argparse.ArgumentParser:
     lo = sub.add_parser("locate", help="map an output time (mm:ss) to scene, take, beat and source time")
     lo.add_argument("video", help="video id, or a path to a timeline.json")
     lo.add_argument("time", help="mm:ss[.fff], hh:mm:ss or seconds")
-    lo.add_argument("--timeline", help="timeline.json to read (default: the video's latest output or build)")
+    lo.add_argument("--timeline", help="timeline.json to read (default: the newest of the video's assemble, splice and "
+                    "render outputs and its committed docs timeline)")
     lo.set_defaults(func=cmd_locate)
     return p
 

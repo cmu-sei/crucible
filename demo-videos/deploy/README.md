@@ -27,7 +27,7 @@ Any Crucible deployment works if your machine can reach it and you can add users
     ```
 
     - Replace every `crucible.example.com` URL with your own. `base_url` is where the app's UI answers, and `vars.api_url` is the base of its API.
-    - Set `keycloak.url` and `keycloak.realm` to your Keycloak and realm.
+    - Set `keycloak.url` and `keycloak.realm` to your Keycloak and realm. Use the URL the browser lands on to sign in: the recorder types passwords only into a form under it, on that realm's pages (`/realms/<realm>/`).
     - Set each app's `client` to the OIDC client its UI uses.
     - Delete the apps you don't have. A video that needs a missing app fails at its first scene on that app.
 

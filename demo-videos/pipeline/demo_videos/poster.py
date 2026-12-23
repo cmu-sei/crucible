@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from . import paths
 from .timeline import FADE_IN_S  # every scene fades in from black
 
 POSTER = "poster.jpg"
@@ -70,7 +71,7 @@ def _ffmpeg_runner(argv: list[str]) -> None:
 def extract_frame(mp4: Path, t: float, out: Path, *, ffmpeg: str | None = None, runner: Runner | None = None) -> None:
     """One frame at `t` s of `mp4`, 1280 px wide, as a JPEG at `out` (atomically)."""
     tmp = out.with_name(f".{out.name}.{os.getpid()}.part.jpg")
-    argv = [ffmpeg or os.environ.get("FFMPEG", "ffmpeg"), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+    argv = [ffmpeg or paths.ffmpeg_bin(), "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
             "-ss", f"{t:.3f}", "-i", str(mp4), "-frames:v", "1", "-vf", f"scale={WIDTH}:-2",
             "-q:v", str(JPEG_QSCALE), "-f", "image2", str(tmp)]
     try:

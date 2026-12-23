@@ -13,9 +13,12 @@ How it signs in, per app in the stack config (`apps.<app>`):
   that show a landing page with a sign-in button instead of redirecting), it clicks that
   element once it appears, which starts the redirect.
 
-If a Keycloak form appears (`#username`), it fills in the user and password, submits, and
-waits until the browser has left the Keycloak pages and the app's OIDC callback (a URL with
-`code=` and `state=`): Gameboard, for one, only stores its tokens after the callback page has
+If a Keycloak form appears (`#username`), it checks that the page is in the stack config's
+`keycloak.realm` on its `keycloak.url` (the same scheme, host and port, default ports
+normalized, and a path under `<its path>/realms/<realm>/`), and refuses with LoginFailed
+otherwise: it never types a password into another site or realm. Then it fills in the user
+and password, submits, and waits until the browser has left the Keycloak pages and the
+app's OIDC callback (a URL with `code=` and `state=`): Gameboard, for one, only stores its tokens after the callback page has
 exchanged the code, so navigating away earlier signs the user out again. If no form appears within a few
 seconds, the user is taken to be signed in already (a session cookie from an earlier take).
 """
@@ -49,11 +52,34 @@ def login_url(stack: StackConfig, app: str) -> str:
     return base.rstrip("/") + "/" + a.login_path.lstrip("/")
 
 
+_DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def _origin(u) -> tuple[str, str | None, int | None]:
+    """(scheme, host, port) of a split URL, with the scheme's default port filled in, as the
+    browser drops it (`https://k:443/` is `https://k/`). Raises ValueError on a malformed port."""
+    scheme = u.scheme.lower()
+    return scheme, u.hostname, u.port if u.port is not None else _DEFAULT_PORTS.get(scheme)
+
+
+def _on_configured_keycloak(url: str, stack: StackConfig) -> bool:
+    """`url` is in the stack config's realm on its `keycloak.url`: the same scheme, host and port
+    (a default port spelled out or not), and a path under `<its path>/realms/<keycloak.realm>/`.
+    The only pages the recorder types a password into."""
+    if not stack.keycloak_url:
+        return False
+    kc, u = urlsplit(stack.resolve(stack.keycloak_url)), urlsplit(url)
+    try:
+        same = _origin(u) == _origin(kc)
+    except ValueError:  # a malformed port
+        return False
+    realm = kc.path.rstrip("/") + "/realms/" + quote(stack.keycloak_realm, safe="") + "/"
+    return same and u.path.startswith(realm)
+
+
 def _on_keycloak(url: str, stack: StackConfig) -> bool:
-    if stack.keycloak_url:
-        kc = stack.resolve(stack.keycloak_url).rstrip("/")
-        if url.startswith(kc + "/") or url == kc:
-            return True
+    if _on_configured_keycloak(url, stack):
+        return True
     return "/protocol/openid-connect/" in url or "/login-actions/" in url
 
 
@@ -86,6 +112,10 @@ def keycloak_login(page, stack: StackConfig, app: str, user: str, *, timeout_s: 
         if _on_keycloak(page.url, stack):
             raise LoginFailed(f"{app}: on the Keycloak pages but no login form ({page.url.split('?')[0]})") from None
         return False
+    if not _on_configured_keycloak(page.url, stack):
+        raise LoginFailed(f"{app}: the sign-in form is at {page.url.split('?')[0]}, which is not the configured "
+                          f"Keycloak ({stack.keycloak_url or 'no keycloak.url in the stack config'}); "
+                          "no credentials were entered")
     form.fill(stack.login_name(user))
     page.locator(PASSWORD).fill(password)
     page.locator(SUBMIT).click()

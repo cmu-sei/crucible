@@ -11,6 +11,8 @@ from pathlib import Path
 
 from demo_videos import seeding
 
+REUSES = ["gameboard/scenes/scoreboard.py"]  # show_only_game() is loaded from it: in the footage fingerprint
+
 _spec = importlib.util.spec_from_file_location("gameboard_scoreboard", Path(__file__).with_name("scoreboard.py"))
 _scoreboard = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_scoreboard)

@@ -5,6 +5,7 @@ and the stack config."""
 import json
 import math
 import random
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -377,9 +378,19 @@ def test_wait_inside_hidden_may_take_longer(env):
 def test_visible_wait_under_3s_is_fine(env):
     demo, page, x, clock, log = env
     demo.beat("one")
-    demo.wait(FakeLoc(page, "Report", appears_at=clock() + 2))
-    ready = iter([False, False, True])
-    demo.wait(lambda: next(ready))
+    appears = clock() + 2
+    demo.wait(FakeLoc(page, "Report", appears_at=appears))
+    assert clock() >= appears  # it waited for the locator to appear
+    answers = [False, False, True]
+    calls = []
+
+    def ready():
+        calls.append(clock())
+        return answers[len(calls) - 1]
+
+    demo.wait(ready)
+    assert len(calls) == 3  # polled through its first True, and no further
+    assert calls[-1] > calls[0]  # with time passing between polls
 
 
 def test_target_appearing_late_on_camera_fails_the_click(env):
@@ -502,7 +513,7 @@ def test_default_stack_serves_fixtures():
     assert s.start_url("fixture", "fixture:selftest/index.html") == "http://127.0.0.1:5000/selftest/index.html"
     assert s.chromium_args() == []
     url = login.login_url(s, "fixture")
-    assert url.startswith("http://127.0.0.1:5000/keycloak/login.html?client_id=fixture&redirect_uri=http%3A%2F%2F")
+    assert url.startswith("http://127.0.0.1:5000/keycloak/realms/crucible/login.html?client_id=fixture&redirect_uri=http%3A%2F%2F")
 
 
 def test_stack_file_flags_apps_and_passwords(tmp_path, monkeypatch):
@@ -543,6 +554,82 @@ users: {{passwords_file: {pw}}}
     assert login._on_callback("http://gameboard.x/oidc?state=ab12&session_state=s&iss=http%3A%2F%2Fk&code=4ce9")
     assert not login._on_callback("http://gameboard.x/home")
     assert not login._on_callback("http://gallery.x/?exhibit=1&section=wall")
+
+
+class _FakeLocator:
+    def __init__(self, page, sel):
+        self.page, self.sel = page, sel
+
+    def wait_for(self, **_):
+        pass
+
+    def is_visible(self):
+        return True
+
+    def fill(self, value):
+        self.page.filled.append((self.sel, value))
+
+    def click(self):
+        self.page.clicked.append(self.sel)
+
+    def all_inner_texts(self):
+        return []
+
+
+class _FakePage:
+    """A page that lands on a sign-in form wherever it is sent: `url` is where it ends up."""
+
+    def __init__(self, url):
+        self.url, self.filled, self.clicked = url, [], []
+
+    def goto(self, url, **_):
+        pass
+
+    def locator(self, sel):
+        return _FakeLocator(self, sel)
+
+    def wait_for_timeout(self, ms):
+        pass
+
+    def wait_for_load_state(self, *_):
+        pass
+
+
+@pytest.mark.parametrize("url", [
+    "https://evil.example/realms/crucible/protocol/openid-connect/auth?client_id=player-ui",
+    "https://keycloak.crucible.example.com.evil.example/realms/crucible/login-actions/authenticate",
+    "http://keycloak.crucible.example.com/realms/crucible/protocol/openid-connect/auth",  # not https
+    "https://keycloak.crucible.example.com/realms/master/protocol/openid-connect/auth",  # another realm
+    "https://keycloak.crucible.example.com/realms/crucible-evil/login-actions/authenticate",
+    "https://keycloak.crucible.example.com/admin/master/console/",  # no realm
+])
+def test_login_fills_no_credentials_off_the_configured_keycloak(url):
+    s = stack.parse({"keycloak": {"url": "https://keycloak.crucible.example.com"},
+                     "apps": {"player": {"base_url": "https://player.crucible.example.com", "client": "player-ui"}},
+                     "users": {"passwords": {"planner": "secret"}}})
+    page = _FakePage(url)
+    with pytest.raises(login.LoginFailed, match="not the configured Keycloak"):
+        login.keycloak_login(page, s, "player", "planner", timeout_s=1)
+    assert page.filled == [] and page.clicked == []
+    # on the configured Keycloak, it signs in
+    page = _FakePage("https://keycloak.crucible.example.com/realms/crucible/protocol/openid-connect/auth?x=1")
+    with pytest.raises(login.LoginFailed, match="did not finish"):  # the fake page never leaves the form
+        login.keycloak_login(page, s, "player", "planner", timeout_s=0.3)
+    assert ("#password", "secret") in page.filled
+
+
+@pytest.mark.parametrize("kc_url,page_url", [
+    ("https://keycloak.crucible.example.com:443", "https://keycloak.crucible.example.com/realms/crucible/protocol/x"),
+    ("https://keycloak.crucible.example.com", "https://keycloak.crucible.example.com:443/realms/crucible/protocol/x"),
+    ("http://keycloak.crucible.example.com:80/auth/", "http://keycloak.crucible.example.com/auth/realms/crucible/x"),
+    ("https://KeyCloak.crucible.example.com:8443/", "https://keycloak.crucible.example.com:8443/realms/crucible/x"),
+])
+def test_the_configured_keycloak_matches_with_or_without_its_default_port(kc_url, page_url):
+    s = stack.parse({"keycloak": {"url": kc_url, "realm": "crucible"}, "apps": {}})
+    assert login._on_configured_keycloak(page_url, s)
+    assert not login._on_configured_keycloak(page_url.replace("/realms/crucible/", "/realms/other/"), s)
+    host = urlsplit(page_url).hostname
+    assert not login._on_configured_keycloak(page_url.replace(urlsplit(page_url).netloc, f"{host}:9999"), s)
 
 
 def test_stack_config_errors(tmp_path):

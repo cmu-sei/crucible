@@ -142,3 +142,66 @@ def test_revoice_refuses_a_beat_the_video_no_longer_has(base, tmp_path, capsys, 
     err = capsys.readouterr().err
     assert "demo" in err and "result" in err and "splice --scene demo" in err
     assert not out.exists()
+
+
+def rms(path):
+    import array
+
+    with wave.open(str(path)) as w:
+        s = array.array("h", w.readframes(w.getnframes()))
+    return (sum(x * x for x in s) / max(1, len(s))) ** 0.5
+
+
+def test_revoice_cuts_unchanged_beats_from_the_base_when_their_narration_isnt_cached(base, tmp_path):
+    # on another machine the narration cache is cold: only the changed line is synthesized
+    # ("wait"), "open" has no narration at all, and "result" came out 10 ms longer than the
+    # base's, its sentences 0.2 s later. Their audio is cut from the base MP4 instead of
+    # stopping the run, and so are their captions: the base's cues, moved with the beat.
+    from dataclasses import replace
+
+    from demo_videos import captions, revoice
+    from demo_videos.narrate import Narration
+
+    vdir = edited(tmp_path / "videos" / "synthetic", {("demo", "wait"): LONGER_WAIT})
+    video, _ = load_video(vdir / "video.yaml")
+    b = splice.load_base(base.mp4.parent, video)
+    base_tl = b.timeline
+    scene = video.scene("demo")
+    beats = {x.id: x for x in scene.kept_beats}
+    wait = testmedia.sine_narration(scene, beats["wait"], tmp_path / "fresh-tts")
+    old = {x["beat"]: x for x in base_tl["narration"] if x["scene"] == "demo"}
+    result = testmedia.sine_narration(scene, beats["result"], tmp_path / "fresh-tts", freq=500.0)
+    marks = [replace(m, start_s=m.start_s + 0.2, end_s=m.end_s + 0.2) for m in result.marks]
+    result = Narration("result", result.audio, round(float(old["result"]["duration_s"]) + 0.01, 3), marks,
+                       cache_key=old["result"]["cache_key"])
+    narrations = {("demo", "wait"): wait, ("demo", "result"): result}
+    plan = revoice.plan_scene(next(s for s in base_tl["scenes"] if s["scene"] == "demo"),
+                              [s for s in base_tl["segments"] if s["scene"] == "demo"],
+                              [x for x in base_tl["narration"] if x["scene"] == "demo"],
+                              {"wait": (wait.duration_s, wait.cache_key)}, {"result": 2.0})
+    out = tmp_path / "out"
+    res = splice.splice_video(video, b, [], {}, narrations, out, keys={}, revoiced={"demo": plan},
+                              cache=tmp_path / "cold-cache", work_dir=tmp_path / "work")
+    tl = json.loads(res.timeline.read_text())
+    splice.decode_audio(res.mp4, tmp_path / "out.wav")
+    splice.decode_audio(base.mp4, tmp_path / "base.wav")
+    new = {x["beat"]: x for x in tl["narration"] if x["scene"] == "demo"}
+    for beat in ("open", "result"):
+        n = round(float(old[beat]["duration_s"]) * 48000)
+        a_out, a_base = round(float(new[beat]["out_start"]) * 48000), round(float(old[beat]["out_start"]) * 48000)
+        splice.cut_audio(tmp_path / "out.wav", a_out, a_out + n, tmp_path / f"out-{beat}.wav")
+        splice.cut_audio(tmp_path / "base.wav", a_base, a_base + n, tmp_path / f"base-{beat}.wav")
+        got, want = rms(tmp_path / f"out-{beat}.wav"), rms(tmp_path / f"base-{beat}.wav")
+        assert want > 1000 and got == pytest.approx(want, rel=0.05), beat
+
+    # the captions of "open" and "result" are the base's cues of those beats, where the beats are now
+    got, want = captions.parse_cues(res.vtt.read_text()), captions.parse_cues(base.vtt.read_text())
+    for beat in ("open", "result"):
+        a = float(old[beat]["out_start"])
+        by = float(new[beat]["out_start"]) - a
+        end = a + float(old[beat]["duration_s"])
+        exp = [(c.start + by, c.end + by, c.lines) for c in want if a - 1e-3 <= c.start < end]
+        mine = [(c.start, c.end, c.lines) for c in got if a + by - 1e-3 <= c.start < end + by]
+        assert exp and [x[2] for x in mine] == [x[2] for x in exp], beat
+        assert [t for x in mine for t in x[:2]] == pytest.approx([t for x in exp for t in x[:2]], abs=2e-3), beat
+    assert by > 0  # "result" moved with the longer "wait"

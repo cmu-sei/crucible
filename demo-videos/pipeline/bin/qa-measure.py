@@ -1,20 +1,39 @@
 #!/usr/bin/env python3
 """Technical QA measurements for a rendered demo video MP4 (docs/video-qa-checklist.md).
 
-    qa-measure.py PUBLISHED_DIR OUT_DIR [--cache /work/cache] [--every 3]
+    qa-measure.py PUBLISHED_DIR OUT_DIR [--cache DIR] [--every 3]
 
 PUBLISHED_DIR holds <name>.mp4, .vtt and timeline.json. Writes OUT_DIR/qa.json and
 OUT_DIR/frames/ (a frame every --every s, plus one just after every beat start and just
-before every beat end), and OUT_DIR/sheets/ (contact sheets, 3x3). Standard library + ffmpeg.
+before every beat end), and OUT_DIR/sheets/ (contact sheets, 3x3). Standard library + ffmpeg
+($DEMO_VIDEOS_FFMPEG and $DEMO_VIDEOS_FFPROBE, as every stage of the pipeline; default, PATH's).
+
+--cache is the pipeline's cache root, whose tts/ has each line's sentence marks (default:
+$DEMO_VIDEOS_CACHE, else ~/.cache/demo-videos, as demo_videos.paths.cache_dir). A narrated
+beat whose marks aren't there is left out of the caption timing (check T8), with a warning.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import struct
 import subprocess
+import sys
 from pathlib import Path
+
+
+def ffmpeg_bin() -> str:
+    """The ffmpeg the pipeline runs, as demo_videos.paths.ffmpeg_bin finds it (this script runs
+    without the package): $DEMO_VIDEOS_FFMPEG, else $FFMPEG, else `ffmpeg` from PATH."""
+    return os.environ.get("DEMO_VIDEOS_FFMPEG") or os.environ.get("FFMPEG") or "ffmpeg"
+
+
+def ffprobe_bin() -> str:
+    """The ffprobe, as demo_videos.paths.ffprobe_bin: $DEMO_VIDEOS_FFPROBE, else $FFPROBE, else
+    `ffprobe` from PATH."""
+    return os.environ.get("DEMO_VIDEOS_FFPROBE") or os.environ.get("FFPROBE") or "ffprobe"
 
 
 def run(cmd: list[str]) -> str:
@@ -38,6 +57,11 @@ def boxes(f, start: int, end: int):
             size = end - start
         yield typ.decode("latin1"), start, size, hlen
         start += size
+
+
+def mp4_ffprobe(mp4: Path) -> dict:
+    return json.loads(run([ffprobe_bin(), "-v", "error", "-print_format", "json", "-show_streams", "-show_format",
+                           "-show_chapters", str(mp4)]))
 
 
 def mp4_structure(mp4: Path) -> dict:
@@ -70,7 +94,7 @@ def mp4_structure(mp4: Path) -> dict:
 
 
 def ebur128(mp4: Path, start: float, dur: float) -> dict:
-    txt = run(["ffmpeg", "-hide_banner", "-nostats", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4),
+    txt = run([ffmpeg_bin(), "-hide_banner", "-nostats", "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", str(mp4),
                "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"])
     summ = txt[txt.rfind("Summary:"):]
     g = lambda pat: (float(m.group(1)) if (m := re.search(pat, summ, re.S)) else None)
@@ -79,7 +103,7 @@ def ebur128(mp4: Path, start: float, dur: float) -> dict:
 
 
 def astats(mp4: Path) -> dict:
-    txt = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-vn", "-af", "astats", "-f", "null", "-"])
+    txt = run([ffmpeg_bin(), "-hide_banner", "-nostats", "-i", str(mp4), "-vn", "-af", "astats", "-f", "null", "-"])
     overall = txt[txt.rfind("Overall"):]
     peak = re.search(r"Peak level dB:\s+(-?[\d.]+|-inf)", overall)
     flat = re.search(r"Flat factor:\s+(-?[\d.]+)", overall)
@@ -104,7 +128,7 @@ def vtt_cues(vtt: Path) -> list[dict]:
 
 
 def silences(mp4: Path) -> list[tuple[float, float]]:
-    txt = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-vn", "-af", "silencedetect=noise=-40dB:d=0.12",
+    txt = run([ffmpeg_bin(), "-hide_banner", "-nostats", "-i", str(mp4), "-vn", "-af", "silencedetect=noise=-40dB:d=0.12",
                "-f", "null", "-"])
     starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", txt)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", txt)]
@@ -112,7 +136,7 @@ def silences(mp4: Path) -> list[tuple[float, float]]:
 
 
 def freezes(mp4: Path, d: float = 3.0) -> list[tuple[float, float]]:
-    txt = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(mp4), "-an", "-vf", f"freezedetect=n=0.00002:d={d}",
+    txt = run([ffmpeg_bin(), "-hide_banner", "-nostats", "-i", str(mp4), "-an", "-vf", f"freezedetect=n=0.00002:d={d}",
                "-f", "null", "-"])
     s = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", txt)]
     e = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", txt)]
@@ -120,26 +144,63 @@ def freezes(mp4: Path, d: float = 3.0) -> list[tuple[float, float]]:
 
 
 def frame(mp4: Path, t: float, out: Path, width: int = 960):
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{max(t, 0):.3f}", "-i", str(mp4), "-frames:v", "1",
+    subprocess.run([ffmpeg_bin(), "-loglevel", "error", "-y", "-ss", f"{max(t, 0):.3f}", "-i", str(mp4), "-frames:v", "1",
                     "-vf", f"scale={width}:-2,drawtext=text='{out.stem.replace(".", "_")}':x=8:y=8:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6",
                     "-q:v", "4", str(out)], check=True)
 
 
-def main():
+def default_cache() -> Path:
+    """The pipeline's cache root, as demo_videos.paths.cache_dir finds it (this script runs
+    without the package): $DEMO_VIDEOS_CACHE, else ~/.cache/demo-videos."""
+    env = os.environ.get("DEMO_VIDEOS_CACHE")
+    return Path(env) if env else Path.home() / ".cache" / "demo-videos"
+
+
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     ap.add_argument("pub", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--cache", type=Path, default=Path("/work/cache"))
+    ap.add_argument("--cache", type=Path, default=default_cache(),
+                    help="the pipeline's cache root (default: $DEMO_VIDEOS_CACHE or ~/.cache/demo-videos)")
     ap.add_argument("--every", type=float, default=3.0)
     ap.add_argument("--no-frames", action="store_true")
-    a = ap.parse_args()
+    return ap
+
+
+def load_marks(cache: Path, narration: list[dict]) -> tuple[dict[str, dict], list[str]]:
+    """Each narrated entry's marks.json from the cache, by cache key, and the beats
+    ("scene/beat") whose marks aren't there, with a warning for each."""
+    marks: dict[str, dict] = {}
+    missing: list[str] = []
+    for n in narration:
+        key = n.get("cache_key")
+        if not key or not n.get("duration_s"):
+            continue
+        if key in marks:
+            continue
+        mk = cache / "tts"
+        cand = list(mk.rglob(f"{key}/marks.json")) if mk.exists() else []
+        if not cand and cache.exists():
+            cand = list(cache.rglob(f"{key}/marks.json"))
+        if cand:
+            marks[key] = json.loads(cand[0].read_text())
+            continue
+        beat = f"{n['scene']}/{n['beat']}"
+        missing.append(beat)
+        print(f"qa-measure: warning: no marks.json for {beat} (cache key {key[:12]}) under {cache}; "
+              "its sentences are missing from the caption timing (check T8). Pass --cache, or narrate the "
+              "video on this machine", file=sys.stderr)
+    return marks, missing
+
+
+def main():
+    a = parser().parse_args()
     mp4 = next(a.pub.glob("*.mp4"))
     vtt = next(a.pub.glob("*.vtt"))
     tl = json.loads((a.pub / "timeline.json").read_text())
     a.out.mkdir(parents=True, exist_ok=True)
     res = {"mp4": mp4.name, "duration_s": tl["duration_s"]}
-    res["ffprobe"] = json.loads(run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams",
-                                     "-show_format", "-show_chapters", str(mp4)]))
+    res["ffprobe"] = mp4_ffprobe(mp4)
     res["structure"] = mp4_structure(mp4)
     res["loudness"] = {"overall": ebur128(mp4, 0, tl["duration_s"])}
     for s in tl["scenes"]:
@@ -157,14 +218,11 @@ def main():
     sil = silences(mp4)
     onsets = [e for _, e in sil]
     sentences = []
+    all_marks, missing = load_marks(a.cache, tl["narration"])
     for n in tl["narration"]:
-        mk = a.cache / "tts"
-        cand = list(mk.rglob(f"{n['cache_key']}/marks.json")) if mk.exists() else []
-        if not cand:
-            cand = list(a.cache.rglob(f"{n['cache_key']}/marks.json"))
-        if not cand:
+        marks = all_marks.get(n.get("cache_key") or "")
+        if marks is None:
             continue
-        marks = json.loads(cand[0].read_text())
         for m in marks["sentences"]:
             t = n["out_start"] + m["start_s"]
             cue = min(cues, key=lambda c: abs(c["start"] - t))
@@ -174,7 +232,7 @@ def main():
                               "cue_minus_mark": round(cue["start"] - t, 3),
                               "speech_onset": onset, "onset_minus_mark": round(onset - t, 3) if onset else None,
                               "first_word_match": cue["text"].split()[0].strip(",.").lower() == m["text"].split()[0].strip(",.").lower()})
-    res["captions"] = {"cue_count": len(cues), "sentences": sentences,
+    res["captions"] = {"cue_count": len(cues), "sentences": sentences, "beats_without_marks": missing,
                        "overlaps": sum(1 for x, y in zip(cues, cues[1:]) if y["start"] < x["end"] - 1e-3),
                        "last_cue_end": cues[-1]["end"] if cues else None}
     res["freezes"] = freezes(mp4)
@@ -215,7 +273,7 @@ def main():
         inputs = sum([["-i", str(g)] for g in group], [])
         n = len(group)
         layout = "|".join(f"{(k % 3) * 960}_{(k // 3) * 540}" for k in range(n))
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex",
+        subprocess.run([ffmpeg_bin(), "-loglevel", "error", "-y", *inputs, "-filter_complex",
                         f"{''.join(f'[{k}:v]' for k in range(n))}xstack=inputs={n}:layout={layout}:fill=gray" if n > 1 else "null",
                         "-q:v", "4", str(sh / f"sheet-{i // 9:02d}.jpg")], check=True)
     print("qa-measure: done", len(files), "frames")

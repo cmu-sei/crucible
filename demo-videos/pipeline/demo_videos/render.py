@@ -40,9 +40,11 @@ in order (`--parallel` is the scene-level option, `demo-videos record --parallel
 finish, the ones not started go back to their earlier state, and it returns: a long batch can
 be stopped cleanly between videos.
 
-A video with `seed: [<app>, ...]` first runs `demo-videos seed --reset --app <app>...`
-(stage `seed`), so its recording starts from the seeded state; a seed failure fails that
-video's build, not the others.
+Before anything is seeded, the release gate (`recorder.release_preflight`: each clone at its
+pin, each build newer than its checkout) runs for every scene that will record; a refusal
+fails the build with the demo data untouched. A video with `seed: [<app>, ...]` then runs
+`demo-videos seed --reset --app <app>...` (stage `seed`), so its recording starts from the
+seeded state; a seed failure fails that video's build, not the others.
 
 The stages run as subprocesses (`python -m demo_videos seed|record|narrate|assemble`), with their
 output appended to the build's `build.log`. That keeps Chromium, ffmpeg and Kokoro output in
@@ -589,6 +591,14 @@ def render_one(root: Path, pub: Path, cand: Candidate, commit: dict[str, Any], o
               f"{len(to_record)} to record")
     for line in explain(tr, plan):
         b.logline("  " + line)
+    if to_record:  # before the seed stage resets the demo data, so a refusal leaves it as it was
+        from .recorder import release_preflight
+
+        problems = release_preflight(root, cand.video, to_record, opts.stack_config)
+        if problems:
+            for p in problems:
+                b.logline(p)
+            return fail("can't record (nothing was seeded): " + "; ".join(problems))
 
     def stage(name: str, argv: list[str]) -> int:
         b.set("rendering", stage=name)

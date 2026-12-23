@@ -9,9 +9,37 @@ session takes four confirmations, which said little on camera (reviewer cut). A 
 of the challenge's two variants, so run() reads which evidence is on screen and types that
 variant's answers; the narration names no file or time."""
 
+import re
+
 from demo_videos import seeding
 
 HMI = "Brightwater HMI forensics"
+
+#: The seeded game (seed/gameboard.py GAME_NAME): a stack can have games of its own, listed first.
+GAME = "Brightwater Skills Day"
+#: The seeded game's card texts (seed/gameboard.py cardText1 and cardText2): a card shows
+#: these, not the game's name or id.
+CARD_BADGE = "Brightwater"
+CARD_TITLE = "Skills Day"
+
+
+def _exactly(text):
+    return re.compile(rf"^\s*{re.escape(text)}\s*$")
+
+
+def game_card(page):
+    """The seeded game's card on the home page (its first, the Featured one): the one whose
+    badge and title are exactly the seeded game's, so a "Skills Day Archive" listed first
+    isn't it."""
+    return (page.locator(".hover-wrapper")
+            .filter(has=page.locator("app-game-card .game-front .cool-badge", has_text=_exactly(CARD_BADGE)))
+            .filter(has=page.locator("app-game-card .game-tag-bg h1", has_text=_exactly(CARD_TITLE)))
+            .first)
+
+
+def open_button(page):
+    """The Open Game button on the seeded game's card (its overlay shows once it's hovered)."""
+    return game_card(page).get_by_role("button", name="Open Game")
 
 
 def setup(demo, vars):
@@ -21,8 +49,8 @@ def setup(demo, vars):
     gameboard.ensure_video_team(s, "started", approved=True)
     page = demo.page
     page.reload(wait_until="load")
-    page.locator(".hover-wrapper").first.hover(force=True)
-    page.get_by_role("button", name="Open Game").click()
+    game_card(page).hover(force=True)
+    open_button(page).click()
     go = page.get_by_role("link", name="Continue to Gameboard")
     demo.wait(go, timeout_s=30)
     go.click()

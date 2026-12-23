@@ -22,6 +22,8 @@ import threading
 from pathlib import Path
 from typing import Any
 
+from . import paths
+
 FPS = 30
 WIDTH, HEIGHT = 1920, 1080
 ORIGIN = "http://slides.invalid"
@@ -116,9 +118,9 @@ class SlideRenderer:
     """Renders slide clips with one headless Chromium. Use as a context manager; one per
     thread (Playwright's sync API is not thread-safe)."""
 
-    def __init__(self, shared_dir: Path, *, ffmpeg: str = "ffmpeg"):
+    def __init__(self, shared_dir: Path, *, ffmpeg: str | None = None):
         self.shared_dir = Path(shared_dir).resolve()
-        self.ffmpeg = ffmpeg
+        self.ffmpeg = ffmpeg or paths.ffmpeg_bin()
         self._pw = None
         self._browser = None
         #: requests of the current slide that could not be served (aborted or 404)

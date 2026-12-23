@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import paths
 from .manifest import Beat, Scene, Video, estimate_narration_s
 from .narrate import Narration, SentenceMark
 
@@ -32,7 +33,7 @@ FPS = 30
 
 
 def make_clip(path: Path, duration_s: float, *, freezes: list[tuple[float, float]] = (), size: str = "1920x1080",
-              ffmpeg: str = "ffmpeg") -> Path:
+              ffmpeg: str | None = None) -> Path:
     # freezeframes replaces frames with one from its second input: here, the same stream
     graph, cur = [], "0:v"
     for i, (s, e) in enumerate(freezes):
@@ -42,7 +43,7 @@ def make_clip(path: Path, duration_s: float, *, freezes: list[tuple[float, float
     graph.append(f"[{cur}]null[out]")
     path.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([
-        ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+        ffmpeg or paths.ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y",
         "-f", "lavfi", "-i", f"testsrc2=size={size}:rate={FPS}:duration={duration_s}",
         "-filter_complex", ";".join(graph), "-map", "[out]", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p",
         "-threads", "2", str(path),
@@ -53,7 +54,7 @@ def make_clip(path: Path, duration_s: float, *, freezes: list[tuple[float, float
 def make_take(
     takes_dir: Path, video: str, scene: str, duration_s: float, events: list[dict[str, Any]], *,
     freezes: list[tuple[float, float]] = (), edits: dict[str, Any] | None = None, take_id: str | None = None,
-    ffmpeg: str = "ffmpeg",
+    ffmpeg: str | None = None,
 ):
     """Write a complete take. `events` need `t_start`, `t_end`, `beat`, `action` (seq and
     detail are filled in)."""
@@ -82,7 +83,7 @@ def make_take(
     return Take(d)
 
 
-def synthetic_take(takes_dir: Path, video: Video, scene: Scene, ffmpeg: str = "ffmpeg"):
+def synthetic_take(takes_dir: Path, video: Video, scene: Scene, ffmpeg: str | None = None):
     """A testsrc take for an app scene: one window per beat, sized from its narration, with
     a 2 s hidden span in the first beat, a 3 s freeze in the second (to be cut), and a 2 s
     freeze inside a keep() span in the last (to be kept)."""

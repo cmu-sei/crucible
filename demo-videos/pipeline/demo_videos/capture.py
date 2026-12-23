@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from . import paths
+
 FPS = 30
 WIDTH, HEIGHT = 1920, 1080
 FRAME_TOLERANCE = 0.01  # 1%
@@ -36,7 +38,7 @@ class CaptureError(RuntimeError):
 def ffmpeg_argv(display: str, out: Path, progress: Path, *, fps: int = FPS, width: int = WIDTH,
                 height: int = HEIGHT) -> list[str]:
     return [
-        "ffmpeg", "-hide_banner", "-loglevel", "info", "-y",
+        paths.ffmpeg_bin(), "-hide_banner", "-loglevel", "info", "-y",
         "-progress", str(progress), "-stats_period", "1",
         "-thread_queue_size", "1024",
         "-f", "x11grab", "-draw_mouse", "1", "-framerate", str(fps),
@@ -122,8 +124,9 @@ class Capture:
                         self._started.set()
 
     def start(self, timeout_s: float = 15.0) -> Capture:
-        if shutil.which("ffmpeg") is None:
-            raise CaptureError("ffmpeg is not installed (run pipeline/bin/install-runtime.sh)")
+        if shutil.which(paths.ffmpeg_bin()) is None:
+            raise CaptureError(f"ffmpeg is not installed: no {paths.ffmpeg_bin()} "
+                               "(run pipeline/bin/install-runtime.sh, or set DEMO_VIDEOS_FFMPEG)")
         argv = ffmpeg_argv(self.display, self.out, self.progress_path)
         self._proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                                       stderr=subprocess.PIPE, start_new_session=True)
@@ -197,7 +200,7 @@ class CheckResult:
 
 
 def probe(clip: Path) -> dict[str, Any]:
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets",
+    r = subprocess.run([paths.ffprobe_bin(), "-v", "error", "-select_streams", "v:0", "-count_packets",
                         "-show_entries", "stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_read_packets"
                         ":format=duration", "-of", "json", str(clip)], capture_output=True, text=True)
     if r.returncode != 0:

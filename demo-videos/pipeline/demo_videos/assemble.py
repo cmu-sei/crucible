@@ -26,7 +26,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
 import re
 import shutil
 import struct
@@ -77,11 +76,11 @@ class AssemblyError(RuntimeError):
 # --- ffmpeg helpers --------------------------------------------------------------------
 
 def ffmpeg_bin() -> str:
-    return os.environ.get("FFMPEG", "ffmpeg")
+    return paths.ffmpeg_bin()
 
 
 def ffprobe_bin() -> str:
-    return os.environ.get("FFPROBE", "ffprobe")
+    return paths.ffprobe_bin()
 
 
 def run_ffmpeg(args: list[str], what: str) -> str:

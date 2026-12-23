@@ -25,6 +25,10 @@ Also check the draft against [Lessons from Video Reviews](video-review-lessons.m
    European Broadcasting Union (EBU) R128 loudness, peaks, caption against narration-mark offsets, speech onsets, freezes, fast
    footage, and long holds) and `frames/` (one frame every 3 s, plus one just after the
    start and just before the end of every beat), tiled nine to a sheet in `sheets/`.
+   The caption offsets need each line's sentence marks from the narration cache
+   (`$DEMO_VIDEOS_CACHE`, default `~/.cache/demo-videos`; `--cache` reads another). It warns
+   about every beat whose marks aren't there, and lists them in `beats_without_marks`: T8 has
+   no data for those beats.
 3. Also run `pipeline/bin/review-material.py` for `timings.md` and `transcript.md`.
 
 ## 1. Technical

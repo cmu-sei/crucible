@@ -17,19 +17,24 @@ so it needs no takes and no stack: only the base MP4 and its `timeline.json`.
 
 `plan_scene` is pure (timeline entries in, frame operations out); `render_scene` turns a plan
 into the scene's `video.mp4` (re-encoded once from the base) and `audio.wav` (mixed from the
-narration cache). `demo-videos revoice` (cli.py) hands the plans to `splice.splice_video`,
-which reuses every other scene of the base and writes the outputs. See pipeline/FORMATS.md
+narration cache; `revoiced_audio` cuts an unchanged beat the cache doesn't have from the
+base's audio, and splice gives that beat the base's captions). `demo-videos revoice` (cli.py) hands the plans to `splice.splice_video`, which
+reuses every other scene of the base and writes the outputs. See pipeline/FORMATS.md
 section 7 and the README (Swap New Narration into the Published Video).
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from . import timeline as tl
+
+if TYPE_CHECKING:
+    from .narrate import Narration
 
 #: the frames at a scene's end that fade out: the last beat's narration ends before them
 FADE_OUT_F = tl.frames(tl.FADE_OUT_S)
@@ -192,28 +197,90 @@ def _apply(segs: list[dict[str, Any]], pos: int, k: int) -> list[dict[str, Any]]
 
 # --- media -------------------------------------------------------------------------------
 
+def _cached_narration(e: dict[str, Any], narrations: dict, cache: Path | None, scene: str) -> Narration | None:
+    """The Narration of a timeline entry, from `narrations` ((scene, beat) -> Narration) or the
+    narration cache, when its cache key and duration are the entry's and its WAV exists; else None."""
+    from .narrate import entry_dir, load_narration
+
+    key, dur = e.get("cache_key"), float(e.get("duration_s") or 0)
+    if not key or dur <= 0:
+        return None
+    nr = narrations.get((scene, e["beat"]))
+    if nr is None or nr.cache_key != key:
+        nr = None
+        if cache is not None and (entry_dir(cache, key) / "marks.json").is_file():
+            nr = load_narration(e["beat"], entry_dir(cache, key))
+    if nr is None or nr.audio is None or not Path(nr.audio).is_file() or abs(nr.duration_s - dur) > 0.002:
+        return None
+    return nr
+
+
+def _cached_wav(e: dict[str, Any], narrations: dict, cache: Path | None, scene: str) -> Path | None:
+    """The narration WAV of a timeline entry (`_cached_narration`), or None."""
+    nr = _cached_narration(e, narrations, cache, scene)
+    return Path(nr.audio) if nr is not None else None
+
+
 def scene_audio(entries: list[dict[str, Any]], scene_start: float, narrations: dict, cache: Path | None,
                 scene: str) -> list[tuple[Path, float]] | None:
     """The narration WAVs of a scene's timeline entries, at their scene-relative starts: from
     `narrations` ((scene, beat) -> Narration) or the narration cache, when each one's cache key
     and duration are the entry's. None when any is missing (the caller decodes the base's
     audio instead)."""
-    from .narrate import entry_dir, load_narration
-
     out: list[tuple[Path, float]] = []
     for e in entries:
-        key, dur = e.get("cache_key"), float(e.get("duration_s") or 0)
-        if not key or dur <= 0:
+        wav = _cached_wav(e, narrations, cache, scene)
+        if wav is None:
             return None
-        nr = narrations.get((scene, e["beat"]))
-        if nr is None or nr.cache_key != key:
-            nr = None
-            if cache is not None and (entry_dir(cache, key) / "marks.json").is_file():
-                nr = load_narration(e["beat"], entry_dir(cache, key))
-        if nr is None or nr.audio is None or not Path(nr.audio).is_file() or abs(nr.duration_s - dur) > 0.002:
-            return None
-        out.append((Path(nr.audio), float(e["out_start"]) - scene_start))
+        out.append((wav, float(e["out_start"]) - scene_start))
     return out
+
+
+@dataclass
+class RevoicedAudio:
+    audio: list[tuple[Path, float]]  # the narration WAVs, at their starts in the plan
+    spoken: dict[str, Narration]  # beat -> the Narration its WAV is (its captions come from its marks)
+    from_base: list[str]  # the beats whose audio was cut from the base (their captions are the base's)
+
+
+def revoiced_audio(plan: ScenePlan, base_entries: list[dict[str, Any]], narrations: dict, cache: Path | None,
+                   base_wav: Callable[[], Path], work: Path) -> RevoicedAudio:
+    """The narration of a revoiced scene. A changed beat must be synthesized (in `narrations`
+    or the cache). An unchanged one comes from there when its WAV is the base's (same cache
+    key, same duration within 2 ms); otherwise (a cold cache, a synthesis on another machine
+    that came out a few ms off, a base entry under an older key) it is cut from the base's
+    audio (`base_wav`, 48 kHz stereo) at the base entry's `out_start`, for its `duration_s`,
+    into `work`. A beat's captions must come from where its audio does: `spoken` or the base."""
+    from .assemble import AUDIO_RATE
+    from .splice import cut_audio
+
+    changed = {b.beat for b in plan.beats}
+    old = {e["beat"]: e for e in base_entries}
+    out: list[tuple[Path, float]] = []
+    spoken: dict[str, Narration] = {}
+    missing: list[str] = []
+    from_base: list[str] = []
+    for e in plan.narration:
+        nr = _cached_narration(e, narrations, cache, plan.scene)
+        wav = Path(nr.audio) if nr is not None else None
+        if nr is not None:
+            spoken[e["beat"]] = nr
+        elif e["beat"] not in changed and e["beat"] in old:
+            b = old[e["beat"]]
+            dur = float(b.get("duration_s") or 0)
+            if dur > 0:
+                work.mkdir(parents=True, exist_ok=True)
+                a = round(float(b["out_start"]) * AUDIO_RATE)
+                wav = work / f"{e['beat']}.wav"
+                cut_audio(base_wav(), a, a + round(dur * AUDIO_RATE), wav)
+                from_base.append(e["beat"])
+        if wav is None:
+            missing.append(e["beat"])
+            continue
+        out.append((wav, float(e["out_start"])))
+    if missing:
+        raise RevoiceError(f"{plan.scene}: the new narration of {', '.join(missing)} isn't synthesized")
+    return RevoicedAudio(out, spoken, from_base)
 
 
 def render_scene(base_mp4: Path, start: int, plan: ScenePlan, audio: list[tuple[Path, float]], dest: Path) -> None:

@@ -238,3 +238,27 @@ def test_locate(tmp_path):
     assert locate_in(t, t["duration_s"]).scene == "closing"
     with pytest.raises(ValueError):
         locate_in(t, t["duration_s"] + 1)
+
+
+@pytest.mark.parametrize("newest", ["out", "splice", "published", "docs"])
+def test_cli_locate_reads_the_newest_timeline(tmp_path, monkeypatch, capsys, newest):
+    import os
+
+    from demo_videos import cli
+
+    root = tmp_path / "demo-videos"
+    (root / "videos").mkdir(parents=True)
+    monkeypatch.setenv("DEMO_VIDEOS_ROOT", str(root))
+    monkeypatch.setenv("DEMO_VIDEOS_DATA", str(tmp_path / "data"))
+    monkeypatch.setenv("DEMO_VIDEOS_PUBLISHED", str(tmp_path / "pub"))
+    where = {"out": tmp_path / "data" / "out" / "v", "splice": tmp_path / "data" / "splice" / "v",
+             "published": tmp_path / "pub" / "v" / "latest", "docs": tmp_path / "docs" / "assets" / "videos" / "v"}
+    for i, (name, d) in enumerate(where.items()):
+        d.mkdir(parents=True)
+        tl.write_timeline(d / "timeline.json", _video_timeline())
+        t = 2_000_000_000 if name == newest else 1_000_000_000 + i
+        os.utime(d / "timeline.json", (t, t))
+    assert cli.main(["locate", "v", "0:01"]) == 0
+    out = capsys.readouterr().out
+    assert str(where[newest] / "timeline.json") in out
+    assert "scene" in out

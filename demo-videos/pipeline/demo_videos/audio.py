@@ -10,12 +10,13 @@ import wave
 from array import array
 from pathlib import Path
 
+from . import paths
 from .tts import prosody
 
 
 def ffmpeg_bin() -> str:
-    exe = os.environ.get("DEMO_VIDEOS_FFMPEG") or shutil.which("ffmpeg")
-    if not exe:
+    exe = paths.ffmpeg_bin()
+    if not shutil.which(exe) and not os.environ.get("DEMO_VIDEOS_FFMPEG"):
         raise RuntimeError("ffmpeg not found (install it, or set DEMO_VIDEOS_FFMPEG)")
     return exe
 

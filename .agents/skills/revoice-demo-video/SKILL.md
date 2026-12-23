@@ -15,6 +15,8 @@ description: Use when a published Crucible demo video needs new narration but no
 | --- | --- |
 | Reword a beat's `text`, or fix a name in `videos/_shared/pronunciations.yaml` | `revoice` |
 | Add a beat, cut a beat (`cut: true`), or make a beat silent | `splice --scene <scene>`, from a take. `revoice` refuses these. |
+| Delete or add a scene in `video.yaml` | `splice`. `revoice` refuses a `video.yaml` whose scenes aren't the base's, in its order. |
+| Reorder the scenes in `video.yaml` | `recut` or `render`: they need a take of every scene, or a stack to record one. `splice` refuses a changed scene order too. |
 | A line so much longer that the held frame would be a long freeze (see "Read the Report") | Shorten the line, or `splice --scene` from a take |
 | The footage itself is wrong, or the app has a new release | The [`recut-demo-video`](../recut-demo-video/SKILL.md) skill |
 
@@ -45,7 +47,7 @@ Without `--scene`, it finds every changed beat. Use `--scene` only to limit the 
 
 ## Review
 
-1. Diff the captions: `diff ../../docs/assets/videos/<id>/crucible-<id>.vtt ../.data/splice/<id>/crucible-<id>.vtt`. Only the changed lines should differ.
+1. Diff the captions: `diff ../../docs/assets/videos/<id>/crucible-<id>.vtt ../.data/splice/<id>/crucible-<id>.vtt`. Only the changed lines' text should differ. Every other cue keeps its text; a cue after held or dropped frames moves by their length.
 2. Run `scripts/check_openers.py` on `.data/splice/<id>/timeline.json`, from `demo-videos/`, as its usage says.
 3. Ask the user to listen to every changed line, and to the held stretches. You can't hear the audio. A pronunciation fix isn't done until someone has heard it.
 4. Fact-check any reworded claim against the app at the scene's release (its `cut_from` in the timeline), not `main`.
