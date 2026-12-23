@@ -31,7 +31,7 @@ Blueprint comes with these system roles:
 
 An administrator can add more system roles. Most people who build MSELs hold the Content Developer role to create their own, or a MSEL role on the MSELs they work on.
 
-MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's Owner, or a user with the Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's Owner, or a user with the `ManageMsels` permission, such as an Administrator, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
 A user on one of the MSEL's teams with no MSEL role is a participant, and sees the [Exercise View](#exercise-view) once the MSEL is pushed, and the [Tasks page](#tasks-page) when it is added to Player as an app.
 
@@ -973,7 +973,7 @@ Remove the integrations of deployed MSELs before the upgrade, or their Steamfitt
 
 #### Exercise View
 
-While the **Events** tab lets MSEL owners and content developers manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
+While the **Events** tab lets the MSEL's Owner and other contributors manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
 
 The Exercise View shows the data fields marked **Display on the Exercise View**. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows on the **Data Fields** tab control those columns the same way. **Integration Target** shows where the push sends each event, for example Gallery. Participants see the column empty, because only contributors and users with the `ViewMsels` permission receive that value.
 

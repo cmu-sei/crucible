@@ -129,6 +129,8 @@ An exhibit is a scheduled instance of a collection. The Exhibits page lists exhi
 
 #### Add an Exhibit
 
+To add an exhibit to a collection, you need access to the collection: your own, or one you have a [collection role](#collection-roles) on. Administrators can use any collection.
+
 1. Under the Exhibit Administration View, click **+** (**Add Exhibit**).
 2. In **Name**, enter the exhibit name (for example, `Pittsburgh Cyber Exercise - Run 1`).
 3. In **Description**, enter a brief description (for example, `First run of the Pittsburgh Cyber Exercise.`).
@@ -379,7 +381,7 @@ The Gallery Archive is a collection of articles from reporting, intelligence, ne
 
 ### Add Articles During an Exercise
 
-A team member can add articles to the Gallery Archive during an exercise if the team has **Can Post New Articles** selected for at least one card. To add an article:
+A team member can add articles to the Gallery Archive during an exercise if the team has **Can Post New Articles** selected for at least one card. Select your own team first, because the button is hidden while you view another team. To add an article:
 
 1. On the Gallery Archive, in the top left corner, click **+** (**Add an Article** icon) to add an article.
 2. In **Name**, enter the article name (for example, `No cell phone connectivity`).

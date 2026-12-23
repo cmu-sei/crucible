@@ -31,7 +31,7 @@ CITE grants access at three levels: a *system role* that applies to every evalua
 CITE comes with these system roles:
 
 - **Administrator:** Can perform every action, including managing users, roles, groups, and team types.
-- **Content Developer:** Can create scoring models and evaluations, and view every scoring model. The creator of a scoring model or evaluation becomes its **Owner**, so Content Developers can manage the ones they create. To edit or manage any other scoring model, or to open any other evaluation, they need a role on it.
+- **Content Developer:** Can create scoring models and evaluations, and view every scoring model. The creator of a scoring model or evaluation becomes its **Owner**, so Content Developers can manage the ones they create. They can't open or change other users' evaluations, or change other users' scoring models, unless they're given access.
 - **Observer:** Can view every scoring model and evaluation, but can't change anything.
 
 CITE comes with these evaluation roles:
