@@ -6,8 +6,9 @@ maintainers can see it) that keeps every MP4 a committed timeline uses, named by
 (`library_asset`). `stage_video`:
 
 1. checks the build (`check_build`): `<output_name>.mp4` (whose frame count must be the
-   timeline's), its `.vtt` and `timeline.json`, and that the timeline has the video's title
-   slide (`Video.title_beat`);
+   timeline's), its `.vtt` and `timeline.json` (a released cut whose every app scene names the
+   releases it shows: `markers.cut_from_problems`, no legacy or missing `cut_from`), and that
+   the timeline has the video's title slide (`Video.title_beat`);
 2. extracts the poster from the MP4 at the middle of that title slide (`poster.poster_time`;
    docs/video-authoring.md, Revision 3 rule 5), never the build's own `poster.jpg`;
 3. uploads the MP4 to the library with `gh` (creating the library as a draft when it's
@@ -16,6 +17,9 @@ maintainers can see it) that keeps every MP4 a committed timeline uses, named by
 4. copies the captions, the poster and the timeline, with a top-level
    `"mp4": {"sha256", "size"}` and `"poster": {"scene", "beat", "t", "sha256"}` (FORMATS.md
    section 7), into `docs/assets/videos/<id>/`. `scripts/check_posters.py` checks the poster.
+
+A build whose timeline.json already has `mp4` (a committed timeline, as in the fork handoff) is
+refused unless the MP4's SHA-256 and size are the ones it records.
 
 `--dry-run` does step 1 and nothing else: no `gh`, no copies. `gh` is injected (`run_gh` runs
 the real one): a callable taking gh's arguments (`["api", ...]`, without `gh` itself) and
@@ -38,7 +42,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from . import paths, poster, splice
+from . import markers, paths, poster, splice
 from . import timeline as tl
 from .manifest import Video
 
@@ -79,9 +83,12 @@ def library_asset(video_id: str, sha: str) -> str:
 
 def default_build(root: Path, video_id: str) -> Path:
     """`.data/splice/<id>/` (what splice and revoice write) when it exists, else the latest
-    published build from `render`."""
+    published build from `render` (under `render.published_dir`: `$DEMO_VIDEOS_PUBLISHED`, else
+    `.data/published`)."""
+    from .render import published_dir
+
     spliced = paths.data_dir(root) / "splice" / video_id
-    return spliced if spliced.is_dir() else paths.data_dir(root) / "published" / video_id / "latest"
+    return spliced if spliced.is_dir() else published_dir(root) / video_id / "latest"
 
 
 def default_repo() -> str:
@@ -137,6 +144,13 @@ def check_build(video: Video, build: Path, probe: Callable[[Path], int | None]) 
         raise StageError(f"{files[2]} isn't marked as a released cut (`released` is {timeline.get('released')!r}): "
                          "a published video is recorded from app releases only, and the library is permanent. "
                          "Re-record the draft scenes at the pins in releases.yaml (FORMATS.md section 12)")
+    unmarked = [f"{s.get('scene')} ({'; '.join(p)})" for s in timeline.get("scenes") or []
+                if isinstance(s, dict) and s.get("kind") == "app"
+                for p in [markers.cut_from_problems(s.get("cut_from"))] if p]
+    if unmarked:
+        raise StageError(f"{files[2]}: scene(s) {', '.join(unmarked)} don't name the app releases they show "
+                         "(`cut_from`): the library is permanent, and footage of unknown origin never goes in. "
+                         "Re-record them at the pins in releases.yaml (FORMATS.md section 12)")
     want = tl.frames(float(timeline.get("duration_s") or 0))
     got = probe(files[0])
     if got != want:
@@ -252,6 +266,12 @@ def stage_video(root: Path, video: Video, build: Path, repo: str, *, dry_run: bo
                          f"({'/'.join(beat) if beat else 'none in video.yaml'}): the poster is the frame in the "
                          "middle of the title slide (docs/video-authoring.md, Revision 3 rule 5)")
     sha, size = file_sha(b.mp4), b.mp4.stat().st_size
+    had = b.timeline.get("mp4")
+    if had is not None and (not isinstance(had, dict) or had.get("sha256") != sha or had.get("size") != size):
+        # a committed timeline (the fork handoff): its MP4 is the one `stage --no-upload` recorded
+        raise StageError(f"{build}/timeline.json already records its MP4 (mp4: {had!r}), but {b.mp4.name} has "
+                         f"sha256 {sha} and {size} bytes: it is another build's MP4. Get the MP4 the timeline "
+                         "names (the one the pull request links), or stage a build without an mp4 record")
     asset = library_asset(video.id, sha)
     if dry_run:
         return StageResult(asset, sha, size, False, [])

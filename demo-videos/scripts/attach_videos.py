@@ -5,7 +5,9 @@
     attach_videos.py --check [--require-library] [--repo OWNER/NAME]
                                                      (demo-videos.yml: on pull requests)
 
-Each docs/assets/videos/<id>/timeline.json names its MP4 by checksum (`mp4.sha256`, written by
+The videos are every committed docs/assets/videos/<id>/timeline.json, and every video a docs page
+(docs/**/*.md) embeds from `releases/latest/download/crucible-<id>.mp4`: an embedded video with
+no timeline is missing. Each timeline names its MP4 by checksum (`mp4.sha256`, written by
 `uv run demo-videos stage`). The library, the draft release tagged `demo-videos-library`, holds
 it as `crucible-<id>-<sha12>.mp4` with the GitHub asset digest `sha256:<sha256>`.
 
@@ -18,7 +20,8 @@ touches a published release.
 aren't. A token that can't see the library (drafts need write access: a pull request from a
 fork) gets a ::warning:: and exit 0; the deploy still guards the merge.
 
-The repository defaults to $GITHUB_REPOSITORY, else cmu-sei/crucible. Needs Python 3.10+ (stdlib
+Each `gh` call gives up after GH_TIMEOUT_S, so a hung transfer fails (deleting the draft) well
+before the job's timeout-minutes. The repository defaults to $GITHUB_REPOSITORY, else cmu-sei/crucible. Needs Python 3.10+ (stdlib
 only) and an authenticated `gh` CLI (GH_TOKEN in CI).
 """
 
@@ -33,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 from urllib.parse import quote
@@ -45,6 +49,11 @@ README = ('demo-videos/README.md, section "Publish a Video to the Docs Site" (fo
 # GitHub lists a just-created draft release only after a moment (about 2 s when measured).
 DRAFT_WAITS_S = (2, 3, 5, 10, 15)
 SHA256 = re.compile(r"[0-9a-f]{64}")
+# The longest one `gh` call may take: a listing, or the transfer of one MP4 (about 12 MB; each takes
+# seconds). A hung call fails, and the draft is deleted, long before the job's timeout-minutes.
+GH_TIMEOUT_S = 300
+# how the docs pages embed a demo video (hooks/demo_video_versions.py rewrites `latest` on deploy)
+EMBED = re.compile(r"https://github\.com/cmu-sei/crucible/releases/latest/download/crucible-([\w-]+)\.mp4")
 
 
 class Failure(Exception):
@@ -56,12 +65,24 @@ def run_gh(argv: list[str], sink=None) -> tuple[int, str, str]:
     it in chunks as bytes (for downloads) and the returned stdout is ""."""
     if shutil.which("gh") is None:
         return 127, "", "the gh CLI isn't installed (https://cli.github.com/)"
+    timed_out = f"gh {' '.join(argv)}: timed out after {GH_TIMEOUT_S} s"
     if sink is None:
-        p = subprocess.run(["gh", *argv], capture_output=True, text=True)
+        try:
+            p = subprocess.run(["gh", *argv], capture_output=True, text=True, timeout=GH_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            return 124, "", timed_out
         return p.returncode, p.stdout, p.stderr
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(["gh", *argv], stdout=subprocess.PIPE, stderr=err)
-        try:
+        fired = threading.Event()
+
+        def kill() -> None:  # a hung read ends when gh is killed
+            fired.set()
+            p.kill()
+
+        watchdog = threading.Timer(GH_TIMEOUT_S, kill)
+        watchdog.start()
+        try:  # the deadline covers the exit too: gh may close stdout and then stall
             for chunk in iter(lambda: p.stdout.read(1 << 20), b""):
                 sink(chunk)
         except BaseException:
@@ -70,7 +91,10 @@ def run_gh(argv: list[str], sink=None) -> tuple[int, str, str]:
         finally:
             p.stdout.close()
             rc = p.wait()
+            watchdog.cancel()
         err.seek(0)
+        if fired.is_set():
+            return 124, "", timed_out
         return rc, "", err.read().decode("utf-8", "replace")
 
 
@@ -98,8 +122,22 @@ def library_asset(video_id: str, sha: str) -> str:
     return f"crucible-{video_id}-{sha[:12]}.mp4"
 
 
+def embedded_videos(root: Path) -> dict[str, str]:
+    """{id: the first docs page that embeds crucible-<id>.mp4}, from every docs/**/*.md."""
+    out: dict[str, str] = {}
+    for page in sorted((root / "docs").rglob("*.md")):
+        try:
+            text = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for vid in EMBED.findall(text):
+            out.setdefault(vid, page.relative_to(root).as_posix())
+    return out
+
+
 def read_timelines(root: Path) -> list[tuple[str, dict | None, str]]:
-    """(id, mp4, problem) for each committed timeline; mp4 is None when it's missing or invalid."""
+    """(id, mp4, problem) for each committed timeline, and for each video a docs page embeds
+    without one; mp4 is None when it's missing or invalid."""
     out = []
     for p in sorted((root / "docs" / "assets" / "videos").glob("*/timeline.json")):
         vid = p.parent.name
@@ -113,6 +151,12 @@ def read_timelines(root: Path) -> list[tuple[str, dict | None, str]]:
             out.append((vid, None, "its timeline.json has no mp4 checksum (the video was never staged)"))
             continue
         out.append((vid, {"sha256": m["sha256"], "size": m["size"]}, ""))
+    have = {vid for vid, _, _ in out}
+    for vid, page in sorted(embedded_videos(root).items()):
+        if vid not in have:
+            out.append((vid, None, f"{page} embeds crucible-{vid}.mp4, but there is no "
+                                   f"docs/assets/videos/{vid}/timeline.json (deleted?), so the deploy would leave "
+                                   f"the page without its video; restore the timeline or remove the embed"))
     return out
 
 

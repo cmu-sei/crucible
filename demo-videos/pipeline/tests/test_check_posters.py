@@ -109,3 +109,16 @@ def test_main_passes_good_posters(tmp_path, capsys):
 
 def test_every_committed_poster_is_its_title_slide(capsys):
     assert script().main([]) == 0, capsys.readouterr().err
+
+
+def test_main_fails_when_a_page_embeds_a_video_with_no_poster(tmp_path, capsys):
+    docs = docs_video(tmp_path, "caster").parent
+    pages = tmp_path / "pages"
+    (pages / "platform").mkdir(parents=True)
+    url = "https://github.com/cmu-sei/crucible/releases/latest/download/crucible-{}.mp4"
+    (pages / "index.md").write_text(f'<source src="{url.format("caster")}" type="video/mp4">\n')
+    (pages / "platform" / "index.md").write_text(f'<source src="{url.format("platform")}" type="video/mp4">\n')
+    argv = ["--docs", str(docs), "--videos", str(REPO / "videos"), "--pages", str(pages)]
+    assert script().main(argv) == 1
+    err = capsys.readouterr().err
+    assert "platform" in err and "platform/index.md" in err and "caster" not in err

@@ -44,5 +44,10 @@ jobs:
       - name: Check demo video posters
         run: python3 -I demo-videos/scripts/check_posters.py
 
+      # Every app scene of a committed timeline names the app releases it shows: no draft,
+      # legacy, or missing `cut_from` (demo-videos/pipeline/FORMATS.md, section 7).
+      - name: Check demo video release markers
+        run: python3 -I demo-videos/scripts/check_markers.py
+
       - name: Build docs
         run: mkdocs build --strict

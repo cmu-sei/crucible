@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from demo_videos import markers
 
 
@@ -84,3 +86,42 @@ def test_splice_reused_scene_without_cut_from_reads_its_local_take(tmp_path):
               {"scene": "vms", "kind": "app", "take": "gone"}]
     got = markers.splice_cut_from(scenes, fresh_takes={}, video_takes=video_takes)
     assert got == {"cite-scoring": {"CITE.Ui": {"tag": "1.14.1", "commit": "abc"}}, "vms": {"legacy": True}}
+
+
+REL = {"Caster.Ui": {"tag": "3.10.0", "commit": "abc"}}
+
+
+@pytest.mark.parametrize("cf,why", [
+    (None, "no cut_from"),
+    ({}, "no cut_from"),
+    ("legacy", "no cut_from"),
+    ([REL], "no cut_from"),
+    ({"draft": True, **REL}, "draft"),
+    ({"legacy": True}, "legacy"),
+    ({"source": "the original stack"}, "names no app release"),
+    ({"Caster.Ui": {"commit": "abc"}}, "Caster.Ui has no release tag"),
+    ({"Caster.Ui": "3.10.0"}, "Caster.Ui has no release tag"),
+    ({"Caster.Ui": {"tag": "3.10.0"}}, "no commit and no source"),
+])
+def test_unpublishable_cut_froms(cf, why):
+    problems = markers.cut_from_problems(cf)
+    assert problems and why in " ".join(problems)
+
+
+@pytest.mark.parametrize("cf", [REL, {"Caster.Ui": {"tag": "3.10.0"}, "source": "the original stack"}])
+def test_publishable_cut_froms(cf):
+    assert markers.cut_from_problems(cf) == []
+
+
+def test_cut_from_needs_nonblank_provenance():
+    # a tag with a null or blank commit, or a blank source, records no provenance
+    ok = {"Caster.Ui": {"tag": "3.9.0", "commit": "abc"}}
+    assert markers.cut_from_problems(ok) == []
+    assert markers.cut_from_problems({"Caster.Ui": {"tag": "3.9.0"}, "source": "k8s stack"}) == []
+    for bad in ({"Caster.Ui": {"tag": "3.9.0", "commit": None}},
+                {"Caster.Ui": {"tag": "3.9.0", "commit": "  "}},
+                {"Caster.Ui": {"tag": "3.9.0"}, "source": ""},
+                {"Caster.Ui": {"tag": "3.9.0"}, "source": None},
+                {"Caster.Ui": {"tag": " ", "commit": "abc"}},
+                {"Caster.Ui": {"tag": 3, "commit": "abc"}}):
+        assert markers.cut_from_problems(bad), bad

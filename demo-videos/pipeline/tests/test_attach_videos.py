@@ -390,3 +390,87 @@ def test_check_with_require_library_fails_when_the_library_isnt_visible(tmp_path
     gh.stage("alpha", mp4("alpha"))
     rc, out, err = run(["--check", "--require-library", "--repo", R], gh, root, capsys)
     assert rc == 1 and "::error::" in err and "demo-videos-library" in err
+
+
+def embed(root, page, video_id):
+    """A docs page that embeds crucible-<id>.mp4 the way the real pages do."""
+    url = f"https://github.com/cmu-sei/crucible/releases/latest/download/crucible-{video_id}.mp4"
+    p = root / "docs" / page
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f'<video class="demo-video" controls preload="metadata" poster="../assets/videos/{video_id}/poster.jpg">\n'
+                 f'  <source src="{url}" type="video/mp4">\n</video>\n\n'
+                 f"If the video doesn't play in your browser, [download it]({url}).\n")
+
+
+def test_tag_fails_when_a_page_embeds_a_video_whose_timeline_was_deleted(tmp_path, capsys):
+    root = docs_root(tmp_path, ["alpha"])
+    embed(root, "alpha/index.md", "alpha")
+    embed(root, "beta/index.md", "beta")  # docs/assets/videos/beta/ is gone
+    gh = FakeGh()
+    gh.stage("alpha", mp4("alpha"))
+    gh.stage("beta", mp4("beta"))
+    rc, out, err = run(["--tag", TAG, "--repo", R], gh, root, capsys)
+    assert rc == 1
+    assert "beta:" in err and "beta/index.md" in err and "timeline.json" in err and "alpha:" not in err
+    assert uploads(gh) == [] and gh.deleted == [DRAFT_ID]
+
+
+@pytest.mark.parametrize("gh_class", [FakeGh, ReadOnlyGh])
+def test_check_fails_when_a_page_embeds_a_video_whose_timeline_was_deleted(tmp_path, capsys, gh_class):
+    root = docs_root(tmp_path, ["alpha"])
+    embed(root, "index.md", "beta")
+    gh = gh_class(draft=False)
+    gh.stage("alpha", mp4("alpha"))
+    gh.stage("beta", mp4("beta"))
+    rc, out, err = run(["--check", "--repo", R], gh, root, capsys)
+    assert rc == 1
+    assert "beta:" in err and "index.md" in err and "alpha:" not in err
+
+
+def test_an_embedded_video_with_its_timeline_passes(tmp_path, capsys):
+    root = docs_root(tmp_path, ["alpha"])
+    embed(root, "alpha/index.md", "alpha")
+    gh = FakeGh(draft=False)
+    gh.stage("alpha", mp4("alpha"))
+    rc, out, err = run(["--check", "--repo", R], gh, root, capsys)
+    assert rc == 0, err
+
+
+def embedded_without_a_staged_timeline(root):
+    """The videos the pages under `root` embed that have no timeline.json with a valid mp4
+    record (read_timelines lists a missing timeline too, with mp4 None and its problem)."""
+    mod = script()
+    staged = {v for v, m, problem in mod.read_timelines(root) if m is not None and not problem}
+    return set(mod.embedded_videos(root)) - staged
+
+
+def test_a_page_embedding_a_video_without_a_timeline_is_caught(tmp_path):
+    root = docs_root(tmp_path, ["alpha", "gamma"], without_mp4=["gamma"])
+    for v in ("alpha", "beta", "gamma"):
+        embed(root, f"{v}/index.md", v)
+    assert embedded_without_a_staged_timeline(root) == {"beta", "gamma"}
+
+
+def test_the_committed_pages_embed_only_videos_with_timelines():
+    embedded = script().embedded_videos(REPO.parent)
+    assert embedded, "the docs pages embed no demo video: has the embed markup changed?"
+    assert embedded_without_a_staged_timeline(REPO.parent) == set()
+
+
+@pytest.mark.parametrize("streaming", [False, True])
+@pytest.mark.parametrize("hang", ["exec sleep 30", "exec >&-\nexec sleep 30"], ids=["reading", "after-stdout-closes"])
+def test_the_default_runner_gives_up_on_a_gh_call_that_hangs(tmp_path, monkeypatch, streaming, hang):
+    """A hung transfer must fail (and so delete the draft) long before the job's timeout, also
+    when gh closes its stdout and then stalls before exiting."""
+    fake = tmp_path / "bin" / "gh"
+    fake.parent.mkdir()
+    fake.write_text(f"#!/bin/sh\n{hang}\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}:/usr/bin:/bin")
+    mod = script()
+    mod.GH_TIMEOUT_S = 0.5
+    import time
+    start = time.monotonic()
+    rc, out, err = mod.run_gh(["api", "x"], sink=[].append if streaming else None)
+    assert time.monotonic() - start < 10
+    assert rc != 0 and "timed out" in err

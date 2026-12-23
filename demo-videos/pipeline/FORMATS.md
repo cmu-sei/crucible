@@ -347,10 +347,14 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
 - `beat_src_start` is the beat's start in source time, so
   `beat_offset_s = src - beat_src_start` (section 5).
 - `narration[].out_start` is where that beat's `audio.wav` starts in the output.
-- `demo-videos locate <video> mm:ss` reads this file from the latest build.
+- `demo-videos locate <video> mm:ss` reads the newest of these copies of this file (by
+  modification time): `.data/out/<video>/` (assemble, recut), `.data/splice/<video>/` (splice,
+  revoice), render's `<video>/latest/` (under `$DEMO_VIDEOS_PUBLISHED`, default
+  `.data/published/`), and the committed `docs/assets/videos/<video>/timeline.json`.
+  `--timeline` names one.
 - `demo-videos splice` (`demo_videos/splice.py`) writes the same file, with the entries of each
   reused scene copied from the base build's timeline.json and shifted to the scene's new start,
-  and one more key, `splice`: `base` (the release URL of the base MP4, or its filename),
+  and one more key, `splice`: `base` (the cmu-sei/crucible release URL of the base MP4, or only its filename: never a local path or another download address),
   `base_sha256` (of the base MP4), `fresh` (the re-assembled scene ids), `reused` (scene id ->
   `copy` when its video is the base's packets, `encode` when it was re-encoded, or `revoice`)
   and `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
@@ -365,7 +369,10 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   `{"draft": true, ...}` for a take recorded with `record --unreleased`, or `{"legacy": true}`
   when the versions are unknown (takes and bases from before 2026-12-22). `splice` keeps a
   reused scene's `cut_from` from its base. A base scene without one gets its take's (the take
-  the base names, when it is still in the takes directory), else `legacy`. The top
+  the base names, when it is still in the takes directory), else `legacy`. A legacy scene is
+  fine in a local preview, but `stage` refuses it, and `scripts/check_markers.py` fails on it:
+  footage of unknown origin is never published. Both refuse a missing `cut_from` the same way,
+  and one that names no repository with a `tag` (`markers.cut_from_problems`). The top
   level has `cut_from` (`{"<Repo>": ["<tag>", ...]}`, every release any scene shows, newest
   first) and `released` (false when any scene is a draft). The docs pages show them
   (`hooks/demo_video_versions.py`), and `scripts/check_markers.py` checks the committed copies.

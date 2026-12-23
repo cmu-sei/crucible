@@ -66,6 +66,13 @@ log = logging.getLogger("demo_videos.splice")
 #: bump when a reused scene's extraction changes in a way its cache key doesn't capture
 SPLICE_VERSION = "1"
 DEFAULT_RELEASE_URL = "https://github.com/cmu-sei/crucible/releases/latest/download"
+
+
+def public_base(source: str, name: str) -> str:
+    """What the timeline says the base was: its cmu-sei/crucible release URL, else only its file
+    name (never a local path, or a mirror's address from DEMO_VIDEOS_RELEASE_URL: `stage`
+    commits the timeline to the public docs)."""
+    return source if source.startswith("https://github.com/cmu-sei/crucible/releases/") else name
 RELEASE_URL_ENV = "DEMO_VIDEOS_RELEASE_URL"
 DOWNLOAD_TIMEOUT_S = 60
 CLOSING = "closing"  # the deprecated closing card's scene id (FORMATS.md section 7)
@@ -671,7 +678,7 @@ def splice_video(
     timeline = {
         "format": 1, "video": video.id, "output": f"{stem}.mp4", "duration_s": round(t_f / tl.FPS, 4), "fps": tl.FPS,
         "scenes": scenes, "segments": segments, "narration": narration, "warnings": warnings,
-        "splice": {"base": base.source if "://" in base.source else base.mp4.name,  # no local paths
+        "splice": {"base": public_base(base.source, base.mp4.name),
                    "base_sha256": media.sha if media else None,
                    "fresh": [p.scene for p in parts if p.fresh], "reused": how,
                    "dropped": dropped_scenes(video, base.timeline),

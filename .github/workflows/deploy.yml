@@ -19,6 +19,9 @@ jobs:
   build-and-deploy:
     needs: lint
     runs-on: ubuntu-latest
+    # Attaching the videos (about 120 MB) takes a minute or two, and the whole job under 10; a
+    # hung transfer must not hold the pages concurrency group for the runner's 6-hour limit.
+    timeout-minutes: 30
     permissions:
       contents: write # create the release and push gh-pages
     steps:
@@ -79,7 +82,10 @@ jobs:
           TAG: ${{ steps.tag_with_index.outputs.tag_name }}
         run: gh release create "$TAG" --draft --title "$TAG" --target "$GITHUB_SHA" --generate-notes
 
+      # Only cmu-sei/crucible has the library. A fork publishes its release without videos, and
+      # its pages keep playing those of the latest cmu-sei/crucible release.
       - name: Attach demo videos from the library
+        if: github.repository == 'cmu-sei/crucible'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag_with_index.outputs.tag_name }}
@@ -91,8 +97,21 @@ jobs:
           TAG: ${{ steps.tag_with_index.outputs.tag_name }}
         run: gh release edit "$TAG" --draft=false --latest
 
-      # Deploy to GH Pages; the pages play the videos of the release just published
+      # Deploy to GH Pages; the pages play the videos of the release just published. In a fork,
+      # DOCS_RELEASE_TAG is empty, so the pages keep cmu-sei/crucible's releases/latest/download.
       - name: Deploy to GitHub Pages
         env:
-          DOCS_RELEASE_TAG: ${{ steps.tag_with_index.outputs.tag_name }}
+          DOCS_RELEASE_TAG: ${{ github.repository == 'cmu-sei/crucible' && steps.tag_with_index.outputs.tag_name || '' }}
         run: mkdocs gh-deploy --force --clean --verbose
+
+      # A run that failed or was cancelled (timeout-minutes too) before publishing leaves no
+      # draft behind. A published release is never deleted.
+      - name: Delete the unpublished draft release
+        if: ${{ failure() || cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag_with_index.outputs.tag_name }}
+        run: |
+          if [ -n "$TAG" ] && [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null)" = "true" ]; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes
+          fi

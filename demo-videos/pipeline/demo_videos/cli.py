@@ -972,8 +972,8 @@ def build_parser() -> argparse.ArgumentParser:
     sg.add_argument("--video", required=True, help="video id (or a path to a video directory)")
     sg.add_argument("--build", metavar="DIR",
                     help="the build: <output_name>.mp4, its .vtt, poster.jpg and timeline.json (default: "
-                         "$DEMO_VIDEOS_DATA/splice/<video>/ when it exists, else "
-                         "$DEMO_VIDEOS_DATA/published/<video>/latest/)")
+                         "$DEMO_VIDEOS_DATA/splice/<video>/ when it exists, else <video>/latest/ under "
+                         "$DEMO_VIDEOS_PUBLISHED, else under $DEMO_VIDEOS_DATA/published/)")
     sg.add_argument("--repo", metavar="OWNER/NAME",
                     help="the repository whose library to use (default: $GITHUB_REPOSITORY, else cmu-sei/crucible)")
     sg.add_argument("--dry-run", action="store_true", help="only check the build; upload and copy nothing")

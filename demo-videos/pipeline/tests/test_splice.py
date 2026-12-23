@@ -332,3 +332,18 @@ def test_parse_cues_reads_what_srt_and_vtt_write():
 def test_tidy_cues_trims_overlaps():
     cues = C.tidy_cues([C.Cue(5.0, 7.0, ("b",)), C.Cue(1.0, 5.4, ("a",)), C.Cue(7.0, 7.0, ("empty",))])
     assert cues == [C.Cue(1.0, 5.0, ("a",)), C.Cue(5.0, 7.0, ("b",))]
+
+
+def test_the_timeline_names_only_a_public_base():
+    # a private mirror's address (DEMO_VIDEOS_RELEASE_URL) or a local path never goes into the
+    # timeline that `stage` commits to the public docs; the cmu-sei/crucible release does
+    from demo_videos.splice import public_base
+
+    gh = "https://github.com/cmu-sei/crucible/releases/latest/download/crucible-gallery.mp4"
+    assert public_base(gh, "crucible-gallery.mp4") == gh
+    assert public_base("https://mirror.internal.example/videos/crucible-gallery.mp4",
+                       "crucible-gallery.mp4") == "crucible-gallery.mp4"
+    assert public_base("https://github.com/someone/crucible/releases/download/x/crucible-gallery.mp4",
+                       "crucible-gallery.mp4") == "crucible-gallery.mp4"
+    assert public_base("/home/me/.data/base/gallery/crucible-gallery.mp4",
+                       "crucible-gallery.mp4") == "crucible-gallery.mp4"

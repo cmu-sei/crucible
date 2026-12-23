@@ -73,6 +73,37 @@ def summarize(scenes: list[dict[str, Any]]) -> tuple[dict[str, list[str]], bool]
     return ({r: sorted(ts, key=_version_key, reverse=True) for r, ts in sorted(tags.items())}, released)
 
 
+#: the keys of a `cut_from` that aren't repositories
+_NOT_REPOS = ("source", "draft", "legacy")
+
+
+def cut_from_problems(cut_from: Any) -> list[str]:
+    """Why an app scene with this `cut_from` can't be published (empty when it can): it must be
+    a dict that names at least one app release, each repository with its `tag`, and with its
+    `commit` unless the dict has a `source` (all nonblank strings). A draft or legacy marker never passes. Shared by
+    `demo-videos stage` and scripts/check_markers.py (which also checks the tags against the
+    current pins)."""
+    if not isinstance(cut_from, dict) or not cut_from:
+        return ["no cut_from"]
+    if cut_from.get("draft"):
+        return ["a draft take (recorded with --unreleased)"]
+    if cut_from.get("legacy"):
+        return ["legacy footage (the app releases it shows are unknown)"]
+    repos = {k: v for k, v in cut_from.items() if k not in _NOT_REPOS}
+    if not repos:
+        return ["names no app release"]
+    def given(x: Any) -> bool:
+        return isinstance(x, str) and bool(x.strip())
+
+    out = []
+    for repo, v in repos.items():
+        if not isinstance(v, dict) or not given(v.get("tag")):
+            out.append(f"{repo} has no release tag")
+        elif not given(v.get("commit")) and not given(cut_from.get("source")):
+            out.append(f"{repo} has a tag but no commit and no source")
+    return out
+
+
 def annotate(timeline: dict[str, Any], cut_from: dict[str, dict[str, Any]]) -> None:
     """Set each app scene's `cut_from` (from `cut_from`, by scene id) and the top-level
     `cut_from` and `released`."""

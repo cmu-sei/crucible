@@ -8,12 +8,16 @@ Default: every docs/assets/videos/*/timeline.json of the docs repo. Each app sce
 
 - releases with commits (`{"<Repo>": {"tag", "commit"}}`): every tag set, and a tag that is a
   repository's current pin (demo-videos/releases.yaml) has the pin's commit;
-- tags from a stack known by its config (`{"<Repo>": {"tag"}, "source": "..."}`);
-- `{"legacy": true}` (versions unknown).
+- tags from a stack known by its config (`{"<Repo>": {"tag"}, "source": "..."}`).
+
+A `cut_from` that names no release, or a repository without a tag, fails
+(`demo_videos.markers.cut_from_problems`, which `demo-videos stage` runs too).
 
 A draft (`"draft": true`, recorded with `record --unreleased`) always fails, and so does a
-timeline whose `released` is false. `--allow-unmarked` reports scenes with no `cut_from` but
-doesn't fail on them (for timelines cut before markers existed). Exit 1 on any problem.
+timeline whose `released` is false. So does `{"legacy": true}` (versions unknown): it's fine in a
+local preview, but footage of unknown origin is never published, and `stage` refuses it.
+`--allow-unmarked` reports scenes with no `cut_from` but doesn't fail on them (for timelines
+cut before markers existed; `stage` refuses those too). Exit 1 on any problem. Needs PyYAML.
 """
 
 from __future__ import annotations
@@ -27,6 +31,10 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 DEMO = HERE.parent
+sys.path.insert(0, str(DEMO / "pipeline"))
+
+from demo_videos.markers import cut_from_problems  # noqa: E402
+
 DOCS_VIDEOS = DEMO.parent / "docs" / "assets" / "videos"
 
 
@@ -50,23 +58,18 @@ def check(path: Path, current: dict[str, dict], allow_unmarked: bool) -> tuple[l
         if not isinstance(cf, dict) or not cf:
             (notes if allow_unmarked else errors).append(f"{where}: no cut_from")
             continue
-        if cf.get("draft"):
-            errors.append(f"{where}: a draft take (recorded with --unreleased)")
-            continue
-        if cf.get("legacy"):
+        problems = cut_from_problems(cf)
+        errors += [f"{where}: {p}" + ("; re-record it at the pins in releases.yaml" if cf.get("legacy") else "")
+                   for p in problems]
+        if problems:
             continue
         for repo, v in cf.items():
-            if repo == "source":
-                continue
-            if not isinstance(v, dict) or not v.get("tag"):
-                errors.append(f"{where}: {repo} has no release tag")
-                continue
             pin = current.get(repo)
-            if "commit" in v and pin and str(pin.get("tag")) == str(v["tag"]) and pin.get("commit") != v["commit"]:
+            commit = v.get("commit") if isinstance(v, dict) else None
+            if (isinstance(commit, str) and commit.strip() and pin and str(pin.get("tag")) == str(v["tag"])
+                    and pin.get("commit") != v["commit"]):
                 errors.append(f"{where}: {repo} {v['tag']} is commit {v['commit'][:12]}, but the pin says "
                               f"{str(pin.get('commit'))[:12]}")
-            if "commit" not in v and "source" not in cf:
-                errors.append(f"{where}: {repo} has a tag but no commit and no source")
     return errors, notes
 
 

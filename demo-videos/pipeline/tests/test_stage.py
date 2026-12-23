@@ -382,3 +382,78 @@ def test_stage_no_upload_writes_the_docs_files_and_never_calls_github(tree, vide
     committed = json.loads((docs / "timeline.json").read_text())
     assert committed["mp4"]["sha256"] == SHA and committed["poster"]["beat"] == "card"
     assert (docs / "poster.jpg").read_bytes() == POSTER
+
+
+def _with_mp4_record(build, sha, size):
+    tl = json.loads((build / "timeline.json").read_text())
+    tl["mp4"] = {"sha256": sha, "size": size}
+    (build / "timeline.json").write_text(json.dumps(tl))
+
+
+@pytest.mark.parametrize("dry_run", [False, True])
+@pytest.mark.parametrize("record", ["sha", "size"])
+def test_stage_refuses_an_mp4_that_isnt_the_one_its_timeline_already_records(tree, video, record, dry_run):
+    """The fork handoff: the build directory holds the pull request's committed timeline, whose
+    `mp4` (from `stage --no-upload`) names the MP4 the contributor staged. Another revision with
+    the same frame count must not be uploaded or overwrite that checksum."""
+    _, build, docs = tree
+    _with_mp4_record(build, "0" * 64 if record == "sha" else SHA, len(MP4) if record == "sha" else len(MP4) + 1)
+    gh = FakeGitHub([library()])
+    with pytest.raises(stage.StageError, match=r"(?s)mp4.*another build"):
+        run(tree, video, gh, dry_run=dry_run)
+    assert gh.uploads() == [] and not docs.exists()
+
+
+def test_stage_accepts_the_mp4_its_timeline_already_records(tree, video):
+    _, build, docs = tree
+    _with_mp4_record(build, SHA, len(MP4))
+    gh = FakeGitHub([library()])
+    res = run(tree, video, gh)
+    assert res.uploaded and json.loads((docs / "timeline.json").read_text())["mp4"] == {"sha256": SHA,
+                                                                                        "size": len(MP4)}
+
+
+def test_stage_refuses_a_scene_whose_releases_are_unknown(tree, video):
+    """`{"legacy": true}` (no release metadata) keeps `released` true for local previews, but
+    footage of unknown origin never goes into the permanent library."""
+    _, build, docs = tree
+    tl = json.loads((build / "timeline.json").read_text())
+    tl["scenes"].append({"scene": "teams", "kind": "app", "out_start": 10.0, "out_end": 58.0,
+                         "cut_from": {"legacy": True}})
+    (build / "timeline.json").write_text(json.dumps(tl))
+    gh = FakeGitHub([library()])
+    with pytest.raises(stage.StageError, match=r"(?s)teams.*legacy"):
+        run(tree, video, gh, dry_run=True)
+    with pytest.raises(stage.StageError, match=r"(?s)teams.*legacy"):
+        run(tree, video, gh)
+    assert gh.uploads() == [] and not docs.exists()
+
+
+@pytest.mark.parametrize("cut_from", ["missing", None, {}, "draft", {"source": "a stack"},
+                                      {"Caster.Ui": {"commit": "abc"}}],
+                         ids=["missing", "null", "empty", "a-string", "no-release", "no-tag"])
+def test_stage_refuses_an_app_scene_without_a_release_marker(tree, video, cut_from):
+    """Every app scene must name the releases it shows, as scripts/check_markers.py requires of
+    a committed timeline: an unmarked scene is refused before anything is uploaded."""
+    _, build, docs = tree
+    tl = json.loads((build / "timeline.json").read_text())
+    scene = {"scene": "teams", "kind": "app", "out_start": 10.0, "out_end": 58.0}
+    if cut_from != "missing":
+        scene["cut_from"] = cut_from
+    tl["scenes"].append(scene)
+    (build / "timeline.json").write_text(json.dumps(tl))
+    gh = FakeGitHub([library()])
+    with pytest.raises(stage.StageError, match=r"(?s)teams.*release"):
+        run(tree, video, gh, dry_run=True)
+    with pytest.raises(stage.StageError, match=r"(?s)teams.*release"):
+        run(tree, video, gh)
+    assert gh.uploads() == [] and gh.calls == [] and not docs.exists()
+
+
+def test_default_build_finds_a_render_published_under_demo_videos_published(tmp_path, monkeypatch):
+    root = tmp_path / "demo-videos"
+    monkeypatch.delenv("DEMO_VIDEOS_DATA", raising=False)
+    monkeypatch.setenv("DEMO_VIDEOS_PUBLISHED", str(tmp_path / "elsewhere"))
+    assert stage.default_build(root, "gallery") == tmp_path / "elsewhere" / "gallery" / "latest"
+    (root / ".data" / "splice" / "gallery").mkdir(parents=True)
+    assert stage.default_build(root, "gallery") == root / ".data" / "splice" / "gallery"
