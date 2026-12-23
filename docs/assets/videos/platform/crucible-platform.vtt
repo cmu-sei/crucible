@@ -165,244 +165,244 @@ On exercise day, nobody hunts for their
 tools: every team works
 in this same portal.
 
-00:02:29.015 --> 00:02:31.125
+00:02:28.915 --> 00:02:31.025
 Each team's page holds its own apps.
 
-00:02:31.125 --> 00:02:34.890
+00:02:31.025 --> 00:02:34.790
 Incident Command's has Gallery for
 its news and CITE for its scores.
 
-00:02:35.353 --> 00:02:37.208
+00:02:35.253 --> 00:02:37.108
 The facilitator runs the exercise.
 
-00:02:37.208 --> 00:02:39.708
+00:02:37.108 --> 00:02:39.608
 They can switch teams
 and see what each sees.
 
-00:02:42.367 --> 00:02:44.415
+00:02:42.267 --> 00:02:44.315
 While the teams work,
 the network can't sit
 
-00:02:44.415 --> 00:02:47.102
+00:02:44.315 --> 00:02:47.002
 empty, or the attacker
 is the only thing moving.
 
-00:02:47.147 --> 00:02:49.702
+00:02:47.047 --> 00:02:49.602
 GHOSTS fills it with
 simulated people: NPCs,
 
-00:02:49.702 --> 00:02:52.832
+00:02:49.602 --> 00:02:52.732
 non-player characters
 with jobs and colleagues.
 
-00:02:53.430 --> 00:02:55.665
+00:02:53.397 --> 00:02:55.632
 Priya, an engineer at
 the mill, has a profile
 
-00:02:55.665 --> 00:02:58.350
+00:02:55.632 --> 00:02:58.317
 that shapes what she
 does at her desk all day.
 
-00:03:00.967 --> 00:03:03.362
+00:03:00.933 --> 00:03:03.328
 Her machine browses the
 intranet, sends mail and
 
-00:03:03.362 --> 00:03:06.307
+00:03:03.328 --> 00:03:06.273
 runs commands, the way a
 person at that desk would.
 
-00:03:06.800 --> 00:03:09.116
+00:03:06.767 --> 00:03:09.082
 The attacker's own sessions
 hide in ordinary work
 
-00:03:09.116 --> 00:03:11.595
+00:03:09.082 --> 00:03:11.562
 like this, and the SOC
 has to pick them out.
 
-00:03:14.300 --> 00:03:17.509
+00:03:14.267 --> 00:03:17.475
 On top of that background,
 the incident has to unfold
 
-00:03:17.509 --> 00:03:20.565
+00:03:17.475 --> 00:03:20.532
 on cue, the same way every
 time the exercise runs.
 
-00:03:20.565 --> 00:03:23.309
+00:03:20.532 --> 00:03:23.275
 Steamfitter runs the
 technical side: scripted tasks
 
-00:03:23.309 --> 00:03:26.075
+00:03:23.275 --> 00:03:26.042
 on the exercise network,
 each on a schedule.
 
-00:03:26.567 --> 00:03:30.712
+00:03:26.533 --> 00:03:30.678
 The facilitator starts the scenario,
 and the clock starts for every task.
 
-00:03:31.149 --> 00:03:32.964
+00:03:31.115 --> 00:03:32.930
 Each task waits for its moment.
 
-00:03:32.964 --> 00:03:35.759
+00:03:32.930 --> 00:03:35.725
 One puts a ransom note
 on an operator's screen.
 
-00:03:38.435 --> 00:03:41.619
+00:03:38.402 --> 00:03:41.585
 Gallery, the news feed in the
 portal, carries the rest of
 
-00:03:41.619 --> 00:03:44.990
+00:03:41.585 --> 00:03:44.957
 the story: intel, news,
 social media and plant reports.
 
-00:03:44.990 --> 00:03:46.770
+00:03:44.957 --> 00:03:46.737
 Each team sees its own feed.
 
-00:03:47.272 --> 00:03:49.977
+00:03:47.238 --> 00:03:49.943
 A Plant OT engineer reads
 that a melt shop workstation
 
-00:03:49.977 --> 00:03:53.332
+00:03:49.943 --> 00:03:53.298
 stopped responding: the first
 sign of trouble in the plant.
 
-00:03:56.010 --> 00:04:00.680
+00:03:55.977 --> 00:04:00.647
 As the incident grows, each team has to
 judge how bad it is, on one shared scale.
 
-00:04:00.680 --> 00:04:03.885
+00:04:00.647 --> 00:04:03.852
 In CITE, every team scores the
 move on the same scoresheet.
 
-00:04:04.434 --> 00:04:07.984
+00:04:04.401 --> 00:04:07.951
 The SOC picks the answer that
 fits for each impact category.
 
-00:04:08.440 --> 00:04:11.610
+00:04:08.407 --> 00:04:11.577
 The total is forty,
 a medium incident, for now.
 
-00:04:12.000 --> 00:04:14.625
+00:04:11.967 --> 00:04:14.592
 The analyst submits for the team.
 
-00:04:16.610 --> 00:04:19.935
+00:04:16.577 --> 00:04:19.902
 The facilitator sees every
 team's answers side by side.
 
-00:04:20.367 --> 00:04:23.052
+00:04:20.334 --> 00:04:23.019
 Incident Command calls
 it exposed business data.
 
-00:04:23.052 --> 00:04:25.792
+00:04:23.019 --> 00:04:25.759
 The SOC and Plant OT
 call it encrypted files.
 
-00:04:25.792 --> 00:04:27.962
+00:04:25.759 --> 00:04:27.929
 That split is worth a conversation.
 
-00:04:28.434 --> 00:04:31.514
+00:04:28.401 --> 00:04:31.481
 Then the facilitator takes
 the exercise to move two.
 
-00:04:34.130 --> 00:04:38.810
+00:04:34.097 --> 00:04:38.777
 In Gallery, the facilitator advances too,
 and new articles reach every team.
 
-00:04:39.269 --> 00:04:43.724
+00:04:39.235 --> 00:04:43.690
 Plant OT has new reports waiting: move
 two brings the attack into the plant.
 
-00:04:46.377 --> 00:04:49.797
+00:04:46.344 --> 00:04:49.764
 After the exercise, the debrief
 needs facts, not impressions.
 
-00:04:49.797 --> 00:04:52.482
+00:04:49.764 --> 00:04:52.449
 Each team looks back at
 how it scored move one.
 
-00:04:53.205 --> 00:04:54.470
+00:04:53.172 --> 00:04:54.437
 The SOC said forty.
 
-00:04:54.470 --> 00:04:56.980
+00:04:54.437 --> 00:04:56.947
 The average across the
 teams was thirty-two.
 
-00:04:57.467 --> 00:04:59.751
+00:04:57.434 --> 00:04:59.718
 The facilitators scored
 it forty-eight: they saw
 
-00:04:59.751 --> 00:05:02.292
+00:04:59.718 --> 00:05:02.259
 that a plant system had
 already taken damage.
 
-00:05:02.700 --> 00:05:05.720
+00:05:02.667 --> 00:05:05.687
 That gap gives the after-action
 review its first topic.
 
-00:05:05.720 --> 00:05:09.265
+00:05:05.687 --> 00:05:09.232
 The SOC saw slow business services
 and missed the damage in the plant.
 
-00:05:12.010 --> 00:05:14.108
+00:05:11.977 --> 00:05:14.075
 A lesson only sticks
 if people practice it,
 
-00:05:14.108 --> 00:05:16.330
+00:05:14.075 --> 00:05:16.297
 so the planner turns the gap into a lab.
 
-00:05:16.330 --> 00:05:18.380
+00:05:16.297 --> 00:05:18.347
 TopoMojo hosts hands-on labs.
 
-00:05:18.380 --> 00:05:22.410
+00:05:18.347 --> 00:05:22.377
 In this one, analysts trace how the
 ransomware reached a plant control screen.
 
-00:05:25.135 --> 00:05:27.542
+00:05:25.102 --> 00:05:27.508
 Gameboard runs the lab as
 a scored challenge in a
 
-00:05:27.542 --> 00:05:30.545
+00:05:27.508 --> 00:05:30.512
 skills day, a training event
 with its own scoreboard.
 
-00:05:31.044 --> 00:05:35.524
+00:05:31.010 --> 00:05:35.490
 As with the network in Caster, Gameboard
 gives each team its own copy of the lab.
 
-00:05:35.967 --> 00:05:39.122
+00:05:35.933 --> 00:05:39.088
 The team works through the
 evidence and answers the questions.
 
-00:05:39.520 --> 00:05:43.045
+00:05:39.487 --> 00:05:43.012
 TopoMojo grades the answers,
 and the team scores full points.
 
-00:05:45.639 --> 00:05:47.741
+00:05:45.605 --> 00:05:47.707
 The scoreboard ranks
 every team, so trainers
 
-00:05:47.741 --> 00:05:50.244
+00:05:47.707 --> 00:05:50.210
 see who's ready and who
 needs another round.
 
-00:05:52.900 --> 00:05:55.763
+00:05:52.867 --> 00:05:55.730
 One platform took this exercise
 from the written plan to the
 
-00:05:55.763 --> 00:05:58.950
+00:05:55.730 --> 00:05:58.917
 network, the live run, the
 scores and the training after it.
 
-00:05:58.950 --> 00:06:01.845
+00:05:58.917 --> 00:06:01.812
 Your own plans and teams
 can follow the same path.
 
-00:06:01.850 --> 00:06:05.215
+00:06:01.817 --> 00:06:05.182
 Each app has its own walkthrough
 video that shows what else it can do.
 
-00:06:05.815 --> 00:06:09.395
+00:06:05.782 --> 00:06:09.362
 Crucible is open source, so you
 can run it for your own teams.
 
-00:06:09.395 --> 00:06:11.560
+00:06:09.362 --> 00:06:11.527
 Start with the Crucible documentation.

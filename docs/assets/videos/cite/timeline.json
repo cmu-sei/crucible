@@ -27,7 +27,17 @@
       "title": "The evaluation and its scoring model",
       "take": "20261221T203159Z-61cb5d",
       "out_start": 34.6667,
-      "out_end": 87.0667
+      "out_end": 87.0667,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
     },
     {
       "scene": "dashboard",
@@ -35,7 +45,17 @@
       "title": "A team's checklist and duties",
       "take": "20261221T185947Z-85c652",
       "out_start": 87.0667,
-      "out_end": 113.7
+      "out_end": 113.7,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
     },
     {
       "scene": "scoring",
@@ -43,7 +63,17 @@
       "title": "Scoring and submitting",
       "take": "20261221T190029Z-b6ef85",
       "out_start": 113.7,
-      "out_end": 152.6
+      "out_end": 152.6,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
     },
     {
       "scene": "facilitator",
@@ -51,7 +81,17 @@
       "title": "The facilitator's view",
       "take": "20261221T190129Z-ce2491",
       "out_start": 152.6,
-      "out_end": 177.2
+      "out_end": 177.2,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
     },
     {
       "scene": "compare",
@@ -59,7 +99,17 @@
       "title": "The team, the group and the official score",
       "take": "20261221T195138Z-587332",
       "out_start": 177.2,
-      "out_end": 207.8
+      "out_end": 207.8,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
     },
     {
       "scene": "outro",
@@ -1004,5 +1054,14 @@
       "outro": "copy"
     },
     "dropped": []
-  }
+  },
+  "cut_from": {
+    "CITE.Api": [
+      "1.14.1"
+    ],
+    "CITE.Ui": [
+      "1.14.1"
+    ]
+  },
+  "released": true
 }

@@ -20,6 +20,9 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 export GHOSTS_BUILD=${GHOSTS_BUILD:-$HOME/.cache/demo-videos-ghosts}
+# the API container runs as you, so the logs it writes under $GHOSTS_BUILD/api stay
+# yours and the next build can replace them
+export GHOSTS_USER="$(id -u):$(id -g)"
 COMPOSE=(docker compose -f "$HERE/compose.yaml")
 API=http://localhost:5010
 UI=http://localhost:4222
@@ -55,7 +58,9 @@ wait_api() {
 up() {
   [ -f "$GHOSTS_BUILD/api/ghosts.api.dll" ] && [ -f "$GHOSTS_BUILD/ui/index.html" ] \
     || die "no build in $GHOSTS_BUILD: run ghosts.sh build first"
-  "${COMPOSE[@]}" up -d
+  # recreated, so they mount the folders the last build wrote: build replaces them, and a
+  # running container keeps serving the folder it started with
+  "${COMPOSE[@]}" up -d --force-recreate
   wait_api
   echo "ghosts.sh: GHOSTS is up: UI $UI, API $API (Swagger $API/swagger)"
 }

@@ -613,3 +613,54 @@ def test_takes_manifest_matches_the_repo(tmp_path):
         assert vid in cands, vid
         for sid, ent in v["scenes"].items():
             assert sid in cands[vid].fps and len(ent["fingerprint"]) == fpmod.FP_LEN and ent["take"], (vid, sid)
+
+
+PINS = """format: 1
+apps:
+  caster: [Caster.Api, Caster.Ui]
+  cite: [CITE.Api, CITE.Ui]
+repos:
+  Caster.Api: {github: cmu-sei/caster.api, path: caster/caster.api, tag: '3.9.0', commit: a1}
+  Caster.Ui: {github: cmu-sei/caster.ui, path: caster/caster.ui, tag: '3.10.0', commit: b2}
+  CITE.Api: {github: cmu-sei/cite.api, path: cite/cite.api, tag: '1.14.1', commit: c3}
+  CITE.Ui: {github: cmu-sei/cite.ui, path: cite/cite.ui, tag: '1.14.1', commit: d4}
+"""
+
+
+def apps_video(root, apps):
+    v = video(root)
+    v.scenes = [dataclasses.replace(s, app=apps[s.id], start_url="/") if s.id in apps else s for s in v.scenes]
+    return v
+
+
+def test_pin_change_changes_only_that_apps_scenes(multi):
+    (multi / "releases.yaml").write_text(PINS)
+    v = apps_video(multi, {"first": "caster", "second": "cite"})
+    inp = Fingerprinter(multi).scene(v, v.scene("first")).inputs
+    assert inp["app/Caster.Ui"] == "3.10.0@b2" and inp["app/Caster.Api"] == "3.9.0@a1"
+    assert not any(k.startswith("app/CITE") for k in inp)
+    before = fps(multi, v)
+    (multi / "releases.yaml").write_text(PINS.replace("tag: '3.10.0', commit: b2", "tag: '3.10.1', commit: b3"))
+    after = fps(multi, v)
+    assert [k for k in SCENES if after[k] != before[k]] == ["first"]
+
+
+def test_an_app_without_pins_is_unpinned(multi):
+    (multi / "releases.yaml").write_text(PINS)
+    v = apps_video(multi, {"first": "topomojo"})
+    assert Fingerprinter(multi).scene(v, v.scene("first")).inputs["app/topomojo"] == "unpinned"
+
+
+def test_fixture_scene_has_no_app_inputs(multi):
+    (multi / "releases.yaml").write_text(PINS)
+    v = video(multi)
+    assert not any(k.startswith("app/") for k in Fingerprinter(multi).scene(v, v.scene("first")).inputs)
+
+
+def test_release_apps_skip_fixture_pages(multi):
+    # the recorder checks the same apps the fingerprint pins: none for a fixture page
+    from demo_videos.fingerprint import release_apps
+    sc = video(multi).scenes[0]
+    on_stack = dataclasses.replace(sc, app="caster", start_url="/projects")
+    assert "caster" in release_apps(on_stack)
+    assert release_apps(dataclasses.replace(on_stack, start_url="fixture:selftest/index.html")) == set()

@@ -11,6 +11,8 @@ Watch a 3-minute demonstration of how you use Gallery.
 
 If the video doesn't play in your browser, [download the Gallery demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-gallery.mp4).
 
+<!-- demo-video-versions: gallery -->
+
 ## Overview
 
 [**Gallery**](#glossary) is a web application where participants receive incident information.

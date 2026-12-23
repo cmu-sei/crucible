@@ -11,6 +11,8 @@ Watch a 4-minute demonstration of how you use CITE.
 
 If the video doesn't play in your browser, [download the CITE demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-cite.mp4).
 
+<!-- demo-video-versions: cite -->
+
 ## Overview
 
 [**CITE**](#glossary) integrates with the Crucible Framework and allows multiple participants from different organizations to evaluate, score, and comment on cyber incidents. CITE compares a user's score to their organization's score, group average scores, and the official exercise score. Participants submit a score for each [move](#glossary) as the exercise progresses, and they can recall each historical score for reference at any time.

@@ -9,6 +9,9 @@
 # a fixed id, so it signs in as `exercise-admin` (users.usernames). Aspire's own accounts and
 # clients are left as they are.
 format: 1
+# The app clones the AppHost builds from (releases.yaml paths are relative to it). The
+# recorder records a scene only when each clone behind its apps is at its release pin.
+source_root: /mnt/data/crucible
 chromium:
   flags:
     - "--test-type"

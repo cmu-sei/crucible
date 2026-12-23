@@ -11,6 +11,8 @@ Watch a 3-minute demonstration of how you use Steamfitter.
 
 If the video doesn't play in your browser, [download the Steamfitter demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-steamfitter.mp4).
 
+<!-- demo-video-versions: steamfitter -->
+
 ## Overview
 
 **Steamfitter** gives content developers the ability to create scenarios consisting of a series of scheduled tasks, manual tasks, and injects which run against virtual machines during an event. These scenarios enable the content developer to automate assessments and configurations.

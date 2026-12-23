@@ -11,6 +11,8 @@ Watch a 4-minute demonstration of how you use Blueprint.
 
 If the video doesn't play in your browser, [download the Blueprint demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-blueprint.mp4).
 
+<!-- demo-video-versions: blueprint -->
+
 ## Overview
 
 [**Blueprint**](#glossary) is a web app that helps users create a [Master Scenario Event List (MSEL)](#glossary) and [events](#glossary) more easily. It lets users choose and define simulated entities, attacks, time frames, and regulators affected by the scenario. Users can view, edit, create, and approve events in the MSEL using Blueprint.

@@ -116,191 +116,191 @@ This team works from the reports and the
 assessment, so its tabs
 are Gallery and CITE.
 
-00:01:40.935 --> 00:01:42.650
+00:01:41.202 --> 00:01:42.917
 Each team also has a role.
 
-00:01:42.650 --> 00:01:46.945
+00:01:42.917 --> 00:01:47.212
 The participants' teams are View Members,
 and Exercise Control is an Observer.
 
-00:01:49.639 --> 00:01:53.489
+00:01:49.905 --> 00:01:53.755
 The Team Roles page lists every
 permission, with a column for each role.
 
-00:01:53.944 --> 00:01:58.049
+00:01:54.210 --> 00:01:58.315
 A View Member sees their own team's
 view and can work that team's VMs.
 
-00:01:58.477 --> 00:02:02.687
+00:01:58.777 --> 00:02:02.987
 An Observer can see every team in the
 view, but can't control their machines.
 
-00:02:03.116 --> 00:02:04.631
+00:02:03.415 --> 00:02:04.930
 These roles aren't fixed.
 
-00:02:04.631 --> 00:02:07.598
+00:02:04.930 --> 00:02:07.897
 Admins can change what Observer
 and View Member allow, or
 
-00:02:07.598 --> 00:02:11.121
+00:02:07.897 --> 00:02:11.420
 create a new role with exactly
 the permissions a team needs.
 
-00:02:11.534 --> 00:02:13.722
+00:02:11.833 --> 00:02:14.021
 Say one group lets its
 participants download
 
-00:02:13.722 --> 00:02:16.439
+00:02:14.021 --> 00:02:16.738
 files from their VMs,
 and another group doesn't.
 
-00:02:16.439 --> 00:02:19.064
+00:02:16.738 --> 00:02:19.363
 Each group gives its own
 teams a role like this one.
 
-00:02:19.064 --> 00:02:21.135
+00:02:19.363 --> 00:02:21.434
 With separate Player deployments, each one
 
-00:02:21.135 --> 00:02:23.754
+00:02:21.434 --> 00:02:24.053
 changes the default View
 Member role instead.
 
-00:02:26.511 --> 00:02:28.586
+00:02:26.810 --> 00:02:28.885
 A team's member list shows who's on it.
 
-00:02:28.586 --> 00:02:30.671
+00:02:28.885 --> 00:02:30.970
 Every member gets the team's role.
 
-00:02:31.111 --> 00:02:34.881
+00:02:31.410 --> 00:02:35.180
 You can also give one person a role
 of their own, on top of the team's.
 
-00:02:34.881 --> 00:02:38.596
+00:02:35.180 --> 00:02:38.895
 The facilitator is an Observer,
 so they can look in on every team.
 
-00:02:41.267 --> 00:02:45.022
+00:02:41.567 --> 00:02:45.322
 You can also upload files to a view,
 like a shift brief for one team.
 
-00:02:45.022 --> 00:02:48.397
+00:02:45.322 --> 00:02:48.697
 The admin picks the file and
 chooses which teams can open it.
 
-00:02:48.973 --> 00:02:51.671
+00:02:49.273 --> 00:02:51.971
 Add as App puts the file
 on those teams' tab bars,
 
-00:02:51.671 --> 00:02:54.553
+00:02:51.971 --> 00:02:54.853
 so it opens inside Player
 like any other tool.
 
-00:02:57.200 --> 00:02:58.935
+00:02:57.500 --> 00:02:59.235
 Here's what a participant sees.
 
-00:02:58.935 --> 00:03:03.425
+00:02:59.235 --> 00:03:03.725
 The view opens on the first tab, Gallery,
 with the reports their team has so far.
 
-00:03:03.877 --> 00:03:08.017
+00:03:04.177 --> 00:03:08.317
 The people icon opens the team's member
 list, with who's online right now.
 
-00:03:08.438 --> 00:03:10.638
+00:03:08.738 --> 00:03:10.938
 The CITE tab opens the team's assessment.
 
-00:03:10.638 --> 00:03:13.808
+00:03:10.938 --> 00:03:14.108
 Player only frames the tool,
 which keeps its own data.
 
-00:03:14.330 --> 00:03:16.657
+00:03:14.630 --> 00:03:16.957
 The admin's new shift
 brief has its own tab
 
-00:03:16.657 --> 00:03:19.275
+00:03:16.957 --> 00:03:19.575
 too, and the PDF opens right in the page.
 
-00:03:19.672 --> 00:03:22.529
+00:03:19.972 --> 00:03:22.829
 An application that isn't
 set to open inside Player,
 
-00:03:22.529 --> 00:03:24.992
+00:03:22.829 --> 00:03:25.292
 like this runbook,
 opens in place of Player.
 
-00:03:24.992 --> 00:03:27.287
+00:03:25.292 --> 00:03:27.587
 Ctrl-click it to keep Player open.
 
-00:03:27.748 --> 00:03:29.643
+00:03:28.048 --> 00:03:29.943
 The participant returns to Gallery.
 
-00:03:29.643 --> 00:03:32.443
+00:03:29.943 --> 00:03:32.743
 Every tool the team needs
 is on this one page.
 
-00:03:35.066 --> 00:03:38.796
+00:03:35.366 --> 00:03:39.096
 The Virtual Machines tab lists the
 team's machines on the exercise network.
 
-00:03:38.796 --> 00:03:41.951
+00:03:39.096 --> 00:03:42.251
 This team has two, a desktop and a server.
 
-00:03:42.443 --> 00:03:46.228
+00:03:42.743 --> 00:03:46.528
 Clicking a machine opens its console
 in a new tab, right in the browser.
 
-00:03:46.228 --> 00:03:47.908
+00:03:46.528 --> 00:03:48.208
 There's nothing to install.
 
-00:03:48.366 --> 00:03:51.551
+00:03:48.666 --> 00:03:51.851
 This is the desktop's own screen,
 waiting at its sign-in.
 
-00:03:51.551 --> 00:03:53.502
+00:03:51.851 --> 00:03:53.802
 Participants work on
 it with their mouse and
 
-00:03:53.502 --> 00:03:55.676
+00:03:53.802 --> 00:03:55.976
 keyboard, as if they sat in front of it.
 
-00:03:56.200 --> 00:04:00.040
+00:03:56.500 --> 00:04:00.340
 The buttons above it paste text into
 the machine and send Control Alt Delete.
 
-00:04:00.040 --> 00:04:03.605
+00:04:00.340 --> 00:04:03.905
 The VM List tab is still there,
 to open the next machine.
 
-00:04:06.267 --> 00:04:10.517
+00:04:06.567 --> 00:04:10.817
 A facilitator starts on Exercise
 Control, the team with every tab.
 
-00:04:11.012 --> 00:04:13.812
+00:04:11.312 --> 00:04:14.112
 The team menu lists every
 team they belong to.
 
-00:04:14.130 --> 00:04:17.800
+00:04:14.430 --> 00:04:18.100
 Picking a team shows that team's view,
 the same as its members see it.
 
-00:04:17.800 --> 00:04:19.975
+00:04:18.100 --> 00:04:20.275
 This one has only Gallery and CITE.
 
-00:04:20.477 --> 00:04:23.302
+00:04:20.777 --> 00:04:23.602
 Another team has three
 tabs, with the VM list.
 
-00:04:23.302 --> 00:04:26.682
+00:04:23.602 --> 00:04:26.982
 The facilitator can check on any
 team without leaving the page.
 
-00:04:27.100 --> 00:04:30.785
+00:04:27.400 --> 00:04:31.085
 Here the member list covers every
 team, with a head count for each.
 
-00:04:33.343 --> 00:04:35.346
+00:04:33.643 --> 00:04:35.646
 To learn more about Player and the other
 
-00:04:35.346 --> 00:04:38.048
+00:04:35.646 --> 00:04:38.348
 Crucible apps, see the
 Crucible documentation.

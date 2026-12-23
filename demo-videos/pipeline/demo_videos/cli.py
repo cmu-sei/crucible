@@ -130,7 +130,7 @@ def cmd_narrate(args: argparse.Namespace) -> int:
 
 
 def _record_one(video_yaml: str, scene_id: str, takes_dir: str, stack_config: str | None,
-                dry_run: bool) -> tuple[str, bool, str | None, str | None]:
+                dry_run: bool, unreleased: bool = False) -> tuple[str, bool, str | None, str | None]:
     """Record one scene (in a worker process). Returns (scene, ok, take path, error)."""
     from .manifest import load_video
     from .recorder import CaptureCheckFailed, RecordError, record_scene
@@ -141,7 +141,7 @@ def _record_one(video_yaml: str, scene_id: str, takes_dir: str, stack_config: st
     for attempt in range(1, CAPTURE_ATTEMPTS + 1):
         try:
             take = record_scene(video, video.scene(scene_id), Path(takes_dir), stack_config=load_stack(stack_config),
-                                dry_run=dry_run)
+                                dry_run=dry_run, unreleased=unreleased)
             return scene_id, True, str(take.path), None
         except CaptureCheckFailed as e:
             # A duplicated or dropped frame is a capture flake (a busy CPU), not a script
@@ -200,7 +200,7 @@ def cmd_record(args: argparse.Namespace) -> int:
         print(f"demo-videos record: {args.video} has no app scenes")
         return 0
     takes_dir = Path(args.takes_dir) if args.takes_dir else default_takes_dir(root)
-    jobs = [(str(vy), s.id, str(takes_dir), args.stack_config, args.dry_run) for s in scenes]
+    jobs = [(str(vy), s.id, str(takes_dir), args.stack_config, args.dry_run, args.unreleased) for s in scenes]
     results = []
     t0 = time.monotonic()
     if args.parallel > 1 and len(jobs) > 1 and any(s.lane for s in scenes):
@@ -646,7 +646,8 @@ def cmd_splice(args: argparse.Namespace) -> int:
             return 1
     try:
         res = splice.splice_video(video, base, fresh, takes, narrations, out, keys=keys, old_keys=old_keys,
-                                  work_dir=Path(args.work) if args.work else None, parallel=args.parallel)
+                                  work_dir=Path(args.work) if args.work else None, parallel=args.parallel,
+                                  video_takes=takes_root / video.id)
     except (splice.SpliceError, AssemblyError) as e:
         print(f"demo-videos splice: {e}", file=sys.stderr)
         return 1
@@ -657,6 +658,13 @@ def cmd_splice(args: argparse.Namespace) -> int:
     for w in res.warnings:
         print(f"  warning: {w}")
     return 0
+
+
+def cmd_releases(args: argparse.Namespace) -> int:
+    """The release pins (demo_videos/releases.py)."""
+    from . import releases
+
+    return releases.main(args)
 
 
 def cmd_seed(args: argparse.Namespace) -> int:
@@ -740,6 +748,9 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--video", required=True, help="video id (or a path to a video directory)")
     r.add_argument("--scene", action="append", help="scene id (repeatable; default: every app scene)")
     r.add_argument("--dry-run", action="store_true", help="no capture; skip submits=True actions")
+    r.add_argument("--unreleased", action="store_true",
+                   help="record even if the app clones aren't at their release pins (releases.yaml): "
+                        "a draft take, never reused or published")
     r.add_argument("--parallel", type=int, default=1, metavar="N", help="record up to N scenes at once")
     r.add_argument("--takes-dir", help="where takes go (default: $DEMO_VIDEOS_TAKES_DIR or <repo>/.takes)")
     r.add_argument("--stack-config", help="stack config YAML (default: $DEMO_VIDEOS_STACK_CONFIG, "
@@ -840,6 +851,13 @@ def build_parser() -> argparse.ArgumentParser:
                     help="write the published-takes manifest (pipeline/published-takes.json) instead")
     tk.add_argument("--published", metavar="DIR", help="with --manifest: the published directory to read")
     tk.set_defaults(func=cmd_takes)
+
+    rl = sub.add_parser("releases", help="the app release each repository is pinned at (releases.yaml), "
+                        "against the latest GitHub releases")
+    g = rl.add_mutually_exclusive_group()
+    g.add_argument("--check", action="store_true", help="list each pin and the latest release (default)")
+    g.add_argument("--update", action="append", metavar="REPO=TAG", help="re-pin a repository (repeatable)")
+    rl.set_defaults(func=cmd_releases)
 
     sd = sub.add_parser("seed", help="seed the Brightwater scenario into the stack's apps (idempotent)")
     sd.add_argument("--app", action="append", help="app to seed (repeatable; default: every app in seed/)")

@@ -202,6 +202,15 @@ Values of `action`:
   more than 1% off, when `duplicated` or `dropped` is above 0 (from ffmpeg's `dup=`/`drop=`
   stats), or when the size is not 1920x1080. `capture` is `null` in dry runs.
 - `chromium.flags` omits host-resolver rules and hostnames.
+- `apps` lists, for every repository behind the scene's apps (section 12), the clone's HEAD
+  as the take started: `{"Caster.Ui": {"tag": "3.10.0", "commit": "<sha>", "released": true}}`
+  (`tag` is null when HEAD isn't the pin). `draft` is true for a take recorded with
+  `record --unreleased` from clones that aren't at their pins, a build older than its
+  checkout (section 12, `built`) or an app with no pins in `releases.yaml`. Without
+  `--unreleased` the recorder refuses all three. A draft is never linked to its fingerprint, so
+  `recut` and `takes` don't count it; `assemble` and `splice` still use a scene's `latest`
+  take, and `scripts/check_markers.py` keeps drafts out of the committed timelines. A scene on
+  a fixture page has no apps. Takes from before 2026-12-22 have neither key.
 - `capture.wall_s` is the wall-clock time from the first frame to the stop request. The
   check also fails when `frames` is more than 1% (at least 10 frames) off `wall_s * 30`,
   which catches a capture whose timestamps drifted. `record_s` is how long the whole take
@@ -345,6 +354,17 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   `base_sha256` (of the base MP4), `fresh` (the re-assembled scene ids), `reused` (scene id ->
   `copy` when its video is the base's packets, or `encode` when it was re-encoded) and
   `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
+- **Release markers** (`demo_videos.markers`): each app scene has `cut_from`, the app releases
+  its footage shows: `{"<Repo>": {"tag", "commit"}}` from its take's release pins (section 12;
+  the take's `fingerprint.json`), `{"<Repo>": {"tag"}, "source": "..."}` for footage from a
+  stack known only by its config (the original Kubernetes stack's image tags),
+  `{"draft": true, ...}` for a take recorded with `record --unreleased`, or `{"legacy": true}`
+  when the versions are unknown (takes and bases from before 2026-12-22). `splice` keeps a
+  reused scene's `cut_from` from its base. A base scene without one gets its take's (the take
+  the base names, when it is still in the takes directory), else `legacy`. The top
+  level has `cut_from` (`{"<Repo>": ["<tag>", ...]}`, every release any scene shows, newest
+  first) and `released` (false when any scene is a draft). The docs pages show them
+  (`hooks/demo_video_versions.py`), and `scripts/check_markers.py` checks the committed copies.
 
 ## 8. Other Outputs
 
@@ -373,6 +393,9 @@ key is optional; the `fixture` app is always defined.
 
 ```yaml
 format: 1
+source_root: /mnt/data/crucible                # optional: the app clones (releases.yaml paths
+                                               # are relative to it; relative to this file if
+                                               # relative); $DEMO_VIDEOS_SOURCE_ROOT overrides
 chromium:
   flags: []                                    # extra Chromium flags, each starting with --
   host_resolver_rules: "MAP *.crucible.internal 127.0.0.1"   # optional: for names DNS can't resolve
@@ -533,6 +556,7 @@ re-assembled from the caches.
 | `fixtures/<path>` | the fixture directory of a `fixture:` start URL |
 | `seed/<path>` | for a video with `seed:` or app scenes: `seed/__init__.py`, `core.py`, `ids.py`, and for every app of `render.video_apps` (seed apps, scene apps, `SHARED_STATE`) `seed/<app>.py`, `seed/<app>_*.py` and `seed/<app>/`. Dot files are skipped |
 | `stack/common`, `stack/<app>` | for a scene on the stack (not `fixture:`), only when the repo has a Kubernetes definition of the Crucible stack at `deploy/crucible/` (none is shipped: the recorder points at your own deployment, which is not an input, so re-record with `recut --scene` or `render --rerecord` after you upgrade an app). An app deployed with a stack config fragment (`fingerprint.EXTRA_STACKS`: `grayspace`, `deploy/grayspace/`) is `stack/<app>` of its own scenes only: its manifests, Kustomize patches (inline patch strings parsed) and fragment without `resources`; its `README.md`, `render.sh`, `make-secrets.sh` and `values.yaml` are left out |
+| `app/<Repo>` | for a scene on the stack (not `fixture:`): the release pin `<tag>@<commit>` (`releases.yaml`, section 12) of every repository behind the scene's apps (`fingerprint.scene_apps`), and `app/<app>` = `unpinned` for an app `releases.yaml` doesn't list. A new pin re-records exactly the scenes that show that repository |
 | `state/after` | the `after:` calls of the earlier app scenes of the video, in order: the only state a scene inherits from the ones before it (docs/video-authoring.md section 3: every `setup()` makes the rest of its starting state, so scene order alone doesn't count) |
 
 The fingerprint is `sha256("walkthrough-footage|<FOOTAGE_FORMAT>\n" + for each label in sorted
@@ -586,3 +610,35 @@ scenes that need a take, then `assemble` with every scene's take; narration come
 cache, so only changed lines are synthesized, and the per-scene assembly cache skips unchanged
 scenes. `--plan` stops after the plan.
 
+
+## 12. Release Pins: `releases.yaml`
+
+Published videos are recorded from released app code only. `demo-videos/releases.yaml` pins
+the release each repository is recorded at, and maps each stack app to its repositories
+(`demo_videos.releases`):
+
+```yaml
+format: 1
+apps:
+  player: [Console.Ui, Player.Api, Player.Ui, Vm.Api, Vm.Ui]   # the Player view embeds the VM app
+  caster: [Caster.Api, Caster.Ui]
+repos:
+  Caster.Ui: {github: cmu-sei/caster.ui, path: caster/caster.ui, tag: '3.10.0', commit: <sha>}
+```
+
+- `github` is the repository on GitHub; `path` is the local clone, relative to the source
+  root (the stack config's `source_root`, or `$DEMO_VIDEOS_SOURCE_ROOT`).
+- A pin is always a GitHub release that is neither a pre-release nor a draft.
+  `demo-videos releases --check` lists each pin and the newest such release, by publish date
+  (read-only `gh`); `demo-videos releases --update <Repo>=<tag>` re-pins a repository and
+  refuses any other tag. Run `git fetch --tags` in a clone that doesn't have the tag yet.
+- `built` (optional) is the build the app serves, relative to the clone, or absolute (`~` and
+  `$VARS` expand): `dist` for a UI, `~/.cache/demo-videos-ghosts/ui` for GHOSTS
+  (`deploy/ghosts/ghosts.sh build`; a different `GHOSTS_BUILD` needs this path changed). The
+  recorder refuses a scene when no file there is newer than the clone's checkout (its newest
+  reflog entry): a prod UI isn't rebuilt by a restart, so delete its `dist/` and restart the
+  app.
+- A change to a repository counts as **shipping** unless every changed file is CI
+  (`.github/**`), a test (`*.spec.ts`, `*.test.*`, `test/`, `tests/`, `*.Tests/`) or Markdown
+  outside the directories an app serves (`src`, `assets`, `wwwroot`, `public`, `static`)
+  (`releases.shipping_changes`).

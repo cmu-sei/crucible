@@ -2,7 +2,7 @@
   "format": 1,
   "video": "alloy",
   "output": "crucible-alloy.mp4",
-  "duration_s": 193.8,
+  "duration_s": 193.5333,
   "fps": 30,
   "scenes": [
     {
@@ -25,49 +25,279 @@
       "scene": "template",
       "kind": "app",
       "title": "An event template",
-      "take": "20261221T203254Z-e38c29",
+      "take": "20261222T182447Z-b5ac32",
       "out_start": 26.6333,
-      "out_end": 70.0667
+      "out_end": 70.0667,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
     },
     {
       "scene": "new-template",
       "kind": "app",
       "title": "A second template",
-      "take": "20261221T203346Z-184fc3",
+      "take": "20261222T182543Z-d82d8c",
       "out_start": 70.0667,
-      "out_end": 104.1
+      "out_end": 104.1,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
     },
     {
       "scene": "launch",
       "kind": "app",
       "title": "Launching an event",
-      "take": "20261221T203432Z-57271a",
+      "take": "20261222T182635Z-38ea88",
       "out_start": 104.1,
-      "out_end": 150.2667
+      "out_end": 150.0,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
     },
     {
       "scene": "event",
       "kind": "app",
       "title": "The event behind the launch",
-      "take": "20261221T203530Z-e8b8d7",
-      "out_start": 150.2667,
-      "out_end": 167.5333
+      "take": "20261222T182741Z-aac8dd",
+      "out_start": 150.0,
+      "out_end": 167.2667,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
     },
     {
       "scene": "end",
       "kind": "app",
       "title": "Ending the event",
-      "take": "20261221T203548Z-c56c78",
-      "out_start": 167.5333,
-      "out_end": 186.6
+      "take": "20261222T182802Z-da3381",
+      "out_start": 167.2667,
+      "out_end": 186.3333,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
     },
     {
       "scene": "outro",
       "kind": "slide",
       "title": "Learn more",
       "take": null,
-      "out_start": 186.6,
-      "out_end": 193.8
+      "out_start": 186.3333,
+      "out_end": 193.5333
     }
   ],
   "segments": [
@@ -117,19 +347,19 @@
     },
     {
       "out_start": 26.6333,
-      "out_end": 29.6333,
+      "out_end": 29.7667,
       "scene": "template",
       "beat": "open",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 0.004,
-      "src_end": 3.004,
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 0.005,
+      "src_end": 3.1383,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 29.6333,
-      "out_end": 30.1333,
+      "out_start": 29.7667,
+      "out_end": 30.2667,
       "scene": "template",
       "beat": "open",
       "kind": "fade",
@@ -139,28 +369,28 @@
       "speed": null
     },
     {
-      "out_start": 30.1333,
-      "out_end": 34.6,
+      "out_start": 30.2667,
+      "out_end": 34.7667,
       "scene": "template",
       "beat": "open",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 4.013,
-      "src_end": 8.475,
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 4.151,
+      "src_end": 8.643,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 34.6,
+      "out_start": 34.7667,
       "out_end": 36.4667,
       "scene": "template",
       "beat": "open",
       "kind": "hold",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 8.4417,
-      "src_end": 8.4417,
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 8.6097,
+      "src_end": 8.6097,
       "speed": 0.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
       "out_start": 36.4667,
@@ -179,11 +409,11 @@
       "scene": "template",
       "beat": "view",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 8.8269,
-      "src_end": 20.3074,
-      "speed": 1.3196,
-      "beat_src_start": 8.475
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 9.0045,
+      "src_end": 20.7982,
+      "speed": 1.3556,
+      "beat_src_start": 8.643
     },
     {
       "out_start": 45.4333,
@@ -202,11 +432,11 @@
       "scene": "template",
       "beat": "directory",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 20.97,
-      "src_end": 32.5532,
-      "speed": 1.1661,
-      "beat_src_start": 20.659
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 21.4775,
+      "src_end": 33.3041,
+      "speed": 1.1906,
+      "beat_src_start": 21.16
     },
     {
       "out_start": 55.6333,
@@ -221,27 +451,27 @@
     },
     {
       "out_start": 55.9,
-      "out_end": 63.6667,
+      "out_end": 63.9,
       "scene": "template",
       "beat": "scenario",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 33.1307,
-      "src_end": 40.896,
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 33.8887,
+      "src_end": 41.883,
       "speed": 1.0,
-      "beat_src_start": 32.864
+      "beat_src_start": 33.622
     },
     {
-      "out_start": 63.6667,
+      "out_start": 63.9,
       "out_end": 64.0333,
       "scene": "template",
       "beat": "scenario",
       "kind": "hold",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 40.8627,
-      "src_end": 40.8627,
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 41.8497,
+      "src_end": 41.8497,
       "speed": 0.0,
-      "beat_src_start": 32.864
+      "beat_src_start": 33.622
     },
     {
       "out_start": 64.0333,
@@ -260,27 +490,27 @@
       "scene": "template",
       "beat": "publish",
       "kind": "footage",
-      "take": "20261221T203254Z-e38c29",
-      "src_start": 41.1687,
-      "src_end": 47.066,
-      "speed": 1.0227,
-      "beat_src_start": 40.896
+      "take": "20261222T182447Z-b5ac32",
+      "src_start": 42.1592,
+      "src_end": 48.1329,
+      "speed": 1.0359,
+      "beat_src_start": 41.883
     },
     {
       "out_start": 70.0667,
-      "out_end": 70.9667,
+      "out_end": 71.1,
       "scene": "new-template",
       "beat": "clone",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 0.004,
-      "src_end": 0.904,
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 0.005,
+      "src_end": 1.0383,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 70.9667,
-      "out_end": 71.4667,
+      "out_start": 71.1,
+      "out_end": 71.6,
       "scene": "new-template",
       "beat": "clone",
       "kind": "fade",
@@ -290,20 +520,20 @@
       "speed": null
     },
     {
-      "out_start": 71.4667,
-      "out_end": 74.3667,
+      "out_start": 71.6,
+      "out_end": 74.7,
       "scene": "new-template",
       "beat": "clone",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 1.893,
-      "src_end": 4.793,
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 2.036,
+      "src_end": 5.136,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 74.3667,
-      "out_end": 74.8667,
+      "out_start": 74.7,
+      "out_end": 75.2,
       "scene": "new-template",
       "beat": "clone",
       "kind": "fade",
@@ -313,28 +543,28 @@
       "speed": null
     },
     {
-      "out_start": 74.8667,
-      "out_end": 76.7667,
+      "out_start": 75.2,
+      "out_end": 77.1333,
       "scene": "new-template",
       "beat": "clone",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 6.001,
-      "src_end": 7.901,
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 6.357,
+      "src_end": 8.282,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 76.7667,
+      "out_start": 77.1333,
       "out_end": 79.4333,
       "scene": "new-template",
       "beat": "clone",
       "kind": "hold",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 7.8717,
-      "src_end": 7.8717,
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 8.2487,
+      "src_end": 8.2487,
       "speed": 0.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
       "out_start": 79.4333,
@@ -348,8 +578,8 @@
       "speed": null
     },
     {
-      "out_start": 79.5667,
-      "out_end": 80.0667,
+      "out_start": 79.6333,
+      "out_end": 80.1333,
       "scene": "new-template",
       "beat": "rename",
       "kind": "fade",
@@ -359,16 +589,16 @@
       "speed": null
     },
     {
-      "out_start": 80.0667,
+      "out_start": 80.1333,
       "out_end": 86.2,
       "scene": "new-template",
       "beat": "rename",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 9.7166,
-      "src_end": 19.4146,
-      "speed": 1.5812,
-      "beat_src_start": 7.905
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 10.3781,
+      "src_end": 21.0816,
+      "speed": 1.7643,
+      "beat_src_start": 8.282
     },
     {
       "out_start": 86.2,
@@ -383,19 +613,19 @@
     },
     {
       "out_start": 86.4667,
-      "out_end": 91.0333,
+      "out_end": 91.0667,
       "scene": "new-template",
       "beat": "changes",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 20.1033,
-      "src_end": 24.9718,
-      "speed": 1.0661,
-      "beat_src_start": 19.819
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 21.8714,
+      "src_end": 26.9503,
+      "speed": 1.1041,
+      "beat_src_start": 21.577
     },
     {
-      "out_start": 91.0333,
-      "out_end": 91.5333,
+      "out_start": 91.0667,
+      "out_end": 91.5667,
       "scene": "new-template",
       "beat": "changes",
       "kind": "fade",
@@ -405,16 +635,16 @@
       "speed": null
     },
     {
-      "out_start": 91.5333,
+      "out_start": 91.5667,
       "out_end": 92.3333,
       "scene": "new-template",
       "beat": "changes",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 26.0341,
-      "src_end": 26.8869,
-      "speed": 1.0661,
-      "beat_src_start": 19.819
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 28.0521,
+      "src_end": 28.8985,
+      "speed": 1.1041,
+      "beat_src_start": 21.577
     },
     {
       "out_start": 92.3333,
@@ -433,11 +663,11 @@
       "scene": "new-template",
       "beat": "public",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 27.4527,
-      "src_end": 31.7161,
-      "speed": 1.0151,
-      "beat_src_start": 27.182
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 29.5047,
+      "src_end": 34.194,
+      "speed": 1.1165,
+      "beat_src_start": 29.207
     },
     {
       "out_start": 96.8,
@@ -456,35 +686,35 @@
       "scene": "new-template",
       "beat": "saved",
       "kind": "footage",
-      "take": "20261221T203346Z-184fc3",
-      "src_start": 32.4986,
-      "src_end": 41.0328,
-      "speed": 1.2134,
-      "beat_src_start": 32.175
+      "take": "20261222T182543Z-d82d8c",
+      "src_start": 35.0201,
+      "src_end": 43.6999,
+      "speed": 1.2341,
+      "beat_src_start": 34.691
     },
     {
       "out_start": 104.1,
-      "out_end": 110.3333,
+      "out_end": 110.4,
       "scene": "launch",
       "beat": "list",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 0.004,
-      "src_end": 6.2373,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 0.005,
+      "src_end": 6.305,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 110.3333,
+      "out_start": 110.4,
       "out_end": 111.3333,
       "scene": "launch",
       "beat": "list",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 6.2077,
-      "src_end": 6.2077,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 6.2857,
+      "src_end": 6.2857,
       "speed": 0.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.005
     },
     {
       "out_start": 111.3333,
@@ -499,19 +729,19 @@
     },
     {
       "out_start": 111.6,
-      "out_end": 111.9,
+      "out_end": 111.9667,
       "scene": "launch",
       "beat": "open",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 6.5077,
-      "src_end": 6.8077,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 6.5857,
+      "src_end": 6.9523,
       "speed": 1.0,
-      "beat_src_start": 6.241
+      "beat_src_start": 6.319
     },
     {
-      "out_start": 111.9,
-      "out_end": 112.4,
+      "out_start": 111.9667,
+      "out_end": 112.4667,
       "scene": "launch",
       "beat": "open",
       "kind": "fade",
@@ -521,16 +751,16 @@
       "speed": null
     },
     {
-      "out_start": 112.4,
+      "out_start": 112.4667,
       "out_end": 115.4667,
       "scene": "launch",
       "beat": "open",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 7.858,
-      "src_end": 10.9247,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 8.016,
+      "src_end": 11.008,
       "speed": 1.0,
-      "beat_src_start": 6.241
+      "beat_src_start": 6.319
     },
     {
       "out_start": 115.4667,
@@ -538,11 +768,11 @@
       "scene": "launch",
       "beat": "open",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 10.8967,
-      "src_end": 10.8967,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 10.9747,
+      "src_end": 10.9747,
       "speed": 0.0,
-      "beat_src_start": 6.241
+      "beat_src_start": 6.319
     },
     {
       "out_start": 115.6667,
@@ -557,27 +787,27 @@
     },
     {
       "out_start": 115.9333,
-      "out_end": 120.3667,
+      "out_end": 120.4333,
       "scene": "launch",
       "beat": "launch",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 11.1967,
-      "src_end": 15.63,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 11.2747,
+      "src_end": 15.7747,
       "speed": 1.0,
-      "beat_src_start": 10.93
+      "beat_src_start": 11.008
     },
     {
-      "out_start": 120.3667,
+      "out_start": 120.4333,
       "out_end": 123.1667,
       "scene": "launch",
       "beat": "launch",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 15.6077,
-      "src_end": 15.6077,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 15.7557,
+      "src_end": 15.7557,
       "speed": 0.0,
-      "beat_src_start": 10.93
+      "beat_src_start": 11.008
     },
     {
       "out_start": 123.1667,
@@ -592,27 +822,27 @@
     },
     {
       "out_start": 123.4333,
-      "out_end": 127.2333,
+      "out_end": 127.3,
       "scene": "launch",
       "beat": "planning",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 15.9117,
-      "src_end": 19.7117,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 16.0617,
+      "src_end": 19.9283,
       "speed": 1.0,
-      "beat_src_start": 15.641
+      "beat_src_start": 15.789
     },
     {
-      "out_start": 127.2333,
+      "out_start": 127.3,
       "out_end": 128.8333,
       "scene": "launch",
       "beat": "planning",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 19.6927,
-      "src_end": 19.6927,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 19.8967,
+      "src_end": 19.8967,
       "speed": 0.0,
-      "beat_src_start": 15.641
+      "beat_src_start": 15.789
     },
     {
       "out_start": 128.8333,
@@ -627,27 +857,27 @@
     },
     {
       "out_start": 129.1,
-      "out_end": 133.7,
+      "out_end": 133.7333,
       "scene": "launch",
       "beat": "applying",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 29.8217,
-      "src_end": 34.4217,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 35.0717,
+      "src_end": 39.705,
       "speed": 1.0,
-      "beat_src_start": 19.726
+      "beat_src_start": 19.93
     },
     {
-      "out_start": 133.7,
+      "out_start": 133.7333,
       "out_end": 134.6333,
       "scene": "launch",
       "beat": "applying",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 34.3997,
-      "src_end": 34.3997,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 39.6837,
+      "src_end": 39.6837,
       "speed": 0.0,
-      "beat_src_start": 19.726
+      "beat_src_start": 19.93
     },
     {
       "out_start": 134.6333,
@@ -662,43 +892,30 @@
     },
     {
       "out_start": 134.9,
-      "out_end": 139.7333,
+      "out_end": 139.5333,
       "scene": "launch",
       "beat": "active",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 35.5067,
-      "src_end": 40.34,
-      "speed": 1.0,
-      "beat_src_start": 34.433
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 41.0743,
+      "src_end": 45.7359,
+      "speed": 1.0061,
+      "beat_src_start": 39.717
     },
     {
-      "out_start": 139.7333,
+      "out_start": 139.5333,
       "out_end": 139.8,
       "scene": "launch",
-      "beat": "active",
-      "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 40.3117,
-      "src_end": 40.3117,
-      "speed": 0.0,
-      "beat_src_start": 34.433
+      "beat": "player",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 139.8,
-      "out_end": 140.0667,
-      "scene": "launch",
-      "beat": "player",
-      "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 40.345,
-      "src_end": 40.6117,
-      "speed": 1.0,
-      "beat_src_start": 40.345
-    },
-    {
-      "out_start": 140.0667,
-      "out_end": 140.5667,
+      "out_end": 140.3,
       "scene": "launch",
       "beat": "player",
       "kind": "fade",
@@ -708,138 +925,138 @@
       "speed": null
     },
     {
-      "out_start": 140.5667,
-      "out_end": 148.7,
+      "out_start": 140.3,
+      "out_end": 148.5333,
       "scene": "launch",
       "beat": "player",
       "kind": "footage",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 44.283,
-      "src_end": 52.4163,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 50.856,
+      "src_end": 59.0893,
       "speed": 1.0,
-      "beat_src_start": 40.345
+      "beat_src_start": 46.004
     },
     {
-      "out_start": 148.7,
-      "out_end": 150.2667,
+      "out_start": 148.5333,
+      "out_end": 150.0,
       "scene": "launch",
       "beat": "player",
       "kind": "hold",
-      "take": "20261221T203432Z-57271a",
-      "src_start": 52.3997,
-      "src_end": 52.3997,
+      "take": "20261222T182635Z-38ea88",
+      "src_start": 59.0667,
+      "src_end": 59.0667,
       "speed": 0.0,
-      "beat_src_start": 40.345
+      "beat_src_start": 46.004
     },
     {
-      "out_start": 150.2667,
-      "out_end": 156.5333,
+      "out_start": 150.0,
+      "out_end": 156.3333,
       "scene": "event",
       "beat": "list",
       "kind": "footage",
-      "take": "20261221T203530Z-e8b8d7",
-      "src_start": 0.004,
-      "src_end": 6.2707,
+      "take": "20261222T182741Z-aac8dd",
+      "src_start": 0.006,
+      "src_end": 6.3393,
       "speed": 1.0,
-      "beat_src_start": 0.004
+      "beat_src_start": 0.006
     },
     {
-      "out_start": 156.5333,
+      "out_start": 156.3333,
+      "out_end": 157.4333,
+      "scene": "event",
+      "beat": "list",
+      "kind": "hold",
+      "take": "20261222T182741Z-aac8dd",
+      "src_start": 6.3137,
+      "src_end": 6.3137,
+      "speed": 0.0,
+      "beat_src_start": 0.006
+    },
+    {
+      "out_start": 157.4333,
       "out_end": 157.7,
       "scene": "event",
-      "beat": "list",
-      "kind": "hold",
-      "take": "20261221T203530Z-e8b8d7",
-      "src_start": 6.2377,
-      "src_end": 6.2377,
-      "speed": 0.0,
-      "beat_src_start": 0.004
+      "beat": "members",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 157.7,
-      "out_end": 157.9667,
+      "out_end": 164.4,
       "scene": "event",
       "beat": "members",
+      "kind": "footage",
+      "take": "20261222T182741Z-aac8dd",
+      "src_start": 6.6137,
+      "src_end": 13.3,
+      "speed": 1.0,
+      "beat_src_start": 6.347
+    },
+    {
+      "out_start": 164.4,
+      "out_end": 167.2667,
+      "scene": "event",
+      "beat": "members",
+      "kind": "hold",
+      "take": "20261222T182741Z-aac8dd",
+      "src_start": 13.2667,
+      "src_end": 13.2667,
+      "speed": 0.0,
+      "beat_src_start": 6.347
+    },
+    {
+      "out_start": 167.2667,
+      "out_end": 175.7667,
+      "scene": "end",
+      "beat": "end",
+      "kind": "footage",
+      "take": "20261222T182802Z-da3381",
+      "src_start": 0.004,
+      "src_end": 8.504,
+      "speed": 1.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 175.7667,
+      "out_end": 177.6,
+      "scene": "end",
+      "beat": "end",
+      "kind": "hold",
+      "take": "20261222T182802Z-da3381",
+      "src_start": 8.4767,
+      "src_end": 8.4767,
+      "speed": 0.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 177.6,
+      "out_end": 177.8667,
+      "scene": "end",
+      "beat": "ended",
       "kind": "fade",
       "take": null,
       "src_start": null,
       "src_end": null,
       "speed": null
-    },
-    {
-      "out_start": 157.9667,
-      "out_end": 164.5333,
-      "scene": "event",
-      "beat": "members",
-      "kind": "footage",
-      "take": "20261221T203530Z-e8b8d7",
-      "src_start": 6.5377,
-      "src_end": 13.1,
-      "speed": 1.0,
-      "beat_src_start": 6.271
-    },
-    {
-      "out_start": 164.5333,
-      "out_end": 167.5333,
-      "scene": "event",
-      "beat": "members",
-      "kind": "hold",
-      "take": "20261221T203530Z-e8b8d7",
-      "src_start": 13.0667,
-      "src_end": 13.0667,
-      "speed": 0.0,
-      "beat_src_start": 6.271
-    },
-    {
-      "out_start": 167.5333,
-      "out_end": 175.9,
-      "scene": "end",
-      "beat": "end",
-      "kind": "footage",
-      "take": "20261221T203548Z-c56c78",
-      "src_start": 0.004,
-      "src_end": 8.3707,
-      "speed": 1.0,
-      "beat_src_start": 0.004
-    },
-    {
-      "out_start": 175.9,
-      "out_end": 177.8667,
-      "scene": "end",
-      "beat": "end",
-      "kind": "hold",
-      "take": "20261221T203548Z-c56c78",
-      "src_start": 8.3387,
-      "src_end": 8.3387,
-      "speed": 0.0,
-      "beat_src_start": 0.004
     },
     {
       "out_start": 177.8667,
-      "out_end": 178.1333,
-      "scene": "end",
-      "beat": "ended",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 178.1333,
-      "out_end": 186.6,
+      "out_end": 186.3333,
       "scene": "end",
       "beat": "ended",
       "kind": "footage",
-      "take": "20261221T203548Z-c56c78",
-      "src_start": 27.854,
-      "src_end": 37.666,
-      "speed": 1.1589,
-      "beat_src_start": 8.372
+      "take": "20261222T182802Z-da3381",
+      "src_start": 28.0367,
+      "src_end": 37.9656,
+      "speed": 1.1727,
+      "beat_src_start": 8.51
     },
     {
-      "out_start": 186.6,
-      "out_end": 193.8,
+      "out_start": 186.3333,
+      "out_end": 193.5333,
       "scene": "outro",
       "beat": "outro",
       "kind": "slide",
@@ -978,42 +1195,42 @@
     },
     {
       "beat": "player",
-      "out_start": 139.8,
+      "out_start": 139.5333,
       "cache_key": "659b7ccdb42ae05bd5745a35dded4cc9c5eb24209f65b1d11bfce951e4196f95",
       "duration_s": 9.68,
       "scene": "launch"
     },
     {
       "beat": "list",
-      "out_start": 151.6667,
+      "out_start": 151.4,
       "cache_key": "c8affe29e1549c0a6d439963f6e1dbbabc6cdcd587fe4de263e7ad44fe8e9e51",
       "duration_s": 6.05,
       "scene": "event"
     },
     {
       "beat": "members",
-      "out_start": 157.7,
+      "out_start": 157.4333,
       "cache_key": "af7a1cd6c10eda5bf148fcdba2c0348d726bcc3e5ce6844cdcb69c3e901bdf98",
       "duration_s": 9.04,
       "scene": "event"
     },
     {
       "beat": "end",
-      "out_start": 168.9333,
+      "out_start": 168.6667,
       "cache_key": "bdff6396f6a3cffc85f3351bc852c8925e319624995957aebaa28c2f30b0e9fe",
       "duration_s": 8.925,
       "scene": "end"
     },
     {
       "beat": "ended",
-      "out_start": 177.8666,
+      "out_start": 177.6,
       "cache_key": "879084261772dfb7189715c1bfe3f3750c33bb1385eaac3ab1eeaa1c4aa37a64",
       "duration_s": 7.93,
       "scene": "end"
     },
     {
       "beat": "outro",
-      "out_start": 188.0,
+      "out_start": 187.7333,
       "cache_key": "e4de58fda3e2588bfa5815a6a7f471373cd840120b2b7631217fc78b669b4451",
       "duration_s": 4.985,
       "scene": "outro"
@@ -1022,7 +1239,7 @@
   "warnings": [],
   "splice": {
     "base": "crucible-alloy.mp4",
-    "base_sha256": "697d0ca604d5b1f0b6b6612d36e91396db9ed25c8664ec42defedea3d69fc0b5",
+    "base_sha256": "dd61f1fb6ce138b2241c0cccc406a5afe22020e8db914f98a8259114cfece23f",
     "fresh": [
       "template",
       "new-template",
@@ -1036,5 +1253,41 @@
       "outro": "copy"
     },
     "dropped": []
-  }
+  },
+  "cut_from": {
+    "Alloy.Api": [
+      "3.8.2"
+    ],
+    "Alloy.Ui": [
+      "3.6.1"
+    ],
+    "Caster.Api": [
+      "3.9.0"
+    ],
+    "Caster.Ui": [
+      "3.10.0"
+    ],
+    "Console.Ui": [
+      "3.7.1"
+    ],
+    "Player.Api": [
+      "3.11.1"
+    ],
+    "Player.Ui": [
+      "3.8.1"
+    ],
+    "Steamfitter.Api": [
+      "3.11.3"
+    ],
+    "Steamfitter.Ui": [
+      "3.12.1"
+    ],
+    "Vm.Api": [
+      "3.14.1"
+    ],
+    "Vm.Ui": [
+      "3.10.1"
+    ]
+  },
+  "released": true
 }

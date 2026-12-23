@@ -11,6 +11,8 @@ Watch a 3-minute demonstration of how you use Alloy.
 
 If the video doesn't play in your browser, [download the Alloy demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-alloy.mp4).
 
+<!-- demo-video-versions: alloy -->
+
 ## Overview
 
 An **Alloy** Definition brings together a Player View, a Caster Directory, and a Steamfitter Scenario Template to create an event that is user-launchable. You can schedule an event to run for a set amount of time. Upon completion of the event, Alloy will clear up all related assets.

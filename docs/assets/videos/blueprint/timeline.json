@@ -27,7 +27,43 @@
       "title": "The MSEL and its contributors",
       "take": "20261204T153653Z-ea4b3e",
       "out_start": 25.5667,
-      "out_end": 55.1333
+      "out_end": 55.1333,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "teams",
@@ -35,7 +71,43 @@
       "title": "Teams and organizations",
       "take": "20261204T153736Z-7052ec",
       "out_start": 55.1333,
-      "out_end": 76.9
+      "out_end": 76.9,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "moves",
@@ -43,7 +115,43 @@
       "title": "Moves",
       "take": "20261204T153834Z-8d9e61",
       "out_start": 76.9,
-      "out_end": 91.6667
+      "out_end": 91.6667,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "injects",
@@ -51,7 +159,43 @@
       "title": "Injects on the timeline",
       "take": "20261204T154006Z-dce42b",
       "out_start": 91.6667,
-      "out_end": 141.3333
+      "out_end": 141.3333,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "integrations",
@@ -59,7 +203,43 @@
       "title": "What the other apps need",
       "take": "20261204T154111Z-acfff0",
       "out_start": 141.3333,
-      "out_end": 164.0667
+      "out_end": 164.0667,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "push",
@@ -67,7 +247,43 @@
       "title": "Pushing to the apps",
       "take": "20261204T154150Z-a54e76",
       "out_start": 164.0667,
-      "out_end": 184.8
+      "out_end": 184.8,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "gallery",
@@ -75,7 +291,16 @@
       "title": "The result in Gallery",
       "take": "20261204T154233Z-9fa10c",
       "out_start": 184.8,
-      "out_end": 198.3667
+      "out_end": 198.3667,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "exercise",
@@ -83,7 +308,43 @@
       "title": "During and after the exercise",
       "take": "20261204T154333Z-11361e",
       "out_start": 198.3667,
-      "out_end": 215.6667
+      "out_end": 215.6667,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0"
+        },
+        "CITE.Api": {
+          "tag": "1.14.0"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.0"
+        },
+        "Console.Ui": {
+          "tag": "3.7.0"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "Player.Api": {
+          "tag": "3.11.0"
+        },
+        "Player.Ui": {
+          "tag": "3.8.0"
+        },
+        "Vm.Api": {
+          "tag": "3.14.0"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "outro",
@@ -1202,5 +1463,41 @@
       "scene": "outro"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "cut_from": {
+    "Blueprint.Api": [
+      "1.10.0"
+    ],
+    "Blueprint.Ui": [
+      "1.12.0"
+    ],
+    "CITE.Api": [
+      "1.14.0"
+    ],
+    "CITE.Ui": [
+      "1.14.0"
+    ],
+    "Console.Ui": [
+      "3.7.0"
+    ],
+    "Gallery.Api": [
+      "1.13.0"
+    ],
+    "Gallery.Ui": [
+      "1.14.0"
+    ],
+    "Player.Api": [
+      "3.11.0"
+    ],
+    "Player.Ui": [
+      "3.8.0"
+    ],
+    "Vm.Api": [
+      "3.14.0"
+    ],
+    "Vm.Ui": [
+      "3.10.1"
+    ]
+  },
+  "released": true
 }

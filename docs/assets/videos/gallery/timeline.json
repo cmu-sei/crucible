@@ -27,7 +27,16 @@
       "title": "The collection",
       "take": "20261204T163618Z-a217ed",
       "out_start": 27.3,
-      "out_end": 69.7667
+      "out_end": 69.7667,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "new-article",
@@ -35,7 +44,16 @@
       "title": "Writing an article",
       "take": "20261204T163703Z-a5e159",
       "out_start": 69.7667,
-      "out_end": 94.6333
+      "out_end": 94.6333,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "teams",
@@ -43,7 +61,16 @@
       "title": "Who sees which article",
       "take": "20261204T163747Z-6f16b2",
       "out_start": 94.6333,
-      "out_end": 123.2
+      "out_end": 123.2,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "participant",
@@ -51,7 +78,16 @@
       "title": "The participant's wall and archive",
       "take": "20261204T163857Z-41a63e",
       "out_start": 123.2,
-      "out_end": 156.1333
+      "out_end": 156.1333,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "advance",
@@ -59,7 +95,16 @@
       "title": "Advancing the move",
       "take": "20261204T163934Z-1e5c7e",
       "out_start": 156.1333,
-      "out_end": 179.0333
+      "out_end": 179.0333,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "news",
@@ -67,7 +112,16 @@
       "title": "Move two reaches Incident Command",
       "take": "20261204T163957Z-bf488a",
       "out_start": 179.0333,
-      "out_end": 198.1333
+      "out_end": 198.1333,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.0"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "outro",
@@ -1081,5 +1135,14 @@
       "scene": "outro"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "cut_from": {
+    "Gallery.Api": [
+      "1.13.0"
+    ],
+    "Gallery.Ui": [
+      "1.14.0"
+    ]
+  },
+  "released": true
 }

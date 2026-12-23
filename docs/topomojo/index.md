@@ -13,6 +13,8 @@ Watch a 3-minute demonstration of how you use TopoMojo.
 
 If the video doesn't play in your browser, [download the TopoMojo demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-topomojo.mp4).
 
+<!-- demo-video-versions: topomojo -->
+
 ## Overview
 
 TopoMojo is a web application used for creating and delivering cybersecurity training labs and exercises. With TopoMojo, users can build and deploy labs in an isolated and secure virtual machine environment.

@@ -150,59 +150,59 @@ The event is active.
 The clock counts down the time
 left before Alloy ends it.
 
-00:02:19.835 --> 00:02:24.525
+00:02:19.568 --> 00:02:24.258
 Open Event takes the user into Player, to
 their own copy of the view, on their team.
 
-00:02:24.530 --> 00:02:26.643
+00:02:24.263 --> 00:02:26.376
 Player is where
 participants work during the
 
-00:02:26.643 --> 00:02:29.060
+00:02:26.376 --> 00:02:28.793
 exercise, with every app their team needs.
 
-00:02:31.677 --> 00:02:34.247
+00:02:31.410 --> 00:02:33.981
 Admins see every event
 in one list: who owns it,
 
-00:02:34.247 --> 00:02:37.272
+00:02:33.981 --> 00:02:37.005
 its status, when it started,
 and when it expires.
 
-00:02:37.740 --> 00:02:40.054
+00:02:37.473 --> 00:02:39.788
 Each event has a members
 list, with each person's
 
-00:02:40.054 --> 00:02:42.580
+00:02:39.788 --> 00:02:42.313
 role in the event,
 such as who can manage it.
 
-00:02:42.705 --> 00:02:46.265
+00:02:42.438 --> 00:02:45.998
 To bring teammates into the launch,
 the owner shares an invite link.
 
-00:02:48.933 --> 00:02:52.008
+00:02:48.667 --> 00:02:51.742
 When the work is done, the owner
 doesn't have to wait for the clock.
 
-00:02:52.008 --> 00:02:53.793
+00:02:51.742 --> 00:02:53.527
 End Event takes it all apart.
 
-00:02:53.793 --> 00:02:57.363
+00:02:53.527 --> 00:02:57.097
 Caster destroys the network, and
 Alloy deletes the copy of the view.
 
-00:02:57.872 --> 00:03:00.707
+00:02:57.605 --> 00:03:00.440
 A few seconds later the user
 can launch the template again.
 
-00:03:00.707 --> 00:03:03.041
+00:03:00.440 --> 00:03:02.775
 History keeps every
 launch, with who started
 
-00:03:03.041 --> 00:03:05.352
+00:03:02.775 --> 00:03:05.085
 it, its status, and when it changed.
 
-00:03:08.010 --> 00:03:12.565
+00:03:07.743 --> 00:03:12.298
 To learn more about Alloy and the rest of
 Crucible, see the Crucible documentation.

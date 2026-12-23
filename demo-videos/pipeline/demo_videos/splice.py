@@ -543,6 +543,7 @@ def splice_video(
     work_dir: Path | None = None,
     parallel: int = 2,
     old_keys: dict[tuple[str, str], set[str]] | None = None,
+    video_takes: Path | None = None,
 ) -> SplicedVideo:
     """Re-assemble the `fresh` scenes of `video`, reuse every other scene from `base`, and
     write the outputs `assemble_video` writes (plus `poster.jpg`) into `out_dir`.
@@ -551,6 +552,8 @@ def splice_video(
     Narration for the fresh scenes' beats. `keys`: (scene, beat) -> the narration cache keys
     of the reused scenes' beats now (`narration_keys`), and `old_keys` their keys under
     earlier cut revisions (`older_cut_keys`), for `check_narration`.
+    `video_takes`: this video's takes (<takes>/<video>), where a reused scene that the base
+    has no release marker for finds the take it names (`markers.splice_cut_from`).
     """
     parts = plan_splice(video, base.timeline, fresh)
     errors, warnings = check_narration(video, parts, base.timeline, keys, old_keys)
@@ -616,6 +619,10 @@ def splice_video(
                    "fresh": [p.scene for p in parts if p.fresh], "reused": how,
                    "dropped": dropped_scenes(video, base.timeline)},
     }
+    from . import markers
+
+    markers.annotate(timeline, markers.splice_cut_from(scenes, {sid: t.path for sid, t in takes.items()},
+                                                     video_takes))
 
     # captions: reused scenes keep the base's cues (by where each starts), shifted
     cues: list[captions.Cue] = []

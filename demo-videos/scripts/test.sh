@@ -7,10 +7,12 @@
 #    the Revision 3 rules of pipeline/demo_videos/rules.py);
 # 3. the narration style check (scripts/check_narration.py), after proving it fails on a
 #    banned word;
-# 4. byte-compiles every scene script, and checks the shell scripts' syntax;
-# 5. parses the manifests and examples under deploy/ (kubectl kustomize for deploy/grayspace/
+# 4. the release markers of the committed timelines (scripts/check_markers.py), after proving
+#    it fails on a draft scene;
+# 5. byte-compiles every scene script, and checks the shell scripts' syntax;
+# 6. parses the manifests and examples under deploy/ (kubectl kustomize for deploy/grayspace/
 #    when kubectl is installed), and runs deploy/stack/seed-users.py --list;
-# 6. terraform fmt and validate for the Caster Terraform (caster/alpine-vm, seed/caster/demo-vms)
+# 7. terraform fmt and validate for the Caster Terraform (caster/alpine-vm, seed/caster/demo-vms)
 #    when terraform is installed (validate downloads the providers; skipped when it can't).
 #
 # Needs uv. Takes under a minute once the venv exists.
@@ -44,6 +46,16 @@ if "${UV_RUN[@]}" python -I scripts/check_narration.py "$bad/video.yaml" 2>/dev/
   exit 1
 fi
 "${UV_RUN[@]}" python -I scripts/check_narration.py
+
+step "release markers of the committed timelines (scripts/check_markers.py)"
+cat > "$bad/timeline.json" <<'JSON'
+{"released": false, "scenes": [{"scene": "s", "kind": "app", "cut_from": {"draft": true}}]}
+JSON
+if "${UV_RUN[@]}" python -I scripts/check_markers.py "$bad/timeline.json" >/dev/null 2>&1; then
+  echo "check_markers.py passed a timeline with a draft scene" >&2
+  exit 1
+fi
+"${UV_RUN[@]}" python -I scripts/check_markers.py
 
 step "py_compile scene scripts, shell syntax"
 mapfile -t scripts < <(find videos -path '*/scenes/*.py' -type f | sort)

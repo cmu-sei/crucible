@@ -71,117 +71,117 @@ Over to a player.
 The game is on the home page, and opening
 it shows the dates and the team size.
 
-00:01:09.510 --> 00:01:12.570
+00:01:09.343 --> 00:01:12.403
 The player enrolls and becomes
 the captain of a new team.
 
-00:01:13.005 --> 00:01:14.545
+00:01:12.838 --> 00:01:14.378
 The captain names the team.
 
-00:01:14.545 --> 00:01:17.555
+00:01:14.378 --> 00:01:17.388
 The admin approves the name
 before other players see it.
 
-00:01:18.177 --> 00:01:19.765
+00:01:17.910 --> 00:01:19.498
 To bring in a teammate, the captain
 
-00:01:19.765 --> 00:01:22.117
+00:01:19.498 --> 00:01:21.850
 generates a team-up
 code and sends it over.
 
-00:01:24.782 --> 00:01:27.707
+00:01:24.515 --> 00:01:27.440
 A second player opens the
 same game and enrolls too.
 
-00:01:27.707 --> 00:01:30.972
+00:01:27.440 --> 00:01:30.705
 Then they paste in the captain's
 team-up code and join that team.
 
-00:01:31.467 --> 00:01:32.917
+00:01:31.233 --> 00:01:32.683
 Now they're on one team.
 
-00:01:32.917 --> 00:01:37.122
+00:01:32.683 --> 00:01:36.888
 The admin has approved the name in the
 meantime, so it shows SOC Day Shift.
 
-00:01:39.810 --> 00:01:42.140
+00:01:39.577 --> 00:01:41.907
 The team starts their
 competition session and goes to
 
-00:01:42.140 --> 00:01:44.840
+00:01:41.907 --> 00:01:44.607
 the Gameboard, where they
 play the game's challenges.
 
-00:01:44.840 --> 00:01:47.990
+00:01:44.607 --> 00:01:47.757
 Each challenge is a circle,
 with its name and points.
 
-00:01:47.990 --> 00:01:51.210
+00:01:47.757 --> 00:01:50.977
 The captain picks the forensics
 challenge, worth two hundred.
 
-00:01:51.725 --> 00:01:54.280
+00:01:51.492 --> 00:01:54.047
 Starting it tells TopoMojo
 to deploy a gamespace.
 
-00:01:54.280 --> 00:01:57.810
+00:01:54.047 --> 00:01:57.577
 That's a private copy of the lab's
 machines, for this team only.
 
-00:01:58.233 --> 00:02:01.698
+00:01:58.000 --> 00:02:01.465
 The gamespace lists its machines,
 each with a console link.
 
-00:02:01.698 --> 00:02:05.298
+00:02:01.465 --> 00:02:05.065
 The challenge text gives the team
 its evidence and asks the questions.
 
-00:02:05.733 --> 00:02:08.983
+00:02:05.500 --> 00:02:08.750
 This challenge gives an excerpt
 of a file audit as its evidence.
 
-00:02:08.983 --> 00:02:13.283
+00:02:08.750 --> 00:02:13.050
 Each question wants a short answer,
 like a file name, a machine or a time.
 
-00:02:13.283 --> 00:02:14.808
+00:02:13.050 --> 00:02:14.575
 The captain fills them in.
 
-00:02:15.325 --> 00:02:18.725
+00:02:15.092 --> 00:02:18.492
 All three are right, so the team
 gets the full two hundred points.
 
-00:02:18.725 --> 00:02:21.405
+00:02:18.492 --> 00:02:21.172
 The challenge's circle
 on the board turns green.
 
-00:02:24.058 --> 00:02:26.988
+00:02:23.825 --> 00:02:26.755
 Back with the admin, the
 game center lists every team.
 
-00:02:26.988 --> 00:02:29.923
+00:02:26.755 --> 00:02:29.690
 The new one is playing now,
 with two hundred points.
 
-00:02:30.338 --> 00:02:34.198
+00:02:30.105 --> 00:02:33.965
 The team's detail shows a timeline of
 its challenge, from start to finish.
 
-00:02:34.198 --> 00:02:37.788
+00:02:33.965 --> 00:02:37.555
 From here the admin can extend the
 session or send the team a message.
 
-00:02:38.243 --> 00:02:40.652
+00:02:38.010 --> 00:02:40.418
 On the scoreboard, SOC
 Day Shift sits fourth,
 
-00:02:40.652 --> 00:02:42.978
+00:02:40.418 --> 00:02:42.745
 behind three teams with more points.
 
-00:02:45.577 --> 00:02:47.751
+00:02:45.344 --> 00:02:47.518
 To learn more about
 Gameboard and the other
 
-00:02:47.751 --> 00:02:50.477
+00:02:47.518 --> 00:02:50.244
 Crucible apps, see the
 Crucible documentation.

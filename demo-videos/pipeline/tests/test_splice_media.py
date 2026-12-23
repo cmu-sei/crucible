@@ -90,6 +90,11 @@ def test_splice_one_slide_scene(base, tmp_path):
     tl = json.loads((out / "timeline.json").read_text())
     assert tl["splice"]["fresh"] == ["intro"]
     assert tl["splice"]["reused"] == {"title": "copy", "demo": "copy", "closing": "copy"}
+    # release markers: assemble marks the synthetic take legacy, splice keeps the base's
+    base_demo = next(s for s in base_tl["scenes"] if s["scene"] == "demo")
+    assert base_demo["cut_from"] == {"legacy": True} and base_tl["released"] is True
+    assert next(s for s in tl["scenes"] if s["scene"] == "demo")["cut_from"] == {"legacy": True}
+    assert tl["cut_from"] == {} and tl["released"] is True
 
     # durations: only the intro changed length
     old_a, old_b = scene_range(base_tl, "intro")
@@ -207,3 +212,27 @@ def test_splice_reencodes_scenes_that_dont_start_on_a_keyframe(base, tmp_path):
     x, y = frame_at(base.mp4, ba + mid), frame_at(res.mp4, oa + mid)
     assert len(x) == len(y) == 64 * 36
     assert sum(abs(p - q) for p, q in zip(x, y)) / len(x) < 4  # the same picture, give or take the encode
+
+
+def test_splice_marks_a_reused_scene_from_its_local_take(base, tmp_path):
+    # a base cut before release markers: its demo scene has no cut_from, but names a take
+    # that is still in the takes directory, so splice reads the releases from that take
+    old = tmp_path / "old-base"
+    shutil.copytree(base.mp4.parent, old)
+    tl = json.loads((old / "timeline.json").read_text())
+    demo = next(s for s in tl["scenes"] if s["scene"] == "demo")
+    demo.pop("cut_from")
+    (old / "timeline.json").write_text(json.dumps(tl))
+    take = tmp_path / "takes" / tl["video"] / "demo" / demo["take"]
+    take.mkdir(parents=True)
+    (take / "meta.json").write_text(json.dumps({"format": 1, "ok": True}))
+    (take / "fingerprint.json").write_text(json.dumps({"format": 1, "inputs": {"app/Caster.Ui": "3.10.0@abc"}}))
+    vdir = edited_video(tmp_path / "videos" / "synthetic", intro=LONGER_INTRO)
+    out = tmp_path / "out"
+    assert cli.main(["splice", "--video", str(vdir), "--base", str(old), "--cache", str(tmp_path / "cache"),
+                     "--fake-narration", "--takes", str(tmp_path / "takes"), "--scene", "intro",
+                     "--out", str(out)]) == 0
+    got = json.loads((out / "timeline.json").read_text())
+    assert next(s for s in got["scenes"] if s["scene"] == "demo")["cut_from"] == {
+        "Caster.Ui": {"tag": "3.10.0", "commit": "abc"}}
+    assert got["cut_from"] == {"Caster.Ui": ["3.10.0"]}

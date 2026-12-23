@@ -11,6 +11,8 @@ Watch a 4-minute demonstration of how you use Caster.
 
 If the video doesn't play in your browser, [download the Caster demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-caster.mp4).
 
+<!-- demo-video-versions: caster -->
+
 ## Overview
 
 **Caster** is the deployment component of the Crucible framework. It uses [Terraform](https://www.terraform.io/), an open source Infrastructure-as-Code tool, to define and apply infrastructure configurations.

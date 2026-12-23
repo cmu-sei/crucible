@@ -27,7 +27,17 @@
       "title": "The workspace and its templates",
       "take": "20261221T193603Z-e07984",
       "out_start": 25.7667,
-      "out_end": 61.1667
+      "out_end": 61.1667,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
     },
     {
       "scene": "document",
@@ -35,7 +45,17 @@
       "title": "The challenge document",
       "take": "20261221T193646Z-cced9c",
       "out_start": 61.1667,
-      "out_end": 78.9333
+      "out_end": 78.9333,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
     },
     {
       "scene": "challenge",
@@ -43,7 +63,17 @@
       "title": "Questions, answers and variants",
       "take": "20261221T193722Z-b651a9",
       "out_start": 78.9333,
-      "out_end": 102.0
+      "out_end": 102.0,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
     },
     {
       "scene": "gamespace",
@@ -51,7 +81,17 @@
       "title": "A player's gamespace",
       "take": "20261221T193752Z-712e55",
       "out_start": 102.0,
-      "out_end": 151.9667
+      "out_end": 151.9667,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
     },
     {
       "scene": "transforms",
@@ -59,7 +99,17 @@
       "title": "Transforms",
       "take": "20261221T193856Z-42063e",
       "out_start": 151.9667,
-      "out_end": 183.2667
+      "out_end": 183.2667,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
     },
     {
       "scene": "reuse",
@@ -1105,5 +1155,14 @@
       "outro": "copy"
     },
     "dropped": []
-  }
+  },
+  "cut_from": {
+    "TopoMojo": [
+      "2.13.0"
+    ],
+    "TopoMojo-ui": [
+      "2.9.0"
+    ]
+  },
+  "released": true
 }

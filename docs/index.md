@@ -15,6 +15,8 @@ Watch a 6-minute demonstration that follows one exercise through the Crucible ap
 
 If the video doesn't play in your browser, [download the Crucible demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-platform.mp4).
 
+<!-- demo-video-versions: platform -->
+
 ## Key Features
 
 - Open source application framework built on Angular and .NET Core software frameworks

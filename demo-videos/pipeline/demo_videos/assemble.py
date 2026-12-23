@@ -557,6 +557,9 @@ def assemble_video(
     stem = video.output_name
     timeline = tl.build_timeline(video.id, f"{stem}.mp4", [j.plan for j in jobs])
     timeline["warnings"] = warnings
+    from . import markers
+
+    markers.annotate(timeline, {sid: markers.take_cut_from(t.path) for sid, t in takes.items() if t is not None})
     files = captions.write_outputs(video, timeline, narrations, out_dir)
     srt, vtt, md, chapters = files.srt, files.vtt, files.transcript, files.chapters
     cues = captions.build_cues(captions.placements_from_timeline(timeline, narrations))

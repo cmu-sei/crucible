@@ -65,6 +65,7 @@ class StackConfig:
     password_env_prefix: str = "DEMO_VIDEOS_PASSWORD_"
     passwords: dict[str, str] = field(default_factory=dict)  # tests only; never commit real ones
     usernames: dict[str, str] = field(default_factory=dict)  # seed user -> Keycloak login name
+    source_root: str | None = None  # where the app clones are (releases.yaml paths are relative to it)
     source: str = "<default>"
     fixture_base: str | None = None  # set by the recorder once its fixture server runs
 
@@ -178,6 +179,7 @@ def parse(data: dict[str, Any], source: str = "<dict>") -> StackConfig:
         password_env_prefix=str(users.get("password_env_prefix") or "DEMO_VIDEOS_PASSWORD_"),
         passwords=dict(users.get("passwords") or {}),
         usernames={str(k): str(v) for k, v in (users.get("usernames") or {}).items()},
+        source_root=str(data["source_root"]) if data.get("source_root") else None,
         source=source,
     )
 
@@ -195,6 +197,8 @@ def load(path: str | Path | None = None) -> StackConfig:
     cfg = parse(data, str(p))
     if cfg.passwords_file and not Path(cfg.passwords_file).is_absolute():
         cfg.passwords_file = str(p.parent / cfg.passwords_file)  # relative to the config file
+    if cfg.source_root and not Path(cfg.source_root).is_absolute():
+        cfg.source_root = str(p.parent / cfg.source_root)
     if cfg.keycloak_ca_file and not Path(cfg.keycloak_ca_file).is_absolute():
         cfg.keycloak_ca_file = str(p.parent / cfg.keycloak_ca_file)
     return cfg

@@ -27,7 +27,16 @@
       "title": "The task tree",
       "take": "20261204T170327Z-e2e9ef",
       "out_start": 38.0333,
-      "out_end": 82.4333
+      "out_end": 82.4333,
+      "cut_from": {
+        "Steamfitter.Api": {
+          "tag": "3.11.2"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "new-task",
@@ -35,7 +44,16 @@
       "title": "Adding a follow-on task",
       "take": "20261204T170414Z-5c37ec",
       "out_start": 82.4333,
-      "out_end": 121.2
+      "out_end": 121.2,
+      "cut_from": {
+        "Steamfitter.Api": {
+          "tag": "3.11.2"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "create-scenario",
@@ -43,7 +61,16 @@
       "title": "From template to scenario",
       "take": "20261204T170458Z-a7f359",
       "out_start": 121.2,
-      "out_end": 148.3
+      "out_end": 148.3,
+      "cut_from": {
+        "Steamfitter.Api": {
+          "tag": "3.11.2"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "run",
@@ -51,7 +78,16 @@
       "title": "Running a scenario",
       "take": "20261204T170530Z-c4af9c",
       "out_start": 148.3,
-      "out_end": 178.3
+      "out_end": 178.3,
+      "cut_from": {
+        "Steamfitter.Api": {
+          "tag": "3.11.2"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "outro",
@@ -938,5 +974,14 @@
       "scene": "outro"
     }
   ],
-  "warnings": []
+  "warnings": [],
+  "cut_from": {
+    "Steamfitter.Api": [
+      "3.11.2"
+    ],
+    "Steamfitter.Ui": [
+      "3.12.0"
+    ]
+  },
+  "released": true
 }

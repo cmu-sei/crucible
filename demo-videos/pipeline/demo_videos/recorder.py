@@ -266,6 +266,7 @@ def record_scene(
     stack_config: dict[str, Any] | None = None,
     dry_run: bool = False,
     display: int | None = None,
+    unreleased: bool = False,
 ) -> Take:
     """Record `scene` of `video` into a new take under `takes_dir/<video>/<scene>/`.
 
@@ -275,6 +276,8 @@ def record_scene(
     `dry_run`: no capture and `submits=True` actions skipped; the take has events.jsonl and
     meta.json (with `"dry_run": true`) but no clip.mkv.
     `display`: the X display number; default picks a free one, so takes can run in parallel.
+    `unreleased`: record even when the app clones aren't at their release pins
+    (releases.yaml); the take is a draft (`"draft": true`), never linked to its fingerprint.
 
     Only app scenes are recorded here; slide scenes are rendered by the assembler.
 
@@ -308,6 +311,15 @@ def record_scene(
         seed_package(root).core.configure_tls(stack)
     except ImportError:
         pass
+    from .fingerprint import release_apps
+    from .releases import ReleaseError, release_gate
+
+    try:  # before anything starts, so a refused scene costs no recording
+        src = os.environ.get("DEMO_VIDEOS_SOURCE_ROOT") or stack.source_root
+        apps_meta, draft = release_gate(root, release_apps(scene), Path(src) if src else None,
+                                        unreleased=unreleased or dry_run)
+    except ReleaseError as e:
+        raise RecordError(f"{scene.id}: {e}") from None
     created = datetime.now(UTC)
     take_id = new_take_id(created)
     scene_dir = Path(takes_dir) / video.id / scene.id
@@ -338,6 +350,8 @@ def record_scene(
         "screen": dict(SCREEN),
         "chromium": {"version": None, "flags": []},
         "capture": None,
+        "apps": apps_meta,
+        "draft": draft and not dry_run,
     }
     fp = _footage_fingerprint(root, video, scene)
     meta["footage_fingerprint"] = fp.value if fp else None
@@ -449,11 +463,17 @@ def record_scene(
         raise RecordError(error, take)
     if not dry_run:
         _update_latest(scene_dir, take_dir)
-        if fp is not None:
+        if should_link(dry_run=dry_run, draft=draft, fp=fp):
             from .fingerprint import link_take
 
             link_take(take_dir, fp, "record")
     return take
+
+
+def should_link(*, dry_run: bool, draft: bool, fp) -> bool:
+    """Whether a finished take is addressed by its footage fingerprint, so render, recut and
+    takes reuse it: only release takes (not dry runs or drafts) that have a fingerprint."""
+    return fp is not None and not dry_run and not draft
 
 
 def _footage_fingerprint(root: Path, video: Video, scene: Scene):

@@ -2,7 +2,7 @@
   "format": 1,
   "video": "caster",
   "output": "crucible-caster.mp4",
-  "duration_s": 258.8333,
+  "duration_s": 258.7333,
   "fps": 30,
   "scenes": [
     {
@@ -25,65 +25,132 @@
       "scene": "project",
       "kind": "app",
       "title": "The project and its shared files",
-      "take": "20261221T195215Z-d2863b",
+      "take": "20261222T182104Z-25fb46",
       "out_start": 27.7333,
-      "out_end": 68.4
+      "out_end": 68.4,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        }
+      }
     },
     {
       "scene": "network",
       "kind": "app",
       "title": "A team's network",
-      "take": "20261221T191421Z-7debca",
+      "take": "20261222T182154Z-72e4c0",
       "out_start": 68.4,
-      "out_end": 107.4
+      "out_end": 107.1333,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        }
+      }
     },
     {
       "scene": "edit",
       "kind": "app",
       "title": "Editing in the browser",
-      "take": "20261221T191534Z-85e153",
-      "out_start": 107.4,
-      "out_end": 130.2
+      "take": "20261222T182322Z-6daab4",
+      "out_start": 107.1333,
+      "out_end": 130.0667,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        }
+      }
     },
     {
       "scene": "workspaces",
       "kind": "app",
       "title": "A workspace per team",
-      "take": "20261221T191607Z-929c9c",
-      "out_start": 130.2,
-      "out_end": 165.3333
+      "take": "20261222T182351Z-0e8b7f",
+      "out_start": 130.0667,
+      "out_end": 165.2333,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        }
+      }
     },
     {
       "scene": "run",
       "kind": "app",
       "title": "Plan, apply and destroy",
       "take": "20261204T153939Z-c43f54",
-      "out_start": 165.3333,
-      "out_end": 206.1
+      "out_start": 165.2333,
+      "out_end": 206.0,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.8.1"
+        },
+        "Caster.Ui": {
+          "tag": "3.9.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "register",
       "kind": "app",
       "title": "Registering the VMs in Player",
       "take": "20261204T175113Z-c21d7c",
-      "out_start": 206.1,
-      "out_end": 235.4333
+      "out_start": 206.0,
+      "out_end": 235.3333,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.8.1"
+        },
+        "Caster.Ui": {
+          "tag": "3.9.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "player",
       "kind": "app",
       "title": "The VMs in Player",
       "take": "20261204T181043Z-3c447c",
-      "out_start": 235.4333,
-      "out_end": 251.6333
+      "out_start": 235.3333,
+      "out_end": 251.5333,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.8.1"
+        },
+        "Caster.Ui": {
+          "tag": "3.9.0"
+        },
+        "source": "original stack config, 2026-12-08"
+      }
     },
     {
       "scene": "outro",
       "kind": "slide",
       "title": "Learn more",
       "take": null,
-      "out_start": 251.6333,
-      "out_end": 258.8333
+      "out_start": 251.5333,
+      "out_end": 258.7333
     }
   ],
   "segments": [
@@ -133,27 +200,27 @@
     },
     {
       "out_start": 27.7333,
-      "out_end": 34.7,
+      "out_end": 34.8667,
       "scene": "project",
       "beat": "open",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 0.005,
-      "src_end": 6.964,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 0.01,
+      "src_end": 7.14,
       "speed": 1.0,
-      "beat_src_start": 0.005
+      "beat_src_start": 0.01
     },
     {
-      "out_start": 34.7,
+      "out_start": 34.8667,
       "out_end": 37.0667,
       "scene": "project",
       "beat": "open",
       "kind": "hold",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 6.9307,
-      "src_end": 6.9307,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 7.1067,
+      "src_end": 7.1067,
       "speed": 0.0,
-      "beat_src_start": 0.005
+      "beat_src_start": 0.01
     },
     {
       "out_start": 37.0667,
@@ -172,11 +239,11 @@
       "scene": "project",
       "beat": "providers",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 7.2307,
-      "src_end": 9.1973,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 7.4067,
+      "src_end": 9.3733,
       "speed": 1.0,
-      "beat_src_start": 6.964
+      "beat_src_start": 7.14
     },
     {
       "out_start": 39.3,
@@ -191,27 +258,27 @@
     },
     {
       "out_start": 39.8,
-      "out_end": 50.6667,
+      "out_end": 50.9667,
       "scene": "project",
       "beat": "providers",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 10.742,
-      "src_end": 21.598,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 11.136,
+      "src_end": 22.3027,
       "speed": 1.0,
-      "beat_src_start": 6.964
+      "beat_src_start": 7.14
     },
     {
-      "out_start": 50.6667,
+      "out_start": 50.9667,
       "out_end": 52.0,
       "scene": "project",
       "beat": "providers",
       "kind": "hold",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 21.5647,
-      "src_end": 21.5647,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 22.2697,
+      "src_end": 22.2697,
       "speed": 0.0,
-      "beat_src_start": 6.964
+      "beat_src_start": 7.14
     },
     {
       "out_start": 52.0,
@@ -226,19 +293,19 @@
     },
     {
       "out_start": 52.2667,
-      "out_end": 52.7667,
+      "out_end": 52.8333,
       "scene": "project",
       "beat": "range",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 21.8647,
-      "src_end": 22.3647,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 22.5697,
+      "src_end": 23.1363,
       "speed": 1.0,
-      "beat_src_start": 21.598
+      "beat_src_start": 22.303
     },
     {
-      "out_start": 52.7667,
-      "out_end": 53.2667,
+      "out_start": 52.8333,
+      "out_end": 53.3333,
       "scene": "project",
       "beat": "range",
       "kind": "fade",
@@ -248,28 +315,28 @@
       "speed": null
     },
     {
-      "out_start": 53.2667,
-      "out_end": 59.0,
+      "out_start": 53.3333,
+      "out_end": 59.3,
       "scene": "project",
       "beat": "range",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 23.443,
-      "src_end": 29.1763,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 24.235,
+      "src_end": 30.196,
       "speed": 1.0,
-      "beat_src_start": 21.598
+      "beat_src_start": 22.303
     },
     {
-      "out_start": 59.0,
+      "out_start": 59.3,
       "out_end": 59.5,
       "scene": "project",
       "beat": "range",
       "kind": "hold",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 29.1437,
-      "src_end": 29.1437,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 30.1627,
+      "src_end": 30.1627,
       "speed": 0.0,
-      "beat_src_start": 21.598
+      "beat_src_start": 22.303
     },
     {
       "out_start": 59.5,
@@ -284,19 +351,19 @@
     },
     {
       "out_start": 59.7667,
-      "out_end": 60.3333,
+      "out_end": 60.2,
       "scene": "project",
       "beat": "variables",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 29.4437,
-      "src_end": 30.0103,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 30.4627,
+      "src_end": 30.896,
       "speed": 1.0,
-      "beat_src_start": 29.177
+      "beat_src_start": 30.196
     },
     {
-      "out_start": 60.3333,
-      "out_end": 60.8333,
+      "out_start": 60.2,
+      "out_end": 60.7,
       "scene": "project",
       "beat": "variables",
       "kind": "fade",
@@ -306,28 +373,28 @@
       "speed": null
     },
     {
-      "out_start": 60.8333,
-      "out_end": 67.8667,
+      "out_start": 60.7,
+      "out_end": 67.8333,
       "scene": "project",
       "beat": "variables",
       "kind": "footage",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 31.086,
-      "src_end": 38.1193,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 31.965,
+      "src_end": 39.0983,
       "speed": 1.0,
-      "beat_src_start": 29.177
+      "beat_src_start": 30.196
     },
     {
-      "out_start": 67.8667,
+      "out_start": 67.8333,
       "out_end": 68.4,
       "scene": "project",
       "beat": "variables",
       "kind": "hold",
-      "take": "20261221T195215Z-d2863b",
-      "src_start": 38.0997,
-      "src_end": 38.0997,
+      "take": "20261222T182104Z-25fb46",
+      "src_start": 39.0667,
+      "src_end": 39.0667,
       "speed": 0.0,
-      "beat_src_start": 29.177
+      "beat_src_start": 30.196
     },
     {
       "out_start": 68.4,
@@ -335,11 +402,11 @@
       "scene": "network",
       "beat": "tree",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 0.037,
-      "src_end": 6.7652,
-      "speed": 1.1534,
-      "beat_src_start": 0.037
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 0.006,
+      "src_end": 5.9309,
+      "speed": 1.0157,
+      "beat_src_start": 0.006
     },
     {
       "out_start": 74.2333,
@@ -354,7 +421,19 @@
     },
     {
       "out_start": 74.5,
-      "out_end": 75.0,
+      "out_end": 74.5667,
+      "scene": "network",
+      "beat": "segments",
+      "kind": "footage",
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 6.4911,
+      "src_end": 6.5634,
+      "speed": 1.0842,
+      "beat_src_start": 6.202
+    },
+    {
+      "out_start": 74.5667,
+      "out_end": 75.0667,
       "scene": "network",
       "beat": "segments",
       "kind": "fade",
@@ -364,20 +443,20 @@
       "speed": null
     },
     {
-      "out_start": 75.0,
-      "out_end": 80.3666,
+      "out_start": 75.0667,
+      "out_end": 80.1667,
       "scene": "network",
       "beat": "segments",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 10.6314,
-      "src_end": 17.3548,
-      "speed": 1.2528,
-      "beat_src_start": 7.073
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 8.5871,
+      "src_end": 14.1165,
+      "speed": 1.0842,
+      "beat_src_start": 6.202
     },
     {
-      "out_start": 80.3666,
-      "out_end": 80.8666,
+      "out_start": 80.1667,
+      "out_end": 80.6667,
       "scene": "network",
       "beat": "segments",
       "kind": "fade",
@@ -387,44 +466,43 @@
       "speed": null
     },
     {
-      "out_start": 80.8666,
-      "out_end": 82.8,
+      "out_start": 80.6667,
+      "out_end": 82.5667,
       "scene": "network",
       "beat": "segments",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 18.9764,
-      "src_end": 21.3985,
-      "speed": 1.2528,
-      "beat_src_start": 7.073
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 15.3261,
+      "src_end": 17.3861,
+      "speed": 1.0842,
+      "beat_src_start": 6.202
     },
     {
-      "out_start": 82.8,
+      "out_start": 82.5667,
       "out_end": 82.8333,
       "scene": "network",
-      "beat": "segments",
-      "kind": "hold",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 21.3787,
-      "src_end": 21.3787,
-      "speed": 0.0,
-      "beat_src_start": 7.073
+      "beat": "workstations",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 82.8333,
-      "out_end": 83.6,
+      "out_end": 83.2667,
       "scene": "network",
       "beat": "workstations",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 21.412,
-      "src_end": 22.3346,
-      "speed": 1.2034,
-      "beat_src_start": 21.412
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 17.9559,
+      "src_end": 18.4122,
+      "speed": 1.0532,
+      "beat_src_start": 17.675
     },
     {
-      "out_start": 83.6,
-      "out_end": 84.1,
+      "out_start": 83.2667,
+      "out_end": 83.7667,
       "scene": "network",
       "beat": "workstations",
       "kind": "fade",
@@ -434,43 +512,43 @@
       "speed": null
     },
     {
-      "out_start": 84.1,
-      "out_end": 93.4,
+      "out_start": 83.7667,
+      "out_end": 93.1333,
       "scene": "network",
       "beat": "workstations",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 23.8577,
-      "src_end": 35.0493,
-      "speed": 1.2034,
-      "beat_src_start": 21.412
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 19.6096,
+      "src_end": 29.4746,
+      "speed": 1.0532,
+      "beat_src_start": 17.675
+    },
+    {
+      "out_start": 93.1333,
+      "out_end": 93.4,
+      "scene": "network",
+      "beat": "cloudinit",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 93.4,
-      "out_end": 93.6666,
-      "scene": "network",
-      "beat": "cloudinit",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 93.6666,
-      "out_end": 96.2,
+      "out_end": 96.1667,
       "scene": "network",
       "beat": "cloudinit",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 35.689,
-      "src_end": 38.8711,
-      "speed": 1.2561,
-      "beat_src_start": 35.354
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 30.045,
+      "src_end": 33.1371,
+      "speed": 1.1176,
+      "beat_src_start": 29.747
     },
     {
-      "out_start": 96.2,
-      "out_end": 96.7,
+      "out_start": 96.1667,
+      "out_end": 96.6667,
       "scene": "network",
       "beat": "cloudinit",
       "kind": "fade",
@@ -480,20 +558,43 @@
       "speed": null
     },
     {
-      "out_start": 96.7,
+      "out_start": 96.6667,
+      "out_end": 100.2667,
+      "scene": "network",
+      "beat": "cloudinit",
+      "kind": "footage",
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 34.3428,
+      "src_end": 38.3662,
+      "speed": 1.1176,
+      "beat_src_start": 29.747
+    },
+    {
+      "out_start": 100.2667,
       "out_end": 100.5333,
       "scene": "network",
-      "beat": "cloudinit",
-      "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 40.3041,
-      "src_end": 45.1191,
-      "speed": 1.2561,
-      "beat_src_start": 35.354
+      "beat": "player",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 100.5333,
-      "out_end": 100.8,
+      "out_end": 100.9667,
+      "scene": "network",
+      "beat": "player",
+      "kind": "footage",
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 38.9223,
+      "src_end": 39.3599,
+      "speed": 1.0098,
+      "beat_src_start": 38.653
+    },
+    {
+      "out_start": 100.9667,
+      "out_end": 101.4667,
       "scene": "network",
       "beat": "player",
       "kind": "fade",
@@ -503,264 +604,277 @@
       "speed": null
     },
     {
-      "out_start": 100.8,
-      "out_end": 101.3666,
+      "out_start": 101.4667,
+      "out_end": 107.1333,
       "scene": "network",
       "beat": "player",
       "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 45.7594,
-      "src_end": 46.387,
-      "speed": 1.1076,
-      "beat_src_start": 45.464
+      "take": "20261222T182154Z-72e4c0",
+      "src_start": 40.4419,
+      "src_end": 46.1641,
+      "speed": 1.0098,
+      "beat_src_start": 38.653
     },
     {
-      "out_start": 101.3666,
-      "out_end": 101.8666,
-      "scene": "network",
-      "beat": "player",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 101.8666,
-      "out_end": 107.4,
-      "scene": "network",
-      "beat": "player",
-      "kind": "footage",
-      "take": "20261221T191421Z-7debca",
-      "src_start": 47.6338,
-      "src_end": 53.7625,
-      "speed": 1.1076,
-      "beat_src_start": 45.464
-    },
-    {
-      "out_start": 107.4,
-      "out_end": 114.7666,
+      "out_start": 107.1333,
+      "out_end": 114.0,
       "scene": "edit",
       "beat": "edit",
       "kind": "footage",
-      "take": "20261221T191534Z-85e153",
-      "src_start": 0.008,
-      "src_end": 7.3747,
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 0.007,
+      "src_end": 6.8737,
       "speed": 1.0,
-      "beat_src_start": 0.008
+      "beat_src_start": 0.007
     },
     {
-      "out_start": 114.7666,
-      "out_end": 116.4333,
+      "out_start": 114.0,
+      "out_end": 116.1667,
       "scene": "edit",
       "beat": "edit",
       "kind": "hold",
-      "take": "20261221T191534Z-85e153",
-      "src_start": 7.3497,
-      "src_end": 7.3497,
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 6.8507,
+      "src_end": 6.8507,
       "speed": 0.0,
-      "beat_src_start": 0.008
+      "beat_src_start": 0.007
+    },
+    {
+      "out_start": 116.1667,
+      "out_end": 116.4333,
+      "scene": "edit",
+      "beat": "save",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
     },
     {
       "out_start": 116.4333,
-      "out_end": 116.7,
-      "scene": "edit",
-      "beat": "save",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 116.7,
-      "out_end": 123.1666,
+      "out_end": 123.0,
       "scene": "edit",
       "beat": "save",
       "kind": "footage",
-      "take": "20261221T191534Z-85e153",
-      "src_start": 7.6832,
-      "src_end": 14.962,
-      "speed": 1.1256,
-      "beat_src_start": 7.383
-    },
-    {
-      "out_start": 123.1666,
-      "out_end": 123.4333,
-      "scene": "edit",
-      "beat": "versions",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 123.4333,
-      "out_end": 128.8666,
-      "scene": "edit",
-      "beat": "versions",
-      "kind": "footage",
-      "take": "20261221T191534Z-85e153",
-      "src_start": 15.5287,
-      "src_end": 20.962,
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 7.1507,
+      "src_end": 13.7173,
       "speed": 1.0,
-      "beat_src_start": 15.262
+      "beat_src_start": 6.884
     },
     {
-      "out_start": 128.8666,
-      "out_end": 130.2,
+      "out_start": 123.0,
+      "out_end": 123.0333,
+      "scene": "edit",
+      "beat": "save",
+      "kind": "hold",
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 13.6917,
+      "src_end": 13.6917,
+      "speed": 0.0,
+      "beat_src_start": 6.884
+    },
+    {
+      "out_start": 123.0333,
+      "out_end": 123.1667,
+      "scene": "edit",
+      "beat": "versions",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 123.1667,
+      "out_end": 128.4,
+      "scene": "edit",
+      "beat": "versions",
+      "kind": "footage",
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 13.8583,
+      "src_end": 19.0917,
+      "speed": 1.0,
+      "beat_src_start": 13.725
+    },
+    {
+      "out_start": 128.4,
+      "out_end": 130.0667,
       "scene": "edit",
       "beat": "versions",
       "kind": "hold",
-      "take": "20261221T191534Z-85e153",
-      "src_start": 20.9327,
-      "src_end": 20.9327,
+      "take": "20261222T182322Z-6daab4",
+      "src_start": 19.0667,
+      "src_end": 19.0667,
       "speed": 0.0,
-      "beat_src_start": 15.262
+      "beat_src_start": 13.725
     },
     {
-      "out_start": 130.2,
-      "out_end": 143.1666,
+      "out_start": 130.0667,
+      "out_end": 142.5333,
       "scene": "workspaces",
       "beat": "list",
       "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 0.009,
-      "src_end": 13.187,
-      "speed": 1.0163,
-      "beat_src_start": 0.009
-    },
-    {
-      "out_start": 143.1666,
-      "out_end": 143.4333,
-      "scene": "workspaces",
-      "beat": "vars",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 143.4333,
-      "out_end": 144.7333,
-      "scene": "workspaces",
-      "beat": "vars",
-      "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 13.7259,
-      "src_end": 15.032,
-      "speed": 1.0047,
-      "beat_src_start": 13.458
-    },
-    {
-      "out_start": 144.7333,
-      "out_end": 145.2333,
-      "scene": "workspaces",
-      "beat": "vars",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 145.2333,
-      "out_end": 152.7333,
-      "scene": "workspaces",
-      "beat": "vars",
-      "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 17.2073,
-      "src_end": 24.7426,
-      "speed": 1.0047,
-      "beat_src_start": 13.458
-    },
-    {
-      "out_start": 152.7333,
-      "out_end": 153.0,
-      "scene": "workspaces",
-      "beat": "compare",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 153.0,
-      "out_end": 154.4333,
-      "scene": "workspaces",
-      "beat": "compare",
-      "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 25.3774,
-      "src_end": 27.304,
-      "speed": 1.3441,
-      "beat_src_start": 25.019
-    },
-    {
-      "out_start": 154.4333,
-      "out_end": 154.9333,
-      "scene": "workspaces",
-      "beat": "compare",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 154.9333,
-      "out_end": 160.3,
-      "scene": "workspaces",
-      "beat": "compare",
-      "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 28.8941,
-      "src_end": 36.1074,
-      "speed": 1.3441,
-      "beat_src_start": 25.019
-    },
-    {
-      "out_start": 160.3,
-      "out_end": 160.5666,
-      "scene": "workspaces",
-      "beat": "add",
-      "kind": "fade",
-      "take": null,
-      "src_start": null,
-      "src_end": null,
-      "speed": null
-    },
-    {
-      "out_start": 160.5666,
-      "out_end": 164.3666,
-      "scene": "workspaces",
-      "beat": "add",
-      "kind": "footage",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 36.7357,
-      "src_end": 40.533,
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 0.005,
+      "src_end": 12.4717,
       "speed": 1.0,
-      "beat_src_start": 36.469
+      "beat_src_start": 0.005
     },
     {
-      "out_start": 164.3666,
-      "out_end": 165.3333,
+      "out_start": 142.5333,
+      "out_end": 143.0333,
+      "scene": "workspaces",
+      "beat": "list",
+      "kind": "hold",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 12.4397,
+      "src_end": 12.4397,
+      "speed": 0.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 143.0333,
+      "out_end": 143.3,
+      "scene": "workspaces",
+      "beat": "vars",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 143.3,
+      "out_end": 144.4667,
+      "scene": "workspaces",
+      "beat": "vars",
+      "kind": "footage",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 12.7397,
+      "src_end": 13.9063,
+      "speed": 1.0,
+      "beat_src_start": 12.473
+    },
+    {
+      "out_start": 144.4667,
+      "out_end": 144.9667,
+      "scene": "workspaces",
+      "beat": "vars",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 144.9667,
+      "out_end": 152.6,
+      "scene": "workspaces",
+      "beat": "vars",
+      "kind": "footage",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 15.654,
+      "src_end": 23.2873,
+      "speed": 1.0,
+      "beat_src_start": 12.473
+    },
+    {
+      "out_start": 152.6,
+      "out_end": 152.6333,
+      "scene": "workspaces",
+      "beat": "vars",
+      "kind": "hold",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 23.2587,
+      "src_end": 23.2587,
+      "speed": 0.0,
+      "beat_src_start": 12.473
+    },
+    {
+      "out_start": 152.6333,
+      "out_end": 152.8667,
+      "scene": "workspaces",
+      "beat": "compare",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 152.8667,
+      "out_end": 154.3667,
+      "scene": "workspaces",
+      "beat": "compare",
+      "kind": "footage",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 23.5573,
+      "src_end": 25.2625,
+      "speed": 1.1368,
+      "beat_src_start": 23.292
+    },
+    {
+      "out_start": 154.3667,
+      "out_end": 154.8667,
+      "scene": "workspaces",
+      "beat": "compare",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 154.8667,
+      "out_end": 160.2,
+      "scene": "workspaces",
+      "beat": "compare",
+      "kind": "footage",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 26.4924,
+      "src_end": 32.5553,
+      "speed": 1.1368,
+      "beat_src_start": 23.292
+    },
+    {
+      "out_start": 160.2,
+      "out_end": 160.4667,
+      "scene": "workspaces",
+      "beat": "add",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 160.4667,
+      "out_end": 164.1,
+      "scene": "workspaces",
+      "beat": "add",
+      "kind": "footage",
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 33.1277,
+      "src_end": 36.761,
+      "speed": 1.0,
+      "beat_src_start": 32.861
+    },
+    {
+      "out_start": 164.1,
+      "out_end": 165.2333,
       "scene": "workspaces",
       "beat": "add",
       "kind": "hold",
-      "take": "20261221T191607Z-929c9c",
-      "src_start": 40.4997,
-      "src_end": 40.4997,
+      "take": "20261222T182351Z-0e8b7f",
+      "src_start": 36.7327,
+      "src_end": 36.7327,
       "speed": 0.0,
-      "beat_src_start": 36.469
+      "beat_src_start": 32.861
     },
     {
-      "out_start": 165.3333,
-      "out_end": 167.7,
+      "out_start": 165.2333,
+      "out_end": 167.6,
       "scene": "run",
       "beat": "workspace",
       "kind": "footage",
@@ -771,8 +885,8 @@
       "beat_src_start": 0.013
     },
     {
-      "out_start": 167.7,
-      "out_end": 168.2,
+      "out_start": 167.6,
+      "out_end": 168.1,
       "scene": "run",
       "beat": "workspace",
       "kind": "fade",
@@ -782,8 +896,8 @@
       "speed": null
     },
     {
-      "out_start": 168.2,
-      "out_end": 174.0667,
+      "out_start": 168.1,
+      "out_end": 173.9667,
       "scene": "run",
       "beat": "workspace",
       "kind": "footage",
@@ -794,8 +908,8 @@
       "beat_src_start": 0.013
     },
     {
-      "out_start": 174.0667,
-      "out_end": 174.1,
+      "out_start": 173.9667,
+      "out_end": 174.0,
       "scene": "run",
       "beat": "workspace",
       "kind": "hold",
@@ -806,8 +920,8 @@
       "beat_src_start": 0.013
     },
     {
-      "out_start": 174.1,
-      "out_end": 174.3,
+      "out_start": 174.0,
+      "out_end": 174.2,
       "scene": "run",
       "beat": "plan",
       "kind": "fade",
@@ -817,8 +931,8 @@
       "speed": null
     },
     {
-      "out_start": 174.3,
-      "out_end": 184.6333,
+      "out_start": 174.2,
+      "out_end": 184.5333,
       "scene": "run",
       "beat": "plan",
       "kind": "footage",
@@ -829,8 +943,8 @@
       "beat_src_start": 9.435
     },
     {
-      "out_start": 184.6333,
-      "out_end": 184.9,
+      "out_start": 184.5333,
+      "out_end": 184.8,
       "scene": "run",
       "beat": "apply",
       "kind": "fade",
@@ -840,8 +954,8 @@
       "speed": null
     },
     {
-      "out_start": 184.9,
-      "out_end": 192.4667,
+      "out_start": 184.8,
+      "out_end": 192.3667,
       "scene": "run",
       "beat": "apply",
       "kind": "footage",
@@ -852,8 +966,8 @@
       "beat_src_start": 41.564
     },
     {
-      "out_start": 192.4667,
-      "out_end": 192.7333,
+      "out_start": 192.3667,
+      "out_end": 192.6333,
       "scene": "run",
       "beat": "done",
       "kind": "fade",
@@ -863,8 +977,8 @@
       "speed": null
     },
     {
-      "out_start": 192.7333,
-      "out_end": 201.3,
+      "out_start": 192.6333,
+      "out_end": 201.2,
       "scene": "run",
       "beat": "done",
       "kind": "footage",
@@ -875,8 +989,8 @@
       "beat_src_start": 50.858
     },
     {
-      "out_start": 201.3,
-      "out_end": 201.5667,
+      "out_start": 201.2,
+      "out_end": 201.4667,
       "scene": "run",
       "beat": "destroy",
       "kind": "fade",
@@ -886,8 +1000,8 @@
       "speed": null
     },
     {
-      "out_start": 201.5667,
-      "out_end": 204.9333,
+      "out_start": 201.4667,
+      "out_end": 204.8333,
       "scene": "run",
       "beat": "destroy",
       "kind": "footage",
@@ -898,8 +1012,8 @@
       "beat_src_start": 61.359
     },
     {
-      "out_start": 204.9333,
-      "out_end": 206.1,
+      "out_start": 204.8333,
+      "out_end": 206.0,
       "scene": "run",
       "beat": "destroy",
       "kind": "hold",
@@ -910,8 +1024,8 @@
       "beat_src_start": 61.359
     },
     {
-      "out_start": 206.1,
-      "out_end": 208.3,
+      "out_start": 206.0,
+      "out_end": 208.2,
       "scene": "register",
       "beat": "open",
       "kind": "footage",
@@ -922,8 +1036,8 @@
       "beat_src_start": 0.01
     },
     {
-      "out_start": 208.3,
-      "out_end": 208.8,
+      "out_start": 208.2,
+      "out_end": 208.7,
       "scene": "register",
       "beat": "open",
       "kind": "fade",
@@ -933,8 +1047,8 @@
       "speed": null
     },
     {
-      "out_start": 208.8,
-      "out_end": 213.1667,
+      "out_start": 208.7,
+      "out_end": 213.0667,
       "scene": "register",
       "beat": "open",
       "kind": "footage",
@@ -945,8 +1059,8 @@
       "beat_src_start": 0.01
     },
     {
-      "out_start": 213.1667,
-      "out_end": 213.2333,
+      "out_start": 213.0667,
+      "out_end": 213.1333,
       "scene": "register",
       "beat": "open",
       "kind": "hold",
@@ -957,8 +1071,8 @@
       "beat_src_start": 0.01
     },
     {
-      "out_start": 213.2333,
-      "out_end": 220.9667,
+      "out_start": 213.1333,
+      "out_end": 220.8667,
       "scene": "register",
       "beat": "plan",
       "kind": "footage",
@@ -969,8 +1083,8 @@
       "beat_src_start": 7.69
     },
     {
-      "out_start": 220.9667,
-      "out_end": 221.2333,
+      "out_start": 220.8667,
+      "out_end": 221.1333,
       "scene": "register",
       "beat": "registration",
       "kind": "fade",
@@ -980,8 +1094,8 @@
       "speed": null
     },
     {
-      "out_start": 221.2333,
-      "out_end": 229.6333,
+      "out_start": 221.1333,
+      "out_end": 229.5333,
       "scene": "register",
       "beat": "registration",
       "kind": "footage",
@@ -992,8 +1106,8 @@
       "beat_src_start": 35.286
     },
     {
-      "out_start": 229.6333,
-      "out_end": 229.9,
+      "out_start": 229.5333,
+      "out_end": 229.8,
       "scene": "register",
       "beat": "apply",
       "kind": "fade",
@@ -1003,8 +1117,8 @@
       "speed": null
     },
     {
-      "out_start": 229.9,
-      "out_end": 233.5333,
+      "out_start": 229.8,
+      "out_end": 233.4333,
       "scene": "register",
       "beat": "apply",
       "kind": "footage",
@@ -1015,8 +1129,8 @@
       "beat_src_start": 44.294
     },
     {
-      "out_start": 233.5333,
-      "out_end": 235.4333,
+      "out_start": 233.4333,
+      "out_end": 235.3333,
       "scene": "register",
       "beat": "apply",
       "kind": "hold",
@@ -1027,8 +1141,8 @@
       "beat_src_start": 44.294
     },
     {
-      "out_start": 235.4333,
-      "out_end": 243.3333,
+      "out_start": 235.3333,
+      "out_end": 243.2333,
       "scene": "player",
       "beat": "open",
       "kind": "footage",
@@ -1039,8 +1153,8 @@
       "beat_src_start": 0.01
     },
     {
-      "out_start": 243.3333,
-      "out_end": 244.1,
+      "out_start": 243.2333,
+      "out_end": 244.0,
       "scene": "player",
       "beat": "open",
       "kind": "hold",
@@ -1051,8 +1165,8 @@
       "beat_src_start": 0.01
     },
     {
-      "out_start": 244.1,
-      "out_end": 244.3667,
+      "out_start": 244.0,
+      "out_end": 244.2667,
       "scene": "player",
       "beat": "vms",
       "kind": "fade",
@@ -1062,8 +1176,8 @@
       "speed": null
     },
     {
-      "out_start": 244.3667,
-      "out_end": 251.6333,
+      "out_start": 244.2667,
+      "out_end": 251.5333,
       "scene": "player",
       "beat": "vms",
       "kind": "footage",
@@ -1074,8 +1188,8 @@
       "beat_src_start": 9.646
     },
     {
-      "out_start": 251.6333,
-      "out_end": 258.8333,
+      "out_start": 251.5333,
+      "out_end": 258.7333,
       "scene": "outro",
       "beat": "outro",
       "kind": "slide",
@@ -1144,154 +1258,154 @@
     },
     {
       "beat": "workstations",
-      "out_start": 82.8333,
+      "out_start": 82.5667,
       "cache_key": "8134606df066cd8c01273055a47a9f611fce82d78218bd26ce62d79992f014d9",
       "duration_s": 10.57,
       "scene": "network"
     },
     {
       "beat": "cloudinit",
-      "out_start": 93.4,
+      "out_start": 93.1333,
       "cache_key": "b5861ebf951ddfa6a2b788789077d1471bbe52543d24d6a249071ae212e4b384",
       "duration_s": 7.145,
       "scene": "network"
     },
     {
       "beat": "player",
-      "out_start": 100.5333,
+      "out_start": 100.2667,
       "cache_key": "c8bac467f7ad329026d5694dc181bdf515271d4f382d6b895f5e54d42ad95da8",
       "duration_s": 6.08,
       "scene": "network"
     },
     {
       "beat": "edit",
-      "out_start": 108.8,
+      "out_start": 108.5333,
       "cache_key": "5e47a35e31a5e4378888b61633aa7cb906f029dd29581b498363d4cfeb5e0967",
       "duration_s": 7.635,
       "scene": "edit"
     },
     {
       "beat": "save",
-      "out_start": 116.4333,
+      "out_start": 116.1666,
       "cache_key": "f4e1331c9baa0c542ce197f174521b220d0ff17a90ec112a3b2ec37e79ebc79f",
       "duration_s": 6.74,
       "scene": "edit"
     },
     {
       "beat": "versions",
-      "out_start": 123.1667,
+      "out_start": 123.0333,
       "cache_key": "3038f169298dd70ef9363d946f399025a607378d68e18e496756e2a356406eb9",
       "duration_s": 6.245,
       "scene": "edit"
     },
     {
       "beat": "list",
-      "out_start": 131.6,
+      "out_start": 131.4667,
       "cache_key": "d0cf01651dcf58a273103cc62434375d79e09fcc12b62f2a28de6957135410c7",
       "duration_s": 11.58,
       "scene": "workspaces"
     },
     {
       "beat": "vars",
-      "out_start": 143.1667,
+      "out_start": 143.0334,
       "cache_key": "55ccf1dbb704ab6a3ab812123d1df07aba738097bad1dfa374f7b55761060a39",
       "duration_s": 9.575,
       "scene": "workspaces"
     },
     {
       "beat": "compare",
-      "out_start": 152.7333,
+      "out_start": 152.6334,
       "cache_key": "f70047c46b48cfd4045169e039f43025478100f60e731f9c2240fe450ad3e9bb",
       "duration_s": 7.555,
       "scene": "workspaces"
     },
     {
       "beat": "add",
-      "out_start": 160.3,
+      "out_start": 160.2,
       "cache_key": "ff63a9bec7a0864ca9ee880aa9d4cf512026a9da1322ce585cc19bf5d90ed807",
       "duration_s": 4.225,
       "scene": "workspaces"
     },
     {
       "beat": "workspace",
-      "out_start": 166.7333,
+      "out_start": 166.6333,
       "cache_key": "ee9c2072f9b1d37ea992d14d29fc1f60459a5e4d847ff5999a1c07df25e1ac09",
       "duration_s": 7.3,
       "scene": "run"
     },
     {
       "beat": "plan",
-      "out_start": 174.1,
+      "out_start": 174.0,
       "cache_key": "df21daf1cd3070264b7dc34d2b08f5d0aba0afa9efc7e0a78921a4081c08dca8",
       "duration_s": 10.53,
       "scene": "run"
     },
     {
       "beat": "apply",
-      "out_start": 184.6333,
+      "out_start": 184.5333,
       "cache_key": "9750957be8e734896c69a380aee58050276ad18d4acf642b5430cf017eac0d13",
       "duration_s": 7.83,
       "scene": "run"
     },
     {
       "beat": "done",
-      "out_start": 192.4666,
+      "out_start": 192.3666,
       "cache_key": "f9d2ee4c60acd17d1f83514223cac931be7d993befae2fb054ddd7766e685b1e",
       "duration_s": 8.84,
       "scene": "run"
     },
     {
       "beat": "destroy",
-      "out_start": 201.3,
+      "out_start": 201.2,
       "cache_key": "7eaf66118ffebeb0aa3ca507b49423c257b9a7a6e60fd7da9ed885b4374a7835",
       "duration_s": 3.985,
       "scene": "run"
     },
     {
       "beat": "open",
-      "out_start": 207.5,
+      "out_start": 207.4,
       "cache_key": "0ce760f26ba1ac69c795794f6d9473ff9974ab0d97dbb03ad7459d1b029460e8",
       "duration_s": 5.48,
       "scene": "register"
     },
     {
       "beat": "plan",
-      "out_start": 213.2333,
+      "out_start": 213.1333,
       "cache_key": "314c232385ff70dd55a518fe9199252b415e07e178cf0b8091c9c8e58991b4e6",
       "duration_s": 7.735,
       "scene": "register"
     },
     {
       "beat": "registration",
-      "out_start": 220.9667,
+      "out_start": 220.8667,
       "cache_key": "53d03c86cc1ef14d8596a0190bae8adb6c64db73166c373714d6b0d0cdb2c610",
       "duration_s": 8.665,
       "scene": "register"
     },
     {
       "beat": "apply",
-      "out_start": 229.6333,
+      "out_start": 229.5333,
       "cache_key": "a289a3ec9f149af02fffcd4662e9c452e5ad1595e6308712234159948de2c08d",
       "duration_s": 4.995,
       "scene": "register"
     },
     {
       "beat": "open",
-      "out_start": 236.8333,
+      "out_start": 236.7333,
       "cache_key": "71e955fe614e8cf303dd80982395e49f790a6414ca80adae54356194bb190245",
       "duration_s": 7.25,
       "scene": "player"
     },
     {
       "beat": "vms",
-      "out_start": 244.1,
+      "out_start": 244.0,
       "cache_key": "9fdb51abe66351be02582cacb13ffb44ecb3878c0524ead87992dc178fc39b88",
       "duration_s": 6.745,
       "scene": "player"
     },
     {
       "beat": "outro",
-      "out_start": 253.0333,
+      "out_start": 252.9333,
       "cache_key": "ae84e263f9f0238b2b15422f448cc8f232f9020eaff2ba295446a07e74a8ad47",
       "duration_s": 4.935,
       "scene": "outro"
@@ -1304,21 +1418,32 @@
   ],
   "splice": {
     "base": "crucible-caster.mp4",
-    "base_sha256": "de11183121c05598af75744826471e87e1d2537eece936269b1e17eeb2ee6627",
+    "base_sha256": "3224481fc1b9890dcf792b39ab2f9fbcd882e03a61ce59e89602d58944a1c01d",
     "fresh": [
-      "project"
+      "project",
+      "network",
+      "edit",
+      "workspaces"
     ],
     "reused": {
       "title": "copy",
       "intro": "copy",
-      "network": "copy",
-      "edit": "copy",
-      "workspaces": "copy",
       "run": "copy",
       "register": "copy",
       "player": "copy",
       "outro": "copy"
     },
     "dropped": []
-  }
+  },
+  "cut_from": {
+    "Caster.Api": [
+      "3.9.0",
+      "3.8.1"
+    ],
+    "Caster.Ui": [
+      "3.10.0",
+      "3.9.0"
+    ]
+  },
+  "released": true
 }

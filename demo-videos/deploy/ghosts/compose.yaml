@@ -31,6 +31,8 @@ services:
     image: mcr.microsoft.com/dotnet/aspnet:11.0
     working_dir: /app
     command: ["dotnet", "ghosts.api.dll"]
+    # as the host user (ghosts.sh sets it), so files the API writes in /app are not root's
+    user: ${GHOSTS_USER:?set GHOSTS_USER (ghosts.sh does)}
     volumes:
       - ${GHOSTS_BUILD:?set GHOSTS_BUILD (ghosts.sh does)}/api:/app
     environment:

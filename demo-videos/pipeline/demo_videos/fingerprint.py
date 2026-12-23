@@ -17,6 +17,9 @@ A scene's **footage fingerprint** hashes everything that can change what its tak
   see it: image tags, settings and config, without `resources` (sizing never changes pixels);
   for an app deployed elsewhere (`EXTRA_STACKS`: GraySpace, `deploy/grayspace/`, with its
   stack config fragment), its directory, only in that app's scenes;
+- `app/<Repo>`: the release pin (`<tag>@<commit>`, `releases.yaml`) of every repository behind
+  the scene's apps (`scene_apps`), and `app/<app>` = `unpinned` for an app with no entry, so a
+  new release re-records exactly the scenes that show it (FORMATS.md section 12);
 - `state/after`: the `after:` calls of the earlier app scenes of the video, in order (the
   only state a scene inherits: docs/video-authoring.md section 3, every `setup()` makes the
   rest of its own starting state).
@@ -296,6 +299,14 @@ def scene_apps(scene: Scene) -> set[str]:
     return apps
 
 
+def release_apps(scene: Scene) -> set[str]:
+    """The apps whose release pins a scene's take shows: `scene_apps`, or none for a scene on
+    a fixture page (it shows no stack app)."""
+    if scene.start_url and scene.start_url.startswith(FIXTURE_PREFIX):
+        return set()
+    return scene_apps(scene)
+
+
 class Fingerprinter:
     """Computes footage fingerprints for one tree (the stack and pipeline digests once)."""
 
@@ -304,6 +315,7 @@ class Fingerprinter:
         self.version = version
         self._stack: dict[str, str] | None = None
         self._pipeline: dict[str, str] | None = None
+        self._pins = None
         self._files: dict[Path, str] = {}
 
     def file(self, p: Path) -> str:
@@ -322,6 +334,14 @@ class Fingerprinter:
                 if digest is not None:
                     self._stack[app] = digest
         return self._stack
+
+    def pins(self):
+        """The release pins (releases.yaml; none in a tree without one)."""
+        if self._pins is None:
+            from .releases import load_pins
+
+            self._pins = load_pins(self.root)
+        return self._pins
 
     def pipeline(self) -> dict[str, str]:
         if self._pipeline is None:
@@ -362,6 +382,13 @@ class Fingerprinter:
         if seed_apps:
             for label, p in _seed_files(root, seed_apps):
                 inp[label] = self.file(p)
+        if scene.start_url and release_apps(scene):
+            pins = self.pins()
+            for app in sorted(release_apps(scene)):
+                if app not in pins.apps:
+                    inp[f"app/{app}"] = "unpinned"
+            for pin in pins.repos_for(release_apps(scene)):
+                inp[f"app/{pin.repo}"] = f"{pin.tag}@{pin.commit}"
         stack = self.stack()
         if stack and scene.start_url and not scene.start_url.startswith(FIXTURE_PREFIX):
             inp["stack/common"] = stack.get("common", "none")

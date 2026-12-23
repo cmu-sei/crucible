@@ -12,6 +12,10 @@
 # REST API (the seed calls `<api_url>/api/...`); without it the seed guesses the UI host with
 # `-api` added to its first label (https://gallery.x -> https://gallery-api.x).
 format: 1
+# Where the app clones are, to check them against releases.yaml before recording. A stack
+# not built from local clones has none: record drafts (record --unreleased) or point this at
+# clones checked out at the releases the stack runs.
+# source_root: /path/to/clones
 chromium:
   # Extra Chromium flags, each starting with --. --test-type hides Chromium's "unsupported
   # command-line flag" bar, which would otherwise show on camera with the flag below.

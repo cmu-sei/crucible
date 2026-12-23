@@ -11,6 +11,8 @@ Watch a 3-minute demonstration of how you use Gameboard.
 
 If the video doesn't play in your browser, [download the Gameboard demo video](https://github.com/cmu-sei/crucible/releases/download/demo-videos/crucible-gameboard.mp4).
 
+<!-- demo-video-versions: gameboard -->
+
 ## Overview
 
 Carnegie Mellon University's [Software Engineering Institute](https://github.com/cmu-sei){ target=\_blank } (SEI) developed Gameboard as a flexible web platform with game design capabilities and a competition-ready user interface. Use the *Gameboard Administrator Guide* to configure Gameboard when you want to run your own cybersecurity game.
