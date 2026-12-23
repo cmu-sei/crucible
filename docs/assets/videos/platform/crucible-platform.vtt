@@ -1,0 +1,408 @@
+WEBVTT
+
+00:00:01.415 --> 00:00:03.771
+Crucible is one platform
+for cyber exercises
+
+00:00:03.771 --> 00:00:06.580
+and training, instead
+of many separate tools.
+
+00:00:06.605 --> 00:00:08.993
+It's open source, from
+the Software Engineering
+
+00:00:08.993 --> 00:00:11.425
+Institute at Carnegie Mellon University.
+
+00:00:11.867 --> 00:00:14.842
+This video follows one
+exercise from plan to training.
+
+00:00:14.842 --> 00:00:18.267
+Ransomware hits Brightwater Steel
+Works, a fictional steel mill.
+
+00:00:18.267 --> 00:00:21.957
+The security operations center,
+or SOC, watches the network.
+
+00:00:21.997 --> 00:00:26.052
+Plant OT, the operational technology
+team, runs the control systems.
+
+00:00:26.052 --> 00:00:28.077
+Incident Command makes the calls.
+
+00:00:28.553 --> 00:00:33.843
+Crucible's ten apps cover five phases:
+plan, build, run, assess and train.
+
+00:00:33.843 --> 00:00:36.718
+This exercise passes
+through each, in order.
+
+00:00:39.443 --> 00:00:41.608
+Every exercise starts
+with a plan, and that
+
+00:00:41.608 --> 00:00:44.093
+plan has to reach every
+tool the teams use.
+
+00:00:44.093 --> 00:00:48.523
+In Blueprint, the planners write it as
+the MSEL, the master scenario events list.
+
+00:00:48.523 --> 00:00:53.338
+Each inject, or scenario event, has a
+time, a sender and the teams it reaches.
+
+00:00:53.338 --> 00:00:56.898
+Every inject belongs to a move,
+one stage of the exercise.
+
+00:00:59.600 --> 00:01:03.500
+When the plan is ready, the planner
+picks which apps Blueprint sends it to.
+
+00:01:03.867 --> 00:01:06.227
+One push builds the exercise in all three.
+
+00:01:06.227 --> 00:01:08.227
+It puts the team portal
+in Player, the news
+
+00:01:08.227 --> 00:01:10.567
+feed in Gallery and
+the scoresheet in CITE.
+
+00:01:10.567 --> 00:01:12.557
+Nobody types the plan in twice.
+
+00:01:15.172 --> 00:01:18.437
+The plan names three teams, and
+each needs a network to defend.
+
+00:01:18.437 --> 00:01:20.672
+Building each one by hand is slow work.
+
+00:01:20.672 --> 00:01:24.052
+Caster builds them from Terraform,
+code that describes a network.
+
+00:01:24.052 --> 00:01:27.372
+Each team has a workspace:
+its own copy of the same network.
+
+00:01:27.910 --> 00:01:29.833
+A few lines per team set its name, its
+
+00:01:29.833 --> 00:01:32.510
+addresses and how many
+workstations to build.
+
+00:01:32.977 --> 00:01:35.922
+The Plant OT team's copy
+differs only in those lines.
+
+00:01:35.922 --> 00:01:39.457
+To add a team, you add one
+workspace and one small file.
+
+00:01:42.133 --> 00:01:44.858
+With the network in code,
+teams can practice on their own
+
+00:01:44.858 --> 00:01:47.728
+time, without waiting for
+someone to set up a range.
+
+00:01:47.728 --> 00:01:49.947
+Alloy packages the team
+portal, that network
+
+00:01:49.947 --> 00:01:52.078
+and the scripted injects as one event.
+
+00:01:52.078 --> 00:01:53.898
+Anyone on the team can launch it.
+
+00:01:54.443 --> 00:01:58.338
+A SOC analyst opens it for a
+practice run before exercise day.
+
+00:01:58.767 --> 00:02:00.042
+The analyst starts it.
+
+00:02:00.042 --> 00:02:02.522
+Alloy copies the portal for this analyst.
+
+00:02:02.948 --> 00:02:05.867
+Caster plans a fresh
+network for the event.
+
+00:02:05.867 --> 00:02:09.677
+Then Caster builds it, and Alloy
+starts the event's scripted injects.
+
+00:02:10.077 --> 00:02:13.682
+The practice run goes live, and
+its clock starts counting down.
+
+00:02:14.100 --> 00:02:17.925
+The analyst lands in Player, the
+exercise portal, on the SOC team.
+
+00:02:17.925 --> 00:02:20.520
+The news feed and the
+scoresheet are already there.
+
+00:02:23.210 --> 00:02:25.440
+On exercise day, nobody hunts for their
+
+00:02:25.440 --> 00:02:28.355
+tools: every team works
+in this same portal.
+
+00:02:28.915 --> 00:02:31.025
+Each team's page holds its own apps.
+
+00:02:31.025 --> 00:02:34.790
+Incident Command's has Gallery for
+its news and CITE for its scores.
+
+00:02:35.253 --> 00:02:37.108
+The facilitator runs the exercise.
+
+00:02:37.108 --> 00:02:39.608
+They can switch teams
+and see what each sees.
+
+00:02:42.267 --> 00:02:44.315
+While the teams work,
+the network can't sit
+
+00:02:44.315 --> 00:02:47.002
+empty, or the attacker
+is the only thing moving.
+
+00:02:47.047 --> 00:02:49.602
+GHOSTS fills it with
+simulated people: NPCs,
+
+00:02:49.602 --> 00:02:52.732
+non-player characters
+with jobs and colleagues.
+
+00:02:53.397 --> 00:02:55.632
+Priya, an engineer at
+the mill, has a profile
+
+00:02:55.632 --> 00:02:58.317
+that shapes what she
+does at her desk all day.
+
+00:03:00.933 --> 00:03:03.328
+Her machine browses the
+intranet, sends mail and
+
+00:03:03.328 --> 00:03:06.273
+runs commands, the way a
+person at that desk would.
+
+00:03:06.767 --> 00:03:09.082
+The attacker's own sessions
+hide in ordinary work
+
+00:03:09.082 --> 00:03:11.562
+like this, and the SOC
+has to pick them out.
+
+00:03:14.267 --> 00:03:17.475
+On top of that background,
+the incident has to unfold
+
+00:03:17.475 --> 00:03:20.532
+on cue, the same way every
+time the exercise runs.
+
+00:03:20.532 --> 00:03:23.275
+Steamfitter runs the
+technical side: scripted tasks
+
+00:03:23.275 --> 00:03:26.042
+on the exercise network,
+each on a schedule.
+
+00:03:26.533 --> 00:03:30.678
+The facilitator starts the scenario,
+and the clock starts for every task.
+
+00:03:31.115 --> 00:03:32.930
+Each task waits for its moment.
+
+00:03:32.930 --> 00:03:35.725
+One puts a ransom note
+on an operator's screen.
+
+00:03:38.402 --> 00:03:41.585
+Gallery, the news feed in the
+portal, carries the rest of
+
+00:03:41.585 --> 00:03:44.957
+the story: intel, news,
+social media and plant reports.
+
+00:03:44.957 --> 00:03:46.737
+Each team sees its own feed.
+
+00:03:47.238 --> 00:03:49.943
+A Plant OT engineer reads
+that a melt shop workstation
+
+00:03:49.943 --> 00:03:53.298
+stopped responding: the first
+sign of trouble in the plant.
+
+00:03:55.977 --> 00:04:00.647
+As the incident grows, each team has to
+judge how bad it is, on one shared scale.
+
+00:04:00.647 --> 00:04:03.852
+In CITE, every team scores the
+move on the same scoresheet.
+
+00:04:04.401 --> 00:04:07.951
+The SOC picks the answer that
+fits for each impact category.
+
+00:04:08.407 --> 00:04:11.577
+The total is forty,
+a medium incident, for now.
+
+00:04:11.967 --> 00:04:14.592
+The analyst submits for the team.
+
+00:04:16.577 --> 00:04:19.902
+The facilitator sees every
+team's answers side by side.
+
+00:04:20.334 --> 00:04:23.019
+Incident Command calls
+it exposed business data.
+
+00:04:23.019 --> 00:04:25.759
+The SOC and Plant OT
+call it encrypted files.
+
+00:04:25.759 --> 00:04:27.929
+That split is worth a conversation.
+
+00:04:28.401 --> 00:04:31.481
+Then the facilitator takes
+the exercise to move two.
+
+00:04:34.097 --> 00:04:38.777
+In Gallery, the facilitator advances too,
+and new articles reach every team.
+
+00:04:39.235 --> 00:04:43.690
+Plant OT has new reports waiting: move
+two brings the attack into the plant.
+
+00:04:46.344 --> 00:04:49.764
+After the exercise, the debrief
+needs facts, not impressions.
+
+00:04:49.764 --> 00:04:52.449
+Each team looks back at
+how it scored move one.
+
+00:04:53.172 --> 00:04:54.437
+The SOC said forty.
+
+00:04:54.437 --> 00:04:56.947
+The average across the
+teams was thirty-two.
+
+00:04:57.434 --> 00:04:59.718
+The facilitators scored
+it forty-eight: they saw
+
+00:04:59.718 --> 00:05:02.259
+that a plant system had
+already taken damage.
+
+00:05:02.667 --> 00:05:05.687
+That gap gives the after-action
+review its first topic.
+
+00:05:05.687 --> 00:05:09.232
+The SOC saw slow business services
+and missed the damage in the plant.
+
+00:05:11.977 --> 00:05:14.075
+A lesson only sticks
+if people practice it,
+
+00:05:14.075 --> 00:05:16.297
+so the planner turns the gap into a lab.
+
+00:05:16.297 --> 00:05:18.347
+TopoMojo hosts hands-on labs.
+
+00:05:18.347 --> 00:05:22.377
+In this one, analysts trace how the
+ransomware reached a plant control screen.
+
+00:05:25.102 --> 00:05:27.508
+Gameboard runs the lab as
+a scored challenge in a
+
+00:05:27.508 --> 00:05:30.512
+skills day, a training event
+with its own scoreboard.
+
+00:05:31.010 --> 00:05:35.490
+As with the network in Caster, Gameboard
+gives each team its own copy of the lab.
+
+00:05:35.933 --> 00:05:39.088
+The team works through the
+evidence and answers the questions.
+
+00:05:39.487 --> 00:05:43.012
+TopoMojo grades the answers,
+and the team scores full points.
+
+00:05:45.605 --> 00:05:47.707
+The scoreboard ranks
+every team, so trainers
+
+00:05:47.707 --> 00:05:50.210
+see who's ready and who
+needs another round.
+
+00:05:52.867 --> 00:05:55.730
+One platform took this exercise
+from the written plan to the
+
+00:05:55.730 --> 00:05:58.917
+network, the live run, the
+scores and the training after it.
+
+00:05:58.917 --> 00:06:01.812
+Your own plans and teams
+can follow the same path.
+
+00:06:01.817 --> 00:06:05.182
+Each app has its own walkthrough
+video that shows what else it can do.
+
+00:06:05.782 --> 00:06:09.362
+Crucible is open source, so you
+can run it for your own teams.
+
+00:06:09.362 --> 00:06:11.527
+Start with the Crucible documentation.

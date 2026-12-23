@@ -1,0 +1,108 @@
+# An example stack config (pipeline/FORMATS.md section 9) for recording against an existing
+# Crucible deployment. Copy it to deploy/stack/stack.yaml (gitignored), replace every
+# crucible.example.com URL with your own, and point the recorder and the seed at it:
+#
+#   export DEMO_VIDEOS_STACK_CONFIG=$PWD/deploy/stack/stack.yaml
+#
+# Every key is optional; the built-in `fixture` app is always defined. Delete the apps you
+# don't have: a video whose apps are missing fails at its first scene on that app.
+#
+# URLs: `base_url` is where the app's UI answers (a path prefix such as
+# https://crucible.example.com/player works too). `vars.api_url` is the base of the app's
+# REST API (the seed calls `<api_url>/api/...`); without it the seed guesses the UI host with
+# `-api` added to its first label (https://gallery.x -> https://gallery-api.x).
+format: 1
+# Where the app clones are, to check them against releases.yaml before recording. A stack
+# not built from local clones has none: record drafts (record --unreleased) or point this at
+# clones checked out at the releases the stack runs.
+# source_root: /path/to/clones
+chromium:
+  # Extra Chromium flags, each starting with --. --test-type hides Chromium's "unsupported
+  # command-line flag" bar, which would otherwise show on camera with the flag below.
+  # --ignore-certificate-errors only if your stack uses a certificate Chromium can't verify
+  # (a private CA); the kiosk browser has no way to accept one by hand.
+  flags:
+    - "--test-type"
+    # - "--ignore-certificate-errors"
+  # Chromium's --host-resolver-rules, for names your machine can't resolve (for example a
+  # `kubectl port-forward` to the ingress controller). Leave it null when DNS works.
+  host_resolver_rules: null
+  # Plain-http origins that Chromium must treat as secure (OIDC PKCE needs crypto.subtle).
+  # Not needed for https URLs or http://localhost.
+  insecure_origins_as_secure: []
+keycloak:
+  url: https://keycloak.crucible.example.com   # pages under this URL are "on Keycloak"
+  realm: crucible                              # the realm that has the seed users
+apps:
+  player:
+    base_url: https://player.crucible.example.com
+    client: player.ui                          # the UI's OIDC client
+    vars:
+      api_url: https://player-api.crucible.example.com
+      # The seed signs in with a password grant through the client and scope of its module
+      # (seed/<app>.py CLIENT and SCOPE). If your Keycloak names them differently, or the
+      # client has no direct access grants, set the client and scope it should use:
+      # seed_client: player.ui
+      # seed_scope: openid player
+  vm:
+    base_url: https://vm.crucible.example.com
+    client: player.vm.ui
+    # The VM UI redirects to Keycloak only on a view page (any id: it then shows "View Not Found").
+    login_path: "/views/00000000-0000-0000-0000-000000000000"
+    vars:
+      api_url: https://vm-api.crucible.example.com
+  caster:
+    base_url: https://caster.crucible.example.com
+    client: caster.ui
+    vars:
+      api_url: https://caster-api.crucible.example.com
+  alloy:
+    base_url: https://alloy.crucible.example.com
+    client: alloy.ui
+    vars:
+      api_url: https://alloy-api.crucible.example.com
+  steamfitter:
+    base_url: https://steamfitter.crucible.example.com
+    client: steamfitter.ui
+    vars:
+      api_url: https://steamfitter-api.crucible.example.com
+  cite:
+    base_url: https://cite.crucible.example.com
+    client: cite.ui
+    vars:
+      api_url: https://cite-api.crucible.example.com
+  gallery:
+    base_url: https://gallery.crucible.example.com
+    client: gallery.ui
+    vars:
+      api_url: https://gallery-api.crucible.example.com
+  blueprint:
+    base_url: https://blueprint.crucible.example.com
+    client: blueprint.ui
+    vars:
+      api_url: https://blueprint-api.crucible.example.com
+  topomojo:
+    base_url: https://topomojo.crucible.example.com
+    client: topomojo.ui
+    # TopoMojo shows a landing page with a sign-in button instead of redirecting.
+    login_click: "button[aria-label='identity provider']"
+    vars:
+      api_url: https://topomojo-api.crucible.example.com
+  gameboard:
+    base_url: https://gameboard.crucible.example.com
+    client: gameboard.ui
+    login_path: "/home"
+    login_click: "[role=button]:has-text('Log in')"
+    vars:
+      api_url: https://gameboard-api.crucible.example.com
+  ghosts:
+    base_url: https://ghosts.crucible.example.com
+    client: null                               # GHOSTS has no sign-in
+    vars:
+      api_url: https://ghosts-api.crucible.example.com
+users:
+  # The seed users' passwords: the environment first ($DEMO_VIDEOS_PASSWORD_SOC_1 for soc-1),
+  # then this file, a YAML mapping `user: password`. A relative path is relative to this file.
+  # deploy/stack/seed-users.py writes it (gitignored). Never commit passwords.
+  passwords_file: passwords.yaml
+  password_env_prefix: DEMO_VIDEOS_PASSWORD_

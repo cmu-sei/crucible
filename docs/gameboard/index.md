@@ -1,5 +1,18 @@
 # ![Gameboard Logo](../assets/gameboard-logo.svg){: style="height:75px;width:75px"} Gameboard: Designing a Cybersecurity Competition
 
+## Demo Video
+
+Watch a 3-minute demonstration of how you use Gameboard.
+
+<video class="demo-video" controls preload="metadata" poster="../assets/videos/gameboard/poster.jpg">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-gameboard.mp4" type="video/mp4">
+  <track kind="captions" src="../assets/videos/gameboard/crucible-gameboard.vtt" srclang="en" label="English">
+</video>
+
+If the video doesn't play in your browser, [download the Gameboard demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-gameboard.mp4).
+
+<!-- demo-video-versions: gameboard -->
+
 ## Overview
 
 Carnegie Mellon University's [Software Engineering Institute](https://github.com/cmu-sei){ target=\_blank } (SEI) developed Gameboard as a flexible web platform with game design capabilities and a competition-ready user interface. Use the *Gameboard Administrator Guide* to configure Gameboard when you want to run your own cybersecurity game.

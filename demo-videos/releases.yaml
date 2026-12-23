@@ -1,0 +1,39 @@
+# The app release each repository is recorded at (pipeline/FORMATS.md section 12).
+# Written by `demo-videos releases --update`; the footage fingerprint hashes these pins.
+format: 1
+apps:
+  alloy: [Alloy.Api, Alloy.Ui]
+  blueprint: [Blueprint.Api, Blueprint.Ui]
+  caster: [Caster.Api, Caster.Ui]
+  cite: [CITE.Api, CITE.Ui]
+  gallery: [Gallery.Api, Gallery.Ui]
+  gameboard: [Gameboard, gameboard-ui]
+  ghosts: [GHOSTS]
+  grayspace: []
+  player: [Player.Api, Player.Ui, Vm.Api, Vm.Ui, Console.Ui]
+  steamfitter: [Steamfitter.Api, Steamfitter.Ui]
+  topomojo: [TopoMojo, TopoMojo-ui]
+  vm: [Vm.Api, Vm.Ui, Console.Ui]
+repos:
+  Alloy.Api: {github: cmu-sei/Alloy.Api, path: alloy/alloy.api, tag: '3.8.2', commit: 36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1}
+  Alloy.Ui: {github: cmu-sei/alloy.ui, path: alloy/alloy.ui, tag: '3.6.1', commit: 502bb99dbf74885880258d9e492caaad41f5d696, built: 'dist'}
+  Blueprint.Api: {github: cmu-sei/blueprint.api, path: blueprint/blueprint.api, tag: '1.10.0', commit: 815bdcb8f4d6bc95c10e56bb13a2111673e48bf0}
+  Blueprint.Ui: {github: cmu-sei/blueprint.ui, path: blueprint/blueprint.ui, tag: '1.12.0', commit: e2a0d25f550923808a85a5a1ff74fef0c23c52aa, built: 'dist'}
+  CITE.Api: {github: cmu-sei/cite.api, path: cite/cite.api, tag: '1.14.1', commit: 0660ade99ad95833f0cdd749949551bcfa2c2205}
+  CITE.Ui: {github: cmu-sei/cite.ui, path: cite/cite.ui, tag: '1.14.1', commit: 8e9ab20bbbfdde81ba899303c13d608d9b83035b, built: 'dist'}
+  Caster.Api: {github: cmu-sei/caster.api, path: caster/caster.api, tag: '3.9.0', commit: 8bc9413452fe3f452e0ccc4435a7c45e5148c012}
+  Caster.Ui: {github: cmu-sei/caster.ui, path: caster/caster.ui, tag: '3.10.0', commit: fc68b3d66d25b43775430b5df186b99864ce8540, built: 'dist'}
+  Console.Ui: {github: cmu-sei/console.ui, path: player/console.ui, tag: '3.7.1', commit: 58f7386fcdc80aadc347cb373b98bb59921b9b8e, built: 'dist'}
+  GHOSTS: {github: cmu-sei/GHOSTS, path: GHOSTS, tag: '9.9.2', commit: cbe18cd48d306f74fc813f002ada9bef6846224c, built: '~/.cache/demo-videos-ghosts/ui'}
+  Gallery.Api: {github: cmu-sei/gallery.api, path: gallery/gallery.api, tag: '1.13.1', commit: 49e95af68cd57b5e366432c291576c09e4708536}
+  Gallery.Ui: {github: cmu-sei/gallery.ui, path: gallery/gallery.ui, tag: '1.14.1', commit: 1bf4d82c2eacaf094aceec6315493be7647580c6, built: 'dist'}
+  Gameboard: {github: cmu-sei/gameboard, path: gameboard/gameboard, tag: '3.36.1', commit: ac00081ef55f9e1f44e0654c836677dafedf864a}
+  Player.Api: {github: cmu-sei/player.api, path: player/player.api, tag: '3.11.1', commit: e8f82702a4e3e3f84e38df98ebdcbde365925e87}
+  Player.Ui: {github: cmu-sei/player.ui, path: player/player.ui, tag: '3.8.1', commit: fb6557e39a4c5b65cd81c46cbf9e2820670ed107, built: 'dist'}
+  Steamfitter.Api: {github: cmu-sei/steamfitter.api, path: steamfitter/steamfitter.api, tag: '3.11.3', commit: bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce}
+  Steamfitter.Ui: {github: cmu-sei/steamfitter.ui, path: steamfitter/steamfitter.ui, tag: '3.12.1', commit: bd053bba4b5272a1eb6be37848651fbf9afd3962, built: 'dist'}
+  TopoMojo: {github: cmu-sei/TopoMojo, path: topomojo/topomojo, tag: '2.13.0', commit: a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe}
+  TopoMojo-ui: {github: cmu-sei/TopoMojo-ui, path: topomojo/topomojo-ui, tag: '2.9.0', commit: d181974430bb73b78cad806d1fa09d414fbf4121, built: 'dist'}
+  Vm.Api: {github: cmu-sei/vm.api, path: player/vm.api, tag: '3.14.1', commit: 8625f27c40d1aa6701304a7c1d0b800358c80352}
+  Vm.Ui: {github: cmu-sei/vm.ui, path: player/vm.ui, tag: '3.10.1', commit: 860b60dc84969d9a74fe83359a68d3d0807a2c07, built: 'dist'}
+  gameboard-ui: {github: cmu-sei/gameboard-ui, path: gameboard/gameboard-ui, tag: '3.36.0', commit: ab8544ad5e82f7b262ab039316d44baf4afa5a43, built: 'dist'}

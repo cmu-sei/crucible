@@ -2,6 +2,19 @@
 
 This documentation introduces users to the TopoMojo environment and provides information necessary to launch existing labs and create new topologies.
 
+## Demo Video
+
+Watch a 3-minute demonstration of how you use TopoMojo.
+
+<video class="demo-video" controls preload="metadata" poster="../assets/videos/topomojo/poster.jpg">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-topomojo.mp4" type="video/mp4">
+  <track kind="captions" src="../assets/videos/topomojo/crucible-topomojo.vtt" srclang="en" label="English">
+</video>
+
+If the video doesn't play in your browser, [download the TopoMojo demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-topomojo.mp4).
+
+<!-- demo-video-versions: topomojo -->
+
 ## Overview
 
 TopoMojo is a web application used for creating and delivering cybersecurity training labs and exercises. With TopoMojo, users can build and deploy labs in an isolated and secure virtual machine environment.

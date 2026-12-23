@@ -1,0 +1,33 @@
+# An example stack config fragment (pipeline/FORMATS.md section 9, "Fragments") that adds
+# `app: grayspace` for the GraySpace video: GraySpace in simulation mode, for example
+# deploy/grayspace/ reached with
+#
+#   kubectl -n <namespace> port-forward svc/grayspace 8088:80
+#
+# Copy it to deploy/stack/grayspace.yaml (gitignored) and merge it into your stack config:
+#
+#   uv run --project pipeline demo-videos stack-merge --out /tmp/stack.yaml \
+#       deploy/stack/stack.yaml deploy/stack/grayspace.yaml
+#   export DEMO_VIDEOS_STACK_CONFIG=/tmp/stack.yaml
+#
+# GraySpace has no Keycloak sign-in: the seed uses the service token $GRAYSPACE_API_TOKEN, and
+# scenes sign in as GraySpace's local users with $GRAYSPACE_SEED_PASSWORD (both from the Secret
+# grayspace-settings: deploy/grayspace/make-secrets.sh says how to read them). A fragment may
+# only add apps and insecure origins.
+format: 1
+chromium:
+  # http://localhost is already a secure context; list the origin here if you reach GraySpace
+  # over plain http on any other name.
+  insecure_origins_as_secure: []
+apps:
+  grayspace:
+    base_url: http://localhost:8088
+    login_path: /signin
+    vars:
+      api_url: http://localhost:8088
+      # the deployments the seed makes (seed/grayspace.py)
+      map_deployment: net1
+      wizard_deployment: bwr
+      # optional: a directory with the files GRAYSPACE_API_TOKEN and GRAYSPACE_SEED_PASSWORD,
+      # read when the environment variables aren't set
+      # secrets_dir: /path/to/grayspace-settings

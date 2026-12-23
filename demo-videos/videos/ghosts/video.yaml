@@ -1,0 +1,236 @@
+# GHOSTS: simulated users (NPCs) on the exercise network (docs/storyboards/ghosts.md).
+# Revision 3 (v2): entry slate, title card with the GHOSTS logo, logo-only outro; narration
+# in general terms (machine groups, timelines and NPCs as features, Brightwater only as the
+# sample data on screen); no line about what the stack lacks.
+# Seeded state (seed/ghosts.py): ten Brightwater machines with a day of activity, the groups
+# "Mill office staff", "Engineers" and "Control room operators", a saved timeline per group,
+# and ten NPC personas. GHOSTS's own demo machines and NPCs are pruned by the seed.
+# GHOSTS has no sign-in. The push scene edits the "Engineering workday" timeline; its
+# setup() restores it, and it keeps GHOSTS's "queued" snackbar up for the whole beat.
+id: ghosts
+title: "GHOSTS: simulated users on the exercise network"
+voice: puck
+output_name: crucible-ghosts
+budget_total_s: 480
+seed: [ghosts]
+scenes:
+  - id: title
+    title: GHOSTS
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars:
+          app: GHOSTS
+        text: GHOSTS is part of Crucible, a framework for cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: GHOSTS
+          logo: ghosts.png
+          tagline: Simulated users on the exercise network
+        text: It fills an exercise network with simulated people doing their jobs.
+        hold_min_s: 2.0
+
+  - id: intro
+    title: What GHOSTS does
+    kind: slide
+    budget_s: 26
+    beats:
+      - id: purpose
+        template: slides/intro.html
+        vars:
+          kicker: GHOSTS
+          heading: Normal traffic to hide in
+          bullets:
+            - Simulated users browse, send email, write documents
+            - A GHOSTS client on each exercise VM does the work
+            - Defenders must find the attacker in the noise
+        text: >-
+          A network with nobody on it is too quiet. Real attackers hide among people browsing,
+          sending email and editing files. GHOSTS plays those people.
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: GHOSTS
+          heading: Key terms
+          bullets:
+            - "Machine: a computer running the GHOSTS client"
+            - "Group and timeline: who does what, and when"
+            - "NPC: a fictional person with a job and a history"
+        text: >-
+          A machine is a computer that runs the GHOSTS client. You put machines into groups. A
+          timeline says what those clients do and when. An NPC, or non-player character, is
+          the fictional person behind a machine.
+
+  - id: machines
+    title: Machines
+    kind: app
+    app: ghosts
+    start_url: /machines
+    script: scenes/machines.py
+    budget_s: 50
+    expect: >-
+      The Machines page lists the ten Brightwater machines (OFF-WS-07 down to CR-WS-02, all Up after setup's check-in); the
+      actions menu of ENG-WS-03 was opened and closed.
+    beats:
+      - id: list
+        text: >-
+          These are the machines of a ransomware exercise at Brightwater Steel Works, a
+          fictional steel mill: its office, engineering and control room computers.
+      - id: clients
+        text: >-
+          Each machine is an exercise VM that runs the GHOSTS client. The client checks in here
+          on its own schedule. It reports what it did and picks up new instructions.
+      - id: actions
+        text: >-
+          This machine has its own menu. You can run a timeline on it, send it a command, or
+          read what it has reported.
+
+  - id: groups
+    title: Machine groups
+    kind: app
+    app: ghosts
+    start_url: /machine-groups
+    script: scenes/groups.py
+    budget_s: 40
+    expect: >-
+      The Machine Groups page lists the three groups; the "Machines in Engineers" dialog was
+      opened (ENG-WS-03, ENG-WS-04 and ENG-WS-06 ticked) and cancelled.
+    beats:
+      - id: groups
+        text: >-
+          A machine group collects the machines of people who work alike, usually by role.
+          Here that's office staff, engineers and operators.
+      - id: members
+        text: >-
+          You pick which machines go in a group. Send a timeline to the group, and every
+          machine in it starts the new work at once.
+        hold_min_s: 1.0
+
+  - id: timeline
+    title: Timelines
+    kind: app
+    app: ghosts
+    start_url: /timelines
+    script: scenes/timeline.py
+    budget_s: 65
+    expect: >-
+      The editor for "Engineering workday" is open, its handlers folded except Ssh, whose two
+      events (the historian log and the PLC gateway status) are in view.
+    beats:
+      - id: list
+        text: >-
+          You save timelines here, usually one per role. A timeline is a set of handlers. A
+          handler drives one application, such as a browser, email, Word or an SSH client.
+      - id: handlers
+        text: >-
+          Each handler works during set hours in UTC. A planner sets them to match the
+          exercise's time zone, so people work a normal day shift.
+      - id: events
+        text: >-
+          Inside a handler, events say what to do. Here, one signs in to a server and reads a
+          log. The other runs a status command. Delays between them spread the work over the
+          day.
+        hold_min_s: 1.0
+
+  - id: push
+    title: Pushing a changed timeline
+    kind: app
+    app: ghosts
+    start_url: /timelines
+    script: scenes/push.py
+    budget_s: 75
+    expect: >-
+      "Engineering workday" was saved with the Ssh handler ending at 23:00:00 and applied to
+      the Engineers group; the snackbar says it's queued for 3 machines and stays up to the
+      end of the beat.
+    beats:
+      - id: edit
+        text: >-
+          The planner can change a timeline partway through an exercise. Here they want a
+          group to work late, as during an outage. The SSH handler now ends at eleven at night.
+      - id: save
+        text: Saving changes the stored timeline, but no machine has it yet.
+      - id: apply
+        text: >-
+          The planner applies the timeline to the group and runs it on its machines.
+      - id: queued
+        text: >-
+          GHOSTS queues the update for each machine in the group. A client picks up the new
+          timeline the next time it checks in.
+        hold_min_s: 2.0
+
+  - id: npcs
+    title: NPC personas
+    kind: app
+    app: ghosts
+    start_url: /npcs
+    script: scenes/npcs.py
+    budget_s: 100
+    expect: >-
+      Priya Raman's NPC profile is open on the Relationships tab, after the Home,
+      Education & Career and Attributes & Psychology tabs.
+    beats:
+      - id: list
+        text: >-
+          NPCs are the people behind the machines. Each one has a name, a job and a
+          workstation.
+      - id: profile
+        text: >-
+          Open one, and you get the basics: the workstation this person uses,
+          a username and an email address.
+      - id: career
+        text: >-
+          A work history comes next. Scenario writers draw on it when they write stories and
+          emails that come from this person.
+      - id: attributes
+        text: >-
+          The next tab has interests, strengths and weaknesses. Priya climbs and plays chess,
+          and she takes on too much. Details like these give each NPC a voice.
+      - id: relationships
+        text: >-
+          The Relationships tab links this NPC to coworkers, here the other engineers and an operator.
+          GHOSTS stores those links as a social graph.
+        hold_min_s: 1.0
+
+  - id: activity
+    title: Activity reports
+    kind: app
+    app: ghosts
+    start_url: /machines
+    script: scenes/activity.py
+    budget_s: 75
+    expect: >-
+      The "Activity for Engineers" dialog is open, after the activity of ENG-WS-03 was shown
+      and closed.
+    beats:
+      - id: machine
+        text: >-
+          You can open any machine's activity. Each line is one thing its client
+          reported: a page it opened, an email, an SSH command.
+      - id: noise
+        text: >-
+          To the SOC, the team watching the network, this is the background. The attacker's
+          traffic hides among these ordinary sessions, and defenders have to pick it out.
+      - id: group
+        text: >-
+          The group view puts all of a group's machines on one list, newest first. That's how
+          you check that a timeline runs the way you planned it.
+        hold_min_s: 1.5
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: GHOSTS
+        text: >-
+          To learn more about GHOSTS and the other Crucible apps, see the Crucible
+          documentation.
+        hold_min_s: 4

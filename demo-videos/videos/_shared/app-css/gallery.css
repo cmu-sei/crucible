@@ -1,0 +1,20 @@
+/* Camera CSS for Gallery (recorder.app_css; docs/video-authoring.md, "Camera CSS").
+   Workarounds for Gallery's own layout bugs, which clip labels at every window size and
+   device scale (truncated UI text found in QA). Not a restyle. */
+
+/* Upstream: the wall's team selector panel takes the width of its 43 px trigger, so
+   longer team names are cut off ("SOC" shows as "SO"). */
+.mat-mdc-select-panel { min-width: max-content !important; }
+
+/* Upstream: the admin "Select a Collection" field is fixed at 300 px, so the collection
+   name is cut off ("Brightwater Steel Works ranso..."). */
+mat-form-field.collection-box { width: 380px !important; }
+
+/* Upstream: the admin Cards and Articles tables draw each row as a collapsed expansion-panel
+   header, fixed at 48 px. A row whose text wraps to two lines is taller than that, the header
+   centres it, and the panel's overflow: hidden cuts the top of the edit and trash-can icons
+   (and the bottom of the second line). Let the row grow to its content. Scoped to the
+   collection's two tables: on the exhibit's Article Teams rows the same rule kept the
+   article's team list from loading. */
+app-admin-cards mat-expansion-panel-header.row,
+app-admin-articles mat-expansion-panel-header.row { height: auto !important; min-height: 48px; }

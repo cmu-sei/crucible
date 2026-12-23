@@ -1,0 +1,38 @@
+[project]
+name = "demo-videos"
+version = "0.1.0"
+description = "Code-defined Crucible demo videos: record, narrate, assemble, render."
+readme = "FORMATS.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+# The recorder's browser driver. `playwright install chromium` (pipeline/bin/install-runtime.sh)
+# fetches the Chromium this version pins (the one in mcr.microsoft.com/playwright/python:v1.65.2-noble).
+record = [
+    "playwright==1.65.2",
+]
+
+[project.scripts]
+demo-videos = "demo_videos.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["demo_videos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "media: needs ffmpeg, Xvfb, Chromium or Kokoro (skipped in scripts/test.sh)",
+    "live: needs a live Crucible stack and its passwords (skipped in scripts/test.sh)",
+]

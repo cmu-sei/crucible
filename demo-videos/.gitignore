@@ -1,0 +1,15 @@
+# Python environments and caches (uv sync creates pipeline/.venv)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Pipeline outputs: takes from the recorder, renders and published builds
+.takes/
+/.data/
+# Your stack config, its passwords and the Keycloak import (deploy/README.md); never commit them
+/deploy/stack/stack.yaml
+/deploy/stack/grayspace.yaml
+/deploy/stack/*.local.yaml
+/deploy/stack/passwords.yaml
+/deploy/stack/seed-users.json

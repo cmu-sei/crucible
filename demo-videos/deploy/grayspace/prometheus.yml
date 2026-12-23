@@ -1,0 +1,17 @@
+# Prometheus for GraySpace's simulated routers (GraySpace 3fb894b container/demo-prometheus.yml,
+# with the simulator on localhost: it's a container of the same pod). The simulator labels every
+# series with instance="<router>", which honor_labels keeps.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+scrape_configs:
+  - job_name: frr
+    honor_labels: true
+    metrics_path: /metrics/frr
+    static_configs:
+      - targets: ["localhost:9342"]
+  - job_name: node
+    honor_labels: true
+    metrics_path: /metrics/node
+    static_configs:
+      - targets: ["localhost:9342"]

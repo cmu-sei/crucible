@@ -1,0 +1,288 @@
+# Caster: exercise networks as Terraform (docs/storyboards/caster.md), Revision 3 (v2).
+# Seeded state (seed/caster.py): the project "Brightwater Exercise Network", real HCL for a
+# team's network on Proxmox (bpg/proxmox 0.106.0, cmu-sei/crucible ~> 2.5): exercise-network
+# (providers.tf, range.tf, variables.tf) and its child team-network (network, router,
+# workstations, cloud-init, servers, Player registration), with the workspaces soc, plant-ot
+# and incident-command, each with its own team.auto.tfvars. Those stay illustrative: the
+# video shows the project, its files and editor, the workspaces and their variables.
+# The "run" scene is real: the project's second root directory,
+# demo-vms, has one workspace, demo, whose HCL clones a desktop and a server VM on the
+# project's Proxmox (VMIDs 12101/12102; it needs Proxmox set up for Caster: seed/README.md). On camera the planner plans it (two to add), applies
+# it, and the scene ends on the finished run; Destroy is only pointed at. The VMs are
+# destroyed off camera: the scene's setup() and every `seed --reset` (seed/caster.py
+# reset_demo_vms / reset) run a Caster destroy first, with a Proxmox backstop. The
+# storyboard's state and module beats are dropped. "register" (a plan only, never applied)
+# shows the crucible_player_virtual_machine resources in that plan, and "player" (soc-1, in
+# Player) the SOC team's VM list with the VMs Caster deployed for it (seed/player_vms.py).
+# Alloy's null-resource directory
+# ("Brightwater" > team-range) is seeded too, off camera.
+id: caster
+title: "Caster: exercise networks as Terraform"
+voice: puck
+output_name: crucible-caster
+budget_total_s: 420
+seed: [caster]
+scenes:
+  - id: title
+    title: Caster
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars: {app: Caster}
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Caster
+          logo: caster.svg
+          tagline: Exercise networks as Terraform
+        text: >-
+          Caster builds the networks and virtual machines for an exercise from Terraform
+          files, with a separate copy for each team.
+
+  - id: intro
+    title: How Caster works
+    kind: slide
+    budget_s: 22
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Caster
+          heading: How it fits together
+          bullets:
+            - "Project: directories of Terraform files"
+            - "Workspace: one team's copy, with its own state"
+            - "Run: a plan to review, then an apply"
+        text: >-
+          Terraform describes infrastructure as code, in text files. A Caster project holds
+          directories of them. A workspace is one deployed copy of a directory, with its own
+          state, the record of what it built. A run plans a change, then applies it.
+
+  - id: project
+    title: The project and its shared files
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/project.py
+    budget_s: 60
+    expect: >-
+      exercise-network's files are listed, and variables.tf is open in the editor, read-only.
+    beats:
+      - id: open
+        text: >-
+          Here's an exercise at Brightwater Steel Works, a fictional steel mill. This is its
+          Caster project, and we've signed in as the range planner.
+      - id: providers
+        text: >-
+          The exercise-network directory holds what every team
+          shares. Providers are the plugins Terraform
+          uses to reach a platform. The Proxmox provider builds the VMs. The Crucible provider
+          registers them in Player, the exercise portal. Credentials stay out of the files.
+      - id: range
+        text: >-
+          This file sets up the whole range: the Proxmox node, the storage, and the templates
+          that Proxmox clones every VM from.
+      - id: variables
+        text: >-
+          These variables change from team to team: a name, a number for its addresses, its
+          Player team, and how many workstations it gets.
+        hold_min_s: 1.0
+
+  - id: network
+    title: A team's network
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/network.py
+    budget_s: 75
+    expect: >-
+      team-network's files are listed, and player.tf is open in the editor, read-only.
+    beats:
+      - id: tree
+        text: >-
+          Inside team-network, each part of a team's network has a file of its own.
+      - id: segments
+        text: >-
+          First the networks: one for the workstations and one for the servers, each carrying
+          the team's name and number. A router joins them to the range uplink.
+      - id: workstations
+        text: >-
+          Proxmox clones each workstation from a desktop template. It gets two cores, four
+          gigabytes of memory, a forty gigabyte disk, and a network card on the team's
+          workstation network.
+      - id: cloudinit
+        text: >-
+          Cloud-init sets each machine up at first boot: a fixed address, and for the
+          servers, a host name and the packages they need.
+      - id: player
+        text: >-
+          The last file registers every VM in Player, so the team opens its consoles right
+          from the exercise.
+        hold_min_s: 1.0
+
+  - id: edit
+    title: Editing in the browser
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/edit.py
+    budget_s: 50
+    expect: >-
+      workstations.tf gives each workstation 8192 MB of memory, saved by the planner; the
+      file versions panel lists the planner's version above the seeded one.
+    beats:
+      - id: edit
+        text: >-
+          Suppose the workstations need more memory. When the planner clicks Edit, Caster locks
+          the file, so nobody else can change it meanwhile.
+      - id: save
+        text: >-
+          The planner raises the memory to eight gigabytes and saves. Every team's workspace
+          picks up the change on its next run.
+      - id: versions
+        text: >-
+          Caster keeps a history of saved versions, with who wrote each one and when, so you
+          can revert a bad change.
+        hold_min_s: 1.5
+
+  - id: workspaces
+    title: A workspace per team
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/workspaces.py
+    budget_s: 55
+    expect: >-
+      team-network's workspaces are listed; the soc and plant-ot workspaces are expanded,
+      and plant-ot's team.auto.tfvars is open in the editor.
+    beats:
+      - id: list
+        text: >-
+          Each team has a workspace in team-network: the security operations center, or SOC,
+          then Plant OT, the control-systems team, and Incident Command. Same files, three
+          copies of the network.
+      - id: vars
+        text: >-
+          A workspace can hold files of its own. This variables file gives the SOC its name, ten
+          dot eleven as its address range, its Player team, and four workstations.
+      - id: compare
+        text: >-
+          Plant OT uses the range ten dot twelve and has three workstations: the same network,
+          with that team's own numbers and size.
+      - id: add
+        text: Adding a team takes one more workspace and one small variables file.
+        hold_min_s: 1.0
+
+  - id: run
+    title: Plan, apply and destroy
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/run.py
+    budget_s: 60
+    # off camera, pass or fail: a Caster destroy of what the take built (then the backstop)
+    after:
+      - {app: caster, call: destroy_demo_vms}
+    expect: >-
+      The demo workspace of demo-vms shows one run, Applied, with its apply output open:
+      both VMs created and "Apply complete! Resources: 2 added". Destroy is not run.
+    beats:
+      - id: workspace
+        text: >-
+          You start runs from a workspace. This small directory builds two real machines on
+          the hypervisor: a desktop and a server.
+      - id: plan
+        timelapse: true
+        text: >-
+          Plan runs Terraform on the workspace's copy. It lists everything Terraform would
+          create or change: here two VMs, and a Player registration for each. It doesn't
+          build anything yet.
+      - id: apply
+        timelapse: true
+        text: >-
+          Once someone has reviewed the plan, they apply it. Terraform builds what the plan
+          listed: Proxmox clones both machines and starts them.
+      - id: done
+        text: >-
+          The run is applied: both VMs now exist on the hypervisor, and both are registered
+          in Player. Caster records each run, with who started it and when.
+      - id: destroy
+        text: When the exercise is over, Destroy takes the copy down again.
+        hold_min_s: 1.5
+
+  - id: register
+    title: Registering the VMs in Player
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: scenes/register.py
+    budget_s: 40
+    # off camera, pass or fail: the Planned run taken away (nothing was applied)
+    after:
+      - {app: caster, call: reset_demo_vms}
+    expect: >-
+      The demo workspace of demo-vms shows one run, Planned ("4 to add"), with its output
+      scrolled to crucible_player_virtual_machine.vm["desktop"]: name, team_ids and
+      proxmox_vm_info. Apply is not clicked.
+    beats:
+      - id: open
+        text: >-
+          Let's take a closer look at how that plan registers the VMs in Player, the
+          exercise portal.
+      - id: plan
+        timelapse: true
+        text: >-
+          Four resources to add: the two VMs, and one Player registration for each. The
+          registrations come from the Crucible provider.
+      - id: registration
+        text: >-
+          Each registration names the VM, the Player team that sees it, and the Proxmox VM
+          behind it, so Player knows which machine to open a console on.
+      - id: apply
+        text: >-
+          On apply, Terraform registers each VM as soon as Proxmox has built it.
+        hold_min_s: 1.0
+
+  - id: player
+    title: The VMs in Player
+    kind: app
+    # app: caster, not player: an app scene's app joins the video's app set, whose seeds are
+    # in every scene's footage fingerprint, so `app: player` would re-record every Caster
+    # scene. setup() signs soc-1 in to Player and opens the view off camera.
+    app: caster
+    start_url: /
+    script: scenes/player.py
+    budget_s: 30
+    expect: >-
+      soc-1 is in the view Brightwater Ransomware Exercise, team SOC, on the Virtual Machines
+      tab, which lists pl-demo-desktop and pl-demo-server (1 – 2 of 2).
+    beats:
+      - id: open
+        text: >-
+          In Player, registered VMs show up for their team. Here a SOC analyst opens the
+          exercise's Virtual Machines tab.
+      - id: vms
+        text: >-
+          Caster deployed these two VMs for the SOC team and registered them, so the team
+          opens their consoles right from this list.
+        hold_min_s: 1.0
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 12
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars: {app: Caster}
+        text: To learn more about Caster and the rest of Crucible, see the Crucible documentation.
+        hold_min_s: 5

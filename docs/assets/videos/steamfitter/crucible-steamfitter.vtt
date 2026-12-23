@@ -1,0 +1,207 @@
+WEBVTT
+
+00:00:01.415 --> 00:00:05.465
+Steamfitter is part of Crucible,
+a framework for cyber exercises.
+
+00:00:05.877 --> 00:00:09.058
+It runs scripted actions on an
+exercise's virtual machines,
+
+00:00:09.058 --> 00:00:12.317
+so the same events play out
+on schedule in every run.
+
+00:00:15.000 --> 00:00:17.525
+Some events need to happen
+on the machines themselves.
+
+00:00:17.525 --> 00:00:22.055
+Steamfitter drops a file on a desktop,
+stops a service, or powers a machine off.
+
+00:00:22.055 --> 00:00:24.101
+It runs those actions on a clock, after
+
+00:00:24.101 --> 00:00:26.810
+another task, or when
+a facilitator decides.
+
+00:00:27.320 --> 00:00:30.385
+A scenario template holds
+the plan as a tree of tasks.
+
+00:00:30.385 --> 00:00:33.375
+A scenario is one run of
+it against a set of VMs.
+
+00:00:33.375 --> 00:00:36.755
+Each task is one action, and
+its trigger says when it runs.
+
+00:00:39.433 --> 00:00:41.602
+Here's a ransomware
+exercise at Brightwater
+
+00:00:41.602 --> 00:00:43.673
+Steel Works, a fictional steel mill.
+
+00:00:43.673 --> 00:00:47.773
+The planner, who designs the exercise,
+opens its scenario template.
+
+00:00:48.320 --> 00:00:50.185
+Three tasks sit at the top of the tree.
+
+00:00:50.185 --> 00:00:54.270
+Clock icons are time triggers,
+so those two run once the scenario starts.
+
+00:00:54.270 --> 00:00:56.945
+The hand means a
+facilitator starts that one.
+
+00:00:57.443 --> 00:01:00.418
+A timed task's delay counts
+from the start of the scenario.
+
+00:01:00.418 --> 00:01:04.393
+This one waits eighteen hundred seconds,
+half an hour into the exercise.
+
+00:01:04.833 --> 00:01:06.478
+This task has two follow-ons.
+
+00:01:06.478 --> 00:01:10.468
+One runs only if this task succeeds,
+the other only if it fails.
+
+00:01:10.468 --> 00:01:13.023
+So the scenario branches
+on what actually happened.
+
+00:01:13.543 --> 00:01:15.813
+Each task lists its action and parameters.
+
+00:01:15.813 --> 00:01:18.276
+This one writes a text
+file to the desktop of the
+
+00:01:18.276 --> 00:01:21.088
+machines it matches:
+the attacker's ransom note.
+
+00:01:23.848 --> 00:01:26.578
+The planner adds the next
+step under the ransom note: a
+
+00:01:26.578 --> 00:01:29.758
+task that stops the backup
+service on every workstation.
+
+00:01:30.210 --> 00:01:32.475
+This action runs a command on the machine.
+
+00:01:32.475 --> 00:01:35.300
+Steamfitter signs in with
+the saved VM credential, so
+
+00:01:35.300 --> 00:01:38.525
+the planner types only the
+command and its arguments.
+
+00:01:38.943 --> 00:01:41.476
+The planner sets the
+trigger to success, so this
+
+00:01:41.476 --> 00:01:44.408
+task runs only if the
+ransom note task succeeds.
+
+00:01:44.912 --> 00:01:48.602
+Each task uses a VM mask,
+a fragment of a machine name.
+
+00:01:48.602 --> 00:01:51.743
+Steamfitter matches every VM
+whose name contains that text,
+
+00:01:51.743 --> 00:01:55.072
+so one short pattern reaches
+every workstation at once.
+
+00:01:55.500 --> 00:01:59.950
+The new task sits under the ransom note,
+with the success icon next to its name.
+
+00:02:02.610 --> 00:02:04.960
+The planner makes a
+scenario from the template.
+
+00:02:04.960 --> 00:02:09.510
+Steamfitter copies every task into it, so
+edits during the run don't touch the plan.
+
+00:02:09.987 --> 00:02:12.356
+Steamfitter lists the new
+scenario under My Scenarios
+
+00:02:12.356 --> 00:02:14.862
+and names it after the
+template and the planner.
+
+00:02:14.862 --> 00:02:17.182
+It can't run yet, because it has no view.
+
+00:02:17.777 --> 00:02:21.162
+A view is the exercise's set
+of VMs, which Player holds.
+
+00:02:21.162 --> 00:02:24.382
+Player is the portal where people
+find their apps and machines.
+
+00:02:24.382 --> 00:02:27.017
+Steamfitter matches the
+masks against that view.
+
+00:02:29.705 --> 00:02:32.555
+The facilitator opens the
+exercise day scenario.
+
+00:02:32.555 --> 00:02:34.835
+The planner made it the
+same way, but it's already
+
+00:02:34.835 --> 00:02:37.150
+on the exercise's view and ready to start.
+
+00:02:37.705 --> 00:02:40.755
+Starting it sets the clock
+running for every timed task.
+
+00:02:41.235 --> 00:02:42.335
+Nothing has fired yet.
+
+00:02:42.335 --> 00:02:47.135
+Each timed task waits out its delay,
+then runs on every VM its mask matches.
+
+00:02:47.135 --> 00:02:49.915
+The follow-ons wait on the
+outcome of the task above them.
+
+00:02:50.348 --> 00:02:52.003
+The power-off task has no clock.
+
+00:02:52.003 --> 00:02:54.409
+It waits for the facilitator
+to choose Execute from
+
+00:02:54.409 --> 00:02:56.978
+its menu, at the moment
+the exercise needs it.
+
+00:02:59.710 --> 00:03:03.495
+To learn more about Steamfitter,
+see the Crucible documentation.

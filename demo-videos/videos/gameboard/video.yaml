@@ -1,0 +1,240 @@
+# Gameboard: competitions and training events (docs/storyboards/gameboard.md).
+# Seeded state (seed/gameboard.py): sponsors for every user (so no "Select your sponsor"
+# banner); the game "Brightwater Skills Day" (teams of one or two, 60-minute sessions) with
+# three challenges that are TopoMojo workspaces (Phishing triage, Brightwater HMI forensics,
+# Historian log review); five competing teams that have already played (the top one, Melt Shop
+# Responders, has 420). A fourth workspace, "Badge reader audit", is in TopoMojo but not on the
+# board: the admin adds it on camera.
+#
+# The video's own team, "SOC Day Shift" (soc-1 captain, soc-2), is built up scene by scene,
+# and each scene's setup() puts the team in the state the scene starts from
+# (gameboard.ensure_video_team), so any scene can be re-recorded alone.
+#
+# The challenge's evidence comes in its question text and the player answers from that; no
+# console is opened on camera (Revision 3: no failure on screen, no stack caveat).
+#
+# The storyboard's step 1 (create the game) is reshaped: the admin opens the seeded game and
+# adds a challenge from TopoMojo, rather than typing a whole game form on camera. Step 2 is
+# split in three scenes (one login each): soc-1 enrolls and names the team, soc-2 joins with
+# the code (the admin has approved the name by then, off camera: scenes/join.py says why),
+# and the team plays a challenge, from a session that's already running (the start dialogs
+# are off camera). In step 3 the admin observes through the team list, the team's detail
+# and the scoreboard. Reviewer cuts: the game's settings form and the Reports page.
+id: gameboard
+title: "Gameboard: competitions and training events"
+voice: puck
+output_name: crucible-gameboard
+budget_total_s: 420
+# Only gameboard: a render's `seed --reset` must not reset another app's data while other
+# tasks record against the stack. The gameboard seed runs the TopoMojo seed itself when the
+# "Brightwater HMI forensics" workspace is missing.
+seed: [gameboard]
+scenes:
+  - id: title
+    title: Gameboard
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars:
+          app: Gameboard
+        text: Gameboard is part of Crucible, a framework for cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Gameboard
+          logo: gameboard.svg
+          tagline: Competitions and training events
+        text: >-
+          It runs competitions and training events around hands-on challenges.
+        hold_min_s: 2.0
+
+  - id: intro
+    title: What Gameboard does
+    kind: slide
+    budget_s: 27
+    beats:
+      - id: purpose
+        template: slides/intro.html
+        vars:
+          kicker: Gameboard
+          heading: Hands-on challenges, live scoring
+          bullets:
+            - Each challenge is a TopoMojo lab
+            - Teams play against the clock
+            - Every answer counts on the scoreboard
+        text: >-
+          Each challenge is a lab from TopoMojo, Crucible's lab app. Teams work through them
+          against the clock, and every point they earn lands on the scoreboard.
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Gameboard
+          heading: The words you'll hear
+          bullets:
+            - "Game: the event, with its challenges and rules"
+            - "Team: one or more players who share a score"
+            - "Session: a team's timed run at the game"
+        text: >-
+          A game is the event itself, with its challenges, dates and rules. Players enroll
+          in it as a team, and each team plays one timed session.
+
+  - id: game
+    title: The game and its challenges
+    kind: app
+    app: gameboard
+    login: admin
+    start_url: /admin
+    script: scenes/game.py
+    budget_s: 75
+    expect: >-
+      The admin has opened "Brightwater Skills Day" from the game list, looked at the game
+      center's numbers, and added the TopoMojo challenge "Badge reader audit" to the game's
+      challenges.
+    beats:
+      - id: list
+        text: >-
+          Here's a skills day at Brightwater Steel Works, a fictional steel mill. The admin
+          already configured the game.
+      - id: center
+        text: >-
+          The game center gives a heads-up dashboard of game stats, like the best score and
+          participation numbers.
+      - id: challenges
+        text: >-
+          This game has three challenges. Each one is a lab from TopoMojo, and the admin gives it a
+          point value. A harder lab can be worth more.
+      - id: search
+        text: >-
+          To add another, the admin searches TopoMojo's labs by name and adds one to the game.
+      - id: added
+        text: >-
+          It joins the list with a hundred points, which the admin can change here.
+        hold_min_s: 1.5
+
+  - id: enroll
+    title: Enrolling a team
+    kind: app
+    app: gameboard
+    login: soc-1
+    start_url: /
+    script: scenes/enroll.py
+    budget_s: 60
+    expect: >-
+      soc-1 has opened the game from the home page, enrolled, named the team "SOC Day
+      Shift" (pending approval) and generated a team-up code.
+    beats:
+      - id: home
+        text: >-
+          Over to a player. The game is on the home page, and opening it shows the dates and the
+          team size.
+      - id: enroll
+        text: >-
+          The player enrolls and becomes the captain of a new team.
+      - id: name
+        text: >-
+          The captain names the team. The admin approves the name before other players see
+          it.
+      - id: code
+        text: >-
+          To bring in a teammate, the captain generates a team-up code and sends it over.
+        hold_min_s: 1.5
+
+  - id: join
+    title: Joining the team
+    kind: app
+    app: gameboard
+    login: soc-2
+    start_url: /
+    script: scenes/join.py
+    budget_s: 35
+    expect: >-
+      soc-2 has opened the game, enrolled, entered the captain's code and joined the team,
+      which shows its approved name, "SOC Day Shift".
+    beats:
+      - id: redeem
+        text: >-
+          A second player opens the same game and enrolls too. Then they paste in the captain's
+          team-up code and join that team.
+      - id: joined
+        text: >-
+          Now they're on one team. The admin has approved the name in the meantime, so it
+          shows SOC Day Shift.
+        hold_min_s: 1.5
+
+  - id: play
+    title: A timed session
+    kind: app
+    app: gameboard
+    login: soc-1
+    start_url: /
+    script: scenes/play.py
+    budget_s: 120
+    expect: >-
+      soc-1, with the team's session running, has opened the HMI forensics challenge on the
+      board, deployed its gamespace, looked at its machines, answered the three questions
+      and scored 200 of 200.
+    beats:
+      - id: board
+        text: >-
+          The team starts their competition session and goes to the Gameboard, where they
+          play the game's challenges. Each challenge is a circle, with its name and points. The
+          captain picks the forensics challenge, worth two hundred.
+      - id: deploy
+        text: >-
+          Starting it tells TopoMojo to deploy a gamespace. That's a private copy of the lab's
+          machines, for this team only.
+      - id: resources
+        text: >-
+          The gamespace lists its machines, each with a console link. The challenge text gives
+          the team its evidence and asks the questions.
+      - id: answer
+        text: >-
+          This challenge gives an excerpt of a file audit as its evidence. Each question wants a
+          short answer, like a file name, a machine or a time. The captain fills them in.
+      - id: graded
+        text: >-
+          All three are right, so the team gets the full two hundred points. The challenge's
+          circle on the board turns green.
+        hold_min_s: 2
+
+  - id: scoreboard
+    title: Observing and the scoreboard
+    kind: app
+    app: gameboard
+    login: admin
+    start_url: /admin
+    script: scenes/scoreboard.py
+    budget_s: 75
+    expect: >-
+      The admin has looked at SOC Day Shift in the game center's team list and its detail,
+      then the scoreboard (fourth of six).
+    beats:
+      - id: teams
+        text: >-
+          Back with the admin, the game center lists every team. The new one is playing now,
+          with two hundred points.
+      - id: detail
+        text: >-
+          The team's detail shows a timeline of its challenge, from start to finish. From here the
+          admin can extend the session or send the team a message.
+      - id: board
+        text: >-
+          On the scoreboard, SOC Day Shift sits fourth, behind three teams with more points.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: Gameboard
+        text: >-
+          To learn more about Gameboard and the other Crucible apps, see the Crucible
+          documentation.
+        hold_min_s: 4

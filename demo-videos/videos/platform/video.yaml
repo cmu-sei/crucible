@@ -1,0 +1,520 @@
+# Platform: Crucible from plan to training (docs/storyboards/platform.md v2.1).
+#
+# One Brightwater exercise across the ten apps. Three app scenes re-record an app video's own
+# scene script (`script: ../<video>/scenes/<file>.py`, G1) with new narration; beats the
+# platform video leaves out are `cut: true` (G2): leading and middle cut beats still run, off
+# camera, and trailing ones end the take before their actions run. The other thirteen run
+# scripts in scenes/: exercise_day.py (Player on Incident Command, so no Virtual Machines tab is
+# on screen) is new; the other twelve load an app scene's setup() and helpers (REUSES) and
+# change its run() where the first draft render or the final's (wall_feed.py,
+# wall_advance.py) showed a frozen hold
+# over 3 s, footage past 2x, or a cut beat's last screen at the start of a scene.
+#
+# Seeded state: the ten app seeds, in the order rule `seed-order` wants (G6): Alloy after Player,
+# Caster and Steamfitter (it links Steamfitter's template by name, and Steamfitter's reset
+# recreates it with a new id), Blueprint after Player, Gallery and CITE (its pull deletes pushed
+# objects there by name), Gameboard after TopoMojo. There is no seed/platform.py: the app seeds
+# hold every object the story needs, linked by the fixed ids of seed/ids.py, and the scenes'
+# `before:`/`after:` calls (G3) put the cross-app state in place.
+#
+# The push in `blueprint-push` creates Player, Gallery and CITE objects named "Brightwater
+# Ransomware"; its `after: blueprint.pull` removes them when the take ends, so the later scenes
+# show only the seeded exercise ("Brightwater Ransomware Exercise"), which the narration never
+# names. `alloy-launch`'s `after: alloy.delete_events` ends the practice run off camera.
+#
+# Recording lanes (G7): `solo` (Blueprint and Alloy reach into every other lane's apps) records
+# first, alone; then lane `run` (Player, Steamfitter, Gallery, CITE share the exhibit, the
+# evaluation and the view) and lane `build` (Caster, GHOSTS, TopoMojo, Gameboard) in parallel.
+#
+# Storyboard beat ids (s<step>-<beat>) are in a comment on each kept beat. Beat ids stay those
+# of the reused script, which calls demo.beat("<id>") for each one, in order.
+id: platform
+title: "Crucible: one exercise, from plan to training"
+voice: puck
+output_name: crucible-platform
+budget_total_s: 520
+max_runtime_s: 600
+seed: [player, gallery, cite, caster, steamfitter, blueprint, alloy, ghosts, topomojo, gameboard]
+scenes:
+  # --- 1. Opening ------------------------------------------------------------------------
+  - id: opening
+    title: Crucible
+    kind: slide
+    budget_s: 49
+    beats:
+      - id: entry  # s1-entry
+        template: slides/platform-entry.html
+        vars: {tagline: "One exercise, from plan to training"}
+        text: >-
+          Crucible is one platform for cyber exercises and training, instead of many
+          separate tools. It's open source, from the Software Engineering Institute at
+          Carnegie Mellon University.
+        hold_min_s: 1.0
+      - id: exercise  # s1-exercise
+        template: slides/exercise.html
+        vars:
+          heading: "Brightwater Steel Works: a ransomware attack"
+          teams:
+            - {name: SOC, role: the network}
+            - {name: Plant OT, role: the control systems}
+            - {name: Incident Command, role: the decisions}
+          moves:
+            - {number: 1, focus: Detection}
+            - {number: 2, focus: Containment}
+            - {number: 3, focus: Recovery}
+        text: >-
+          This video follows one exercise from plan to training. Ransomware hits Brightwater
+          Steel Works, a fictional steel mill. The security operations center, or SOC,
+          watches the network. Plant OT, the operational technology team, runs the control
+          systems. Incident Command makes the calls.
+        hold_min_s: 0.5
+      - id: phases  # s1-phases
+        template: slides/phases.html
+        text: >-
+          Crucible's ten apps cover five phases: plan, build, run, assess and train. This
+          exercise passes through each, in order.
+        hold_min_s: 1.0
+
+  # --- 2. Plan, in Blueprint -------------------------------------------------------------
+  - id: blueprint-injects
+    title: Plan, in Blueprint
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/plan_injects.py
+    lane: solo
+    budget_s: 28
+    expect: >-
+      The planner is on the Scenario Events tab of the MSEL "Brightwater Ransomware", with the
+      ten injects grouped by move; the cursor goes over inject names, the first inject's time,
+      sender and team, then the three move headers. Nothing is opened or saved.
+    beats:
+      - id: list  # s2-list
+        text: >-
+          Every exercise starts with a plan, and that plan has to reach every tool the teams
+          use. In Blueprint, the planners write it as the MSEL, the master scenario events
+          list. Each inject, or scenario event, has a time, a sender and the teams it reaches.
+          Every inject belongs to a move, one stage of the exercise.
+
+  - id: blueprint-push
+    title: Plan, in Blueprint
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/plan_push.py
+    lane: solo
+    budget_s: 23
+    after:
+      - {app: blueprint, call: pull}
+    expect: >-
+      The planner has shown Player, Gallery and CITE turned on in the Info tab's integration
+      settings and pushed the MSEL; Blueprint's progress card ran, the end of the push was
+      off camera, and the take ends on the Scenario Events tab: the pushed objects' names are
+      never on screen. No in-cluster URL is on screen. After the take,
+      blueprint.pull removes the pushed objects.
+    beats:
+      - id: settings  # s2-settings
+        text: >-
+          When the plan is ready, the planner picks which apps Blueprint sends it to.
+      - id: push  # s2-push
+        text: >-
+          One push builds the exercise in all three. It puts the team portal in Player, the
+          news feed in Gallery and the scoresheet in CITE. Nobody types the plan in twice.
+
+  # --- 3. Build, in Caster ---------------------------------------------------------------
+  - id: caster-workspaces
+    title: Build, in Caster
+    kind: app
+    app: caster
+    login: planner
+    start_url: /projects/59a0fe40-17e9-5814-bbc7-00526d776817
+    script: ../caster/scenes/workspaces.py
+    lane: build
+    budget_s: 38
+    expect: >-
+      team-network's workspaces are listed; the soc and plant-ot workspaces are expanded, and
+      plant-ot's team.auto.tfvars is open in the editor.
+    beats:
+      - id: list  # s3-list
+        text: >-
+          The plan names three teams, and each needs a network to defend. Building each one
+          by hand is slow work. Caster builds them from Terraform, code that describes a
+          network. Each team has a workspace: its own copy of the same network.
+      - id: vars  # s3-vars
+        text: >-
+          A few lines per team set its name, its addresses and how many workstations to
+          build.
+      - id: compare  # s3-compare
+        text: >-
+          The Plant OT team's copy differs only in those lines. To add a team, you add one
+          workspace and one small file.
+        hold_min_s: 1.0
+      - {id: add, cut: true}
+
+  # --- 4. Launch, in Alloy ---------------------------------------------------------------
+  - id: alloy-launch
+    title: Launch, in Alloy
+    kind: app
+    app: alloy
+    login: soc-1
+    start_url: /
+    script: scenes/launch_practice.py
+    lane: solo
+    budget_s: 54
+    before:
+      - {app: gallery, call: set_move, args: [1, 1]}
+      - {app: cite, call: set_move, args: [1]}
+    after:
+      - {app: alloy, call: delete_events}
+    expect: >-
+      SOC Analyst 1 opens "Brightwater SOC practice range" from My Events and launches it; the
+      page shows Status Creating, Planning and Applying, then the active event with the time
+      left. Open Event lands in Player, in the event's copy of the view (Team SOC, tabs
+      Gallery, CITE and SOC Runbook), with Gallery at move 1. After the take, the event is
+      ended and deleted.
+    beats:
+      - id: list  # s4-list
+        text: >-
+          With the network in code, teams can practice on their own time, without waiting
+          for someone to set up a range. Alloy packages the team portal, that network and
+          the scripted injects as one event. Anyone on the team can launch it.
+      - id: open  # s4-open
+        text: A SOC analyst opens it for a practice run before exercise day.
+      - id: launch  # s4-launch
+        text: >-
+          The analyst starts it. Alloy copies the portal for this analyst.
+      - id: planning  # s4-planning
+        text: Caster plans a fresh network for the event.
+      - id: applying  # s4-applying
+        text: Then Caster builds it, and Alloy starts the event's scripted injects.
+      - id: active  # s4-active
+        text: The practice run goes live, and its clock starts counting down.
+      - id: player  # s4-player
+        text: >-
+          The analyst lands in Player, the exercise portal, on the SOC team. The news feed
+          and the scoresheet are already there.
+        hold_min_s: 1.5
+
+  # --- 5. Run, in Player -----------------------------------------------------------------
+  - id: player-exercise-day
+    title: Run, in Player
+    kind: app
+    app: player
+    login: facilitator
+    start_url: /view/4f3d8904-e23d-5c64-8c5d-1548d86c009e
+    script: scenes/exercise_day.py
+    lane: run
+    budget_s: 24
+    before:
+      - {app: gallery, call: set_move, args: [1, 1]}
+      - {app: cite, call: set_move, args: [1]}
+    expect: >-
+      The facilitator is in the view "Brightwater Ransomware Exercise" on Incident Command
+      (tabs Gallery and CITE only); the pointer went over the Gallery and CITE tabs (CITE isn't
+      opened) and Gallery's cards; the team menu was opened over SOC, Plant OT and Incident Command and closed. No Virtual
+      Machines tab is on screen.
+    beats:
+      - id: view  # s5-view
+        text: >-
+          On exercise day, nobody hunts for their tools: every team works in this same portal.
+      - id: tabs  # s5-tabs
+        text: >-
+          Each team's page holds its own apps. Incident Command's has Gallery for its news
+          and CITE for its scores.
+      - id: menu  # s5-menu
+        text: >-
+          The facilitator runs the exercise. They can switch teams and see what each sees.
+        hold_min_s: 1.0
+
+  # --- 6. Background, in GHOSTS ----------------------------------------------------------
+  - id: ghosts-npcs
+    title: Background, in GHOSTS
+    kind: app
+    app: ghosts
+    start_url: /npcs
+    script: scenes/npc_list.py
+    lane: build
+    budget_s: 25
+    expect: >-
+      The NPC list, then Priya Raman's profile open on its Home tab; the other tabs aren't
+      opened (the trailing cut beats end the take).
+    beats:
+      - id: list  # s6-npcs
+        text: >-
+          While the teams work, the network can't sit empty, or the attacker is the only thing
+          moving. GHOSTS fills it with simulated people: NPCs, non-player characters with jobs
+          and colleagues.
+      - id: profile  # s6-profile
+        text: >-
+          Priya, an engineer at the mill, has a profile that shapes what she does at her desk
+          all day.
+        hold_min_s: 1.0
+
+  - id: ghosts-activity
+    title: Background, in GHOSTS
+    kind: app
+    app: ghosts
+    start_url: /machines
+    script: ../ghosts/scenes/activity.py
+    lane: build
+    budget_s: 19
+    expect: >-
+      The machines list with every machine Up; ENG-WS-03's activity (browser, mail, shell
+      commands, documents, Rdp) was shown; the group dialog isn't opened (trailing cut).
+    beats:
+      - id: machine  # s6-machine
+        text: >-
+          Her machine browses the intranet, sends mail and runs commands, the way a person at
+          that desk would.
+      - id: noise  # s6-noise
+        text: >-
+          The attacker's own sessions hide in ordinary work like this, and the SOC has to pick
+          them out.
+        hold_min_s: 1.0
+      - {id: group, cut: true}
+
+  # --- 7. Injects, in Steamfitter and Gallery --------------------------------------------
+  - id: steamfitter-run
+    title: Injects, in Steamfitter and Gallery
+    kind: app
+    app: steamfitter
+    login: facilitator
+    start_url: /
+    script: scenes/inject_schedule.py
+    lane: run
+    budget_s: 30
+    expect: >-
+      The scenario "Brightwater injects - exercise day" is active; its task tree is unfolded
+      and every task is still scheduled (none has run). The manual task's menu isn't opened
+      (trailing cut).
+    beats:
+      - id: scenario  # s7-scenario
+        text: >-
+          On top of that background, the incident has to unfold on cue, the same way every
+          time the exercise runs. Steamfitter runs the technical side: scripted tasks on the
+          exercise network, each on a schedule.
+      - id: start  # s7-start
+        text: The facilitator starts the scenario, and the clock starts for every task.
+      - id: scheduled  # s7-scheduled
+        text: >-
+          Each task waits for its moment. One puts a ransom note on an operator's screen.
+        hold_min_s: 1.0
+
+  - id: gallery-wall
+    title: Injects, in Steamfitter and Gallery
+    kind: app
+    app: gallery
+    login: ot-1
+    start_url: /?exhibit=0661a1be-89c0-53fc-89ac-34274a3bef72&section=wall
+    script: scenes/wall_feed.py
+    lane: run
+    budget_s: 24
+    expect: >-
+      ot-1's wall at move 1 with its cards; the ENG-WS-03 report is open, not yet marked read,
+      and closed again (the read mark, the search and the filter aren't in this video).
+    beats:
+      - id: wall  # s7-wall
+        text: >-
+          Gallery, the news feed in the portal, carries the rest of the story: intel, news,
+          social media and plant reports. Each team sees its own feed.
+      - id: open  # s7-open
+        text: >-
+          A Plant OT engineer reads that a melt shop workstation stopped responding: the first
+          sign of trouble in the plant.
+        hold_min_s: 1.0
+
+  # --- 8. Assess, in CITE ----------------------------------------------------------------
+  - id: cite-scoring
+    title: Assess, in CITE
+    kind: app
+    app: cite
+    login: soc-1
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/team_score.py
+    lane: run
+    budget_s: 27
+    expect: >-
+      SOC's move 1 scoresheet has one answer per category (8 + 16 + 0 + 16 = 40; the last two
+      picked off camera), the score summary shows Team 40 in Level 1 - Medium, and the
+      submission is Submitted.
+    beats:
+      - id: sheet  # s8-sheet
+        text: >-
+          As the incident grows, each team has to judge how bad it is, on one shared scale. In
+          CITE, every team scores the move on the same scoresheet.
+      - id: pick  # s8-pick
+        text: The SOC picks the answer that fits for each impact category.
+      - {id: more, cut: true}
+      - id: summary  # s8-summary
+        text: The total is forty, a medium incident, for now.
+      - id: submit  # s8-submit
+        text: The analyst submits for the team.
+        hold_min_s: 1.5
+
+  - id: cite-facilitator
+    title: Assess, in CITE
+    kind: app
+    app: cite
+    login: facilitator
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: ../cite/scenes/facilitator.py
+    lane: run
+    budget_s: 21
+    expect: >-
+      The facilitator has looked at the move 1 aggregate report (IC on "Business data
+      exposed", OT and SOC on "Engineering files encrypted") and advanced the evaluation to
+      move 2, Containment.
+    beats:
+      - id: report  # s8-report
+        text: The facilitator sees every team's answers side by side.
+      - id: split  # s8-split
+        text: >-
+          Incident Command calls it exposed business data. The SOC and Plant OT call it
+          encrypted files. That split is worth a conversation.
+      - id: advance  # s8-advance
+        text: Then the facilitator takes the exercise to move two.
+        hold_min_s: 1.5
+
+  - id: gallery-advance
+    title: Assess, in CITE
+    kind: app
+    app: gallery
+    login: facilitator
+    start_url: /?exhibit=0661a1be-89c0-53fc-89ac-34274a3bef72&section=wall
+    script: scenes/wall_advance.py
+    lane: run
+    budget_s: 15
+    expect: >-
+      The facilitator's wall has gone from "Move 1, Inject 1" to "Move 2, Inject 0"; switched
+      to Plant OT, whose Plant Reports card shows unread articles (not opened).
+    beats:
+      - id: advance  # s8-gallery-advance
+        text: >-
+          In Gallery, the facilitator advances too, and new articles reach every team.
+      - id: observe  # s8-observe
+        text: >-
+          Plant OT has new reports waiting: move two brings the attack into the plant.
+        hold_min_s: 1.5
+
+  # --- 9. After action, in CITE ----------------------------------------------------------
+  - id: cite-compare
+    title: After action, in CITE
+    kind: app
+    app: cite
+    login: soc-1
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/score_review.py
+    lane: run
+    budget_s: 33
+    expect: >-
+      soc-1 has gone back to move 1 on the scoresheet (off camera) and shown the Team (40),
+      Group Avg (32) and Official (48) views, with the official Functional impact pick hovered;
+      the score summary shows all three in Level 1 - Medium.
+    beats:
+      - {id: move2, cut: true}
+      - id: back  # s9-back
+        text: >-
+          After the exercise, the debrief needs facts, not impressions. Each team looks back
+          at how it scored move one.
+      - id: group  # s9-group
+        text: The SOC said forty. The average across the teams was thirty-two.
+      - id: official  # s9-official
+        text: >-
+          The facilitators scored it forty-eight: they saw that a plant system had already
+          taken damage.
+      - id: gap  # s9-gap
+        text: >-
+          That gap gives the after-action review its first topic. The SOC saw slow business
+          services and missed the damage in the plant.
+        hold_min_s: 1.5
+
+  # --- 10. Train, in TopoMojo and Gameboard ----------------------------------------------
+  - id: topomojo-challenge
+    title: Train, in TopoMojo and Gameboard
+    kind: app
+    app: topomojo
+    login: planner
+    start_url: /topo/1a4a0021b0d952aab768961457b0c925/challenge
+    script: scenes/hmi_lab.py
+    lane: build
+    budget_s: 19
+    expect: >-
+      The challenge editor of "Brightwater HMI forensics" with variant 1's three questions;
+      the answers, the question detail and variant 2 aren't shown (trailing cut).
+    beats:
+      - id: questions  # s10-questions
+        text: >-
+          A lesson only sticks if people practice it, so the planner turns the gap into a
+          lab. TopoMojo hosts hands-on labs. In this one, analysts trace how the ransomware
+          reached a plant control screen.
+        hold_min_s: 1.0
+
+  - id: gameboard-play
+    title: Train, in TopoMojo and Gameboard
+    kind: app
+    app: gameboard
+    login: soc-1
+    start_url: /
+    script: scenes/skills_day.py
+    lane: build
+    budget_s: 27
+    expect: >-
+      soc-1's team session was started off camera; the HMI forensics challenge is open on the
+      board, its gamespace deployed, the three questions answered and graded 200 of 200. The
+      machine list isn't shown.
+    beats:
+      - id: board  # s10-board
+        text: >-
+          Gameboard runs the lab as a scored challenge in a skills day, a training event with
+          its own scoreboard.
+      - id: deploy  # s10-deploy
+        text: >-
+          As with the network in Caster, Gameboard gives each team its own copy of the lab.
+      - id: answer  # s10-answer
+        text: The team works through the evidence and answers the questions.
+      - id: graded  # s10-graded
+        text: TopoMojo grades the answers, and the team scores full points.
+        hold_min_s: 1.5
+
+  - id: gameboard-scoreboard
+    title: Train, in TopoMojo and Gameboard
+    kind: app
+    app: gameboard
+    login: admin
+    start_url: /admin
+    script: scenes/skills_scoreboard.py
+    lane: build
+    budget_s: 10
+    expect: >-
+      The game's scoreboard with SOC Day Shift fourth of six; the team list, its detail and
+      the Reports page are passed off camera or not shown.
+    beats:
+      - id: board  # s10-scoreboard
+        text: >-
+          The scoreboard ranks every team, so trainers see who's ready and who needs another
+          round.
+        hold_min_s: 1.0
+
+  # --- 11. Close -------------------------------------------------------------------------
+  - id: close
+    title: Learn more
+    kind: slide
+    budget_s: 37
+    beats:
+      - id: apps  # s11-apps
+        template: slides/phases.html
+        vars: {heading: Each app has its own walkthrough video}
+        text: >-
+          One platform took this exercise from the written plan to the network, the live
+          run, the scores and the training after it. Your own plans and teams can follow the
+          same path. Each app has its own walkthrough video that shows what else it can do.
+        hold_min_s: 1.5
+      - id: outro  # s11-outro
+        template: slides/outro.html
+        vars: {app: Crucible}
+        text: >-
+          Crucible is open source, so you can run it for your own teams. Start with the
+          Crucible documentation.
+        hold_min_s: 5

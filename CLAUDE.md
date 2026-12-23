@@ -114,14 +114,28 @@ GitHub Actions runs on all pull requests ([.github/workflows/lint.yml](.github/w
 
 - Vale prose linting (fails on error)
 - markdownlint-cli2 markdown linting
+- A strict site build
+- The demo video posters: each must be its video's title card (`demo-videos/scripts/check_posters.py`)
+- The demo video release markers: every app scene of a committed timeline must name the app releases it shows (`demo-videos/scripts/check_markers.py`)
+
+A separate workflow ([.github/workflows/demo-videos.yml](.github/workflows/demo-videos.yml)) checks that every demo video's MP4 is in the library release (`demo-videos/scripts/attach_videos.py --check`).
 
 ### Deployment
 
 On pushes to `main` branch ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)):
 
-1. Creates a release tag with format `MM.DD.YYYY-N` (incrementing N for same-day releases)
-2. Builds site with `mkdocs-material`
-3. Deploys to GitHub Pages using `mkdocs gh-deploy`
+1. Creates a draft release with a tag of the format `MM.DD.YYYY-N` (incrementing N for same-day releases)
+2. Attaches each demo video's MP4 from the library release (`demo-videos/scripts/attach_videos.py`), then publishes the release
+3. Builds the site with `mkdocs-material`, with the videos pointing at that release (`DOCS_RELEASE_TAG`)
+4. Deploys to GitHub Pages using `mkdocs gh-deploy`
+
+In a fork, which has no library, steps 2 and 3 skip the videos: the release has none, and the pages play the videos of the latest `cmu-sei/crucible` release.
+
+See "Publish a Video to the Docs Site" in [demo-videos/README.md](demo-videos/README.md).
+
+## Agent Skills
+
+[AGENTS.md](AGENTS.md) lists the agent skills for demo videos (re-cut, revoice, and publish) and the ground rules for that work. Read it before you change a demo video. The skills live in `.agents/skills/`, and `.claude/skills/` links to them.
 
 ## Development Workflow
 

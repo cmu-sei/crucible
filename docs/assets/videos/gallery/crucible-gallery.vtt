@@ -1,0 +1,230 @@
+WEBVTT
+
+00:00:01.410 --> 00:00:05.640
+Gallery is part of Crucible,
+a framework for running cyber exercises.
+
+00:00:06.067 --> 00:00:07.652
+It's the exercise's news feed.
+
+00:00:07.652 --> 00:00:09.959
+A team is a group of
+players working together,
+
+00:00:09.959 --> 00:00:12.617
+and each team gets its
+own reports and posts.
+
+00:00:15.243 --> 00:00:18.418
+Planners write each report,
+story and post ahead of time.
+
+00:00:18.418 --> 00:00:19.703
+Each one is an article.
+
+00:00:19.703 --> 00:00:22.848
+They file it under a card,
+a channel like Intel or News.
+
+00:00:22.848 --> 00:00:26.038
+A collection holds all of a
+scenario's cards and articles.
+
+00:00:28.705 --> 00:00:30.776
+The example is a ransomware exercise at
+
+00:00:30.776 --> 00:00:33.575
+Brightwater Steel Works,
+a fictional steel mill.
+
+00:00:33.575 --> 00:00:35.565
+The planner opens its collection.
+
+00:00:36.000 --> 00:00:38.443
+Four cards split the feed
+by channel, from threat
+
+00:00:38.443 --> 00:00:41.335
+intel to reports out of
+the plant's control rooms.
+
+00:00:41.777 --> 00:00:43.512
+Below them are thirteen articles.
+
+00:00:43.512 --> 00:00:48.462
+The exercise runs in phases called moves,
+each with numbered steps called injects.
+
+00:00:48.462 --> 00:00:51.062
+These two columns set
+when an article goes out.
+
+00:00:51.587 --> 00:00:55.412
+The planner filters on move two,
+when the attack reaches the plant floor.
+
+00:00:55.848 --> 00:00:58.461
+An operator at the hot
+strip mill reports that the
+
+00:00:58.461 --> 00:01:01.473
+HMI screens they run the
+line from are going dark.
+
+00:01:01.948 --> 00:01:04.518
+The planner scrolls down to
+the source and posting time.
+
+00:01:04.518 --> 00:01:08.513
+Move two, inject zero means it goes
+out as soon as move two starts.
+
+00:01:11.177 --> 00:01:13.527
+The planner starts a new
+report for the melt shop.
+
+00:01:13.527 --> 00:01:17.057
+A headline first, then a
+one-line summary of the request.
+
+00:01:17.467 --> 00:01:20.807
+The body asks for printed run
+sheets for the next two heats.
+
+00:01:20.807 --> 00:01:23.982
+It goes on the Plant Reports card,
+under the supervisor's name.
+
+00:01:24.400 --> 00:01:27.160
+Move two keeps it back
+until that phase starts.
+
+00:01:27.160 --> 00:01:28.380
+The planner saves it.
+
+00:01:28.877 --> 00:01:30.932
+The new report joins the move two list.
+
+00:01:30.932 --> 00:01:33.332
+It still needs a team
+before anyone sees it.
+
+00:01:36.043 --> 00:01:39.818
+An exhibit is one run of a collection,
+with its own teams and its own clock.
+
+00:01:39.818 --> 00:01:42.323
+This one is at move one, inject one.
+
+00:01:42.323 --> 00:01:46.163
+The three teams are the SOC,
+Plant OT and Incident Command.
+
+00:01:46.677 --> 00:01:49.252
+Card teams decide which
+teams see each card.
+
+00:01:49.252 --> 00:01:53.662
+Plant Reports goes to Plant OT and
+Incident Command, but not to the SOC.
+
+00:01:54.143 --> 00:01:57.538
+Article teams narrow that
+down, one article at a time.
+
+00:01:57.538 --> 00:01:59.863
+The planner searches for
+the operator's report.
+
+00:01:59.863 --> 00:02:01.868
+Only Plant OT receives it.
+
+00:02:04.600 --> 00:02:06.865
+Here's what a Plant OT engineer sees.
+
+00:02:06.865 --> 00:02:08.885
+The wall is the team's front page.
+
+00:02:08.885 --> 00:02:12.160
+Each tile is a card, with
+a count of unread articles.
+
+00:02:12.610 --> 00:02:15.285
+The engineer opens Plant
+Reports in the archive and reads
+
+00:02:15.285 --> 00:02:18.220
+about a melt shop workstation
+that stopped responding.
+
+00:02:18.710 --> 00:02:22.455
+The engineer marks it read, which
+clears that card's count on the wall.
+
+00:02:22.910 --> 00:02:26.030
+The archive holds everything
+the team has received so far.
+
+00:02:26.030 --> 00:02:30.040
+The engineer searches for LockHarbor
+and finds the intel on the ransomware.
+
+00:02:30.500 --> 00:02:32.450
+The source buttons
+narrow the list by type.
+
+00:02:32.450 --> 00:02:34.955
+Social leaves only the public posts.
+
+00:02:37.538 --> 00:02:39.812
+The facilitator runs
+the exercise and watches
+
+00:02:39.812 --> 00:02:42.083
+Incident Command's wall as an observer.
+
+00:02:42.083 --> 00:02:44.008
+Plant Reports is still empty.
+
+00:02:44.433 --> 00:02:46.793
+The facilitator takes
+every team to move two.
+
+00:02:46.793 --> 00:02:49.968
+New articles appear, and
+the unread counts climb.
+
+00:02:50.433 --> 00:02:52.613
+Observers can switch to any team's wall.
+
+00:02:52.613 --> 00:02:55.078
+The facilitator picks
+Plant OT, which now has
+
+00:02:55.078 --> 00:02:57.723
+unread reports that weren't there before.
+
+00:03:00.443 --> 00:03:04.638
+The Incident Command lead has a busier
+wall now, with new stories under News.
+
+00:03:05.000 --> 00:03:06.420
+One is local coverage.
+
+00:03:06.420 --> 00:03:08.551
+The mill's main rolling
+line has stopped, and
+
+00:03:08.551 --> 00:03:10.845
+the mill has sent the second shift home.
+
+00:03:11.310 --> 00:03:14.845
+Only Incident Command gets these
+stories, plus a reporter's email.
+
+00:03:14.845 --> 00:03:16.940
+They're the team that talks to the press.
+
+00:03:19.533 --> 00:03:23.803
+For more on Gallery and the rest of
+Crucible, see the Crucible documentation.

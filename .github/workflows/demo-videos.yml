@@ -1,0 +1,37 @@
+name: Check Demo Videos Are Staged
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  staged:
+    name: Check demo videos are staged
+    runs-on: ubuntu-latest
+    # A few release listings: seconds. Don't wait 6 hours on a hung gh call.
+    timeout-minutes: 10
+    permissions:
+      # The library is a draft release, and only a token with push access can list drafts.
+      # GitHub gives a pull request from a fork a read-only token anyway; the check then
+      # warns that a maintainer must stage the MP4, and the deploy still guards the merge.
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # A branch of cmu-sei/crucible gets a token that can see drafts, so a missing library is
+      # an error there. From a fork, or inside a fork (which has no library), it can only be a
+      # warning.
+      - name: Check every committed timeline's MP4 is in the library
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUIRE_LIBRARY: ${{ github.repository == 'cmu-sei/crucible' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$REQUIRE_LIBRARY" = "true" ]; then
+            python3 demo-videos/scripts/attach_videos.py --check --require-library
+          else
+            python3 demo-videos/scripts/attach_videos.py --check
+          fi
