@@ -1,11 +1,11 @@
-"""The stub interfaces exist with the agreed signatures, and the CLI has every subcommand."""
+"""The scene API has its methods, takes read their files, and the CLI has every subcommand."""
 
 import inspect
 import json
 
 import pytest
 
-from demo_videos import assemble, cli, locate, narrate, recorder, scene_api
+from demo_videos import cli, locate, recorder, scene_api
 
 
 def test_demo_api_methods():
@@ -14,12 +14,6 @@ def test_demo_api_methods():
         assert callable(getattr(scene_api.Demo, name)), name
     assert "submits" in inspect.signature(scene_api.Demo.click).parameters
     assert scene_api.MAX_VISIBLE_WAIT_S == 3.0
-
-
-def test_entry_points_signatures():
-    assert list(inspect.signature(recorder.record_scene).parameters)[:3] == ["video", "scene", "takes_dir"]
-    assert list(inspect.signature(narrate.narrate_beat).parameters)[:4] == ["beat", "voice", "pronunciations", "cache_dir"]
-    assert list(inspect.signature(assemble.assemble_video).parameters)[:4] == ["video", "takes", "narrations", "out_dir"]
 
 
 def test_take_reads_files(tmp_path):

@@ -58,7 +58,7 @@ def check(docs_dir: Path, video_yaml: Path) -> list[str]:
     got = f"{rec.get('scene')}/{rec.get('beat')}"
     if got != want:
         return [f"{vid}: the poster is from {got}, not the title slide {want}: {fix}"]
-    t = poster_time(timeline, beat, fallback=False)
+    t = poster_time(timeline, beat)
     if t is None:
         return [f"{vid}: timeline.json has no {want} slide to take the poster from"]
     try:

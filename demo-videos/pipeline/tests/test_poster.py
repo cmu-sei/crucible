@@ -1,4 +1,5 @@
-"""Posters: the frame time from timeline.json, ensure_poster(s), and the site's use of them."""
+"""Posters: the frame time from timeline.json (the middle of the title slide), ensure_poster, and
+the site's use of them."""
 
 import json
 import shutil
@@ -13,6 +14,9 @@ from demo_videos.site import render_index_html
 
 def _seg(scene, beat, kind, a, b):
     return {"scene": scene, "beat": beat, "kind": kind, "out_start": a, "out_end": b}
+
+
+CARD = ("title", "card")
 
 
 def _timeline(title_beats=(("entry", 0.0, 4.0), ("card", 4.5, 12.0)), duration=60.0):
@@ -30,33 +34,29 @@ def _timeline(title_beats=(("entry", 0.0, 4.0), ("card", 4.5, 12.0)), duration=6
 
 
 def test_poster_time_is_the_middle_of_the_title_card():
-    assert poster.poster_time(_timeline()) == pytest.approx((4.5 + 12.0) / 2)
+    assert poster.poster_time(_timeline(), CARD) == pytest.approx((4.5 + 12.0) / 2)
 
 
 def test_poster_time_skips_the_fade_in():
     # a card that starts the scene: the middle of what's left after the fade in
     tl = _timeline(title_beats=(("card", 0.0, 4.0),))
-    assert poster.poster_time(tl) == pytest.approx((poster.FADE_IN_S + 4.0) / 2)
+    assert poster.poster_time(tl, CARD) == pytest.approx((poster.FADE_IN_S + 4.0) / 2)
 
 
-def test_poster_time_falls_back_to_the_first_slide_after_the_entry_slate():
-    tl = _timeline(title_beats=(("entry", 0.0, 4.0), ("intro", 4.5, 10.5), ("more", 11.0, 15.0)))
-    assert poster.poster_time(tl) == pytest.approx(7.5)
-
-
-def test_poster_time_falls_back_to_a_tenth_of_the_duration():
-    tl = _timeline(title_beats=(("entry", 0.0, 4.0),), duration=80.0)
-    assert poster.poster_time(tl) == pytest.approx(8.0)
-    assert poster.poster_time({"duration_s": 31.5}) == pytest.approx(3.15)
-    assert poster.poster_time({}) is None
-    assert poster.poster_time({"segments": "junk", "scenes": None, "duration_s": "x"}) is None
+def test_poster_time_never_guesses_another_frame():
+    # no title card: no poster time, not the next slide or a share of the duration
+    tl = _timeline(title_beats=(("entry", 0.0, 4.0), ("intro", 4.5, 10.5)), duration=80.0)
+    assert poster.poster_time(tl, CARD) is None
+    assert poster.poster_time({"duration_s": 31.5}, CARD) is None
+    assert poster.poster_time({}, CARD) is None
+    assert poster.poster_time({"segments": "junk", "scenes": None, "duration_s": "x"}, CARD) is None
 
 
 def test_poster_time_of_the_selftest_shape():
     # the FORMATS.md example: one title slide segment per beat, no `card` beat named
     tl = {"duration_s": 41.27, "scenes": [{"scene": "title", "out_start": 0.0, "out_end": 6.1}],
           "segments": [_seg("title", "card", "slide", 0.0, 6.1), _seg("s", "b", "footage", 6.1, 41.27)]}
-    assert poster.poster_time(tl) == pytest.approx((0.8 + 6.1) / 2)
+    assert poster.poster_time(tl, CARD) == pytest.approx((0.8 + 6.1) / 2)
 
 
 class FakeFfmpeg:
@@ -84,55 +84,42 @@ def _build(pub: Path, vid="v", h="abc", state="done", timeline=None) -> Path:
 def test_ensure_poster_extracts_one_frame_at_the_card(tmp_path):
     d = _build(tmp_path)
     ff = FakeFfmpeg()
-    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, runner=ff) == "poster.jpg"
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, CARD, runner=ff) == "poster.jpg"
     assert (d / "poster.jpg").read_bytes() == b"\xff\xd8jpeg"
     (argv,) = ff.calls
     assert argv[argv.index("-ss") + 1] == "8.250"
     assert argv[argv.index("-frames:v") + 1] == "1"
     assert "scale=1280:-2" in argv
     # present: skipped
-    assert poster.ensure_poster(d, {"mp4": "v.mp4"}, runner=ff) == "poster.jpg"
+    assert poster.ensure_poster(d, {"mp4": "v.mp4"}, CARD, runner=ff) == "poster.jpg"
     assert len(ff.calls) == 1
     assert not list(d.glob(".*part*"))
 
 
-def test_ensure_posters_records_done_builds_only(tmp_path):
-    done = _build(tmp_path, h="done1")
-    failed = _build(tmp_path, h="bad1", state="failed")
-    (tmp_path / "v" / "latest").symlink_to("done1")
-    ff = FakeFfmpeg()
-    assert poster.ensure_posters(tmp_path, runner=ff) == 1
-    assert len(ff.calls) == 1
-    st = json.loads((done / "status.json").read_text())
-    assert st["files"]["poster"] == "poster.jpg" and st["files"]["mp4"] == "v.mp4"
-    assert not (failed / "poster.jpg").exists()
-    mp4 = (done / "v.mp4").read_bytes()
-    assert poster.ensure_posters(tmp_path, runner=ff) == 0  # nothing left to do
-    assert len(ff.calls) == 1
-    assert (done / "v.mp4").read_bytes() == mp4  # the video is untouched
-
-
-def test_a_poster_failure_is_logged_and_not_retried(tmp_path, capsys):
+def test_ensure_poster_without_a_title_card_makes_none(tmp_path):
     d = _build(tmp_path)
-    ff = FakeFfmpeg(fail=True)
-    assert poster.ensure_posters(tmp_path, runner=ff) == 0
-    assert "no poster" in capsys.readouterr().err
+    ff = FakeFfmpeg()
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, None, runner=ff) is None
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, ("opening", "entry"),
+                                runner=ff) is None
+    assert ff.calls == [] and not (d / "poster.jpg").exists()
+
+
+def test_a_poster_failure_is_logged_and_leaves_no_poster(tmp_path, capsys):
+    d = _build(tmp_path)
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, CARD,
+                                runner=FakeFfmpeg(fail=True)) is None
+    assert "moov atom" in capsys.readouterr().err
     assert not (d / "poster.jpg").exists()
-    assert "moov atom" in (d / poster.FAILED).read_text()
-    assert "poster" not in json.loads((d / "status.json").read_text())["files"]
-    poster.ensure_posters(tmp_path, runner=ff)
-    assert len(ff.calls) == 1  # remembered: no ffmpeg on every site write
-    assert poster.ensure_poster(d, {"mp4": "v.mp4"}, runner=FakeFfmpeg(), retry_failed=True) == "poster.jpg"
-    assert not (d / poster.FAILED).exists()
+    assert sorted(p.name for p in d.iterdir()) == ["status.json", "timeline.json", "v.mp4"]  # no failure marker
 
 
 def test_a_missing_ffmpeg_or_timeline_never_raises(tmp_path, monkeypatch):
     d = _build(tmp_path)
     (d / "timeline.json").write_text("{not json")
     monkeypatch.setenv("FFMPEG", str(tmp_path / "no-such-ffmpeg"))
-    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}) is None
-    assert poster.ensure_poster(tmp_path, {}) is None  # no mp4: nothing to do, no marker
-    assert not (tmp_path / poster.FAILED).exists()
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, CARD) is None
+    assert poster.ensure_poster(tmp_path, {}, CARD) is None  # no mp4: nothing to do
 
 
 def _index(files):
@@ -161,31 +148,16 @@ def test_index_lists_a_poster_on_disk(env_pub):
     assert v["builds"][0]["files"]["poster"] == "poster.jpg"
 
 
-def test_write_site_survives_a_poster_crash(env_pub, monkeypatch):
+def test_write_site_never_makes_posters(env_pub, monkeypatch):
+    # posters come from render, splice and stage, which know the title card; the site only shows them
     root, pub = env_pub
-    _build(pub, vid="_selftest", h="old1")
-
-    def boom(*a, **k):
-        raise RuntimeError("disk on fire")
-
-    monkeypatch.setattr(render, "ensure_posters", boom)
-    render.write_site(root, pub)
-    assert (pub / "index.html").is_file()
-
-
-def test_write_site_makes_posters_for_old_builds_without_changing_hashes(env_pub, monkeypatch):
-    root, pub = env_pub
-    from demo_videos.render import find_videos
-    before = [c.hash for c in find_videos(root)]
     d = _build(pub, vid="_selftest", h="old1")
     render.set_latest(pub / "_selftest", "old1")
-    ff = FakeFfmpeg()
-    real = poster.ensure_posters
-    monkeypatch.setattr(render, "ensure_posters", lambda pub: real(pub, runner=ff))
+
+    calls = []
+    monkeypatch.setattr(poster, "extract_frame", lambda *a, **k: calls.append(a))
     render.write_site(root, pub)
-    assert (d / "poster.jpg").is_file() and len(ff.calls) == 1
-    assert 'poster="_selftest/old1/poster.jpg"' in (pub / "index.html").read_text()
-    assert [c.hash for c in find_videos(root)] == before
+    assert (pub / "index.html").is_file() and calls == [] and not (d / "poster.jpg").exists()
 
 
 @pytest.fixture
@@ -205,15 +177,15 @@ def test_real_ffmpeg_poster(tmp_path):
 
     d = tmp_path / "b"
     make_clip(d / "v.mp4", 3.0, size="640x360")
-    (d / "timeline.json").write_text(json.dumps({"duration_s": 3.0}))
-    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}) == "poster.jpg"
+    (d / "timeline.json").write_text(json.dumps(_timeline(title_beats=(("card", 0.0, 3.0),), duration=3.0)))
+    assert poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, CARD) == "poster.jpg"
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0",
                           str(d / "poster.jpg")], capture_output=True, text=True, check=True).stdout.strip()
     assert out == "1280,720"
 
 
 def test_poster_time_is_the_middle_of_the_given_title_beat():
-    # the platform video's title is its entry slate, the first beat, which the default skips
+    # the platform video's title is its entry slate, its first beat
     tl = _timeline(title_beats=(("entry", 0.0, 8.0), ("exercise", 8.5, 20.0)))
     for s in tl["segments"] + tl["scenes"]:
         s["scene"] = "opening" if s["scene"] == "title" else s["scene"]
@@ -222,12 +194,12 @@ def test_poster_time_is_the_middle_of_the_given_title_beat():
 
 
 def test_poster_time_of_a_title_beat_the_timeline_lacks_is_none():
-    assert poster.poster_time(_timeline(), beat=("opening", "entry"), fallback=False) is None
+    assert poster.poster_time(_timeline(), ("opening", "entry")) is None
 
 
 def test_ensure_poster_takes_the_frame_from_the_given_title_beat(tmp_path):
     d = _build(tmp_path)
     ff = FakeFfmpeg()
-    poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, runner=ff, beat=("title", "entry"))
+    poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, ("title", "entry"), runner=ff)
     (argv,) = ff.calls
     assert argv[argv.index("-ss") + 1] == "2.400"  # the middle of title/entry after the fade in, not the card

@@ -510,37 +510,3 @@ def plan_scenes(takes_root: Path | None, fps: dict[str, Fingerprint], *, rerecor
         take = None if (force or takes_root is None) else find_take(takes_root, fp.video, sid, fp.value)
         out.append(ScenePlan(sid, fp, take))
     return out
-
-
-# -- the published-takes manifest (bootstrap) ---------------------------------------------
-
-#: The repo's snapshot of the published scenes: (video, scene) -> fingerprint and take id.
-MANIFEST = paths.PACKAGE_DIR.parent / "published-takes.json"
-MANIFEST_FORMAT = 1
-
-
-def read_manifest(path: Path | None = None) -> dict[str, Any]:
-    try:
-        data = json.loads(Path(path or MANIFEST).read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {"format": MANIFEST_FORMAT, "videos": {}}
-    return data if isinstance(data, dict) else {"format": MANIFEST_FORMAT, "videos": {}}
-
-
-def bootstrap(takes_root: Path, video: Video, fps: dict[str, Fingerprint], manifest: dict[str, Any]) -> list[str]:
-    """Link the manifest's takes of `video` whose fingerprint is the scene's current one and
-    that have no take for it yet. Returns the scene ids linked. A scene whose inputs changed
-    since the manifest was written has another fingerprint, so it is recorded again."""
-    linked = []
-    scenes = ((manifest.get("videos") or {}).get(video.id) or {}).get("scenes") or {}
-    for sid, fp in fps.items():
-        ent = scenes.get(sid) or {}
-        if ent.get("fingerprint") != fp.value or not ent.get("take"):
-            continue
-        if find_take(takes_root, video.id, sid, fp.value) is not None:
-            continue
-        take = scene_dir(takes_root, video.id, sid) / str(ent["take"])
-        if take.is_dir() and take_ok(take):
-            link_take(take, fp, "bootstrap")
-            linked.append(sid)
-    return linked

@@ -28,14 +28,13 @@ TAKE_NO = itertools.count(1)
 
 @pytest.fixture
 def multi(repo, tmp_path, monkeypatch):
-    """A repo with videos/_multi (three app scenes), a published dir, takes and a manifest."""
+    """A repo with videos/_multi (three app scenes), a published dir and takes."""
     shutil.copytree(FIXTURES / "_multi", repo / "videos" / "_multi")
     shutil.rmtree(repo / "videos" / "_selftest")
     data = tmp_path / "data"
     monkeypatch.setenv("DEMO_VIDEOS_DATA", str(data))
     monkeypatch.setenv("DEMO_VIDEOS_GIT_COMMIT", "abc123")
     monkeypatch.delenv("DEMO_VIDEOS_PUBLISHED", raising=False)
-    monkeypatch.setattr(fpmod, "MANIFEST", tmp_path / "published-takes.json")
     return repo
 
 
@@ -478,59 +477,29 @@ def test_pruning_keeps_the_takes_published_builds_use(rendered):
     assert fpmod.find_take(takes, "_multi", "first", fps(root)["first"]) is not None
 
 
-# -- bootstrap: takes from before fingerprints ----------------------------------------------
+# -- takes from before fingerprints ---------------------------------------------------------
 
 
-def old_takes(takes, names):
-    """Takes as the old recorder left them: no fingerprint.json, no by-fingerprint link."""
-    for sid, name in names.items():
-        d = takes / "_multi" / sid / name
+def test_takes_without_a_fingerprint_are_recorded_again(multi, tmp_path):
+    takes = tmp_path / "takes"
+    for i, sid in enumerate(SCENES):  # as the old recorder left them: no fingerprint.json, no link
+        d = takes / "_multi" / sid / f"20261202T00000{i}Z-cccccc"
         d.mkdir(parents=True)
         (d / "clip.mkv").write_text("clip")
         (d / "meta.json").write_text(json.dumps({"ok": True, "dry_run": False}))
-
-
-def write_manifest(path, scenes):
-    path.write_text(json.dumps({"format": 1, "videos": {"_multi": {"build": "x", "scenes": scenes}}}))
-
-
-def test_bootstrap_keeps_the_published_takes(multi, tmp_path):
-    takes = tmp_path / "takes"
-    names = {sid: f"20261202T00000{i}Z-cccccc" for i, sid in enumerate(SCENES)}
-    old_takes(takes, names)
-    cur = fps(multi)
-    write_manifest(fpmod.MANIFEST, {sid: {"fingerprint": cur[sid], "take": names[sid]} for sid in SCENES})
-    r, (b,) = run(multi, takes)
-    assert r.recorded() == [] and r.assembled_takes() == names
-    meta = fpmod.read_fingerprint(takes / "_multi" / "first" / names["first"])
-    assert meta["how"] == "bootstrap" and meta["fingerprint"] == cur["first"]
-
-
-def test_bootstrap_records_the_scenes_that_changed_since(multi, tmp_path):
-    takes = tmp_path / "takes"
-    names = {sid: f"20261202T00000{i}Z-cccccc" for i, sid in enumerate(SCENES)}
-    old_takes(takes, names)
-    cur = fps(multi)
-    stale = {**cur, "second": "0" * fpmod.FP_LEN}  # the manifest was written before a change
-    write_manifest(fpmod.MANIFEST, {sid: {"fingerprint": stale[sid], "take": names[sid]} for sid in SCENES})
-    shutil.rmtree(takes / "_multi" / "third" / names["third"])  # and a take that's gone
     r, _ = run(multi, takes)
-    assert r.recorded() == ["second", "third"]
-    assert r.assembled_takes()["first"] == names["first"]
+    assert r.recorded() == list(SCENES)
 
 
-def test_cli_takes_manifest_from_a_published_dir(rendered, tmp_path, capsys):
+def test_render_writes_no_takes_manifest(rendered):
+    root, _, _ = rendered
+    assert not (render.published_dir(root) / "takes.json").exists()
+
+
+def test_cli_takes_lists_each_scenes_take(rendered, capsys):
     from demo_videos import cli
 
     root, takes, first = rendered
-    pub = render.published_dir(root)
-    out = tmp_path / "m.json"
-    assert cli.main(["takes", "--manifest", str(out), "--published", str(pub)]) == 0
-    m = json.loads(out.read_text())
-    assert {k: v["take"] for k, v in m["videos"]["_multi"]["scenes"].items()} == first
-    assert {k: v["fingerprint"] for k, v in m["videos"]["_multi"]["scenes"].items()} == fps(root)
-    live = json.loads((pub / "takes.json").read_text())
-    assert live["videos"]["_multi"]["scenes"] == m["videos"]["_multi"]["scenes"]
     assert cli.main(["takes", "--takes-dir", str(takes)]) == 0
     assert "3 of 3 app scene(s) have a take" in capsys.readouterr().out
 
@@ -600,19 +569,6 @@ def test_real_videos_have_fingerprints_for_every_app_scene():
     for c in render.find_videos(REPO):
         assert c.video is not None, c.errors
         assert set(c.fps) == {s.id for s in c.video.scenes if s.kind == "app"}, c.id
-
-
-def test_takes_manifest_matches_the_repo(tmp_path):
-    """pipeline/published-takes.json parses, and names only real videos and app scenes."""
-    from .conftest import REPO
-
-    m = fpmod.read_manifest()
-    assert m.get("format") == fpmod.MANIFEST_FORMAT
-    cands = {c.id: c for c in render.find_videos(REPO)}
-    for vid, v in (m.get("videos") or {}).items():
-        assert vid in cands, vid
-        for sid, ent in v["scenes"].items():
-            assert sid in cands[vid].fps and len(ent["fingerprint"]) == fpmod.FP_LEN and ent["take"], (vid, sid)
 
 
 PINS = """format: 1

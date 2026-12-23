@@ -246,7 +246,7 @@ def stage_video(root: Path, video: Video, build: Path, repo: str, *, dry_run: bo
                 poster_frame: Callable[[Path, float, Path], None] = poster.extract_frame) -> StageResult:
     b = check_build(video, build, probe or splice.video_frames)
     beat = video.title_beat
-    t = poster.poster_time(b.timeline, beat, fallback=False) if beat else None
+    t = poster.poster_time(b.timeline, beat)
     if t is None:
         raise StageError(f"{build}/timeline.json has no title slide "
                          f"({'/'.join(beat) if beat else 'none in video.yaml'}): the poster is the frame in the "

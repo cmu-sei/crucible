@@ -12,9 +12,7 @@ fingerprints of its app scenes. A build is published to `<published>/<video>/<ha
 Per scene (FORMATS.md section 11, demo_videos.fingerprint): a build records only the app
 scenes that have no usable take for their footage fingerprint (`render --rerecord`: all of
 them), and assembles the others from their existing takes; a narration- or
-pronunciation-only change records nothing. The takes that the optional manifest
-`pipeline/published-takes.json` vouches for are linked to their fingerprints first (bootstrap;
-no manifest, or an empty one, links nothing).
+pronunciation-only change records nothing.
 
 `render --changed` renders every video whose hash has no finished (`done`) build, so a build
 that failed is rendered again by the next `--changed` even when its hash is unchanged; within
@@ -73,8 +71,7 @@ from . import __version__, paths
 from . import fingerprint as fpmod
 from .fingerprint import Fingerprint, Fingerprinter, ScenePlan, plan_scenes
 from .manifest import FIXTURE_PREFIX, Video, check_video_file, discover
-from .poster import FAILED as POSTER_FAILED
-from .poster import POSTER, ensure_poster, ensure_posters
+from .poster import POSTER, ensure_poster
 
 BUILD_FORMAT = 1
 INDEX_FORMAT = 1
@@ -560,8 +557,7 @@ def render_one(root: Path, pub: Path, cand: Candidate, commit: dict[str, Any], o
     b.dir.mkdir(parents=True, exist_ok=True)
     if b.log.exists():  # a rerun (interrupted or failed before, or --video): start the log over
         b.log.rename(b.dir / "build.log.prev")
-    for stale in (POSTER, POSTER_FAILED):  # a rerun gets a poster of its own video
-        (b.dir / stale).unlink(missing_ok=True)
+    (b.dir / POSTER).unlink(missing_ok=True)  # a rerun gets a poster of its own video
     t_start = time.monotonic()
     b.set("rendering", started=now_iso(), finished=None, stage=None, error=None, log_tail=None, timings={},
           files={})
@@ -647,7 +643,7 @@ def render_one(root: Path, pub: Path, cand: Candidate, commit: dict[str, Any], o
     for need in ("mp4", "vtt", "transcript"):
         if need not in files:
             return fail(f"assembly finished but {names[need]} is missing in {out_dir}")
-    if ensure_poster(b.dir, files, beat=cand.video.title_beat):  # never fails the build: no poster, none shown
+    if ensure_poster(b.dir, files, cand.video.title_beat):  # never fails the build: no poster, none shown
         files["poster"] = POSTER
     files["log"] = "build.log"
     timeline = _read_json(b.dir / "timeline.json") or {}
@@ -808,12 +804,8 @@ def build_index(root: Path, pub: Path, cands: list[Candidate] | None = None) -> 
 
 
 def write_index(root: Path, pub: Path, cands: list[Candidate] | None = None) -> dict[str, Any]:
-    """Posters for done builds that lack one, and `index.json` (the list of every video and its
-    builds). `write_site` adds the local page."""
-    try:  # posters for done builds that have none yet (old builds: no re-render)
-        ensure_posters(pub)
-    except Exception as e:  # noqa: BLE001: never fail the site over a poster
-        print(f"demo-videos: posters skipped: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+    """`index.json` (the list of every video and its builds), with the posters already on disk.
+    `write_site` adds the local page."""
     index = build_index(root, pub, cands)
     _write_json(pub / "index.json", index)
     return index
@@ -941,14 +933,6 @@ def render(root: Path, *, video: str | list[str] | None = None, changed: bool = 
             print(f"demo-videos render: no video {', '.join(map(repr, missing))} under {paths.videos_dir(root)}",
                   file=sys.stderr)
             return 2, []
-        tr = takes_root(root, opts)
-        manifest = fpmod.read_manifest()
-        for c in cands:  # the published takes the repo's manifest vouches for (FORMATS.md 11)
-            if c.video is not None:
-                linked = fpmod.bootstrap(tr, c.video, c.fps, manifest)
-                if linked:
-                    print(f"demo-videos render: {c.id}: {len(linked)} published take(s) kept for their "
-                          f"fingerprints (pipeline/published-takes.json): {', '.join(linked)}", flush=True)
         held: list[tuple[Candidate, str]] = []
         if wanted:
             todo = cands
@@ -1026,30 +1010,5 @@ def render(root: Path, *, video: str | list[str] | None = None, changed: bool = 
             print(f"demo-videos render: {stop_file} exists, so {len(left)} video(s) not started: "
                   + ", ".join(c.id for c in left), flush=True)
         site()
-        write_takes_manifest(pub, cands)
     failed = [b for b in builds if b.status.get("state") != "done"]
     return (1 if failed else 0), builds
-
-
-def takes_manifest(pub: Path, cands: list[Candidate]) -> dict[str, Any]:
-    """The published-takes manifest (FORMATS.md section 11): per video, its `latest` build and
-    each app scene's footage fingerprint and take, from that build's build.json."""
-    videos: dict[str, Any] = {}
-    for c in cands:
-        latest = latest_target(video_dir(pub, c.id))
-        bj = _read_json(build_dir(pub, c.id, latest) / "build.json") if latest else None
-        scenes = (bj or {}).get("scenes") or {}
-        if not scenes:
-            continue
-        videos[c.id] = {"build": latest, "commit": ((bj or {}).get("commit") or {}).get("sha"),
-                        "scenes": {sid: {"fingerprint": sc.get("fingerprint"), "take": sc.get("take")}
-                                   for sid, sc in scenes.items() if sc.get("fingerprint") and sc.get("take")}}
-    return {"format": fpmod.MANIFEST_FORMAT, "videos": videos}
-
-
-def write_takes_manifest(pub: Path, cands: list[Candidate]) -> None:
-    """`<published>/takes.json`: the live manifest (served with the builds)."""
-    try:
-        _write_json(pub / "takes.json", {**takes_manifest(pub, cands), "generated": now_iso()})
-    except OSError as e:
-        print(f"demo-videos render: takes.json not written: {e}", file=sys.stderr, flush=True)

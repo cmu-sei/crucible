@@ -477,7 +477,6 @@ Written by `demo-videos render` (`demo_videos.render`) under `<published>` =
 ```text
 <published>/
   index.json  index.html          # regenerated after every status change
-  takes.json                      # the live published-takes manifest (section 11)
   <video>/
     latest -> <hash>              # symlink to the newest build whose state is done
     <hash>/
@@ -590,7 +589,7 @@ re-record costs minutes, a stale take mixes old and new screens.
 ```
 
 `how` is `record` (the recorder linked it as the take finished; it computes the fingerprint
-as the take starts) or `bootstrap` (below). A take is usable when its `meta.json` says `ok`,
+as the take starts). Older takes may say `bootstrap`; readers ignore the value. A take is usable when its `meta.json` says `ok`,
 it isn't a dry run and `clip.mkv` is there.
 
 **The decision** (`fingerprint.plan_scenes`): for every app scene, the take behind
@@ -601,25 +600,9 @@ take's `fingerprint.json` (`demo-videos takes` prints the same without rendering
 
 **Where takes live:** in the takes directory (`.takes/`, or `$DEMO_VIDEOS_TAKES_DIR`),
 content-addressed as above. They are never committed: a full set is over a gigabyte of MKV that
-changes with every render. A repo may keep a manifest instead (below); this one ships none, so
-the first render of each video records every app scene.
-
-**The published-takes manifest** (`pipeline/published-takes.json`, format 1; optional: a
-missing or empty file links nothing), and the live copy `<published>/takes.json` that
-`demo-videos render` rewrites after every run:
-
-```json
-{"format": 1, "videos": {"gallery": {"build": "<hash>", "commit": "<sha>",
-  "scenes": {"teams": {"fingerprint": "cf38ed6557349e11bca0", "take": "20261203T152855Z-7b8027"}}}}}
-```
-
-**Bootstrap:** at every `demo-videos render`, each manifest entry whose fingerprint is the
-scene's current one, and whose take is on disk and usable, is linked under
-`by-fingerprint/` (`how: bootstrap`), so the scene isn't recorded again. That is how takes
-recorded before fingerprints existed carried over: the manifest was written from the
-published builds (`demo-videos takes --manifest pipeline/published-takes.json --published
-<dir>`, which keeps only videos whose latest build is their current one) with the new code's
-fingerprints. A scene whose inputs changed since has another fingerprint, so it is recorded.
+changes with every render, so the first render of each video on a machine records every app
+scene. To change a published video without its takes, `splice` or `revoice` it from its
+published MP4.
 
 **`demo-videos recut <video> [--scene <id> ...] [--all] [--plan]`** is the same decision for an
 author's own takes (`--takes-dir`): it prints the plan, runs `seed --reset` for

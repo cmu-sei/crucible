@@ -431,14 +431,12 @@ def _scene_plan(root: Path, video, takes_root: Path, rerecord):
 
 def cmd_takes(args: argparse.Namespace) -> int:
     """Each app scene's footage fingerprint and whether a take has it (what `recut` and the
-    render would record), or (--manifest) the published-takes manifest."""
+    render would record)."""
     from .recorder import default_takes_dir
     from .render import explain
 
     root = paths.find_root()
     takes_root = Path(args.takes_dir) if args.takes_dir else default_takes_dir(root)
-    if args.manifest:
-        return _write_manifest(root, Path(args.manifest), Path(args.published) if args.published else None)
     ids = args.video or [f.parent.name for f in discover(root)]
     out: dict = {}
     for vid in ids:
@@ -459,48 +457,6 @@ def cmd_takes(args: argparse.Namespace) -> int:
                     print(f"    {k} {v[:16]}")
     if args.json:
         print(json.dumps(out, indent=2))
-    return 0
-
-
-def _write_manifest(root: Path, dest: Path, published: Path | None) -> int:
-    """The published-takes manifest from a published directory (default: this machine's):
-    each video's latest build, its scenes' current footage fingerprints and the takes that
-    build used (build.json `scenes`, else timeline.json). Only videos whose latest build is
-    their current one (index.json) go in: a stale build's takes may not match the tree."""
-    from . import fingerprint as fpmod
-    from .render import _read_json, find_videos, published_dir
-
-    pub = published or published_dir(root)
-    index = _read_json(pub / "index.json") or {}
-    current = {v.get("id"): v for v in index.get("videos") or []}
-    videos: dict = {}
-    skipped: list[str] = []
-    for c in find_videos(root):
-        v = current.get(c.id) or {}
-        latest = (v.get("latest") or {}).get("hash")
-        if c.video is None or not latest or v.get("state") != "done" or v.get("hash") != latest:
-            skipped.append(c.id)
-            continue
-        bdir = pub / c.id / latest
-        bj = _read_json(bdir / "build.json") or {}
-        used = {sid: sc.get("take") for sid, sc in (bj.get("scenes") or {}).items()}
-        if not used:
-            tl = _read_json(bdir / "timeline.json") or {}
-            used = {sc["scene"]: sc["take"] for sc in tl.get("scenes") or [] if sc.get("take")}
-        scenes = {sid: {"fingerprint": fp.value, "take": used[sid]} for sid, fp in c.fps.items() if used.get(sid)}
-        if scenes:
-            videos[c.id] = {"build": latest, "commit": (bj.get("commit") or {}).get("sha"), "scenes": scenes}
-    doc = {"format": fpmod.MANIFEST_FORMAT,
-           "about": "Published scene takes (in the takes directory of the machine that rendered "
-                    "them) and their footage fingerprints: demo-videos render links each take whose "
-                    "fingerprint is still the "
-                    "scene's current one instead of recording it again (pipeline/FORMATS.md section 11). "
-                    "Written by `demo-videos takes --manifest`.",
-           "videos": videos}
-    dest.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    n = sum(len(v["scenes"]) for v in videos.values())
-    print(f"demo-videos takes: wrote {dest}: {n} scene take(s) of {len(videos)} video(s)"
-          + (f"; not current, left out: {', '.join(skipped)}" if skipped else ""))
     return 0
 
 
@@ -1030,9 +986,6 @@ def build_parser() -> argparse.ArgumentParser:
     tk.add_argument("--takes-dir", help="takes (default: $DEMO_VIDEOS_TAKES_DIR or <repo>/.takes)")
     tk.add_argument("--inputs", action="store_true", help="also list each fingerprint's inputs")
     tk.add_argument("--json", action="store_true", help="JSON instead of text")
-    tk.add_argument("--manifest", metavar="FILE",
-                    help="write the published-takes manifest (pipeline/published-takes.json) instead")
-    tk.add_argument("--published", metavar="DIR", help="with --manifest: the published directory to read")
     tk.set_defaults(func=cmd_takes)
 
     rl = sub.add_parser("releases", help="the app release each repository is pinned at (releases.yaml), "
