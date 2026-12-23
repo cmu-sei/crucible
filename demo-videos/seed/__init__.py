@@ -24,8 +24,10 @@ _NOT_APPS = {"__init__", "core", "ids"}
 
 
 def available() -> list[str]:
-    """Every app with a seed module, in the order they run (alphabetical; apps refer to each
-    other only through the fixed ids in ids.py, so order doesn't matter)."""
+    """Every app with a seed module, alphabetically. That isn't always the order to run them
+    in: some apps link another app's objects by name (Alloy links Steamfitter's template,
+    which a Steamfitter reset recreates with a new id), so they must run after it. `demo-videos
+    seed` with no `--app` runs them in `demo_videos.seeding.seed_order()` (its SEED_AFTER)."""
     return sorted(p.stem for p in SEED_DIR.glob("*.py") if p.stem not in _NOT_APPS and not p.stem.startswith("_"))
 
 
@@ -120,7 +122,8 @@ class Session:
 
 def run(stack: StackLike, apps: list[str] | None = None, reset: bool = False,
         transport: Transport = urllib_transport, log: Callable[[str], None] = print) -> list[Result]:
-    """Seed `apps` (default: every app with a module), in order. One result per app."""
+    """Seed `apps` (default: every app with a module, alphabetically), in the given order. One
+    result per app. `demo-videos seed` passes them in SEED_AFTER order (see `available`)."""
     names = list(dict.fromkeys(apps)) if apps else available()
     unknown = [a for a in names if a not in available()]
     if unknown:

@@ -17,7 +17,7 @@ Files you create from the examples (`stack/stack.yaml`, `stack/grayspace.yaml`, 
 
 ## Point the Recorder at a Crucible Stack
 
-Any Crucible deployment works if your machine can reach it and you can add users to its Keycloak realm. A test or development deployment is best, because the seed deletes and re-creates its own objects in each app. The [Crucible installation guide](https://cmu-sei.github.io/crucible/install/) and the Helm charts in [cmu-sei/helm-charts](https://github.com/cmu-sei/helm-charts) describe how to deploy one.
+Any Crucible deployment works if your machine can reach it and you can add users to its Keycloak realm. A test or development deployment is best, because the seed deletes and re-creates its own objects in each app. It leaves other people's data alone, such as their Alloy events and GHOSTS machines, but scenes can still show that data on camera. The [Crucible installation guide](https://cmu-sei.github.io/crucible/install/) and the Helm charts in [cmu-sei/helm-charts](https://github.com/cmu-sei/helm-charts) describe how to deploy one.
 
 1. Copy the example and edit it:
 
@@ -73,7 +73,7 @@ The Brightwater scenario data goes in through each app's API ([`../seed/README.m
 cd demo-videos/pipeline
 uv run demo-videos seed --list           # the apps with a seed module
 uv run demo-videos seed --app gallery    # one app; repeat --app for more
-uv run demo-videos seed                  # every app
+uv run demo-videos seed                  # every app in the stack config
 ```
 
 A second run reports 0 changes. `demo-videos render` and `demo-videos recut` seed each video's apps with `--reset` before they record, so you don't need to seed by hand before a render.
@@ -131,7 +131,7 @@ The AppHost has no GHOSTS, and GHOSTS's own AppHost (`src/apphost` in the GHOSTS
 | UI | `http://localhost:4222` (it forwards `/api` to the API) |
 | API | `http://localhost:5010` (Swagger at `/swagger`) |
 
-These are `apps.ghosts` in `stack/aspire.yaml`. GHOSTS runs without sign-in, its default, so every caller is an administrator, and the stack config has `client: null`.
+These are `apps.ghosts` in `stack/aspire.yaml`. GHOSTS runs without sign-in, its default, so every caller is an administrator, and the stack config has `client: null`. For that reason both ports listen on `127.0.0.1` only, so other machines can't reach them.
 
 1. Build the API and the UI from a GHOSTS checkout. This needs the .NET version that the API targets (`TargetFramework` in `src/Ghosts.Api/Ghosts.Api.csproj`) and Node.js 22 or later. The build runs on your machine, not in GHOSTS's container builds, so it works behind a proxy that your machine trusts. It writes to `$GHOSTS_BUILD` (default `~/.cache/demo-videos-ghosts`). In the checkout, it only adds the API's `bin/` and `obj/` directories, which git ignores:
 
@@ -149,7 +149,9 @@ These are `apps.ghosts` in `stack/aspire.yaml`. GHOSTS runs without sign-in, its
     DEMO_VIDEOS_STACK_CONFIG=$PWD/../deploy/stack/aspire.yaml uv run demo-videos seed --app ghosts
     ```
 
-    The first seed replaces GHOSTS's demo machines, groups, and NPCs with the Brightwater ones. A second run reports 0 changes.
+    The first seed adds the Brightwater machines, groups, and NPCs. This GHOSTS loads none of GHOSTS's own demo data (`ApplicationSettings__SeedDemoData` is `false` in `compose.yaml`). The seed leaves every other machine, group, NPC, and saved timeline alone and logs them, so on a GHOSTS that has demo data (such as the machine WS-SOC-01) or other people's objects, they can show on camera: record on this one. A second run reports 0 changes.
+
+    The setting only keeps demo data out of a new database. A database volume that GHOSTS first started on before `compose.yaml` set `SeedDemoData` to `false` still has GHOSTS's demo machines and NPCs, and the seed leaves them, so the clean data needs a fresh GHOSTS database. When nothing in it needs to be kept, run `deploy/ghosts/ghosts.sh reset`. It stops the containers and deletes the Compose project's volume `ghosts-demo-videos_postgres-data`, with every machine, group, NPC, and saved timeline in it. Then run `ghosts.sh up` and seed again.
 
 3. When you're done, run `deploy/ghosts/ghosts.sh down`. It stops and removes the containers and keeps the database. `ghosts.sh reset` deletes the database as well. `ghosts.sh status` shows the containers and whether the API and the UI answer, and `ghosts.sh logs` follows the API's log.
 

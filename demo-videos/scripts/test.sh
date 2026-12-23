@@ -12,7 +12,8 @@
 # 5. the posters of the committed timelines are their title slides (scripts/check_posters.py);
 # 6. byte-compiles every scene script, and checks the shell scripts' syntax;
 # 7. parses the manifests and examples under deploy/ (kubectl kustomize for deploy/grayspace/
-#    when kubectl is installed), and runs deploy/stack/seed-users.py --list;
+#    when kubectl is installed), checks that deploy/ghosts/compose.yaml publishes its ports on
+#    127.0.0.1 only, and runs deploy/stack/seed-users.py --list;
 # 8. terraform fmt and validate for the Caster Terraform (caster/alpine-vm, seed/caster/demo-vms)
 #    when terraform is installed (validate downloads the providers; skipped when it can't).
 #
@@ -87,6 +88,22 @@ for p in sorted(Path("deploy").rglob("*.yaml")):
 cfg = stack.load("deploy/stack/stack.example.yaml")
 stackmerge.check_fragment(yaml.safe_load(Path("deploy/stack/grayspace.example.yaml").read_text()), "grayspace")
 print(f"stack.example.yaml: {len(cfg.apps)} apps; grayspace.example.yaml is a valid fragment")
+# GHOSTS runs without sign-in (every caller is an administrator), and its UI's nginx forwards
+# /api to the API: every port it publishes must be on 127.0.0.1 only
+compose = yaml.safe_load(Path("deploy/ghosts/compose.yaml").read_text(encoding="utf-8"))
+for name, svc in compose["services"].items():
+    for port in svc.get("ports") or []:
+        # long syntax {host_ip: ...}, or short "HOST_IP:HOST_PORT:CONTAINER_PORT"
+        short = str(port).split(":")
+        host_ip = port.get("host_ip") if isinstance(port, dict) else (short[0] if len(short) == 3 else None)
+        assert host_ip == "127.0.0.1", f"deploy/ghosts/compose.yaml: {name} publishes {port} beyond 127.0.0.1"
+print("deploy/ghosts/compose.yaml publishes only on 127.0.0.1")
+# GHOSTS's own demo data (machines on military sites, NPCs listing real brands) must never load
+# into the videos' GHOSTS: the seed leaves objects that aren't its own alone
+api_env = compose["services"]["api"].get("environment") or {}
+assert str(api_env.get("ApplicationSettings__SeedDemoData")).lower() == "false", \
+    "deploy/ghosts/compose.yaml: the api needs ApplicationSettings__SeedDemoData: \"false\""
+print("deploy/ghosts/compose.yaml loads no GHOSTS demo data")
 PY
 if command -v kubectl >/dev/null; then
   kubectl kustomize deploy/grayspace >/dev/null && echo "deploy/grayspace builds"

@@ -720,8 +720,8 @@ def _more_workspaces(s: AppSeed, t: Tree) -> None:
 
 def assign_environment_sets(s: AppSeed, project_id: str, project_name: str, what: str) -> list[str]:
     """Assign the Environment Sets "Proxmox" and "Player" (ENVIRONMENT_SET_NAMES) to a project
-    (Caster can't seed assignments; deleting the project drops them). Only adds:
-    seed/caster_proxmox.py takes the sets off every project but this one and "Proxmox demo".
+    (Caster can't seed assignments; deleting the project drops them). Only adds, as
+    seed/caster_proxmox.py does, which warns about every other project that has the sets.
     Returns the names of the sets Caster doesn't have (logged as a warning)."""
     sets = s.api.get("/api/environment-sets") or []
     missing = []

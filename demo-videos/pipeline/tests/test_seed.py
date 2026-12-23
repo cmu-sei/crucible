@@ -793,6 +793,32 @@ def test_not_ready_when_the_api_answers_5xx():
     assert why == ["player: API http://player-api.test answers HTTP 502"]
 
 
+def test_not_ready_skips_an_app_the_stack_config_does_not_have():
+    """No wait brings an app the stack config doesn't have (its seed fails and says so), so
+    not_ready skips it, and wait_ready says once that it doesn't wait for it."""
+    fake = StartingStack()
+    assert seeding.not_ready(REPO, STACK, ["gallery", "topomojo", "caster_proxmox"], transport=fake) == []
+    assert not any("topomojo" in url or "caster" in url for _, url in fake.calls)
+    clock, logs = Clock(), []
+    assert seeding.wait_ready(REPO, STACK, ["topomojo", "gallery"], 30, log=logs.append, transport=fake,
+                              clock=clock, sleep=clock.sleep)
+    assert logs == ["demo-videos seed: not waiting for topomojo: the stack config has no app 'topomojo'"]
+
+
+def test_cli_seed_wait_reports_errors_instead_of_a_traceback(monkeypatch, tmp_path, capsys):
+    stack_file = tmp_path / "stack.yaml"
+    stack_file.write_text(yaml.safe_dump({"keycloak": {"url": "http://keycloak.test"},
+                                          "apps": {"gallery": {"base_url": "http://gallery.test"}},
+                                          "users": {"passwords": {"admin": "pw"}}}))
+
+    def boom(*a, **kw):
+        raise ImportError("no seed package at /nowhere/seed")
+    monkeypatch.setattr(seeding, "wait_ready", boom)
+    monkeypatch.setattr(seedretry, "run", lambda *a, **kw: [])
+    assert cli.main(["seed", "--app", "gallery", "--wait-s", "30", "--stack-config", str(stack_file)]) == 2
+    assert "demo-videos seed: no seed package at /nowhere/seed" in capsys.readouterr().err
+
+
 def test_wait_ready_waits_until_the_stack_answers():
     fake, clock, logs = StartingStack(down=3), Clock(), []
     assert seeding.wait_ready(REPO, STACK, ["gallery"], 60, log=logs.append, transport=fake,
@@ -852,6 +878,80 @@ def test_cli_seed_json(tmp_path, monkeypatch, capsys):
     assert rep["ok"] and rep["changes"] == 0 and rep["apps"][0]["app"] == "gallery"
     assert "demo-videos seed: OK: 0 change(s) in total" in capsys.readouterr().out
     assert cli.main(["seed", "--app", "nope", "--stack-config", str(stack_file)]) == 2
+
+
+def test_seed_order_follows_seed_after():
+    """An app runs after the apps it links by name (seeding.SEED_AFTER), so a reset of all of
+    them doesn't leave Alloy pointing at the Steamfitter template that Steamfitter's reset
+    deleted; otherwise in the given order."""
+    every = seeding.available(REPO)
+    ordered = seeding.seed_order(every)
+    assert sorted(ordered) == sorted(every) and seeding.order_problems(ordered) == []
+    assert ordered.index("steamfitter") < ordered.index("alloy")
+    assert seeding.seed_order(["gameboard", "gallery", "topomojo"]) == ["gallery", "topomojo", "gameboard"]
+    assert seeding.seed_order(["cite", "gallery"]) == ["cite", "gallery"]  # no link: as given
+    assert seeding.seed_order(["alloy", "steamfitter", "alloy"]) == ["steamfitter", "alloy"]
+
+
+def all_apps_stack(tmp_path, apps=None):
+    stack_file = tmp_path / "stack.yaml"
+    names = apps if apps is not None else sorted(
+        {getattr(seed.module(a), "STACK_APP", a) for a in seeding.available(REPO)})
+    stack_file.write_text(yaml.safe_dump({"keycloak": {"url": "http://keycloak.test"},
+                                          "apps": {a: {"base_url": f"http://{a}.test"} for a in names},
+                                          "users": {"passwords": {"admin": "pw"}}}))
+    return stack_file
+
+
+def test_cli_seed_runs_every_app_in_seed_after_order(monkeypatch, tmp_path):
+    ran = []
+    monkeypatch.setattr(seedretry, "run", lambda root, stack, apps, **kw: ran.append((apps, kw["reset"])) or [])
+    assert cli.main(["seed", "--reset", "--stack-config", str(all_apps_stack(tmp_path))]) == 0
+    ((apps, reset),) = ran
+    assert reset and apps == seeding.seed_order(seeding.available(REPO))
+    assert apps.index("steamfitter") < apps.index("alloy")
+
+
+def test_cli_seed_skips_apps_the_stack_config_does_not_have(monkeypatch, tmp_path, capsys):
+    """With no --app, only the modules whose stack app is in the stack config: neither
+    stack.example.yaml nor aspire.yaml has GraySpace, and a stack without Caster has none of
+    the three modules that seed through it."""
+    ran = []
+    monkeypatch.setattr(seedretry, "run", lambda root, stack, apps, **kw: ran.append(apps) or [])
+    have = ["alloy", "blueprint", "cite", "gallery", "gameboard", "ghosts", "player", "steamfitter", "topomojo"]
+    assert cli.main(["seed", "--stack-config", str(all_apps_stack(tmp_path, have))]) == 0
+    skipped = {"caster", "caster_proxmox", "player_vms", "grayspace"}
+    assert ran == [[a for a in seeding.seed_order(seeding.available(REPO)) if a not in skipped]]
+    out = capsys.readouterr().out
+    for app in skipped:
+        assert f"demo-videos seed: skipping {app}: the stack config has no app" in out
+    # the stack examples: everything but GraySpace
+    for example in ("stack.example.yaml", "aspire.yaml"):
+        ran.clear()
+        assert cli.main(["seed", "--stack-config", str(REPO / "deploy/stack" / example)]) == 0
+        assert ran == [[a for a in seeding.seed_order(seeding.available(REPO)) if a != "grayspace"]], example
+    # no app in the stack config at all: a usage error, not every app
+    assert cli.main(["seed", "--stack-config", str(all_apps_stack(tmp_path, []))]) == 2
+    assert "no app with a seed module is in the stack config" in capsys.readouterr().err
+
+
+def test_cli_seed_app_the_stack_config_lacks_fails(monkeypatch, tmp_path, capsys):
+    """An explicit --app the stack config doesn't have isn't skipped: the real seed runs it,
+    fails before it calls anything, and says the stack config has no such app."""
+    calls = []
+
+    def transport(method, url, headers, body):
+        calls.append((method, url))
+        raise AssertionError(f"no request expected: {method} {url}")
+
+    real_run = seeding.run
+    monkeypatch.setattr(seeding, "run", lambda *a, **kw: real_run(*a, **kw, transport=transport))
+    have = ["alloy", "blueprint", "cite", "gallery", "gameboard", "ghosts", "player", "steamfitter", "topomojo"]
+    assert cli.main(["seed", "--app", "grayspace", "--stack-config", str(all_apps_stack(tmp_path, have))]) == 1
+    assert calls == []
+    out = capsys.readouterr().out
+    assert "seed grayspace: FAILED: SeedError: the stack config has no app 'grayspace'" in out, out
+    assert "demo-videos seed: FAILED: 0 change(s) in total; grayspace FAILED" in out, out
 
 
 def test_player_reset_deletes_alloy_launch_copies_of_the_template():

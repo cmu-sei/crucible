@@ -7,7 +7,9 @@ the Player video's `vms` scene then has no VMs to show.
 What it creates:
 
 - in Caster's "Proxmox demo" project (`seed/caster_proxmox.py`, which this module runs after:
-  modules run in alphabetical order), the root directory **"player-vms"** (`DIRECTORY_ID`) with
+  `demo-videos seed` runs the modules in `demo_videos.seeding.seed_order()`, alphabetical
+  except where its SEED_AFTER says an app must wait for another, and neither module is in
+  SEED_AFTER), the root directory **"player-vms"** (`DIRECTORY_ID`) with
   the Caster video's `seed/caster/demo-vms/main.tf` and `variables.tf` (the same files, read
   when the seed runs), and one workspace, "player", whose `player.auto.tfvars` (`TFVARS`, put
   back if edited) names the VMs `pl-demo-desktop` (Ubuntu Desktop, VMID 12201) and

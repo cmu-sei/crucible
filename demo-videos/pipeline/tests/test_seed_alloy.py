@@ -170,6 +170,25 @@ def test_seed_deletes_events_camera_templates_and_members():
     assert s.stats.deleted == 4
 
 
+def test_seed_and_reset_leave_other_peoples_events_alone():
+    """On a shared Alloy, the seed ends and deletes only the events of its own templates (the
+    seeded one and the ones the video makes on camera), never another template's."""
+    fake = FakeAlloy()
+    run(fake)
+    fake.templates["theirs"] = {"id": "theirs", "name": "Red team range"}
+    fake.templates["clone"] = {"id": "clone", "name": alloy.CAMERA_TEMPLATE_NAME}
+    fake.events["mine"] = {"id": "mine", "eventTemplateId": alloy.TEMPLATE_ID, "name": "take", "status": "Ended"}
+    fake.events["cam"] = {"id": "cam", "eventTemplateId": "clone", "name": "cam take", "status": "Failed"}
+    theirs = {"id": "e-theirs", "eventTemplateId": "theirs", "name": "red team", "status": "Active"}
+    fake.events["e-theirs"] = dict(theirs)
+    s = run(fake)
+    assert fake.events == {"e-theirs": theirs} and "theirs" in fake.templates
+    assert ("DELETE", "http://alloy-api.test/api/events/e-theirs/end") not in fake.calls
+    alloy.reset(s)
+    assert fake.events == {"e-theirs": theirs} and "theirs" in fake.templates
+    assert not any("e-theirs" in url for method, url in fake.calls if method != "GET")
+
+
 def test_reset_deletes_the_template():
     fake = FakeAlloy()
     s = run(fake)

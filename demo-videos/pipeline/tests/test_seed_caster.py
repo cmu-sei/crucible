@@ -7,8 +7,10 @@ and an apply puts the workspace's planned addresses into its state."""
 import copy
 import json
 import re
+import subprocess
 import urllib.parse
 import uuid
+from pathlib import Path
 
 import pytest
 
@@ -169,9 +171,22 @@ class FakeCaster:
             return None
         if path == "/api/environment-sets" and method == "GET":
             return self.sets
+        if m := re.fullmatch(r"/api/projects/([^/]+)/inventory/connections", path):
+            return [c for c in T("connections").values() if c["projectId"] == m.group(1)]
         if path == "/api/assignments" and method == "POST":
             for c in data["changes"]:
+                if "connectionName" in c:
+                    assert c["operation"] == "Add" and c["projectId"] in T("projects")
+                    self.new("connections", {"projectId": c["projectId"], "name": c["connectionName"]})
+                    continue
                 es = next(x for x in self.sets if x["id"] == c["environmentSetId"])
+                if c["operation"] == "Remove":  # Caster would; the seed must never ask
+                    if "projectGroupId" in c:
+                        es["projectGroups"] = [g for g in es["projectGroups"]
+                                               if g["projectGroupId"] != c["projectGroupId"]]
+                    else:
+                        es["projects"] = [p for p in es["projects"] if p["projectId"] != c["projectId"]]
+                    continue
                 assert c["operation"] == "Add" and c["projectId"] in T("projects")
                 es["projects"].append({"projectId": c["projectId"], "name": T("projects")[c["projectId"]]["name"]})
             return {}
@@ -500,6 +515,190 @@ def test_demo_vms_hcl():
     assert (caster.DEMO_DIR_ID, "demo-vms", None) in caster.NETWORK.dirs
 
 
+_P = 2**255 - 19
+_D = -121665 * pow(121666, -1, _P) % _P
+
+
+def _ed25519_small_order(point: bytes) -> bool:
+    """Whether an encoded Ed25519 point has order 1, 2, 4 or 8 (8 x P is the identity), or
+    isn't a point at all. Such a public key accepts forged signatures (RFC 8032, 5.1.3)."""
+    y = int.from_bytes(point, "little") & ((1 << 255) - 1)
+    sign = point[31] >> 7
+    if y >= _P:
+        return True
+    x2 = (y * y - 1) * pow(_D * y * y + 1, -1, _P) % _P
+    x = pow(x2, (_P + 3) // 8, _P)
+    if (x * x - x2) % _P:
+        x = x * pow(2, (_P - 1) // 4, _P) % _P
+    if (x * x - x2) % _P or (x == 0 and sign):
+        return True
+    if x & 1 != sign:
+        x = _P - x
+    pt = (x, y, 1, x * y % _P)  # extended coordinates (X, Y, Z, T)
+    for _ in range(3):  # double three times: 8 x P
+        X, Y, Z, T = pt
+        a, b = (Y - X) * (Y - X) % _P, (Y + X) * (Y + X) % _P
+        c, dd = 2 * T * T * _D % _P, 2 * Z * Z % _P
+        e, f, g, h = b - a, dd - c, dd + c, b + a
+        pt = (e * f % _P, g * h % _P, f * g % _P, e * h % _P)
+    return pt[0] % _P == 0 and (pt[1] - pt[2]) % _P == 0
+
+
+def _ed25519_point(key: str) -> bytes:
+    import base64
+    import struct
+    blob = base64.b64decode(key.split()[1])
+    n = struct.unpack(">I", blob[:4])[0]
+    assert blob[4:4 + n] == b"ssh-ed25519", key
+    (m,) = struct.unpack(">I", blob[4 + n:8 + n])
+    point = blob[8 + n:8 + n + m]
+    assert m == 32 and len(point) == 32 and len(blob) == 8 + n + m, key
+    return point
+
+
+def test_placeholder_ssh_key_is_a_real_key():
+    """The placeholder key's private half was discarded, so nobody can sign in with it. The
+    all-zero key (and every other small-order point) is no such key: signatures for it can
+    be forged."""
+    from seed import caster_proxmox
+    zero = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA placeholder"
+    assert _ed25519_small_order(_ed25519_point(zero))
+    assert _ed25519_small_order((1).to_bytes(32, "little"))  # the identity
+    key = caster_proxmox.PLACEHOLDER_KEY
+    point = _ed25519_point(key)
+    assert point != bytes(32) and not _ed25519_small_order(point)
+    assert f'ssh_public_key = "{key}"' in caster_proxmox.TFVARS
+    assert caster_proxmox.RETIRED_KEY.split()[1] == zero.split()[1]
+    # every ed25519 key in the seed's Terraform and the Proxmox demo is the placeholder (but
+    # the retired one, which caster_proxmox.py names to replace it)
+    retired = caster_proxmox.RETIRED_KEY.rsplit(" ", 1)[0]
+    found = _ed25519_keys(REPO)
+    assert any(p.name == "variables.tf" for p, _k in found)
+    for p, k in found:
+        assert k == key.rsplit(" ", 1)[0] or (k == retired and p.name == "caster_proxmox.py"), p
+
+
+#: The tracked source files the key scan reads (Terraform, its variables, the docs): never what
+#: `terraform init` or a local run leaves (.terraform/, state, lock files, provider binaries),
+#: or a developer's own gitignored inputs.
+_KEY_SOURCES = {".tf", ".tfvars", ".md"}
+
+
+def _ed25519_keys(root):
+    """(file, key) for every ed25519 key in the seed's Terraform and the Proxmox demo, and in
+    the seed's Python modules."""
+    tracked = [t for t in subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", "seed", "caster"],
+                                         capture_output=True, text=True, check=True).stdout.split("\0") if t]
+    paths = [root / t for t in tracked
+             if Path(t).suffix in _KEY_SOURCES or (Path(t).parent == Path("seed") and t.endswith(".py"))]
+    out = []
+    for p in sorted(paths):
+        if p.is_file():
+            for k in re.findall(r"ssh-ed25519 AAAA[A-Za-z0-9+/]{40,}=*", p.read_text(encoding="utf-8")):
+                out.append((p, k))
+    return out
+
+
+def test_key_scan_reads_only_source_files(tmp_path):
+    """After `terraform init`, a directory has .terraform/ with provider binaries (not UTF-8)
+    and lock files, and a developer may keep a gitignored terraform.tfvars with their own key:
+    the scan reads the tracked sources only."""
+    key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJz2S82yttDN8avDbp1WR6CIzw/m7iDbHjYUO8qm6GvH"
+    for d in ("seed/caster/demo-vms", "caster/alpine-vm"):
+        (tmp_path / d).mkdir(parents=True)
+        (tmp_path / d / "variables.tf").write_text(f'default = "{key} placeholder"\n')
+        plugin = tmp_path / d / ".terraform/providers/registry.terraform.io/bpg/proxmox/0.125.0/linux_amd64"
+        plugin.mkdir(parents=True)
+        (plugin / "terraform-provider-proxmox_v0.125.0").write_bytes(b"\x7fELF\xff\xfe" + key.encode() + b"\x80")
+        (plugin / "notes.tf").write_text(f'x = "{key[:-1]}A"\n')  # under .terraform: not a source
+    (tmp_path / "caster/alpine-vm/README.md").write_text(f"`{key}`\n")
+    (tmp_path / "caster/alpine-vm/terraform.tfstate").write_text(f'"{key[:-1]}B"\n')
+    (tmp_path / "seed/caster_proxmox.py").write_text(f'K = "{key} placeholder"\n')
+    (tmp_path / "caster/alpine-vm/demo defaults.tf").write_text(f'k = "{key[:-1]}C"\n')  # tracked, with a space
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_text(".terraform/\n*.tfstate\nterraform.tfvars\n")  # as the repo's
+    subprocess.run(["git", "-C", str(tmp_path), "add", "seed", "caster/alpine-vm/variables.tf",
+                    "caster/alpine-vm/README.md", "caster/alpine-vm/demo defaults.tf"], check=True)
+    # a developer's own, gitignored inputs with their own key: not the repo's sources
+    (tmp_path / "caster/alpine-vm/terraform.tfvars").write_text('ssh_public_key = "ssh-ed25519 '
+                                                                 'AAAAC3NzaC1lZDI1NTE5AAAAIOwn1mine0000000000000000000000000000000000 me"\n')
+    found = sorted(str(p.relative_to(tmp_path)) for p, k in _ed25519_keys(tmp_path) if k == key)
+    assert found == ["caster/alpine-vm/README.md", "caster/alpine-vm/variables.tf",
+                     "seed/caster/demo-vms/variables.tf", "seed/caster_proxmox.py"]
+    # the tracked file with a space in its name is read: its other key is found
+    assert [(str(p.relative_to(tmp_path)), k) for p, k in _ed25519_keys(tmp_path) if k != key] == \
+        [("caster/alpine-vm/demo defaults.tf", f"{key[:-1]}C")]
+
+
+def test_proxmox_demo_adds_the_sets_and_takes_them_off_nobody():
+    """On a shared Caster, other projects and project groups may have the sets: the seed puts
+    them on "Proxmox demo" and leaves everyone else's alone, with a warning that names who
+    else gets the Proxmox token and the Player password."""
+    from seed import caster_proxmox
+    fake = FakeCaster()
+    group = {"projectGroupId": str(uuid.uuid4()), "name": "Range builders"}
+    for es in fake.sets:
+        es["projects"] = [{"projectId": OTHER_PROJECT, "name": "Red team range"},
+                          {"projectId": caster.NET_PROJECT_ID, "name": "Brightwater Exercise Network"}]
+    fake.sets[0]["projectGroups"].append(group)
+    before = copy.deepcopy(fake.sets)
+    logs = []
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=logs.append)
+    assert r.ok, r.error
+    for es, old in zip(fake.sets, before):
+        assert es["projects"] == [*old["projects"], {"projectId": caster_proxmox.PROJECT_ID, "name": "Proxmox demo"}]
+        assert es["projectGroups"] == old["projectGroups"]
+    assert [c["name"] for c in fake.table("connections").values()] == ["proxmox"]
+    warn = [m for m in logs if "WARNING" in m]
+    assert len(warn) == 2 and all("Red team range" in m and "Brightwater Exercise Network" not in m for m in warn)
+    assert "'Proxmox'" in warn[0] and "project group 'Range builders'" in warn[0] and "'Player'" in warn[1]
+    assert "Range builders" not in warn[1]
+    assert r.stats.deleted == 0
+    # a second run changes nothing, and warns again
+    logs.clear()
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=logs.append)
+    assert r.ok and r.stats.changes == 0 and len([m for m in logs if "WARNING" in m]) == 2
+
+
+RETIRED_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA placeholder"
+
+
+def _demo_tfvars(fake):
+    from seed import caster_proxmox
+    (f,) = [f for f in fake.files_of(caster_proxmox.DIRECTORY_ID)
+            if f["name"] == caster_proxmox.TFVARS_NAME and f.get("workspaceId")]
+    return f
+
+
+def test_proxmox_demo_replaces_the_retired_placeholder_key():
+    """A workspace seeded before the placeholder changed has the all-zero key in its
+    terraform.auto.tfvars: the seed swaps that one value for the new placeholder, keeps the
+    user's other settings, logs it, and leaves a key of the user's own alone."""
+    from seed import caster_proxmox
+    fake = FakeCaster()
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=lambda m: None)
+    assert r.ok, r.error
+    f = _demo_tfvars(fake)
+    old = (caster_proxmox.TFVARS.replace(caster_proxmox.PLACEHOLDER_KEY, RETIRED_KEY)
+           .replace("vm_id          = 12800", "vm_id          = 12842")
+           + 'template_vmid  = 12950\n')
+    f["content"] = old
+    logs = []
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=logs.append)
+    assert r.ok, r.error
+    f = _demo_tfvars(fake)
+    assert f["content"] == old.replace(RETIRED_KEY, caster_proxmox.PLACEHOLDER_KEY)
+    assert "12842" in f["content"] and "template_vmid  = 12950" in f["content"]
+    assert not f.get("lockedById") and r.stats.updated == 1
+    assert any("retired placeholder SSH key" in m and caster_proxmox.TFVARS_NAME in m for m in logs), logs
+    # a key of the user's own is theirs: nothing changes
+    mine = old.replace(RETIRED_KEY, "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJz2S82yttDN8avDbp1WR6CIzw/m7iDbHjYUO8qm6GvI me")
+    f["content"] = mine
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=lambda m: None)
+    assert r.ok and r.stats.changes == 0
+    assert _demo_tfvars(fake)["content"] == mine
+
+
 def test_environment_set_name_agrees():
     from seed import caster_proxmox
     assert caster.ENVIRONMENT_SET_NAME == caster_proxmox.ENVIRONMENT_SET_NAME
@@ -602,3 +801,47 @@ def test_proxmox_api_needs_the_mounted_secret(tmp_path, monkeypatch):
                  "pool": "crucible"}.items():
         (tmp_path / k).write_text(v + "\n")
     assert caster.proxmox_api() is None  # no ca.crt: no unverified TLS
+
+
+def _seed_with_a_retired_key(fake):
+    from seed import caster_proxmox
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=lambda m: None)
+    assert r.ok, r.error
+    f = _demo_tfvars(fake)
+    f["content"] = caster_proxmox.TFVARS.replace(caster_proxmox.PLACEHOLDER_KEY, RETIRED_KEY)
+    return f
+
+
+def test_the_key_swap_never_takes_another_users_lock():
+    """An operator editing the workspace's tfvars holds its lock: the seed leaves the file (and
+    the lock) alone and says so, rather than forcing the lock and overwriting their edit."""
+    fake = FakeCaster()
+    f = _seed_with_a_retired_key(fake)
+    f["lockedById"] = ids.user_id("planner")
+    before = f["content"]
+    logs = []
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=fake, log=logs.append)
+    assert r.ok, r.error
+    f = _demo_tfvars(fake)
+    assert f["content"] == before and f["lockedById"] == ids.user_id("planner")
+    assert not any(p.endswith("/actions/force-unlock") for _, p in fake.calls)
+    assert any("retired placeholder" in m and "locked" in m for m in logs), logs
+
+
+def test_the_key_swap_keeps_an_edit_made_before_it_took_the_lock():
+    """The seed swaps the key in the file's content as it is once it holds the lock, so an
+    operator's save between the seed's read and its lock survives."""
+    from seed import caster_proxmox
+    fake = FakeCaster()
+    f = _seed_with_a_retired_key(fake)
+    edited = f["content"].replace("vm_id          = 12800", "vm_id          = 12877")
+    real = fake.__call__
+
+    def edit_then_lock(method, url, *a, **kw):
+        if url.endswith(f"/api/files/{f['id']}/actions/lock"):
+            fake.table("files")[f["id"]]["content"] = edited  # the operator saved just now
+        return real(method, url, *a, **kw)
+
+    (r,) = seed.run(STACK, ["caster_proxmox"], transport=edit_then_lock, log=lambda m: None)
+    assert r.ok, r.error
+    assert _demo_tfvars(fake)["content"] == edited.replace(RETIRED_KEY, caster_proxmox.PLACEHOLDER_KEY)

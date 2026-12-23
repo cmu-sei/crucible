@@ -64,7 +64,7 @@ Then:
 ## 5. Record
 
 - **One recording at a time** against the stack, and no narration (Kokoro) or speech recognition beside it. Scenes reset seeds and advance moves, so two recordings corrupt each other.
-- **Seed** the video's `seed:` apps first: `uv run demo-videos seed --reset --app <app>`. Always name the apps; a seed with no `--app` seeds every app.
+- **Seed** the video's `seed:` apps first: `uv run demo-videos seed --reset --app <app>`. Always name the apps; a seed with no `--app` seeds every app in the stack config.
 - **Cross-app state.** A scene that shows a second app shows whatever state that app is in now, such as a CITE move another video advanced. Before recording, put the second app back in the state the published cut shows.
 - **Rehearse** with `record --dry-run`, then record each chosen scene: `uv run --extra record demo-videos record --video <id> --scene <scene>`.
 - **Check the takes.** A failed recording can leave the old take as the latest. `uv run demo-videos takes --video <id>` should show a take from this session for every scene you recorded.

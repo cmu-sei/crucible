@@ -33,7 +33,8 @@ RESULT_FORMAT = 1
 #: Seed order: an app's seed links objects of these apps (looked up by name or deleted by
 #: name), so in a video's `seed:` list it comes after them. Only pairs where both apps are
 #: listed count: `[alloy]` alone is fine. `demo-videos validate` warns (rule `seed-order`, an
-#: error under --strict); `demo-videos render` seeds in list order.
+#: error under --strict); `demo-videos render` seeds in list order, and `demo-videos seed`
+#: with no `--app` seeds every app in `seed_order()`.
 #: - alloy links Steamfitter's scenario template by name (a Steamfitter reset gives it a new
 #:   id), Player's view template and Caster's directory;
 #: - gameboard's challenge spec points to TopoMojo's workspace (re-imported on reset);
@@ -52,6 +53,20 @@ def order_problems(apps: list[str]) -> list[tuple[int, str, str]]:
         for first in SEED_AFTER.get(app, ()):
             if first in apps[i + 1:]:
                 out.append((i, app, first))
+    return out
+
+
+def seed_order(apps: list[str]) -> list[str]:
+    """`apps` (duplicates dropped) with each app after the listed apps it links to
+    (SEED_AFTER), and otherwise in the given order: at each step, the first app left whose
+    SEED_AFTER apps have all run."""
+    left = list(dict.fromkeys(apps))
+    out: list[str] = []
+    while left:
+        ready = next((a for a in left if all(b in out or b not in left for b in SEED_AFTER.get(a, ()))),
+                     left[0])  # a cycle (none today): keep the given order
+        out.append(ready)
+        left.remove(ready)
     return out
 
 
@@ -121,10 +136,24 @@ def reset(stack: Any, app_name: str, log: Callable[[str], None] = print, root: P
     return res
 
 
+def not_in_stack(root: Path, stack: Any, apps: list[str] | None) -> dict[str, str]:
+    """{app: why} for each of `apps` (default: every app with a seed module) whose API the
+    stack config can't give: no seed module, or no entry for its stack app."""
+    pkg = package(root)
+    out: dict[str, str] = {}
+    for name in (list(dict.fromkeys(apps)) if apps else pkg.available()):
+        try:
+            pkg.api_url(stack, getattr(pkg.module(name), "STACK_APP", name))
+        except Exception as e:  # noqa: BLE001 - a SeedError
+            out[name] = str(e)
+    return out
+
+
 def not_ready(root: Path, stack: Any, apps: list[str] | None, transport: Any = None) -> list[str]:
     """Why the stack can't be seeded yet: one line per app that isn't answering. Empty when
     every app can be signed in to (a Keycloak token for its client) and its API answers
-    with a status below 500. Never raises."""
+    with a status below 500. An app the stack config doesn't have (`not_in_stack`) is
+    skipped: no wait brings it, and its seed fails and says why. Never raises."""
     pkg = package(root)
     transport = transport or pkg.urllib_transport
     tokens = pkg.Tokens(stack, transport)
@@ -132,12 +161,15 @@ def not_ready(root: Path, stack: Any, apps: list[str] | None, transport: Any = N
     for name in (list(dict.fromkeys(apps)) if apps else pkg.available()):
         try:
             mod = pkg.module(name)
+            url = pkg.api_url(stack, getattr(mod, "STACK_APP", name))
+        except Exception:  # noqa: BLE001 - not in the stack config: nothing to wait for
+            continue
+        try:
             client, scope = pkg.client_scope(stack, name, mod)  # the stack config may rename them
             token = None if client is None else tokens.get(client, scope)
         except Exception as e:  # noqa: BLE001 - connection refused, 404 realm, 503, ...
             out.append(f"{name}: no token yet ({type(e).__name__}: {str(e)[:120]})")
             continue
-        url = pkg.api_url(stack, getattr(mod, "STACK_APP", name))
         try:
             headers = {"Authorization": f"Bearer {token}"} if token else {}
             status, _ = transport("GET", url + "/", headers, None)
@@ -154,7 +186,10 @@ def wait_ready(root: Path, stack: Any, apps: list[str] | None, timeout_s: float,
                clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep) -> bool:
     """Wait up to `timeout_s` for `not_ready()` to be empty, so a seed right after the stack
     (Keycloak and the apps) restarted doesn't run against a stack that isn't up yet
-    (connection refused). True when ready."""
+    (connection refused). True when ready. An app the stack config doesn't have is logged
+    once, and not waited for."""
+    for name, why in not_in_stack(root, stack, apps).items():
+        log(f"demo-videos seed: not waiting for {name}: {why}")
     deadline = clock() + timeout_s
     last: list[str] = []
     while True:
@@ -175,7 +210,7 @@ def run(root: Path, stack: Any, apps: list[str] | None, reset: bool = False,
         log: Callable[[str], None] = print, transport: Any = None) -> list[Any]:
     pkg = package(root)
     kw = {"transport": transport} if transport is not None else {}
-    return pkg.run(stack, apps or None, reset=reset, log=log, **kw)
+    return pkg.run(stack, apps or seed_order(pkg.available()), reset=reset, log=log, **kw)
 
 
 def results_json(results: list[Any], reset: bool) -> dict[str, Any]:

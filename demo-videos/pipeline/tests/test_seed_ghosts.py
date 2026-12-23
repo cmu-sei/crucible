@@ -209,14 +209,19 @@ def test_nothing_real_on_camera():
         assert profile["employment"]["employmentRecords"][0]["company"] == "Brightwater Steel Works"
 
 
-def test_seed_replaces_the_demo_data_and_is_idempotent():
+def test_seed_leaves_other_data_alone_and_is_idempotent():
+    """GHOSTS's own demo data (SeedDemoData), or anyone else's on a shared GHOSTS, isn't the
+    seed's: it stays (GHOSTS can't bring a deleted machine back). The groups GHOSTS makes by
+    itself for the seed's machines are pruned."""
     fake = FakeGhosts()
     r1, logs = run(fake)
     assert r1.ok, logs
-    assert active(fake) == {m.host for m in ghosts.MACHINES}  # the demo machine is gone
-    assert fake.machines[DEMO_MACHINE]["status"] == "Deleted"
-    assert set(fake.npcs) == {ghosts.npc_id(m.person.key) for m in ghosts.MACHINES}
-    assert sorted(g["name"] for g in fake.groups.values()) == sorted(ghosts.GROUPS.values())  # auto groups pruned
+    assert active(fake) == {m.host for m in ghosts.MACHINES} | {"WS-SOC-01"}
+    assert set(fake.npcs) == {ghosts.npc_id(m.person.key) for m in ghosts.MACHINES} | {DEMO_NPC}
+    assert sorted(g["name"] for g in fake.groups.values()) == sorted([*ghosts.GROUPS.values(), "Test group"])
+    left = [m for m in logs if "left alone" in m]
+    assert any("WS-SOC-01" in m for m in left) and any("Nolan" in m for m in left)
+    assert any("Test group" in m for m in left)
     engineers = next(g for g in fake.groups.values() if g["name"] == "Engineers")
     assert {x["machineId"] for x in engineers["groupMachines"]} == {
         ghosts.machine_id(h) for h in ("ENG-WS-03", "ENG-WS-04", "ENG-WS-06")}
@@ -240,13 +245,52 @@ def test_seed_replaces_the_demo_data_and_is_idempotent():
     assert (fake.machines, fake.activity, fake.groups, fake.timelines, fake.npcs) == before
 
 
+def test_foreign_objects_survive_a_seed_and_a_reset():
+    """On a shared GHOSTS, only what the seed made is pruned (its machine ids or domain, its
+    NPC ids or email domain, its group and timeline names, the groups GHOSTS made for its
+    machines); everything else survives a seed and a reset."""
+    fake = FakeGhosts(demo=False)
+    run(fake)
+    theirs = "b0000002-0000-0000-0000-000000000002"
+    fake.machines[theirs] = {"id": theirs, "name": "RED-WS-01", "fqdn": "red-ws-01.red.example", "status": "Active"}
+    fake.new_group("Red team", [theirs])
+    fake.new_group("RED-*", [theirs])
+    fake.timelines["t-theirs"] = {"id": "t-theirs", "name": "Red team day", "timeLineHandlers": []}
+    fake.timelines["t-copy"] = {"id": "t-copy", "name": "Copy of Engineering workday", "timeLineHandlers": []}
+    nid = "c0000003-0000-0000-0000-000000000003"
+    fake.npcs[nid] = {"id": nid, "npcProfile": {"id": nid, "name": {"first": "Rex", "last": "Red"},
+                                                 "email": "rred@red.example"}}
+    # the seed's own leftovers: a retired host, a stray persona, duplicates of its names
+    old = ghosts.machine_id("CR-WS-01")
+    fake.machines[old] = {"id": old, "name": "cr-ws-01", "fqdn": f"cr-ws-01.{ghosts.DOMAIN}", "status": "Active"}
+    fake.new_group("BRIGHTWATER-STEEL-CR-*", [old])
+    fake.new_group("Engineers")
+    fake.timelines["t-dup"] = {"id": "t-dup", "name": ghosts.ENGINEERS_TIMELINE, "timeLineHandlers": []}
+    stray = ghosts.npc_id("someone-retired")
+    fake.npcs[stray] = {"id": stray, "npcProfile": {"id": stray, "name": {"first": "Old"},
+                                                     "email": f"old@{ghosts.DOMAIN}"}}
+    foreign = (copy.deepcopy(fake.machines[theirs]), copy.deepcopy(fake.npcs[nid]),
+               {k: fake.timelines[k] for k in ("t-theirs", "t-copy")})
+    for reset in (False, True):
+        r, logs = run(fake, reset=reset)
+        assert r.ok, logs
+        assert fake.machines[theirs] == foreign[0] and fake.npcs[nid] == foreign[1]
+        assert {k: fake.timelines.get(k) for k in ("t-theirs", "t-copy")} == foreign[2]
+        assert {"Red team", "RED-*"} <= {g["name"] for g in fake.groups.values()}
+        assert any("left alone" in m and "RED-WS-01" in m for m in logs)
+    assert fake.machines[old]["status"] == "Deleted" and stray not in fake.npcs and "t-dup" not in fake.timelines
+    names = sorted(g["name"] for g in fake.groups.values())
+    assert names == sorted([*ghosts.GROUPS.values(), "Red team", "RED-*"])
+    assert not [c for c in fake.calls if c[0] != "GET" and (theirs in c[1] or nid in c[1] or "t-theirs" in c[1])]
+
+
 def test_seed_repairs_a_take_and_reset():
     fake = FakeGhosts(demo=False)
     run(fake)
     s = app(fake)
     eng = next(t for t in fake.timelines.values() if t["name"] == ghosts.ENGINEERS_TIMELINE)
     eng["timeLineHandlers"][3]["utcTimeOff"] = "23:00:00"  # what the push scene saves
-    fake.timelines["x"] = {"id": "x", "name": "Copy of Engineering workday", "timeLineHandlers": []}
+    fake.timelines["x"] = {"id": "x", "name": ghosts.ENGINEERS_TIMELINE, "timeLineHandlers": []}  # a duplicate
     ghosts.reset_timelines(s)
     assert eng["id"] in fake.timelines and "x" not in fake.timelines
     assert fake.timelines[eng["id"]]["timeLineHandlers"][3]["utcTimeOff"] == ghosts.DAY_OFF

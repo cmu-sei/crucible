@@ -2,7 +2,7 @@
 
 GHOSTS has no sign-in (`CLIENT = None`: no token). Its API ships demo data (`SeedDemoData`:
 machines such as WS-SOC-01 with activity on made-up military sites, and 20 random NPCs whose
-profiles list real web brands). This module owns the whole GHOSTS database for the videos:
+profiles list real web brands). This module seeds, and owns, only the Brightwater objects:
 
 - ten machines (fixed ids) for the mill's office, engineering and control room, each with a
   day of activity records on 17 Nov 2026 (the exercise day), as a GHOSTS client would have
@@ -11,17 +11,24 @@ profiles list real web brands). This module owns the whole GHOSTS database for t
   (GHOSTS numbers groups itself, so they're matched by name);
 - three saved timelines, one per group (matched by name);
 - ten NPC personas (fixed ids), one per machine, employed by Brightwater Steel Works;
-- everything else is pruned: the demo machines (GHOSTS only marks a machine deleted), the
-  demo NPCs, and any group or saved timeline not in the seed. The demo scenarios,
-  objectives and executions are left alone (no video shows them). GHOSTS seeds its demo
-  data only into empty tables, so it doesn't come back after a restart.
+- the seed's own leftovers are pruned: a machine with a seed id (`machine_id`, also of
+  RETIRED_HOSTS) or the seed's domain that isn't in MACHINES (GHOSTS only marks a machine
+  deleted), an NPC with a seed id or the seed's email domain that isn't a persona here, a
+  second group or saved timeline with a seed name, and the groups GHOSTS makes by itself
+  (names ending in "*") whose machines are all the seed's.
+
+Everything else is someone else's, on a shared GHOSTS, and is left alone and logged: other
+machines (GHOSTS can't bring a deleted machine back), NPCs, groups and saved timelines,
+GHOSTS's own demo data included (the scenes find the seed's objects by name), and the
+scenarios, objectives and executions. The videos' GHOSTS (deploy/ghosts/compose.yaml) loads no
+demo data: `ApplicationSettings__SeedDemoData` is false.
 
 There are no GHOSTS clients in the mocked stack, so machines never check in: the activity is
 seeded through the API (`POST /api/machines/{id}/activity`) and can't be deleted (no DELETE
 route), so the seed adds only the records that are missing.
 
-`reset()` deletes the seeded groups, saved timelines and NPCs (machines stay: a deleted
-machine is only hidden). Scene helper: `reset_timelines()` puts the saved timelines back
+`reset()` deletes the seeded groups, saved timelines and NPCs, by their seed names and ids
+(machines stay: a deleted machine is only hidden). Scene helper: `reset_timelines()` puts the saved timelines back
 after the push scene edits one.
 """
 
@@ -51,6 +58,14 @@ def machine_id(host: str) -> str:
 
 def npc_id(key: str) -> str:
     return ids.seed_id("ghosts", "npc", key)
+
+
+def _left_alone(s: AppSeed, kind: str, labels: list[str]) -> None:
+    """Log the objects that aren't the seed's (someone else's, on a shared GHOSTS)."""
+    if labels:
+        shown = sorted(map(str, labels))
+        more = f" and {len(shown) - 8} more" if len(shown) > 8 else ""
+        s.log(f"= {len(shown)} {kind}(s) not the seed's, left alone: {', '.join(shown[:8])}{more}")
 
 
 # -- machines and their people ------------------------------------------------------------
@@ -192,6 +207,26 @@ MACHINES: tuple[Machine, ...] = (
              ("15:35", "BrowserChrome", f"{INTRANET}/ops/production-dashboard", "", "200 OK"),
              ("20:10", "Outlook", "SendEmail", "Day shift summary", "Sent"))),
 )
+
+#: Hosts earlier versions of the seed made (machine_id of each): pruned like any seed machine
+#: that's no longer in MACHINES.
+RETIRED_HOSTS = ("CR-WS-01",)
+
+
+def is_seed_machine(m: dict[str, Any]) -> bool:
+    """A machine the seed made: a seed id (of a host in MACHINES or RETIRED_HOSTS), or the
+    seed's domain."""
+    seeded = {machine_id(h) for h in (*(x.host for x in MACHINES), *RETIRED_HOSTS)}
+    return (str(m.get("id") or "").lower() in seeded
+            or str(m.get("fqdn") or "").lower().endswith("." + DOMAIN))
+
+
+def is_seed_npc(n: dict[str, Any]) -> bool:
+    """An NPC the seed made: a persona's id, or an email address in the seed's domain."""
+    if str(n.get("id") or "").lower() in {npc_id(m.person.key) for m in MACHINES}:
+        return True
+    return str((n.get("npcProfile") or {}).get("email") or "").lower().endswith("@" + DOMAIN)
+
 
 #: Who works with whom (Relationships tab and social graph): person key -> [(other, type)].
 RELATIONSHIPS: dict[str, list[tuple[str, str]]] = {
@@ -335,7 +370,8 @@ GROUP_TIMELINE = {OFFICE: "Mill office workday", ENGINEERS: ENGINEERS_TIMELINE, 
 def seed_machines(s: AppSeed) -> None:
     """GHOSTS 9.8.1 can't update a machine (PUT /api/machines/{id} fails with an EF tracking
     error) and only marks a deleted one deleted (a POST with its id then does nothing). So
-    seeded machines are created once and never deleted; to change one, give it a new host."""
+    seeded machines are created once and never deleted; to change one, give it a new host.
+    Machines that aren't the seed's (is_seed_machine) are left alone."""
     have = {str(m["id"]).lower(): m for m in s.api.get("/api/machines") or []}
     keep = []
     # GHOSTS lists machines newest report first: create the last one first, so a fresh
@@ -354,7 +390,8 @@ def seed_machines(s: AppSeed) -> None:
             raise SeedError(f"machine {m.host} differs ({', '.join(diff)}), and GHOSTS can't update a "
                             "machine: give it a new host name in seed/ghosts.py")
         s.stats.unchanged += 1
-    s.prune("machine", have.values(), keep, "/api/machines/{id}")
+    _left_alone(s, "machine", [m.get("name") or m.get("id") for m in have.values() if not is_seed_machine(m)])
+    s.prune("machine", [m for m in have.values() if is_seed_machine(m)], keep, "/api/machines/{id}")
     listed = {str(m["id"]).lower() for m in s.api.get("/api/machines") or []}
     hidden = [m.host for m in MACHINES if machine_id(m.host) not in listed]
     if hidden:
@@ -413,15 +450,24 @@ def seed_activity(s: AppSeed, wait_s: float = 60.0, sleep=time.sleep, clock=time
 
 
 def seed_groups(s: AppSeed) -> dict[str, int]:
-    """The three groups with their machines; returns group key -> GHOSTS group id."""
+    """The three groups with their machines; returns group key -> GHOSTS group id. Prunes a
+    second group with a seed name, and the groups GHOSTS makes by itself (names ending in
+    "*") whose machines are all the seed's; leaves every other group alone."""
     have = s.api.get("/api/machinegroups") or []
     by_name: dict[str, dict[str, Any]] = {}
-    extra = []
+    extra, theirs = [], []
+    seeded = {machine_id(m.host) for m in MACHINES} | {machine_id(h) for h in RETIRED_HOSTS}
     for g in have:
+        members = {str(x.get("machineId") or "").lower() for x in g.get("groupMachines") or []}
         if g.get("name") in GROUPS.values() and g["name"] not in by_name:
             by_name[g["name"]] = g
-        else:
+        elif g.get("name") in GROUPS.values():  # a second group with a seed name
             extra.append(g)
+        elif str(g.get("name") or "").endswith("*") and members and members <= seeded:
+            extra.append(g)  # GHOSTS made it by itself, for the seed's machines
+        else:
+            theirs.append(g)
+    _left_alone(s, "machine group", [g.get("name") or g.get("id") for g in theirs])
     out = {}
     for key, name in GROUPS.items():
         g = by_name.get(name)
@@ -451,15 +497,19 @@ def seed_groups(s: AppSeed) -> dict[str, int]:
 
 
 def reset_timelines(s: AppSeed) -> None:
-    """The saved timelines as seeded (the push scene edits one on camera)."""
+    """The saved timelines as seeded (the push scene edits one on camera). A second one with
+    a seed name is deleted; any other saved timeline is left alone."""
     have = s.api.get("/api/savedtimelines") or []
     by_name: dict[str, dict[str, Any]] = {}
-    extra = []
+    extra, theirs = [], []
     for t in have:
         if t.get("name") in TIMELINES and t["name"] not in by_name:
             by_name[t["name"]] = t
-        else:
+        elif t.get("name") in TIMELINES:  # a second one with a seed name
             extra.append(t)
+        else:
+            theirs.append(t)
+    _left_alone(s, "saved timeline", [t.get("name") or t.get("id") for t in theirs])
     for name, handlers in TIMELINES.items():
         body = {"name": name, "timeLineHandlers": handlers}
         t = by_name.get(name)
@@ -475,7 +525,8 @@ def timeline_id(s: AppSeed, name: str) -> str:
 def seed_npcs(s: AppSeed) -> None:
     have = {str(n["id"]).lower(): n for n in s.api.get("/api/npcs") or []}
     keep = [npc_id(m.person.key) for m in MACHINES]
-    s.prune("NPC", have.values(), keep, "/api/npcs/{id}", label=_npc_label)
+    _left_alone(s, "NPC", [_npc_label(n) for n in have.values() if not is_seed_npc(n)])
+    s.prune("NPC", [n for n in have.values() if is_seed_npc(n)], keep, "/api/npcs/{id}", label=_npc_label)
     # first create the missing ones without relationships (a relationship needs the other
     # NPC to exist, and GHOSTS mirrors it into the social graph only on update) ...
     fresh = set()

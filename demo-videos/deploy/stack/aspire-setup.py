@@ -40,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]  # demo-videos/
 sys.path.insert(0, str(ROOT))
+sys.path.insert(1, str(ROOT / "pipeline"))  # demo_videos, when it isn't installed
 
 import yaml  # noqa: E402
 
@@ -81,6 +82,18 @@ def _user_token(kc: str, realm: str, client: str, scope: str, username: str, pas
     return json.loads(raw)["access_token"]
 
 
+def admin_password(config: Path | None = None) -> str:
+    """The seed admin's password, found as the recorder finds it (StackConfig.password): its
+    $DEMO_VIDEOS_PASSWORD_ADMIN, else its entry in the stack config's passwords file.
+    seed-users.py writes no password to the file for a user whose variable is set."""
+    from demo_videos.stack import StackConfigError, load  # noqa: PLC0415
+
+    try:
+        return load(config or CONFIG).password("admin")
+    except StackConfigError as e:
+        raise SystemExit(f"aspire-setup: {e}") from None
+
+
 def gameboard_engine(cfg: dict, settings: Path) -> int:
     """Give Gameboard a TopoMojo API key (see the module docstring)."""
     topo = cfg["apps"]["topomojo"]["vars"]["api_url"].rstrip("/")
@@ -97,10 +110,9 @@ def gameboard_engine(cfg: dict, settings: Path) -> int:
                     return 0
         except urllib.error.URLError:
             pass
-    pw = yaml.safe_load((HERE / "passwords.yaml").read_text(encoding="utf-8"))
     login = ((cfg.get("users") or {}).get("usernames") or {}).get("admin", "admin")
     token = _user_token(cfg["keycloak"]["url"].rstrip("/"), cfg["keycloak"]["realm"], "topomojo.ui",
-                        "openid topomojo", login, str(pw["admin"]))
+                        "openid topomojo", login, admin_password())
     body = json.dumps({"id": ENGINE_ID, "name": ENGINE_NAME, "role": "Administrator"}).encode()
     status, raw = _call("POST", f"{topo}/api/user", token, body)
     if status != 200:

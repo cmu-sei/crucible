@@ -10,8 +10,9 @@ What it creates (docs/storyboards/alloy.md):
   Steamfitter scenario template "Brightwater injects" (Steamfitter picks its ids, so it's
   looked up by name through Alloy's own list, ids.STEAMFITTER_TEMPLATE_NAME).
 
-Every run ends and deletes every event (the launches of earlier takes; nothing else in the
-stack makes events), deletes what launches left in the other apps (`clear_launches`: their
+Every run ends and deletes the events of the seeded template and of the templates the video
+makes on camera (the launches of earlier takes; any other event is left alone), deletes what
+launches left in the other apps (`clear_launches`: their
 Steamfitter scenarios, which stay "ended" after an end, and any Player view copy or Caster
 workspace an interrupted launch or end left), and deletes the templates the video makes on
 camera (`CAMERA_TEMPLATE_NAMES`: the clone of the seeded template, before and after it's
@@ -145,13 +146,27 @@ def end_event(s: AppSeed, event: dict[str, Any], timeout_s: float = 180) -> dict
     return event
 
 
+def demo_template_ids(s: AppSeed) -> set[str]:
+    """The ids of the demo's event templates: the seeded one, and the ones the video makes on
+    camera (CAMERA_TEMPLATE_NAMES), looked up by name."""
+    out = {TEMPLATE_ID}
+    for t in s.api.get("/api/eventtemplates") or []:
+        if t.get("name") in CAMERA_TEMPLATE_NAMES:
+            out.add(str(t["id"]).lower())
+    return out
+
+
 def delete_events(s: AppSeed) -> int:
-    """End and delete every event (the launches of earlier takes; nothing else in the stack
-    makes events), then delete what launches left in the other apps (clear_launches).
-    Returns how many events were deleted."""
+    """End and delete the events of the demo's templates (demo_template_ids: the launches of
+    earlier takes), then delete what those launches left in the other apps (clear_launches).
+    Any other event is someone else's, on a shared Alloy: left alone. Returns how many events
+    were deleted."""
     n = 0
     left: dict[str, set[str]] = {"view": set(), "workspace": set(), "scenario": set()}
+    mine = demo_template_ids(s)
     for e in s.api.get("/api/events") or []:
+        if str(e.get("eventTemplateId") or "").lower() not in mine:
+            continue
         e = end_event(s, e)
         for kind in left:
             if e.get(f"{kind}Id"):
@@ -270,8 +285,8 @@ def wait_event(s: AppSeed, event_id: str, statuses: tuple[str, ...], timeout_s: 
 
 def active_event(stack: Any, s: AppSeed, user: str = "soc-1") -> dict[str, Any]:
     """The seeded template's active event owned by `user`, launched (off camera) if there
-    isn't one, for scenes that start from a launched event. Any other event is ended and
-    deleted first."""
+    isn't one, for scenes that start from a launched event. Any other event of the demo's
+    templates is ended and deleted first (delete_events)."""
     uid = ids.user_id(user)
     mine = [e for e in events(s) if str(e.get("userId")).lower() == uid and e.get("status") not in DONE]
     if mine:

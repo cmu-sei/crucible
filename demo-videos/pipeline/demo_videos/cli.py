@@ -784,19 +784,29 @@ def cmd_seed(args: argparse.Namespace) -> int:
     except StackConfigError as e:
         print(f"demo-videos seed: {e}", file=sys.stderr)
         return 2
+    # every app by default (that the stack config has, below), each after the apps it links
+    # to (a reset recreates their objects)
+    apps = args.app or seeding.seed_order(seeding.available(root))
     ensure = [a for a in dict.fromkeys(args.ensure or []) if not args.app or a not in args.app]
     retry_s = args.wait_s if args.retry_s is None else args.retry_s
     print(f"demo-videos seed: {', '.join(args.app) if args.app else 'every app'}"
           f"{' (reset)' if args.reset else ''}{', then ' + ', '.join(ensure) if ensure else ''}"
           f", stack config {stack.source}"
           f"{f', retrying transient failures for up to {retry_s:.0f} s' if retry_s > 0 else ''}", flush=True)
-    if args.wait_s > 0:
-        seeding.wait_ready(root, stack, (args.app + ensure) if args.app else None, args.wait_s,
-                           log=lambda m: print(m, flush=True))
     try:
-        results = seedretry.run(root, stack, args.app, reset=args.reset, ensure=ensure, retry_s=retry_s,
+        if not args.app and apps:  # by default, only the apps the stack config has
+            skipped = seeding.not_in_stack(root, stack, apps)
+            for name, why in skipped.items():
+                print(f"demo-videos seed: skipping {name}: {why}", flush=True)
+            apps = [a for a in apps if a not in skipped]
+            if not apps:
+                raise ValueError(f"no app with a seed module is in the stack config {stack.source}")
+        if args.wait_s > 0:
+            seeding.wait_ready(root, stack, apps + ensure, args.wait_s,
+                               log=lambda m: print(m, flush=True))
+        results = seedretry.run(root, stack, apps, reset=args.reset, ensure=ensure, retry_s=retry_s,
                               log=lambda m: print(m, flush=True))
-    except Exception as e:  # noqa: BLE001 - an unknown app, or no seed package
+    except Exception as e:  # noqa: BLE001 - an unknown app, no seed package, or no app to seed
         print(f"demo-videos seed: {e}", file=sys.stderr)
         results = []
         if args.json:
@@ -996,7 +1006,7 @@ def build_parser() -> argparse.ArgumentParser:
     rl.set_defaults(func=cmd_releases)
 
     sd = sub.add_parser("seed", help="seed the Brightwater scenario into the stack's apps (idempotent)")
-    sd.add_argument("--app", action="append", help="app to seed (repeatable; default: every app in seed/)")
+    sd.add_argument("--app", action="append", help="app to seed (repeatable; default: every app in seed/ whose app is in the stack config)")
     sd.add_argument("--reset", action="store_true", help="delete the app's seeded objects first, then seed")
     sd.add_argument("--stack-config", help="stack config YAML (default: $DEMO_VIDEOS_STACK_CONFIG)")
     sd.add_argument("--json", metavar="FILE", help="write the results (per app: ok, changes) as JSON")

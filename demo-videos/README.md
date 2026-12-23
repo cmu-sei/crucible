@@ -64,7 +64,7 @@ These steps install everything and make the bundled self-test video, a title car
     ```bash
     cd demo-videos/pipeline
     uv sync
-    uv run pytest -m "not media"
+    uv run pytest -m "not media and not live"
     uv run demo-videos validate --strict
     ```
 

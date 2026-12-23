@@ -7,8 +7,9 @@
 #
 # The ports miss the Aspire stack's (TopoMojo's API has 5000, GHOSTS's own default).
 # PostgreSQL has its own volume and no host port. GHOSTS runs without sign-in
-# (Authorization:Mode None, its default): every caller is an administrator. Only for a
-# stack on your own machine.
+# (Authorization:Mode None, its default): every caller is an administrator, so the UI and
+# the API are published on 127.0.0.1 only (the UI's nginx forwards /api to the API;
+# scripts/test.sh checks the bindings). Only for a stack on your own machine.
 name: ghosts-demo-videos
 services:
   postgres:
@@ -39,6 +40,9 @@ services:
       ASPNETCORE_URLS: http://+:5000
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+      # no GHOSTS demo data (seed.json machines, random NPCs, the map demo) in an empty database:
+      # the seed adds only Brightwater's objects and leaves everything else alone
+      ApplicationSettings__SeedDemoData: "false"
       ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=ghosts;User Id=ghosts;Password=${GHOSTS_DB_PASSWORD:-ghosts-local};"
     depends_on:
       postgres:
@@ -56,7 +60,7 @@ services:
     depends_on:
       - api
     ports:
-      - "4222:80"
+      - "127.0.0.1:4222:80"
     restart: unless-stopped
 volumes:
   postgres-data:

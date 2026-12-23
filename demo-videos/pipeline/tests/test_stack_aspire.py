@@ -119,3 +119,47 @@ def test_caster_terraform_version_goes_on_the_top_level_directories():
     (r2,) = seed.run(CASTER_STACK, ["caster"], transport=fake2, log=lambda m: None)
     assert r2.ok and not any(d.get("terraformVersion") for d in fake2.table("dirs").values())
     assert caster.terraform_version(seed.Session(s, transport=fake, log=lambda m: None).app("caster")) == "1.17.2"
+
+
+def _aspire_setup():
+    spec = importlib.util.spec_from_file_location("aspire_setup", REPO / "deploy" / "stack" / "aspire-setup.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_aspire_setup_finds_the_admin_password_like_the_stack_config(tmp_path, monkeypatch):
+    """seed-users.py writes no password to passwords.yaml for a user whose
+    $DEMO_VIDEOS_PASSWORD_<USER> is set, so Gameboard's engine key signs in with the password
+    the way StackConfig.password finds it: the environment first, then the file."""
+    mod = _aspire_setup()
+    monkeypatch.setattr(mod, "HERE", tmp_path)  # never the real deploy/stack/passwords.yaml
+    monkeypatch.setattr(mod, "CONFIG", tmp_path / "aspire.yaml")
+    data = {"keycloak": {"url": "https://localhost:8443", "realm": "crucible"},
+            "apps": {"topomojo": {"base_url": "http://localhost:4201",
+                                  "vars": {"api_url": "http://localhost:5000"}}},
+            "users": {"usernames": {"admin": "exercise-admin"}, "passwords_file": "passwords.yaml",
+                      "password_env_prefix": "DEMO_VIDEOS_PASSWORD_"}}
+    mod.CONFIG.write_text(yaml.safe_dump(data))
+    signed_in = []
+    monkeypatch.setattr(mod, "_user_token", lambda kc, realm, client, scope, user, pw: signed_in.append((user, pw))
+                        or "tok")
+    monkeypatch.setattr(mod, "_call", lambda method, url, token=None, body=None, **kw: (200, b'{"value": "k"}'))
+
+    def engine():
+        settings = tmp_path / "appsettings.Development.json"
+        settings.unlink(missing_ok=True)
+        assert mod.gameboard_engine(data, settings) == 0
+        assert json.loads(settings.read_text())["Core"]["GameEngineClientSecret"] == "k"
+        return signed_in.pop()
+
+    # every password in the environment: seed-users.py writes no passwords.yaml
+    monkeypatch.setenv("DEMO_VIDEOS_PASSWORD_ADMIN", "from-env")
+    assert engine() == ("exercise-admin", "from-env")
+    # the file has the other users, not the admin
+    (tmp_path / "passwords.yaml").write_text(yaml.safe_dump({"soc-1": "x"}))
+    assert engine() == ("exercise-admin", "from-env")
+    # no environment: the file's
+    monkeypatch.delenv("DEMO_VIDEOS_PASSWORD_ADMIN")
+    (tmp_path / "passwords.yaml").write_text(yaml.safe_dump({"admin": "from-file"}))
+    assert engine() == ("exercise-admin", "from-file")

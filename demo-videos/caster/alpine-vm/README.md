@@ -6,7 +6,7 @@ It's optional. The `caster_proxmox` seed (`seed/caster_proxmox.py`) puts these f
 
 ## Credentials
 
-These files hold no credentials. The provider reads `PROXMOX_VE_ENDPOINT`, `PROXMOX_VE_API_TOKEN` (`<token_id>=<token_secret>`), and `PROXMOX_VE_INSECURE`. In Caster they come from the Environment Set `Proxmox`, which Caster passes only to the runs of the projects the set is assigned to. The seed assigns it to "Proxmox demo" and to the Caster video's "Brightwater Exercise Network", and takes it off every other project and project group, so no other project's editors can read the token through their Terraform.
+These files hold no credentials. The provider reads `PROXMOX_VE_ENDPOINT`, `PROXMOX_VE_API_TOKEN` (`<token_id>=<token_secret>`), and `PROXMOX_VE_INSECURE`. In Caster they come from the Environment Set `Proxmox`, which Caster passes only to the runs of the projects the set is assigned to. The seed assigns it to "Proxmox demo" and to the Caster video's "Brightwater Exercise Network". It never takes the set off another project or project group, since on a shared Caster they may need it. Instead, it logs a warning that names each one, because that project's editors can read the token through their Terraform.
 
 ## Variables
 
@@ -22,7 +22,9 @@ These files hold no credentials. The provider reads `PROXMOX_VE_ENDPOINT`, `PROX
 | `datastore` | `local-lvm` | The datastore for the cloud-init drive |
 | `bridge` | `vmbr0` | The network bridge for the network interface |
 
-Set the ones that differ on your Proxmox in a `.tfvars` file of the workspace. The seed creates the "Proxmox demo" workspace's `terraform.auto.tfvars` once (VMID 12800, `vm_name = "caster-demo"`, and a placeholder SSH key nobody holds the private key of) and never overwrites it, so put your own key and settings there.
+Set the ones that differ on your Proxmox in a `.tfvars` file of the workspace. The seed creates the "Proxmox demo" workspace's `terraform.auto.tfvars` once (VMID 12800, `vm_name = "caster-demo"`, and a placeholder SSH key whose private key was discarded when it was made) and never overwrites it, so put your own key and settings there. The one exception is the all-zero key that earlier seeds wrote as the placeholder: anyone can forge signatures for it, so the seed replaces it with the new placeholder and logs that it did. Your other settings stay as they are.
+
+A VM made with the all-zero key keeps it, because cloud-init sets the key when it makes the VM. Apply the workspace again after the seed replaces the key. If the VM still has the old key, destroy it and apply the workspace again.
 
 A linked clone needs its template: destroy the VMs before you rebuild the template.
 
