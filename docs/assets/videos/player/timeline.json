@@ -2035,5 +2035,15 @@
       "3.10.1"
     ]
   },
-  "released": true
+  "released": true,
+  "mp4": {
+    "sha256": "f7e9be1228b8832355f3ed9f2d78d83ad67bfbd6f6843ab142b917273bbac109",
+    "size": 13523618
+  },
+  "poster": {
+    "scene": "title",
+    "beat": "card",
+    "t": 8.95,
+    "sha256": "c968680bfbed4236be5437b76533a81e42e8f747fb0646b0b729a4df659ced4f"
+  }
 }

@@ -39,5 +39,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # The docs pages' video thumbnails: each poster must be its video's title slide
+      # (docs/video-authoring.md, Revision 3 rule 5).
+      - name: Check demo video posters
+        run: python3 -I demo-videos/scripts/check_posters.py
+
       - name: Build docs
         run: mkdocs build --strict

@@ -78,11 +78,15 @@ conflicts, this section wins.
    keep it); the table does the rest. Older respellings ("V Ms", "H M Is", and "N P Cs")
    came out as letters plus "S" or "is".
 5. **Slides:** every video opens with the **Crucible entry slate**, then the **title card**
-   with the app's logo beside the Crucible logo (it doubles as the thumbnail), and ends with
+   with the app's logo beside the Crucible logo, and ends with
    the **Crucible outro** (a large stand-alone Crucible logo on white with the fixed caption
    "Crucible Framework" below it, no other text; its narration points to the
    documentation). The old closing card is deprecated. Keep intro slides short: the video is
-   not a slide deck.
+   not a slide deck. The title card is also the video's **poster**, the thumbnail the docs
+   page shows before it plays: a video has exactly one title card, and the poster is the
+   frame in its middle (for the platform video, the middle of its Crucible slate,
+   `slides/platform-entry.html`). `demo-videos stage` takes that frame from the MP4, and CI
+   fails a pull request whose committed poster isn't it ("What the Checks Do", below).
 6. **Define the app's own terms** the first time they appear, in a few words.
 
 ### The Three Slides
@@ -193,6 +197,15 @@ project/mock: narration says 'This demo' ...`. A video counts as **converted** o
 
 The platform video's `slides/platform-entry.html` counts as both the entry slate and the
 title card (see "Platform Video", section 10).
+
+Two more checks hold the poster to rule 5. `demo-videos validate` fails any video, converted
+or not, that hasn't exactly one title card: one `slides/title.html` beat, or in the platform
+video one `slides/platform-entry.html` beat. `scripts/check_posters.py`, run by
+`scripts/test.sh` and by the docs site's Lint and Build Docs workflow on every pull request,
+fails when a committed `docs/assets/videos/<id>/timeline.json` has no `poster` record, or the
+record names another beat than the video's title card, or another time than its middle, or
+an image other than the committed `poster.jpg`. Never edit the poster or its record by hand:
+`demo-videos stage` writes both (`--no-upload` writes them without uploading the MP4).
 
 **`demo-videos validate --strict`** (final-check mode) makes every warning of these rules an
 error. Run it on every video before you call it finished: `demo-videos validate --strict

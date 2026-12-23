@@ -1063,5 +1063,15 @@
       "1.14.1"
     ]
   },
-  "released": true
+  "released": true,
+  "mp4": {
+    "sha256": "6c06de7dc9791b1b525b5f147695087b64ce0f8ad15358584b50dfc582e947d7",
+    "size": 10250115
+  },
+  "poster": {
+    "scene": "title",
+    "beat": "card",
+    "t": 8.95,
+    "sha256": "bf51ad71fad9dbedc6f93691795feea6d6e389f314943eb4613a0af539fb6d2b"
+  }
 }

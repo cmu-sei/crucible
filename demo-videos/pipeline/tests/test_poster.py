@@ -210,3 +210,24 @@ def test_real_ffmpeg_poster(tmp_path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0",
                           str(d / "poster.jpg")], capture_output=True, text=True, check=True).stdout.strip()
     assert out == "1280,720"
+
+
+def test_poster_time_is_the_middle_of_the_given_title_beat():
+    # the platform video's title is its entry slate, the first beat, which the default skips
+    tl = _timeline(title_beats=(("entry", 0.0, 8.0), ("exercise", 8.5, 20.0)))
+    for s in tl["segments"] + tl["scenes"]:
+        s["scene"] = "opening" if s["scene"] == "title" else s["scene"]
+    t = poster.poster_time(tl, beat=("opening", "entry"))
+    assert t == round((poster.FADE_IN_S + 8.0) / 2, 3)
+
+
+def test_poster_time_of_a_title_beat_the_timeline_lacks_is_none():
+    assert poster.poster_time(_timeline(), beat=("opening", "entry"), fallback=False) is None
+
+
+def test_ensure_poster_takes_the_frame_from_the_given_title_beat(tmp_path):
+    d = _build(tmp_path)
+    ff = FakeFfmpeg()
+    poster.ensure_poster(d, {"mp4": "v.mp4", "timeline": "timeline.json"}, runner=ff, beat=("title", "entry"))
+    (argv,) = ff.calls
+    assert argv[argv.index("-ss") + 1] == "2.400"  # the middle of title/entry after the fade in, not the card

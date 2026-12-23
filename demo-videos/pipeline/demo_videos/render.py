@@ -647,7 +647,7 @@ def render_one(root: Path, pub: Path, cand: Candidate, commit: dict[str, Any], o
     for need in ("mp4", "vtt", "transcript"):
         if need not in files:
             return fail(f"assembly finished but {names[need]} is missing in {out_dir}")
-    if ensure_poster(b.dir, files):  # never fails the build: no poster, the site shows none
+    if ensure_poster(b.dir, files, beat=cand.video.title_beat):  # never fails the build: no poster, none shown
         files["poster"] = POSTER
     files["log"] = "build.log"
     timeline = _read_json(b.dir / "timeline.json") or {}

@@ -788,7 +788,7 @@ def cmd_stage(args: argparse.Namespace) -> int:
     build = Path(args.build) if args.build else stage.default_build(root, video.id)
     repo = args.repo or stage.default_repo()
     try:
-        res = stage.stage_video(root, video, build, repo, dry_run=args.dry_run)
+        res = stage.stage_video(root, video, build, repo, dry_run=args.dry_run, upload=not args.no_upload)
     except stage.StageError as e:
         print(f"demo-videos stage: {e}", file=sys.stderr)
         return 1
@@ -799,7 +799,12 @@ def cmd_stage(args: argparse.Namespace) -> int:
               f"{where} as {res.asset} ({res.size} bytes, sha256 {res.sha256}), and its captions, poster and "
               f"timeline.json to {paths.display(docs, root)}/. Nothing was uploaded or copied.")
         return 0
-    print(f"demo-videos stage: {res.asset} {'uploaded to' if res.uploaded else 'is already in'} {where}")
+    print(f"demo-videos stage: using the build {paths.display(build, root)}")
+    if args.no_upload:
+        print(f"demo-videos stage: --no-upload: {res.asset} was not uploaded; a maintainer stages this build "
+              f"before the merge")
+    else:
+        print(f"demo-videos stage: {res.asset} {'uploaded to' if res.uploaded else 'is already in'} {where}")
     print("Copied into the docs; commit these files:")
     for f in res.copied:
         print(f"  {paths.display(f, root)}")
@@ -1016,6 +1021,8 @@ def build_parser() -> argparse.ArgumentParser:
     sg.add_argument("--repo", metavar="OWNER/NAME",
                     help="the repository whose library to use (default: $GITHUB_REPOSITORY, else cmu-sei/crucible)")
     sg.add_argument("--dry-run", action="store_true", help="only check the build; upload and copy nothing")
+    sg.add_argument("--no-upload", action="store_true",
+                    help="make the poster and copy the files into the docs, but upload nothing (no gh needed)")
     sg.set_defaults(func=cmd_stage)
 
     tk = sub.add_parser("takes", help="each app scene's footage fingerprint, and whether a take has it")

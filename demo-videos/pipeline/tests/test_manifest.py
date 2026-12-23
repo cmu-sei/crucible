@@ -1,3 +1,4 @@
+import shutil
 import copy
 import textwrap
 from pathlib import Path
@@ -237,3 +238,38 @@ def test_old_videos_with_closing_still_validate():
     assert not [i for i in issues if ": error: " in i], issues
     for rule in ("closing-card", "entry-slate", "title-card", "outro"):
         assert any(f"warning: [{rule}]" in i for i in issues), (rule, issues)
+
+
+# -- the title beat: the video's poster (docs/video-authoring.md, Revision 3 rule 5) ----
+
+
+def test_an_app_videos_title_beat_is_its_title_card():
+    video, _ = check_video_file(FIXTURES / "_selftest/video.yaml", REPO)
+    assert video.title_beat == ("title", "card")
+
+
+def test_the_platform_videos_title_beat_is_its_entry_slate():
+    video, _ = check_video_file(REPO / "videos/platform/video.yaml", REPO)
+    assert video.title_beat == ("opening", "entry")
+
+
+def test_every_repo_video_has_a_title_beat():
+    for f in discover(REPO):
+        video, _ = check_video_file(f, REPO)
+        assert video.title_beat is not None, f
+
+
+@pytest.mark.parametrize("change", ["none", "two"])
+def test_validate_needs_exactly_one_title_beat(tmp_path, change):
+    data = selftest_data()
+    title = next(s for s in data["scenes"] if s["id"] == "title")
+    card = next(b for b in title["beats"] if b["id"] == "card")
+    if change == "none":
+        title["beats"] = [b for b in title["beats"] if b["id"] != "card"]
+    else:
+        title["beats"].append({**copy.deepcopy(card), "id": "card2"})
+    d = tmp_path / "videos" / "_selftest"
+    shutil.copytree(FIXTURES / "_selftest", d)
+    (d / "video.yaml").write_text(yaml.safe_dump(data, sort_keys=False))
+    _, issues = check_video_file(d / "video.yaml", REPO)
+    assert any("title" in e and "poster" in e for e in errors(issues)), errors(issues)

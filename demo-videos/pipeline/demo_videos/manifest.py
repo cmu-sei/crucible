@@ -184,6 +184,20 @@ class Video:
         assert self.path is not None
         return self.path.parent
 
+    @property
+    def title_beat(self) -> tuple[str, str] | None:
+        """(scene id, beat id) of the video's title slide, which is also its poster: the one
+        title card (slides/title.html), or for the platform video, which has none, its one
+        Crucible entry slate (slides/platform-entry.html). None when there isn't exactly one."""
+        from .rules import PLATFORM_ENTRY_TEMPLATE, TITLE_TEMPLATE
+
+        for template in (TITLE_TEMPLATE, PLATFORM_ENTRY_TEMPLATE):
+            found = [(sc.id, b.id) for sc in self.scenes if sc.kind == "slide" for b in sc.kept_beats
+                     if b.template == template]
+            if found:
+                return found[0] if len(found) == 1 else None
+        return None
+
     def scene(self, scene_id: str) -> Scene:
         for s in self.scenes:
             if s.id == scene_id:
@@ -654,6 +668,13 @@ def _check_revision_3(ctx: _Ctx, video: Video, shared: Path) -> None:
     "learner" and "fictional-example", errors everywhere); a slide variable used wrongly is an
     error."""
     from . import rules
+
+    if video.title_beat is None:
+        cards = [f"{sc.id}/{b.id}" for sc in video.scenes if sc.kind == "slide" for b in sc.kept_beats
+                 if b.template in (TITLE_TEMPLATE, PLATFORM_ENTRY_TEMPLATE)]
+        ctx.error("scenes", f"needs exactly one title slide, its poster: one {TITLE_TEMPLATE} beat (or, in the "
+                            f"platform video, one {PLATFORM_ENTRY_TEMPLATE} beat); found "
+                            f"{', '.join(cards) if cards else 'none'} (docs/video-authoring.md, Revision 3 rule 5)")
 
     for si, scene in enumerate(video.scenes):
         if scene.kind != "slide":

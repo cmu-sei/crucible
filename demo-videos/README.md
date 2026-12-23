@@ -286,12 +286,13 @@ Each docs release carries the demo video MP4s that match its own commit, and the
 | What | Where |
 | --- | --- |
 | The *library*: every MP4 that a committed timeline uses, named `crucible-<id>-<sha12>.mp4` (the first 12 hex digits of its SHA-256) | A draft release with the tag `demo-videos-library` in `cmu-sei/crucible`. Only people with write access can see it. It's never published, and nothing is removed from it automatically. |
-| The captions, the poster, and `timeline.json`, whose `mp4` holds the MP4's SHA-256 and size | `docs/assets/videos/<id>/`, committed |
+| The captions, the poster (the page's thumbnail: always the video's title card), and `timeline.json`, whose `mp4` holds the MP4's SHA-256 and size and whose `poster` says which frame the poster is | `docs/assets/videos/<id>/`, committed |
 | The MP4 the site plays, `crucible-<id>.mp4` | An asset of each dated docs release, such as `12.22.2026-2` |
 
 ### What CI Does
 
 - **On a pull request:** the Check Demo Videos Are Staged workflow (`.github/workflows/demo-videos.yml`) runs `scripts/attach_videos.py --check`, which fails when a committed timeline's MP4 isn't in the library. A pull request from a fork can't see the library, so there the check passes with a warning: a maintainer has to stage the MP4 before the merge.
+- **On every pull request, too:** the Lint and Build Docs workflow runs `scripts/check_posters.py`, which fails when a committed poster isn't its video's title card ([video-authoring.md](docs/video-authoring.md), Revision 3 rule 5).
 - **On every push to `main`:** the deploy workflow creates the dated release as a draft. `scripts/attach_videos.py` then copies each video's MP4 from the library onto it as `crucible-<id>.mp4`, after checking its checksum. The workflow publishes the release, and deploys the site with every video pointing at that release. When any video's MP4 is missing, it lists them all, deletes the draft, and fails, and the live site stays as it was.
 
 The pages embed `https://github.com/cmu-sei/crucible/releases/latest/download/crucible-<id>.mp4`. A MkDocs hook rewrites `latest` to the release tag when the deploy workflow sets `DOCS_RELEASE_TAG`, so `mkdocs serve` and pull request builds play the latest release's videos.
@@ -307,13 +308,14 @@ The pages embed `https://github.com/cmu-sei/crucible/releases/latest/download/cr
     uv run demo-videos stage --video gallery
     ```
 
-    `stage` checks the build, uploads its MP4 to the library under its checksum name, and copies the captions, the poster, and the timeline (with `mp4`) into `docs/assets/videos/gallery/`. It reads `.data/splice/<id>/` when that exists, and otherwise the latest render; give another build with `--build DIR`. Staging the same MP4 again uploads nothing. Nothing on the live site changes until the merge.
+    `stage` checks the build, uploads its MP4 to the library under its checksum name, takes the poster from the MP4 at the middle of the title card, and copies the captions, the poster, and the timeline (with `mp4` and `poster`) into `docs/assets/videos/gallery/`. It reads `.data/splice/<id>/` when that exists, and otherwise the latest render; give another build with `--build DIR`. Staging the same MP4 again uploads nothing. Nothing on the live site changes until the merge.
 
-    Without write access, you can't stage. Don't add `mp4` to a timeline by hand, and never commit or push an MP4. Instead:
+    Without write access, you can't upload to the library. Don't edit `mp4` or `poster` in a timeline by hand, and never commit or push an MP4. Instead:
 
-    1. Attach the build's `<output_name>.mp4`, `.vtt`, `poster.jpg`, and `timeline.json` to a release in your own fork. Mark it a pre-release, not a draft: nobody else can see a draft. The files are public there, so publish them only when you're happy for that.
-    2. Open the draft pull request with your other changes, and link that release in its description.
-    3. A maintainer downloads the four files into one directory, runs `stage --video <id> --build <dir>`, and pushes the files it copies into `docs/assets/videos/<id>/` to your pull request.
+    1. Run `uv run demo-videos stage --video <id> --no-upload`. It checks the build and copies the same files into `docs/assets/videos/<id>/`, poster included, but uploads nothing and needs no `gh`.
+    2. Attach the build's `<output_name>.mp4` to a release in your own fork. Mark it a pre-release, not a draft: nobody else can see a draft. The file is public there, so publish it only when you're happy for that.
+    3. Open the draft pull request with those files and your other changes, and link that release in its description.
+    4. A maintainer puts that MP4 in one directory with the pull request's `crucible-<id>.vtt` and `timeline.json`, and runs `stage --video <id> --build <dir>`. That uploads it, and changes no file under `docs/` when the MP4 is the one you staged.
 
 4. Commit `docs/assets/videos/<id>/` with the changes that made the cut, such as `video.yaml`, the scene scripts, or `releases.yaml`, and open a draft pull request. Its Check Demo Videos Are Staged check confirms the MP4 is in the library.
 5. After the merge, check that the new docs release has `crucible-<id>.mp4`, and that the video plays on its page.
@@ -325,7 +327,7 @@ If a deploy fails because a video's MP4 isn't in the library, every later push t
 
 ## Test Your Changes
 
-`scripts/test.sh` runs the fast checks: the unit tests, `demo-videos validate --strict`, the narration style check, the scene scripts' syntax, and the files under `deploy/`. The tests marked `media` need ffmpeg, Xvfb, Chromium, or Kokoro: `uv run --extra record pytest -m media`.
+`scripts/test.sh` runs the fast checks: the unit tests, `demo-videos validate --strict`, the narration style check, the release markers and posters of the committed timelines, the scene scripts' syntax, and the files under `deploy/`. The tests marked `media` need ffmpeg, Xvfb, Chromium, or Kokoro: `uv run --extra record pytest -m media`.
 
 ## Further Reading
 

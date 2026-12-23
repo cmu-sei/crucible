@@ -115,6 +115,7 @@ GitHub Actions runs on all pull requests ([.github/workflows/lint.yml](.github/w
 - Vale prose linting (fails on error)
 - markdownlint-cli2 markdown linting
 - A strict site build
+- The demo video posters: each must be its video's title card (`demo-videos/scripts/check_posters.py`)
 
 A separate workflow ([.github/workflows/demo-videos.yml](.github/workflows/demo-videos.yml)) checks that every demo video's MP4 is in the library release (`demo-videos/scripts/attach_videos.py --check`).
 

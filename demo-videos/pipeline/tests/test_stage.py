@@ -124,14 +124,31 @@ def tree(tmp_path):
     (build / "crucible-synthetic.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello\n")
     (build / "poster.jpg").write_bytes(b"\xff\xd8poster")
     timeline = {"format": 1, "video": "synthetic", "output": "crucible-synthetic.mp4", "duration_s": 58.0,
-                "fps": 30, "scenes": [], "segments": [], "narration": [], "warnings": [], "released": True}
+                "fps": 30, "scenes": [{"scene": "title", "kind": "slide", "out_start": 0.0, "out_end": 10.0}],
+                "segments": [{"scene": "title", "beat": "card", "kind": "slide", "out_start": 0.0, "out_end": 10.0}],
+                "narration": [], "warnings": [], "released": True}
     (build / "timeline.json").write_text(json.dumps(timeline, indent=2) + "\n")
     return root, build, tmp_path / "docs" / "assets" / "videos" / "synthetic"
+
+
+POSTER = b"\xff\xd8the title card"
+
+
+class FakeFrame:
+    """poster.extract_frame: writes POSTER and remembers the time asked for."""
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, mp4, t, out):
+        self.calls.append((Path(mp4).name, t))
+        Path(out).write_bytes(POSTER)
 
 
 def run(tree, video, gh, **kw):
     root, build, _ = tree
     kw.setdefault("sleep", lambda s: None)
+    kw.setdefault("poster_frame", FakeFrame())
     return stage.stage_video(root, video, build, REPO, gh=gh, probe=lambda p: FRAMES, **kw)
 
 
@@ -153,8 +170,12 @@ def test_stage_uploads_under_the_checksum_name_and_writes_mp4_into_the_committed
     assert all(p.parent == docs for p in res.copied)
     committed = json.loads((docs / "timeline.json").read_text())
     built = json.loads((build / "timeline.json").read_text())
-    assert committed == {**built, "mp4": {"sha256": SHA, "size": len(MP4)}}
-    assert (docs / "poster.jpg").read_bytes() == (build / "poster.jpg").read_bytes()
+    t = round((0.8 + 10.0) / 2, 3)  # the middle of the title card, after its fade in
+    assert committed == {**built, "mp4": {"sha256": SHA, "size": len(MP4)},
+                         "poster": {"scene": "title", "beat": "card", "t": t,
+                                    "sha256": hashlib.sha256(POSTER).hexdigest()}}
+    # the poster is made from the title card, never the build's own poster.jpg
+    assert (docs / "poster.jpg").read_bytes() == POSTER
     assert (docs / "crucible-synthetic.vtt").read_text() == (build / "crucible-synthetic.vtt").read_text()
     assert "mp4" not in built  # the build's own timeline is left alone
 
@@ -200,8 +221,7 @@ def test_stage_dry_run_uploads_and_copies_nothing(tree, video):
     assert gh.calls == [] and not tree[2].exists()
 
 
-@pytest.mark.parametrize("missing", ["poster.jpg", "crucible-synthetic.vtt", "crucible-synthetic.mp4",
-                                     "timeline.json"])
+@pytest.mark.parametrize("missing", ["crucible-synthetic.vtt", "crucible-synthetic.mp4", "timeline.json"])
 def test_stage_refuses_a_build_missing_its_poster_or_captions(tree, video, missing):
     (tree[1] / missing).unlink()
     gh = FakeGitHub([library()])
@@ -248,7 +268,7 @@ def test_stage_cli_defaults_to_the_splice_build_then_the_published_one(add_video
     monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
     seen = []
 
-    def fake(root, video, build, repo_name, *, dry_run=False):
+    def fake(root, video, build, repo_name, *, dry_run=False, upload=True):
         seen.append((build, repo_name, dry_run))
         return stage.StageResult(stage.library_asset(video.id, SHA), SHA, 3, False, [])
 
@@ -263,6 +283,21 @@ def test_stage_cli_defaults_to_the_splice_build_then_the_published_one(add_video
     assert seen[-1] == (repo / "b", "x/y", False)
     out = capsys.readouterr().out
     assert "draft pull request" in out
+
+
+def test_stage_cli_no_upload_tells_the_stage_not_to_upload(add_video, repo, monkeypatch, capsys):
+    add_video("synthetic")
+    seen = []
+
+    def fake(root, video, build, repo_name, *, dry_run=False, upload=True):
+        seen.append(upload)
+        return stage.StageResult(stage.library_asset(video.id, SHA), SHA, 3, False, [])
+
+    monkeypatch.setattr(stage, "stage_video", fake)
+    assert cli.main(["stage", "--video", "synthetic", "--no-upload"]) == 0
+    assert seen == [False]
+    out = capsys.readouterr().out
+    assert "was not uploaded" in out and "uploaded to" not in out
 
 
 def test_stage_cli_reports_a_refusal(add_video, repo, monkeypatch, capsys):
@@ -326,3 +361,24 @@ def test_stage_creates_the_library_after_waiting_when_there_really_is_none(tree,
     run(tree, video, gh, sleep=waits.append)
     assert waits and sum(waits) <= 30
     assert [r for r in gh.releases if r["tag_name"] == stage.LIBRARY_TAG and r["draft"]]
+
+
+def test_stage_refuses_a_timeline_without_the_title_slide(tree, video):
+    _, build, docs = tree
+    tl = json.loads((build / "timeline.json").read_text())
+    tl["segments"] = [{"scene": "intro", "beat": "concepts", "kind": "slide", "out_start": 0.0, "out_end": 10.0}]
+    (build / "timeline.json").write_text(json.dumps(tl))
+    gh = FakeGitHub([library()])
+    with pytest.raises(stage.StageError, match="title/card"):
+        run(tree, video, gh)
+    assert gh.uploads() == [] and not docs.exists()
+
+
+def test_stage_no_upload_writes_the_docs_files_and_never_calls_github(tree, video):
+    _, _, docs = tree
+    gh = FakeGitHub([library()])
+    res = run(tree, video, gh, upload=False)
+    assert gh.calls == [] and res.uploaded is False
+    committed = json.loads((docs / "timeline.json").read_text())
+    assert committed["mp4"]["sha256"] == SHA and committed["poster"]["beat"] == "card"
+    assert (docs / "poster.jpg").read_bytes() == POSTER

@@ -2336,5 +2336,15 @@
       "3.36.0"
     ]
   },
-  "released": true
+  "released": true,
+  "mp4": {
+    "sha256": "8e75cc92a7cdc48bc1bd00a3359200bf0b92af47442358a8116d8ebaa70bf126",
+    "size": 18155947
+  },
+  "poster": {
+    "scene": "opening",
+    "beat": "entry",
+    "t": 6.333,
+    "sha256": "fa74e6e7ec80043592269658006d9c80dcd29341196c70ab6364efbc0c14e1da"
+  }
 }

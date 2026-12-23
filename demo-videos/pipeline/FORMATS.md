@@ -375,6 +375,14 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   (`demo-videos-library`) as `crucible-<id>-<sha12>.mp4`; `scripts/attach_videos.py` copies it
   onto each docs release, and `splice`, `revoice` check a downloaded base against it. Build
   outputs don't have the key, and readers treat it as optional.
+- **The poster's frame** (committed copies only): `demo-videos stage` also adds a top-level
+  `poster`, `{"scene": "<id>", "beat": "<id>", "t": <s>, "sha256": "<64 hex>"}`. `scene` and
+  `beat` are the video's title card (`Video.title_beat`: its one `slides/title.html` beat,
+  else its one `slides/platform-entry.html` beat), `t` is `poster.poster_time` of that beat
+  (its middle, after the scene's fade-in), and `sha256` is that of the `poster.jpg` that
+  `stage` extracted from the MP4 at `t` and copied beside the timeline.
+  `scripts/check_posters.py` checks all four against the committed files (docs/video-authoring.md,
+  Revision 3 rule 5).
 
 ## 8. Other Outputs
 

@@ -727,7 +727,7 @@ def splice_video(
 
     for stale in (poster.POSTER, poster.FAILED):
         (out_dir / stale).unlink(missing_ok=True)
-    made = poster.ensure_poster(out_dir, {"mp4": mp4.name, "timeline": tl_path.name})
+    made = poster.ensure_poster(out_dir, {"mp4": mp4.name, "timeline": tl_path.name}, beat=video.title_beat)
     log.info("spliced %s: %.2f s; %d scene(s) re-assembled, %d reused (%d stream-copied)", mp4, t_f / tl.FPS,
              len(jobs), len(reused), sum(1 for v in how.values() if v == "copy"))
     return SplicedVideo(

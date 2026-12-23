@@ -1445,5 +1445,15 @@
       "3.9.0"
     ]
   },
-  "released": true
+  "released": true,
+  "mp4": {
+    "sha256": "2522de7f84730f47533f6cb0cd3fa355002aa1e55c625c7f7f3ff9268be4618f",
+    "size": 15779041
+  },
+  "poster": {
+    "scene": "title",
+    "beat": "card",
+    "t": 8.017,
+    "sha256": "58281e1befd6a97d3b44083e1308da2c14c7a77c434141ad2b04d99a72ba082f"
+  }
 }

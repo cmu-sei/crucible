@@ -6,12 +6,16 @@ maintainers can see it) that keeps every MP4 a committed timeline uses, named by
 (`library_asset`). `stage_video`:
 
 1. checks the build (`check_build`): `<output_name>.mp4` (whose frame count must be the
-   timeline's), its `.vtt`, `poster.jpg` and `timeline.json`;
-2. uploads the MP4 to the library with `gh` (creating the library as a draft when it's
+   timeline's), its `.vtt` and `timeline.json`, and that the timeline has the video's title
+   slide (`Video.title_beat`);
+2. extracts the poster from the MP4 at the middle of that title slide (`poster.poster_time`;
+   docs/video-authoring.md, Revision 3 rule 5), never the build's own `poster.jpg`;
+3. uploads the MP4 to the library with `gh` (creating the library as a draft when it's
    missing). An asset of that name with the same digest (GitHub's `sha256:<hex>`) is left alone;
-   one with another digest is an error;
-3. copies the captions, the poster and the timeline, with a top-level
-   `"mp4": {"sha256", "size"}` (FORMATS.md section 7), into `docs/assets/videos/<id>/`.
+   one with another digest is an error. `upload=False` (`--no-upload`) skips this step;
+4. copies the captions, the poster and the timeline, with a top-level
+   `"mp4": {"sha256", "size"}` and `"poster": {"scene", "beat", "t", "sha256"}` (FORMATS.md
+   section 7), into `docs/assets/videos/<id>/`. `scripts/check_posters.py` checks the poster.
 
 `--dry-run` does step 1 and nothing else: no `gh`, no copies. `gh` is injected (`run_gh` runs
 the real one): a callable taking gh's arguments (`["api", ...]`, without `gh` itself) and
@@ -27,13 +31,14 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from . import paths, splice
+from . import paths, poster, splice
 from . import timeline as tl
 from .manifest import Video
 
@@ -65,7 +70,6 @@ class StageResult:
 class Build:
     mp4: Path
     vtt: Path
-    poster: Path
     timeline: dict[str, Any]
 
 
@@ -116,20 +120,21 @@ def check_build(video: Video, build: Path, probe: Callable[[Path], int | None]) 
     if not build.is_dir():
         raise StageError(f"no build at {build}: build the video first (splice, revoice or render), or give "
                          "--build DIR")
-    files = [build / f"{name}.mp4", build / f"{name}.vtt", build / "poster.jpg", build / "timeline.json"]
+    # no poster.jpg: stage makes the poster itself, from the title slide
+    files = [build / f"{name}.mp4", build / f"{name}.vtt", build / "timeline.json"]
     missing = [p.name for p in files if not p.is_file()]
     if missing:
         raise StageError(f"{build} is not a whole build: no {', '.join(missing)}")
     try:
-        timeline = json.loads(files[3].read_text(encoding="utf-8"))
+        timeline = json.loads(files[2].read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
-        raise StageError(f"can't read {files[3]}: {e}") from e
+        raise StageError(f"can't read {files[2]}: {e}") from e
     if not isinstance(timeline, dict) or timeline.get("video") not in (None, video.id):
-        raise StageError(f"{files[3]} is not a timeline of {video.id}")
+        raise StageError(f"{files[2]} is not a timeline of {video.id}")
     if timeline.get("output") not in (None, files[0].name):
-        raise StageError(f"{files[3]} is the timeline of {timeline['output']}, not {files[0].name}")
+        raise StageError(f"{files[2]} is the timeline of {timeline['output']}, not {files[0].name}")
     if timeline.get("released") is not True:
-        raise StageError(f"{files[3]} isn't marked as a released cut (`released` is {timeline.get('released')!r}): "
+        raise StageError(f"{files[2]} isn't marked as a released cut (`released` is {timeline.get('released')!r}): "
                          "a published video is recorded from app releases only, and the library is permanent. "
                          "Re-record the draft scenes at the pins in releases.yaml (FORMATS.md section 12)")
     want = tl.frames(float(timeline.get("duration_s") or 0))
@@ -137,7 +142,7 @@ def check_build(video: Video, build: Path, probe: Callable[[Path], int | None]) 
     if got != want:
         raise StageError(f"{files[0]} has {got} frames, but its timeline.json says {want} "
                          f"({timeline.get('duration_s')} s): the MP4 and the timeline are from different builds")
-    return Build(files[0], files[1], files[2], timeline)
+    return Build(files[0], files[1], timeline)
 
 
 # --- GitHub ------------------------------------------------------------------------------
@@ -237,14 +242,47 @@ class _GitHub:
 
 def stage_video(root: Path, video: Video, build: Path, repo: str, *, dry_run: bool = False, gh: Gh = run_gh,
                 probe: Callable[[Path], int | None] | None = None,
-                sleep: Callable[[float], None] = time.sleep) -> StageResult:
+                sleep: Callable[[float], None] = time.sleep, upload: bool = True,
+                poster_frame: Callable[[Path, float, Path], None] = poster.extract_frame) -> StageResult:
     b = check_build(video, build, probe or splice.video_frames)
+    beat = video.title_beat
+    t = poster.poster_time(b.timeline, beat, fallback=False) if beat else None
+    if t is None:
+        raise StageError(f"{build}/timeline.json has no title slide "
+                         f"({'/'.join(beat) if beat else 'none in video.yaml'}): the poster is the frame in the "
+                         "middle of the title slide (docs/video-authoring.md, Revision 3 rule 5)")
     sha, size = file_sha(b.mp4), b.mp4.stat().st_size
     asset = library_asset(video.id, sha)
     if dry_run:
         return StageResult(asset, sha, size, False, [])
 
-    hub = _GitHub(gh, repo, video.id, sleep)
+    with tempfile.TemporaryDirectory(prefix="stage-poster-") as tmp:
+        made = Path(tmp) / poster.POSTER
+        poster_frame(b.mp4, t, made)  # before any upload: a failure here stages nothing
+        if not made.is_file() or made.stat().st_size == 0:
+            raise StageError(f"no poster frame at {t} s of {b.mp4}")
+        poster_bytes = made.read_bytes()
+
+    uploaded = False
+    if upload:
+        uploaded = _upload(gh, repo, video.id, sleep, b.mp4, asset, sha)
+
+    docs = docs_dir(root, video.id)
+    docs.mkdir(parents=True, exist_ok=True)
+    copied = [docs / b.vtt.name, docs / poster.POSTER, docs / "timeline.json"]
+    shutil.copyfile(b.vtt, copied[0])
+    copied[1].write_bytes(poster_bytes)
+    committed = {**b.timeline, "mp4": {"sha256": sha, "size": size},
+                 "poster": {"scene": beat[0], "beat": beat[1], "t": t,
+                            "sha256": hashlib.sha256(poster_bytes).hexdigest()}}
+    copied[2].write_text(json.dumps(committed, indent=2) + "\n", encoding="utf-8")
+    return StageResult(asset, sha, size, uploaded, copied)
+
+
+def _upload(gh: Gh, repo: str, video_id: str, sleep: Callable[[float], None], mp4: Path, asset: str,
+            sha: str) -> bool:
+    """Put the MP4 in the library; True when it was uploaded, False when it was already there."""
+    hub = _GitHub(gh, repo, video_id, sleep)
     hub.check_access()
     lib = hub.library()
     want = f"sha256:{sha}"
@@ -257,18 +295,10 @@ def stage_video(root: Path, video: Video, build: Path, repo: str, *, dry_run: bo
                          f"repos/{repo}/releases/assets/{a.get('id')}) and stage again")
     uploaded = not same
     if uploaded:
-        got = hub.upload(lib, b.mp4, asset)
+        got = hub.upload(lib, mp4, asset)
         # a null digest in the reply isn't a mismatch: attach_videos.py matches the listed digest later
         if got.get("name") != asset or got.get("state", "uploaded") != "uploaded" or \
                 got.get("digest") not in (None, want):
             raise StageError(f"uploading {asset} to {LIBRARY_TAG} of {repo} returned {got!r}, not an uploaded "
                              f"{asset} with digest {want}")
-
-    docs = docs_dir(root, video.id)
-    docs.mkdir(parents=True, exist_ok=True)
-    copied = [docs / b.vtt.name, docs / "poster.jpg", docs / "timeline.json"]
-    shutil.copyfile(b.vtt, copied[0])
-    shutil.copyfile(b.poster, copied[1])
-    committed = {**b.timeline, "mp4": {"sha256": sha, "size": size}}
-    copied[2].write_text(json.dumps(committed, indent=2) + "\n", encoding="utf-8")
-    return StageResult(asset, sha, size, uploaded, copied)
+    return uploaded

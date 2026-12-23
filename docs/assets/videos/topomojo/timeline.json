@@ -1164,5 +1164,15 @@
       "2.9.0"
     ]
   },
-  "released": true
+  "released": true,
+  "mp4": {
+    "sha256": "77ba78c8b17842dc51531755d505b8995ecc58d513f8abdb9cdfa222938fce96",
+    "size": 10111972
+  },
+  "poster": {
+    "scene": "title",
+    "beat": "card",
+    "t": 7.4,
+    "sha256": "83a0f076199d25037050d1771ef59499e24767bcd85bb12da00285977e319bf3"
+  }
 }

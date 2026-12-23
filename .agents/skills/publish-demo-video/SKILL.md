@@ -28,7 +28,7 @@ The mechanics are in [`demo-videos/README.md`](../../../demo-videos/README.md), 
 
     It reads `.data/splice/<id>/` when that exists, and otherwise the latest render. If that isn't the approved build, pass `--build <dir>`.
 
-2. Stage it: `uv run demo-videos stage --video <id>` (with the same `--build`). It uploads the MP4 to the library, or finds it already there, and copies the files into `docs/assets/videos/<id>/`.
+2. Stage it: `uv run demo-videos stage --video <id>` (with the same `--build`). It uploads the MP4 to the library, or finds it already there, takes the poster from the MP4 at the middle of the title card, and copies the files into `docs/assets/videos/<id>/`.
 3. Run `git status`. Expect the three files in `docs/assets/videos/<id>/`, plus the source changes that made the cut (`video.yaml`, scene scripts, `pronunciations.yaml`, `releases.yaml`). Nothing else, and never an `.mp4`.
 4. Commit those paths by name, not with `git add -A`. Push the branch, and open the pull request as a draft:
 
@@ -69,7 +69,7 @@ Until it's fixed, every push to `main` fails the same way, and the live site sta
 
 ## Without Write Access
 
-Follow "Without write access" in the publish steps of the README: attach the build's four files to a pre-release in the contributor's fork (a draft there is invisible to maintainers), and link it in a draft pull request. The files are public once attached, so ask the user before you create that release. A maintainer stages the build with `--build` and pushes the copied files to the pull request.
+Follow "Without write access" in the publish steps of the README: run `stage --video <id> --no-upload`, which copies the files into the docs (poster included) without uploading, and commit them. Attach the build's MP4 to a pre-release in the contributor's fork (a draft there is invisible to maintainers), and link it in a draft pull request. The MP4 is public once attached, so ask the user before you create that release. A maintainer stages it with `--build`.
 
 If the fork can't hold a release (releases turned off, or the user says no), open the draft pull request without the build, and ask in it for a maintainer to help. That is the whole fallback. Don't offer to commit the MP4, even to a throwaway branch, and don't offer a file-sharing service: both put a video nobody has reviewed somewhere the project doesn't control, and a commit keeps it in git history for good.
 
@@ -84,6 +84,7 @@ If the fork can't hold a release (releases turned off, or the user says no), ope
 | "I'll add `mp4` to the timeline by hand" | Only `stage` writes it, from the file it uploaded. |
 | "I'll commit the MP4 to a temporary branch" | MP4s never enter git, on any branch or fork. |
 | "In an emergency, a file host or a temporary commit works" | The fallback is a draft pull request asking a maintainer for help. |
+| "A screenshot or a nicer frame makes a better thumbnail" | The poster is always the title card frame that `stage` takes. CI (`scripts/check_posters.py`) fails any other `poster.jpg`. |
 | "The newest build is probably the one" | Match the checksum, or ask. |
 | "A draft release on the fork keeps it private" | Maintainers can't see it. Use a pre-release, with the user's OK. |
 

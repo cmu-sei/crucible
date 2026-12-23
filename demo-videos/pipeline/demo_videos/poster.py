@@ -1,9 +1,11 @@
 """Posters: one still per published build, for the review site's `<video poster=…>`.
 
-The poster is the frame in the middle of the title card (scene `title`, beat `card`, after
-its fade in), which shows the app's logo next to the Crucible logo (Revision 3 rule 5).
-Without one, the first slide beat that isn't the entry slate; without that, 10% of the
-duration. The time comes from the build's `timeline.json` (FORMATS.md, section 7), never
+The poster is the frame in the middle of the video's title card (`Video.title_beat`: scene
+`title`, beat `card` in an app video, after its fade in), which shows the app's logo next to
+the Crucible logo; the platform video's is its Crucible slate (Revision 3 rule 5). `demo-videos
+stage` takes the committed poster that way only (`fallback=False`), and
+`scripts/check_posters.py` checks it. For builds on the review site, without a title card, the
+first slide beat that isn't the entry slate; without that, 10% of the duration. The time comes from the build's `timeline.json` (FORMATS.md, section 7), never
 from fixed offsets.
 
 `ensure_poster` extracts that frame from the published MP4 with ffmpeg (one frame, 1280 px
@@ -39,9 +41,12 @@ def _span(segs: list[dict[str, Any]]) -> tuple[float, float] | None:
         return None
 
 
-def poster_time(timeline: dict[str, Any]) -> float | None:
-    """Output time of the poster frame: the middle of the title card, else of the first slide
-    beat that isn't the entry slate, else 10% of the duration (None: no usable timeline)."""
+def poster_time(timeline: dict[str, Any], beat: tuple[str, str] | None = None,
+                fallback: bool = True) -> float | None:
+    """Output time of the poster frame: the middle of the video's title slide (`beat`, its
+    `Video.title_beat`; by default the title card, `title`/`card`), else of the first slide
+    beat that isn't the entry slate, else 10% of the duration (None: no usable timeline).
+    With fallback=False, only the title slide: None when the timeline doesn't have it."""
     segs = [s for s in timeline.get("segments") or [] if isinstance(s, dict)]
     scenes = {s.get("scene"): s for s in timeline.get("scenes") or [] if isinstance(s, dict)}
     try:
@@ -66,7 +71,9 @@ def poster_time(timeline: dict[str, Any]) -> float | None:
             return None
         return round((start + end) / 2, 3)
 
-    t = beat_mid("title", "card")
+    t = beat_mid(*(beat or ("title", "card")))
+    if t is None and not fallback:
+        return None
     if t is None:
         # the entry slate is the video's first beat
         first = next(((s.get("scene"), s.get("beat")) for s in segs if s.get("beat")), None)
@@ -106,7 +113,7 @@ def extract_frame(mp4: Path, t: float, out: Path, *, ffmpeg: str | None = None, 
 
 
 def ensure_poster(bdir: Path, files: dict[str, str], *, runner: Runner | None = None,
-                  retry_failed: bool = False) -> str | None:
+                  retry_failed: bool = False, beat: tuple[str, str] | None = None) -> str | None:
     """`poster.jpg` for the build in `bdir` (with published `files`): made if missing.
     Returns the file name, or None (no MP4, or it failed: logged, never raised)."""
     out = bdir / POSTER
@@ -123,7 +130,7 @@ def ensure_poster(bdir: Path, files: dict[str, str], *, runner: Runner | None = 
             timeline = json.loads((bdir / files.get("timeline", "timeline.json")).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             timeline = {}
-        t = poster_time(timeline if isinstance(timeline, dict) else {})
+        t = poster_time(timeline if isinstance(timeline, dict) else {}, beat)
         extract_frame(mp4, t if t is not None else 1.0, out, runner=runner)
         failed.unlink(missing_ok=True)
         return POSTER

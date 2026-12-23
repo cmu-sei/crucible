@@ -9,10 +9,11 @@
 #    banned word;
 # 4. the release markers of the committed timelines (scripts/check_markers.py), after proving
 #    it fails on a draft scene;
-# 5. byte-compiles every scene script, and checks the shell scripts' syntax;
-# 6. parses the manifests and examples under deploy/ (kubectl kustomize for deploy/grayspace/
+# 5. the posters of the committed timelines are their title slides (scripts/check_posters.py);
+# 6. byte-compiles every scene script, and checks the shell scripts' syntax;
+# 7. parses the manifests and examples under deploy/ (kubectl kustomize for deploy/grayspace/
 #    when kubectl is installed), and runs deploy/stack/seed-users.py --list;
-# 7. terraform fmt and validate for the Caster Terraform (caster/alpine-vm, seed/caster/demo-vms)
+# 8. terraform fmt and validate for the Caster Terraform (caster/alpine-vm, seed/caster/demo-vms)
 #    when terraform is installed (validate downloads the providers; skipped when it can't).
 #
 # Needs uv. Takes under a minute once the venv exists.
@@ -56,6 +57,9 @@ if "${UV_RUN[@]}" python -I scripts/check_markers.py "$bad/timeline.json" >/dev/
   exit 1
 fi
 "${UV_RUN[@]}" python -I scripts/check_markers.py
+
+step "posters of the committed timelines (scripts/check_posters.py)"
+"${UV_RUN[@]}" python -I scripts/check_posters.py
 
 step "py_compile scene scripts, shell syntax"
 mapfile -t scripts < <(find videos -path '*/scenes/*.py' -type f | sort)
