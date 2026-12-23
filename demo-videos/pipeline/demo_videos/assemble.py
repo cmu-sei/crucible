@@ -319,6 +319,34 @@ def _video_graph(plan: tl.ScenePlan, clip: Path | None, slide_clips: dict[int, P
     return inputs, ";".join(graph)
 
 
+
+def mix_narration(audio: list[tuple[Path, float]], frames: int, dest: Path, what: str) -> None:
+    """A scene's `audio.wav` (48 kHz stereo PCM, exactly `frames` long): each narration WAV at
+    its scene-relative start, on silence."""
+    total = frames * SAMPLES_PER_FRAME
+    if audio:
+        a_in, a_graph = [], []
+        for k, (wav, start) in enumerate(audio):
+            a_in += ["-i", str(wav)]
+            delay = int(round(start * AUDIO_RATE))
+            a_graph.append(
+                f"[{k}:a]aresample={AUDIO_RATE},aformat=sample_fmts=s16:channel_layouts=stereo,"
+                f"adelay=delays={delay}S:all=1[a{k}]"
+            )
+        mix = "".join(f"[a{k}]" for k in range(len(audio)))
+        a_graph.append(
+            f"{mix}amix=inputs={len(audio)}:normalize=0:duration=longest:dropout_transition=0,"
+            f"apad=whole_len={total},atrim=end_sample={total}[aout]"
+        )
+    else:
+        a_in = ["-f", "lavfi", "-i", f"anullsrc=r={AUDIO_RATE}:cl=stereo"]
+        a_graph = [f"[0:a]atrim=end_sample={total}[aout]"]
+    run_ffmpeg([
+        *a_in, "-filter_complex", ";".join(a_graph), "-map", "[aout]",
+        "-c:a", "pcm_s16le", "-ar", str(AUDIO_RATE), "-ac", "2", str(dest),
+    ], what)
+
+
 def _render_scene(job: _Job, dest: Path, shared: Path, slides_dir: Path, theme: str) -> None:
     plan = job.plan
     slide_clips = _render_slides(plan, shared, slides_dir, theme) if any(p.kind == "slide" for p in plan.pieces) else {}
@@ -333,28 +361,7 @@ def _render_scene(job: _Job, dest: Path, shared: Path, slides_dir: Path, theme: 
             "-map_metadata", "-1", "-fflags", "+bitexact", str(tmp / "video.mp4"),
         ], f"scene {plan.scene} video")
 
-        total = plan.frames * SAMPLES_PER_FRAME
-        if job.audio:
-            a_in, a_graph = [], []
-            for k, (wav, start) in enumerate(job.audio):
-                a_in += ["-i", str(wav)]
-                delay = int(round(start * AUDIO_RATE))
-                a_graph.append(
-                    f"[{k}:a]aresample={AUDIO_RATE},aformat=sample_fmts=s16:channel_layouts=stereo,"
-                    f"adelay=delays={delay}S:all=1[a{k}]"
-                )
-            mix = "".join(f"[a{k}]" for k in range(len(job.audio)))
-            a_graph.append(
-                f"{mix}amix=inputs={len(job.audio)}:normalize=0:duration=longest:dropout_transition=0,"
-                f"apad=whole_len={total},atrim=end_sample={total}[aout]"
-            )
-        else:
-            a_in = ["-f", "lavfi", "-i", f"anullsrc=r={AUDIO_RATE}:cl=stereo"]
-            a_graph = [f"[0:a]atrim=end_sample={total}[aout]"]
-        run_ffmpeg([
-            *a_in, "-filter_complex", ";".join(a_graph), "-map", "[aout]",
-            "-c:a", "pcm_s16le", "-ar", str(AUDIO_RATE), "-ac", "2", str(tmp / "audio.wav"),
-        ], f"scene {plan.scene} audio")
+        mix_narration(job.audio, plan.frames, tmp / "audio.wav", f"scene {plan.scene} audio")
         (tmp / "plan.json").write_text(json.dumps(plan.to_json(), indent=1))
         if dest.exists():
             shutil.rmtree(dest)

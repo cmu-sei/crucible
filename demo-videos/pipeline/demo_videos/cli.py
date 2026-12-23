@@ -647,7 +647,7 @@ def cmd_splice(args: argparse.Namespace) -> int:
     try:
         res = splice.splice_video(video, base, fresh, takes, narrations, out, keys=keys, old_keys=old_keys,
                                   work_dir=Path(args.work) if args.work else None, parallel=args.parallel,
-                                  video_takes=takes_root / video.id)
+                                  video_takes=takes_root / video.id, cache=cache)
     except (splice.SpliceError, AssemblyError) as e:
         print(f"demo-videos splice: {e}", file=sys.stderr)
         return 1
@@ -666,6 +666,116 @@ def cmd_releases(args: argparse.Namespace) -> int:
 
     return releases.main(args)
 
+
+
+def cmd_revoice(args: argparse.Namespace) -> int:
+    """New narration over a built video's picture: demo_videos/revoice.py."""
+    import logging
+
+    from . import revoice, splice
+    from .assemble import AssemblyError
+
+    logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s")
+    root = paths.find_root()
+    video = _load_video(root, args.video)
+    cache = Path(args.cache) if args.cache else paths.cache_dir()
+    out = Path(args.out) if args.out else paths.data_dir(root) / "splice" / video.id
+    if args.base and Path(args.base).resolve() == out.resolve():
+        print(f"demo-videos revoice: the base {args.base} can't also be the output: copy it first "
+              f"(for example to {paths.data_dir(root) / 'base' / video.id}) and pass that as --base", file=sys.stderr)
+        return 2
+    try:
+        if args.base:
+            base = splice.load_base(Path(args.base), video)
+        else:
+            base = splice.published_base(root, video, url=args.release_url, cache=cache, refresh=args.refresh)
+        splice.plan_splice(video, base.timeline, [])
+    except splice.SpliceError as e:
+        print(f"demo-videos revoice: {e}", file=sys.stderr)
+        return 2
+
+    # what each beat says now, against what the base spoke
+    narrations: dict = {}
+    if args.fake_narration:
+        from .testmedia import sine_narration
+
+        for scene in video.scenes:
+            for beat in scene.kept_beats:
+                narrations[(scene.id, beat.id)] = sine_narration(scene, beat, cache / "fake-tts")
+        keys = {k: {n.cache_key} for k, n in narrations.items() if n.cache_key}
+        old_keys: dict = {}
+    else:
+        keys = splice.narration_keys(video, root)
+        old_keys = splice.older_cut_keys(video, root)
+    entries = {(n.get("scene"), n.get("beat")): n for n in base.timeline.get("narration") or []}
+    only = set(args.scene or [])
+    unknown = only - {s.id for s in video.scenes}
+    if unknown:
+        print(f"demo-videos revoice: no scene {', '.join(sorted(unknown))} in {video.id}", file=sys.stderr)
+        return 2
+    changed: dict[str, list[str]] = {}
+    for scene in video.scenes:
+        if only and scene.id not in only:
+            continue
+        gone = sorted(b for s, b in entries if s == scene.id and b not in {k.id for k in scene.kept_beats})
+        if gone:
+            print(f"demo-videos revoice: {scene.id}: the base narrates {', '.join(gone)}, which the video no longer "
+                  f"has; cutting a beat changes the footage, so re-assemble the scene from a take: "
+                  f"demo-videos splice --scene {scene.id}", file=sys.stderr)
+            return 2
+        for beat in scene.kept_beats:
+            e = entries.get((scene.id, beat.id))
+            if beat.silent and e is None:
+                continue
+            now = keys.get((scene.id, beat.id), set())
+            same = now if only else now | old_keys.get((scene.id, beat.id), set())  # --scene: re-synthesize older cuts too
+            if beat.silent or e is None or e.get("cache_key") not in same:
+                changed.setdefault(scene.id, []).append(beat.id)
+    if not changed:
+        print(f"demo-videos revoice: {video.id}: nothing to revoice (every beat says what {base.source} says)")
+        return 0
+    if not args.fake_narration:
+        from .narrate import narrate_video
+
+        try:
+            narrations = narrate_video(video, root, cache, scenes=list(changed)).narrations
+        except Exception as e:  # noqa: BLE001
+            print(f"demo-videos revoice: narration failed: {e}", file=sys.stderr)
+            return 1
+    plans = {}
+    try:
+        for sid, beats in changed.items():
+            scene = video.scene(sid)
+            silent = [b.id for b in scene.kept_beats if b.id in beats and b.silent]
+            if silent:
+                raise revoice.RevoiceError(f"{sid}: {', '.join(silent)} is silent now; re-assemble the scene from a "
+                                           "take (demo-videos splice --scene)")
+            base_scene = next(x for x in base.timeline["scenes"] if x.get("scene") == sid)
+            plans[sid] = revoice.plan_scene(
+                base_scene, [x for x in base.timeline.get("segments") or [] if x.get("scene") == sid],
+                [x for x in base.timeline.get("narration") or [] if x.get("scene") == sid],
+                {b: (narrations[(sid, b)].duration_s, narrations[(sid, b)].cache_key) for b in beats},
+                {b.id: b.hold_min_s for b in scene.kept_beats if b.hold_min_s})
+    except revoice.RevoiceError as e:
+        print(f"demo-videos revoice: {e}", file=sys.stderr)
+        return 2
+    for sid, plan in plans.items():
+        for b in plan.beats:
+            how = (f"{b.frames} frame(s) held" if b.frames > 0 else
+                   f"{-b.frames} held frame(s) dropped" if b.frames < 0 else "the picture is unchanged")
+            print(f"  {sid}/{b.beat}: {b.old_s:.2f} s -> {b.new_s:.2f} s, {how}", flush=True)
+    try:
+        res = splice.splice_video(video, base, [], {}, narrations, out, keys=keys, old_keys=old_keys,
+                                  work_dir=Path(args.work) if args.work else None, parallel=args.parallel,
+                                  revoiced=plans, cache=cache)
+    except (splice.SpliceError, AssemblyError) as e:
+        print(f"demo-videos revoice: {e}", file=sys.stderr)
+        return 1
+    print(f"demo-videos revoice: {res.mp4} ({res.duration_s:.2f} s): {len(plans)} scene(s) revoiced, "
+          f"{len(res.reused) - len(plans)} reused, {len(res.warnings)} warning(s)")
+    for w in res.warnings:
+        print(f"  warning: {w}")
+    return 0
 
 def cmd_seed(args: argparse.Namespace) -> int:
     from . import seeding, seedretry
@@ -841,6 +951,27 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--synthetic-takes", action="store_true", help="test aid: testsrc takes instead of recordings")
     sp.add_argument("-v", "--verbose", action="store_true")
     sp.set_defaults(func=cmd_splice)
+
+    rv = sub.add_parser("revoice", help="new narration over a built video's picture: only the beats whose "
+                        "narration changed are synthesized, and frames are held or dropped to fit (no takes, "
+                        "no stack)")
+    rv.add_argument("--video", required=True, help="video id (or a path to a video directory)")
+    rv.add_argument("--scene", action="append",
+                    help="only this scene (repeatable); its beats are also re-synthesized when the base spoke "
+                         "them under an older narration cut")
+    rv.add_argument("--base", metavar="DIR",
+                    help="the build to revoice: a directory with its MP4 and timeline.json (default: the "
+                         "published video)")
+    rv.add_argument("--release-url", metavar="URL", help="without --base: where the published MP4s are")
+    rv.add_argument("--refresh", action="store_true", help="without --base: download the published MP4 again")
+    rv.add_argument("--out", help="output directory (default: $DEMO_VIDEOS_DATA/splice/<video>)")
+    rv.add_argument("--cache", help="cache root: narration, and the downloaded MP4 (default: $DEMO_VIDEOS_CACHE "
+                    "or ~/.cache/demo-videos)")
+    rv.add_argument("--work", help="per-scene render cache (default: <out>/.work)")
+    rv.add_argument("--parallel", type=int, default=2, help="scenes rendered at once (at most 2)")
+    rv.add_argument("--fake-narration", action="store_true", help="test aid: sine tones instead of Kokoro")
+    rv.add_argument("-v", "--verbose", action="store_true")
+    rv.set_defaults(func=cmd_revoice)
 
     tk = sub.add_parser("takes", help="each app scene's footage fingerprint, and whether a take has it")
     tk.add_argument("--video", action="append", help="video id (repeatable; default: every video)")

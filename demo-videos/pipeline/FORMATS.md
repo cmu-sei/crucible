@@ -352,8 +352,12 @@ Written by the assembler next to the MP4. It maps every output time to its sourc
   reused scene copied from the base build's timeline.json and shifted to the scene's new start,
   and one more key, `splice`: `base` (the Release URL of the base MP4, or its filename),
   `base_sha256` (of the base MP4), `fresh` (the re-assembled scene ids), `reused` (scene id ->
-  `copy` when its video is the base's packets, or `encode` when it was re-encoded) and
-  `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
+  `copy` when its video is the base's packets, `encode` when it was re-encoded, or `revoice`)
+  and `dropped` (the base's scene ids that video.yaml no longer has, cut from the output).
+- `demo-videos revoice` (`demo_videos/revoice.py`) writes it the same way. A revoiced scene's
+  segments and narration entries are the base's with frames held or dropped
+  (`revoice.plan_scene`: a held stretch is a `hold` segment), and `splice` has one more key,
+  `revoice` (scene id -> the beats given new narration).
 - **Release markers** (`demo_videos.markers`): each app scene has `cut_from`, the app releases
   its footage shows: `{"<Repo>": {"tag", "commit"}}` from its take's release pins (section 12;
   the take's `fingerprint.json`), `{"<Repo>": {"tag"}, "source": "..."}` for footage from a

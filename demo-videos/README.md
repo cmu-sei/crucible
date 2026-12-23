@@ -202,9 +202,22 @@ uv run --extra record demo-videos splice --video gallery --scene title --base ..
 
 If you splice a video again before its last splice is uploaded, the docs' `timeline.json` is ahead of the Release, and `splice` says they're out of step. Copy the last output to another directory and pass it as `--base`. The output directory is replaced on every run, so it can't be its own base.
 
-The output goes to `.data/splice/<id>/` (`--out` changes it), with the same files as a published build: the MP4, captions, transcript, chapters, `timeline.json`, and `poster.jpg`. The video of each reused scene is a stream copy of the base, checked packet by packet. A scene that doesn't start on a key frame is re-encoded. Its audio and captions keep their original timing, shifted to the scene's new start.
+The output goes to `.data/splice/<id>/` (`--out` changes it), with the same files as a published build: the MP4, captions, transcript, chapters, `timeline.json`, and `poster.jpg`. The video of each reused scene is a stream copy of the base, checked packet by packet. A scene that doesn't start on a key frame is re-encoded. Its captions keep their original timing, shifted to the scene's new start. Its audio is mixed again from the narration cache when every line it speaks is there, so splicing a video many times loses nothing; otherwise it's decoded from the base's audio.
 
-`splice` stops with an error when `video.yaml` no longer matches the base. A scene the base doesn't have needs `--scene`, and the other scenes must stay in the base's order. A scene you delete from `video.yaml` is cut from the output. A reused scene whose narration changed since the base build also needs `--scene`, because its footage timing follows its narration. When only the narrator's cut changed (`prosody.CUT_REVISION`) and the words didn't, splice reuses the scene with a warning: the base's audio and footage still match, but the audio is the older cut's. Record the scene and name it with `--scene` to re-synthesize it.
+`splice` stops with an error when `video.yaml` no longer matches the base. A scene the base doesn't have needs `--scene`, and the other scenes must stay in the base's order. A scene you delete from `video.yaml` is cut from the output. A reused scene whose narration changed since the base build also needs `--scene`, because its footage timing follows its narration. When only the narrator's cut changed (`prosody.CUT_REVISION`) and the words didn't, splice reuses the scene with a warning: the base's audio and footage still match, but the audio is the older cut's. To re-synthesize it, name it with `--scene` (from a take), or revoice it without one, as in the next section.
+
+### Swap New Narration into the Published Video
+
+To fix a mispronounced word or reword a line, edit the beat's `text` in `video.yaml`, or the name in `pronunciations.yaml`, and run `demo-videos revoice`. It needs no takes and no Crucible stack, only the published video (or a `--base` build):
+
+```bash
+uv run demo-videos revoice --video gallery
+uv run demo-videos revoice --video gallery --scene teams
+```
+
+`revoice` compares each beat's narration with what the base spoke, and synthesizes only the beats that changed. It keeps the base's picture: when a new line is longer than the room it had, the picture holds on the frame before the next beat starts while the extra words play. A shorter line drops frames of the beat's trailing hold, which are all the same picture, so nothing visibly cuts. It never drops footage, or shortens a beat below its `hold_min_s`; a beat with no hold ends in silence. It prints each changed beat with the frames it held or dropped. `--scene` limits the run to the named scenes, and also re-synthesizes beats that the base spoke under an older narration cut.
+
+Only the revoiced scenes are re-encoded; every other scene is the base's video, packet for packet. The audio is mixed from the narration cache. The output goes where `splice` writes it, `.data/splice/<id>/`, with the same files. A change that adds, removes or silences a beat changes what the footage needs, so `revoice` stops and points you at `splice --scene` with a take.
 
 ## Where Outputs Land
 

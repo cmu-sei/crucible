@@ -243,10 +243,12 @@ def check_narration(video: Video, parts: list[Part], timeline: dict[str, Any],
         if changed:
             errors.append(
                 f"scene {part.scene}: the narration of {', '.join(changed)} isn't what the base build spoke, "
-                f"and its footage timing is fitted to the narration, so it can't be reused: add --scene {part.scene}")
+                f"and its footage timing is fitted to the narration, so it can't be reused: add --scene {part.scene} "
+                f"(from a take), or keep its picture: demo-videos revoice --video {video.id} --scene {part.scene}")
         if old_cut:
             warnings.append(f"scene {part.scene}: reused with {', '.join(old_cut)} as an older narration cut "
-                            f"spoke them (the same words); record it and add --scene {part.scene} to re-synthesize")
+                            f"spoke them (the same words); to re-synthesize them, add --scene {part.scene} (from a "
+                            f"take) or run demo-videos revoice --video {video.id} --scene {part.scene}")
         if unknown:
             warnings.append(f"scene {part.scene}: the base timeline doesn't say what {', '.join(unknown)} spoke "
                             "(no text or cache key); reused without checking its narration")
@@ -455,12 +457,16 @@ class _Media:
         return self._wav
 
 
-def reuse_scene(media: _Media, part: Part) -> tuple[Path, str]:
+def reuse_scene(media: _Media, part: Part, audio: list[tuple[Path, float]] | None = None) -> tuple[Path, str]:
     """The reused scene's `video.mp4` and `audio.wav` (cached in `<work>/reused/`), and how
-    its video was made: "copy" or "encode"."""
+    its video was made: "copy" or "encode". With `audio` (its narration WAVs at their
+    scene-relative starts) the audio is mixed from those, as the assembler mixed it, instead of
+    decoded from the base's AAC, so splicing again loses nothing."""
     start, end = part.span
     key = hashlib.sha256(json.dumps({"v": SPLICE_VERSION, "base": media.sha, "span": [start, end],
-                                     "video": VIDEO_ENCODE, "audio_rate": AUDIO_RATE}).encode()).hexdigest()
+                                     "video": VIDEO_ENCODE, "audio_rate": AUDIO_RATE,
+                                     "audio": [[str(w), s] for w, s in audio] if audio is not None else "base"},
+                                    ).encode()).hexdigest()
     dest = media.work / "reused" / part.scene / key[:24]
     done = dest / "reuse.json"
     if done.is_file() and (dest / "video.mp4").is_file() and (dest / "audio.wav").is_file():
@@ -490,9 +496,13 @@ def reuse_scene(media: _Media, part: Part) -> tuple[Path, str]:
             got = video_frames(tmp / "video.mp4")
             if got != end - start:
                 raise SpliceError(f"scene {part.scene}: re-encoded {got} frames, wanted {end - start}")
-        pad = cut_audio(media.audio(), start * SAMPLES_PER_FRAME, end * SAMPLES_PER_FRAME, tmp / "audio.wav")
-        if pad > SAMPLES_PER_FRAME:
-            log.warning("scene %s: the base audio ends %.3f s early; padded with silence", part.scene, pad / AUDIO_RATE)
+        if audio is not None:
+            assemble.mix_narration(audio, end - start, tmp / "audio.wav", f"scene {part.scene} audio")
+        else:
+            pad = cut_audio(media.audio(), start * SAMPLES_PER_FRAME, end * SAMPLES_PER_FRAME, tmp / "audio.wav")
+            if pad > SAMPLES_PER_FRAME:
+                log.warning("scene %s: the base audio ends %.3f s early; padded with silence", part.scene,
+                            pad / AUDIO_RATE)
         (tmp / "reuse.json").write_text(json.dumps({"scene": part.scene, "frames": [start, end], "video": how,
                                                     "why": why or None, "base": media.base.source}) + "\n")
         if dest.exists():
@@ -544,6 +554,8 @@ def splice_video(
     parallel: int = 2,
     old_keys: dict[tuple[str, str], set[str]] | None = None,
     video_takes: Path | None = None,
+    revoiced: dict[str, Any] | None = None,
+    cache: Path | None = None,
 ) -> SplicedVideo:
     """Re-assemble the `fresh` scenes of `video`, reuse every other scene from `base`, and
     write the outputs `assemble_video` writes (plus `poster.jpg`) into `out_dir`.
@@ -554,9 +566,16 @@ def splice_video(
     earlier cut revisions (`older_cut_keys`), for `check_narration`.
     `video_takes`: this video's takes (<takes>/<video>), where a reused scene that the base
     has no release marker for finds the take it names (`markers.splice_cut_from`).
+    `revoiced`: scene id -> `revoice.ScenePlan`, for reused scenes given new narration (their
+    beats' Narration in `narrations`). `cache`: the narration cache, where reused scenes' audio
+    is mixed from when every narrated beat is there.
     """
+    from . import revoice
+
+    revoiced = revoiced or {}
     parts = plan_splice(video, base.timeline, fresh)
-    errors, warnings = check_narration(video, parts, base.timeline, keys, old_keys)
+    errors, warnings = check_narration(video, [p for p in parts if p.scene not in revoiced], base.timeline,
+                                       keys, old_keys)
     if errors:
         raise SpliceError("\n".join(errors))
     for w in warnings:
@@ -575,18 +594,28 @@ def splice_video(
 
     reused = [p for p in parts if not p.fresh]
     media = _Media.probe(base, ws.work) if reused else None
-    how: dict[str, str] = {}
-    for p in reused:
-        rendered[p.scene], how[p.scene] = reuse_scene(media, p)
-
-    # timeline.json: fresh scenes from their plans, reused ones from the base, shifted
-    titles = {s.id: s.title for s in video.scenes}
     segs_by: dict[str, list[dict[str, Any]]] = {}
     for s in base.timeline.get("segments") or []:
         segs_by.setdefault(s.get("scene"), []).append(s)
     narr_by: dict[str, list[dict[str, Any]]] = {}
     for n in base.timeline.get("narration") or []:
         narr_by.setdefault(n.get("scene"), []).append(n)
+    how: dict[str, str] = {}
+    for p in reused:
+        if p.scene in revoiced:
+            plan = revoiced[p.scene]
+            audio = revoice.scene_audio(plan.narration, 0.0, narrations, cache, p.scene)
+            if audio is None:
+                raise SpliceError(f"scene {p.scene}: its new narration isn't all synthesized")
+            dest = ws.work / "revoiced" / p.scene
+            revoice.render_scene(base.mp4, p.span[0], plan, audio, dest)
+            rendered[p.scene], how[p.scene] = dest, "revoice"
+            continue
+        audio = revoice.scene_audio(narr_by.get(p.scene, []), float(p.base["out_start"]), narrations, cache, p.scene)
+        rendered[p.scene], how[p.scene] = reuse_scene(media, p, audio)
+
+    # timeline.json: fresh scenes from their plans, reused ones from the base, shifted
+    titles = {s.id: s.title for s in video.scenes}
     base_warnings = list(base.timeline.get("warnings") or [])
     scenes, segments, narration = [], [], []
     shifts: dict[str, float] = {}
@@ -596,6 +625,16 @@ def splice_video(
             sc, sg, nr = tl.scene_timeline(jobs[p.scene].plan, t_f / tl.FPS)
             warnings += jobs[p.scene].plan.warnings
             n = jobs[p.scene].plan.frames
+        elif p.scene in revoiced:
+            plan = revoiced[p.scene]
+            at = t_f / tl.FPS
+            sc = {**p.base, "out_start": round(at, 4), "out_end": round((t_f + plan.frames) / tl.FPS, 4)}
+            if p.scene in titles:
+                sc["title"] = titles[p.scene]
+            sg = [_shift(s, at) for s in plan.segments]
+            nr = [_shift(x, at) for x in plan.narration]
+            warnings += [w for w in base_warnings if w.startswith((f"{p.scene}/", f"{p.scene}:"))]
+            n = plan.frames
         else:
             start, end = p.span
             by = shifts[p.scene] = (t_f - start) / tl.FPS
@@ -617,7 +656,9 @@ def splice_video(
         "splice": {"base": base.source if "://" in base.source else base.mp4.name,  # no local paths
                    "base_sha256": media.sha if media else None,
                    "fresh": [p.scene for p in parts if p.fresh], "reused": how,
-                   "dropped": dropped_scenes(video, base.timeline)},
+                   "dropped": dropped_scenes(video, base.timeline),
+                   **({"revoice": {sid: [b.beat for b in pl.beats] for sid, pl in revoiced.items()}}
+                      if revoiced else {})},
     }
     from . import markers
 
@@ -632,18 +673,18 @@ def splice_video(
             raise SpliceError(f"the base {base.mp4.name} has narration but no caption track, and there is no "
                               "SRT or VTT beside it")
         for i, p in enumerate(parts):
-            if p.fresh:
+            if p.fresh or p.scene in revoiced:
                 continue
             a, b = (float(p.base["out_start"]), float(p.base["out_end"]))
             mine = [c for c in old if a <= c.start < b]
             nxt = parts[i + 1] if i + 1 < len(parts) else None
-            if nxt is not None and nxt.fresh:  # a reused next scene is the base's next one, shifted alike
+            if nxt is not None and (nxt.fresh or nxt.scene in revoiced):  # a reused next scene is the base's next one, shifted alike
                 over = [c for c in mine if c.end > b]
                 if over:
                     warnings.append(f"{p.scene}: {len(over)} caption cue(s) run past the scene's end into "
                                     f"{nxt.scene}, which was re-assembled; they end where its first cue starts")
             cues += [captions.Cue(c.start + shifts[p.scene], c.end + shifts[p.scene], c.lines) for c in mine]
-    fresh_narr = {"narration": [n for n in narration if n["scene"] in jobs]}
+    fresh_narr = {"narration": [n for n in narration if n["scene"] in jobs or n["scene"] in revoiced]}
     cues += captions.build_cues(captions.placements_from_timeline(fresh_narr, narrations))
     cues = captions.tidy_cues(cues)
     if not cues:

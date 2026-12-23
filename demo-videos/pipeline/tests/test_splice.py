@@ -136,9 +136,11 @@ def test_narration_check_warns_on_an_older_cut_of_the_same_words(video):
     errors, warnings = splice.check_narration(video, parts, tl, now, old)
     assert not errors and len(warnings) == 2  # scenes title and demo are reused
     assert any("scene demo" in w and "older narration cut" in w and "--scene demo" in w for w in warnings)
-    # without the older keys it is a change
+    # and points at the way to re-voice it without a take
+    assert any("demo-videos revoice --video synthetic --scene demo" in w for w in warnings)
+    # without the older keys it is a change, which revoice can take on as well
     errors, _ = splice.check_narration(video, parts, tl, now)
-    assert errors
+    assert errors and any("demo-videos revoice --video synthetic" in e for e in errors)
 
 
 def test_older_cut_keys_are_the_keys_before_the_cut_revision():
