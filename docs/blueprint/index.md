@@ -969,7 +969,7 @@ Blueprint used to push each event's Steamfitter task to a Steamfitter scenario. 
 - Importing a MSEL file drops all of its tasks' secrets (passwords, private keys, and HTTP headers), because a MSEL file holds no secrets. The import says how many tasks need one entered again.
 - The database upgrade keeps the tasks' HTTP headers, and Blueprint encrypts them when it starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, the headers stay in plain text, a task that has them ends in an error instead of running, and no password, key, or header can be entered or replaced.
 
-Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind.
+Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind. Also list the tasks participants can run before the upgrade, because the upgrade doesn't record them: in Blueprint's database, they are the rows of `steamfitter_tasks` with `user_executable` set.
 
 #### Exercise View
 
@@ -1107,7 +1107,7 @@ When no data field is marked **Facilitate**, the view still lists the events, wi
 
 Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. Apart from the exercise's first move, described next, a move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run.
 
-Pushing the MSEL puts the exercise at move 0, where CITE and Gallery also begin, so move 0 has no **Start Move**. Run the **Manual** tasks of its group 0 with each task's own **Run**. If the MSEL's first move has another number, such as move 1, the top row reads **Now: Move 0 · Group 0** until you click that move's **Start Move**, which it always offers, or until its time comes if it runs on its own.
+Pushing the MSEL puts the exercise at move 0, where CITE and Gallery also begin, so move 0 has no **Start Move**. Run the **Manual** tasks of its group 0 with each task's own **Run** (see [Run and Follow Tasks](#run-and-follow-tasks)). If the MSEL's first move has another number, such as move 1, the top row reads **Now: Move 0 · Group 0** until you click that move's **Start Move**, which it always offers, or until its time comes if it runs on its own.
 
 The dialog lists what starting it will do:
 
