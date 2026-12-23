@@ -56,7 +56,7 @@ System roles grant application-wide privileges. CITE ships three, and an adminis
 | Role              | Description                                                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Administrator     | Grants all permissions. This role is immutable.                                                                        |
-| Content Developer | Create, view, edit, and manage scoring models and evaluations; execute and observe evaluations; view roles and groups. |
+| Content Developer | Create scoring models and evaluations, and manage their own; view every scoring model, role, and group.                |
 | Observer          | View-only access to scoring models, evaluations, users, roles, groups, and team types.                                 |
 
 The full set of system permissions is `CreateScoringModels`, `ViewScoringModels`, `EditScoringModels`, `ManageScoringModels`, `CreateEvaluations`, `ViewEvaluations`, `EditEvaluations`, `ManageEvaluations`, `ExecuteEvaluations`, `ObserveEvaluations`, `ViewUsers`, `ManageUsers`, `ViewRoles`, `ManageRoles`, `ViewGroups`, `ManageGroups`, `ViewTeamTypes`, and `ManageTeamTypes`.
