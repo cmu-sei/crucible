@@ -8,6 +8,10 @@ extra_css:
   - https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css
   - https://fonts.googleapis.com/icon?family=Material+Icons
   - stylesheets/extra.css
+# The "Recorded with" line under each demo video (from docs/assets/videos/<id>/timeline.json)
+hooks:
+  - hooks/demo_video_versions.py
+
 theme:
   name: material
   custom_dir: material/overrides

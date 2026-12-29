@@ -1,0 +1,39 @@
+# Used by tests/test_recorder_media.py: scenes that must fail the take.
+id: recorder-rules
+title: Recorder rules
+voice: puck
+output_name: recorder-rules
+budget_total_s: 60
+closing: {text: Done., links: []}
+scenes:
+  - id: covered
+    title: A covered button
+    kind: app
+    app: fixture
+    start_url: fixture:selftest/index.html
+    script: scenes/covered.py
+    budget_s: 20
+    expect: The click fails because an overlay covers the button.
+    beats:
+      - {id: one, text: ""}
+  - id: slow
+    title: A slow wait on camera
+    kind: app
+    app: fixture
+    start_url: fixture:selftest/index.html
+    script: scenes/slow.py
+    budget_s: 20
+    expect: The wait fails after 3 s.
+    beats:
+      - {id: one, text: ""}
+  - id: login
+    title: Signed in off camera
+    kind: app
+    app: fixture
+    login: soc-1
+    start_url: fixture:selftest/index.html
+    script: scenes/login.py
+    budget_s: 20
+    expect: The fixture login set the cookie.
+    beats:
+      - {id: one, text: ""}

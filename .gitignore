@@ -15,3 +15,7 @@ gallery-book.pdf
 
 # Update-docs planning artifacts
 plans/
+
+# Python bytecode (the MkDocs hooks)
+__pycache__/
+*.pyc

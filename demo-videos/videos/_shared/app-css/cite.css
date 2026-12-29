@@ -1,0 +1,7 @@
+/* Camera CSS for CITE (recorder.app_css; docs/video-authoring.md, "Camera CSS").
+   Workarounds for CITE's own layout bugs, which clip labels at every window size and
+   device scale. Not a restyle. */
+
+/* Upstream: the admin Evaluations page's Statuses filter has a fixed width, so its value
+   is cut off ("Pending, Active, Compl..."). */
+mat-form-field.status-ff { width: 340px !important; }

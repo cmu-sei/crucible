@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Closing card (SEI closing slide), built from video.yaml `closing`. Vars: text, links (list of
+     {label, url}). footer (from video.yaml) is accepted but not shown: the SEI closing slide has
+     no footer. -->
+<html lang="en"><head><meta charset="utf-8"><title>Closing</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="closing">
+<div class="frame">
+  <p class="text a-rise">{{text}}</p>
+  <div class="rule a-grow" style="animation-delay: 0.5s"></div>
+  <ul>{{#links}}
+    <li class="a-rise"><span class="label">{{label}}</span><span class="url">{{url}}</span></li>{{/links}}
+  </ul>
+</div>
+<img class="unitmark a-fade" style="animation-delay: 0.3s" src="sei/assets/Software_Engineering_Institute_Unitmark_White.png" alt="Carnegie Mellon University Software Engineering Institute">
+</body></html>

@@ -1,0 +1,41 @@
+# Voice presets. A video picks one with `voice: <name>` in its video.yaml.
+# The narration task implements these settings (demo_videos.narrate / demo_videos.tts).
+# Every prosody option can be turned off on its own with `enabled: false`.
+presets:
+  puck:
+    engine: kokoro
+    engine_version: "0.9.4"         # kokoro==0.9.4, misaki[en]==0.9.4, CPU torch
+    model: hexgrad/Kokoro-82M       # weights, pinned to a revision (cached in $DEMO_VIDEOS_CACHE/models)
+    model_revision: f3ff3571791e39611d31c381e3a41a3af07b4987  # 2025-04-10, Kokoro v1.0
+    voice: am_puck
+    speed: 1.25                     # Kokoro speed=1.25
+    sample_rate: 24000
+    lang: a                         # American English
+    prosody:
+      # Synthesize a whole beat at once (at most 510 phonemes), then split it into sentences
+      # at the quietest point of each pause.
+      passage: {enabled: true, max_phonemes: 510}
+      # Synthesize with a short lead-in phrase and cut it off, to remove the breath and the
+      # high pitch at the start of a sentence.
+      lead_in: {enabled: true, phrase: "Okay."}
+      # Same idea, using the previous few words of the beat instead of a fixed phrase
+      # (used when there are previous words; otherwise lead_in applies).
+      lead_words: {enabled: true, count: 3}
+      # One fixed style vector (Kokoro picks the voice pack row by phoneme length).
+      style_len: {enabled: true, value: 250}
+      # Pause after each sentence: frames added to the predicted duration of the token after
+      # the sentence's final punctuation.
+      sentence_pause_ms: {enabled: true, value: 120}
+      # Extra pause at , ; : (frames added to the punctuation token's predicted duration).
+      comma_ms: {enabled: true, value: 120}
+      # Stretch the predicted durations of the phrase-final word before , ; :
+      phrase_stretch: {enabled: true, value: 1.25}
+      # Damp the predicted F0 above the sentence's median over its first window_s seconds.
+      onset_pitch: {enabled: true, value: 0.35, window_s: 0.72}
+    # ffmpeg audio filters, applied in order to each sentence.
+    post:
+      - highpass=f=70
+      - equalizer=f=200:t=q:w=1:g=-2
+      - equalizer=f=3200:t=q:w=1:g=3
+      - acompressor=ratio=2.5
+      - alimiter=limit=0.95

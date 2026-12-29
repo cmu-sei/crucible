@@ -1,0 +1,297 @@
+# Blueprint: MSEL planning (docs/storyboards/blueprint.md). Revision 3 (blueprint-v2).
+# Seeded state (seed/blueprint.py): the MSEL "Brightwater Ransomware" on 16 Mar 2027, 8 hours,
+# with the contributors' unit "ARCRT Exercise Cell" (planner: Owner; facilitator: Editor and
+# Move Editor), the teams SOC, Plant OT, Incident Command and Exercise Control (with CITE team
+# types), four outside organizations, moves 0 (briefing) to 3, three Gallery cards, its own
+# CITE scoring model, two Player tabs, and ten injects across moves 1-3 with their data fields
+# and delivery methods (four go to Gallery as articles).
+#
+# The storyboard's "create the MSEL" step opens the seeded MSEL instead: building one from
+# scratch on camera would take minutes of typing. The planner changes one inject's delivery
+# method on camera (setup re-runs the seed, which puts it back).
+#
+# The push runs for real (scene `push`): Push Integrations creates a Player view, a Gallery
+# collection and exhibit, and a CITE evaluation, all named "Brightwater Ransomware" (the
+# MSEL's name), separate from the seeded objects the other videos use ("Brightwater
+# Ransomware Exercise", "Brightwater Steel Works ransomware"). The `gallery` scene then shows
+# the pushed collection. Every Blueprint scene's setup re-runs the seed, whose pull() removes
+# the push (Remove Integrations, then anything named "Brightwater Ransomware" left in Player,
+# Gallery or CITE, never a seeded object), so a take ends with no pushed objects left.
+# The Info tab's in-cluster URLs (Exercise View, Starter and Assessor URLs) sit below the
+# integration settings; push.py scrolls so they stay below the fold and fails the take if one
+# shows, and the pointer never rests on the pushed objects' link icons (the status bubble would
+# show an address). The MSEL list is never shown: it includes Blueprint's built-in templates,
+# one of them named after a real organization.
+id: blueprint
+title: "Blueprint: planning the exercise"
+voice: puck
+output_name: crucible-blueprint
+budget_total_s: 480
+seed: [blueprint]
+scenes:
+  - id: title
+    title: Blueprint
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars: {app: Blueprint}
+        text: Blueprint is part of Crucible, a framework for running cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Blueprint
+          logo: blueprint.png
+          tagline: Planning the exercise, event by event
+        text: >-
+          A planning team writes the whole exercise here, together, and then sets up the
+          apps that run it.
+        hold_min_s: 2.5
+
+  - id: intro
+    title: What Blueprint does
+    kind: slide
+    budget_s: 20
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Blueprint
+          heading: Three words to know
+          bullets:
+            - "MSEL: the master scenario events list"
+            - "Inject: one event a team receives"
+            - "Move: one stage of the exercise"
+        text: >-
+          Planners call the plan a MSEL, a master scenario events list. An inject is one event
+          that reaches a team, like an email or a news story. Moves are the stages the
+          exercise runs through.
+
+  - id: msel
+    title: The MSEL and its contributors
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/msel.py
+    budget_s: 55
+    expect: >-
+      The planner has read the MSEL's name, description, start time and duration on the Info
+      tab, then opened the Contributors tab and expanded the unit "ARCRT Exercise Cell", with
+      the planner (Owner) and the facilitator (Editor, MoveEditor; CITE Facilitator, Gallery
+      Observer).
+    beats:
+      - id: open
+        text: >-
+          Here's a ransomware exercise at Brightwater Steel Works, a fictional steel mill. The
+          planner is on the Info tab, which shows the MSEL's name and a short description.
+      - id: schedule
+        text: >-
+          You set the exercise day here too: when it starts and how many hours it runs.
+      - id: contributors
+        text: >-
+          Contributors write the plan, and Blueprint groups them in units. This unit has a
+          planner and a facilitator.
+      - id: roles
+        text: >-
+          Each contributor gets roles on the MSEL. The planner owns it. The facilitator can
+          edit injects and change the moves.
+        hold_min_s: 1.5
+
+  - id: teams
+    title: Teams and organizations
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/teams.py
+    budget_s: 45
+    expect: >-
+      The Teams tab lists EXCON, IC, OT and SOC with their CITE team types; the Organizations
+      tab lists BSW-HQ, FHA, RMI and RDN.
+    beats:
+      - id: teams
+        text: >-
+          The Teams tab lists who takes part. Response teams work the incident, and an exercise
+          control team runs the day.
+      - id: type
+        text: >-
+          Each team also has a team type for CITE, the app where teams assess an incident's
+          impact.
+      - id: orgs
+        text: >-
+          Organizations are the outside voices that send injects, such as a head office, a
+          vendor, a local paper or an insurer.
+        hold_min_s: 1.5
+
+  - id: moves
+    title: Moves
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/moves.py
+    budget_s: 35
+    expect: The Moves tab lists moves 0 (Briefing) to 3 (Recovery) with their start and situation times.
+    beats:
+      - id: moves
+        text: >-
+          Moves split the exercise into stages. Here a briefing comes first, then detection,
+          containment and recovery.
+      - id: times
+        text: >-
+          Each move starts at an offset from the start of the exercise. Recovery begins six
+          hours in.
+        hold_min_s: 1.5
+
+  - id: injects
+    title: Injects on the timeline
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/injects.py
+    budget_s: 110
+    expect: >-
+      The Scenario Events tab shows the ten injects grouped by move; the planner has looked at
+      the Gallery article fields of "HMI screens going dark on the hot strip mill", and changed
+      the delivery method of "Vendor offers clean HMI images" from Email to Phone call and saved.
+    beats:
+      - id: list
+        text: >-
+          The Scenario Events tab is the timeline. Blueprint groups injects by move, each with
+          a time, a sender and the teams it goes to.
+      - id: clock
+        text: >-
+          Times count from the start of the exercise. One click shows them on the clock
+          instead.
+      - id: delivery
+        text: >-
+          The delivery method says how an inject reaches a team. Some go to Gallery, the
+          app where teams read news and reports. Others arrive by email, by phone, or from a
+          facilitator in person.
+      - id: open
+        text: >-
+          The planner opens one of the injects that goes to Gallery.
+      - id: article
+        text: >-
+          The Gallery Article tab holds what the article shows: a summary, the full text, and
+          further down, its source and its card, the channel it appears under.
+      - id: change
+        text: >-
+          Another inject should come as a phone call, not an email. The planner changes its
+          delivery method and saves.
+      - id: result
+        text: The timeline shows the change straight away, for everyone writing the plan.
+        hold_min_s: 1.5
+
+  - id: integrations
+    title: What the other apps need
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/integrations.py
+    budget_s: 45
+    expect: >-
+      The planner has shown the Gallery Cards, the Scoring Model with its team preview, and the
+      Player Apps with their Gallery and CITE tabs.
+    beats:
+      - id: cards
+        text: >-
+          A MSEL also carries what the other apps need. Gallery Cards are the channels a
+          team's articles appear under, like intel and news.
+      - id: scoring
+        text: >-
+          The scoring model holds the questions CITE asks each team, and the points every
+          answer is worth.
+      - id: apps
+        text: >-
+          Player Apps are the tabs each team gets in Player, the page where players do their
+          work. Gallery and CITE fill in their own addresses.
+        hold_min_s: 1.0
+
+  - id: push
+    title: Pushing to the apps
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/push.py
+    budget_s: 50
+    expect: >-
+      The planner has pushed the MSEL to Player, Gallery and CITE from the Info tab: the push
+      ran to the end, and the Info tab shows the new Player view, Gallery collection and
+      exhibit, and CITE evaluation, all named "Brightwater Ransomware"; no in-cluster URL is on
+      screen.
+    beats:
+      - id: settings
+        text: >-
+          When the plan is ready, the planner picks the apps to set up on the Info tab:
+          Player, Gallery and CITE.
+      - id: push
+        text: >-
+          Push Integrations builds them from the MSEL, one app after another.
+      - id: done
+        text: >-
+          Seconds later, the MSEL links to a new Player view, a Gallery collection and
+          exhibit, and a CITE evaluation, all ready for the exercise.
+        hold_min_s: 1.5
+
+  - id: gallery
+    title: The result in Gallery
+    kind: app
+    app: gallery
+    login: planner
+    start_url: /admin
+    script: scenes/gallery.py
+    budget_s: 30
+    expect: >-
+      Gallery's admin page lists the pushed collection "Brightwater Ransomware"; the planner
+      has opened it and shown its cards and its four articles, the MSEL's Gallery injects.
+    beats:
+      - id: collection
+        text: >-
+          In Gallery, where teams follow the exercise's news, the new collection already holds
+          the MSEL's three cards.
+      - id: articles
+        text: >-
+          Every Gallery inject is now an article. Gallery releases each one at its move.
+        hold_min_s: 1.5
+
+  - id: exercise
+    title: During and after the exercise
+    kind: app
+    app: blueprint
+    login: planner
+    start_url: /build?msel=dbc792de-02c4-5e36-b6f9-387323d3b9e1
+    script: scenes/exercise.py
+    budget_s: 50
+    expect: >-
+      The Exercise View shows the injects by move with their summaries; the planner has
+      opened the Info tab's Download menu (json and xlsx).
+    beats:
+      - id: view
+        text: >-
+          During the exercise, facilitators follow the Exercise View. They see the same
+          timeline, with a summary of what each team should receive.
+      - id: record
+        text: >-
+          Afterwards, the MSEL records what went out, when, and to whom. You download it as a
+          spreadsheet for the after-action review.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars: {app: Blueprint}
+        text: >-
+          To learn more about Blueprint and the other Crucible apps, see the Crucible
+          documentation.
+        hold_min_s: 4

@@ -1,0 +1,8 @@
+/* Camera CSS for Player (recorder.app_css; docs/video-authoring.md, "Camera CSS").
+   The recorder adds it to every frame of a Player take, so it also reaches the apps that
+   Player embeds as tabs. Workarounds for layout bugs only, not a restyle. */
+
+/* Upstream: Gallery's card source label is nowrap with an ellipsis. In Player's Gallery tab
+   (a 1286 px frame) the cards are 300 px wide, so "Allegheny Regional Cyber Response Team"
+   is cut to "Allegheny Regional Cyber Response ...". Let it wrap. */
+app-archive .card-meta .source-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }

@@ -1,0 +1,71 @@
+# Written form -> spoken form, applied to narration before synthesis only (captions and the
+# transcript keep the written text).
+#
+# Rules (implemented by demo_videos.narrate):
+# - matches are case-sensitive and on word boundaries;
+# - longest written form first, so "HSM-HMI-02" wins over "HMI";
+# - the spoken form may use misaki inline phonemes: [word](/phonemes/).
+pronunciations:
+  # Crucible
+  CITE: sight
+  MSEL: measle
+  MSELs: measles
+  GHOSTS: ghosts
+  # TopoMojo: TOE-poh-moh-joh, one word, primary stress on TOE and a secondary on MOH, the
+  # other two o's unstressed (long o, misaki's O). Every syllable stressed (the old two-word
+  # form tˈOpˌO mˈOʤˌO, or the respelling "Toe-poe-mo-joe") sounds choppy, like four words
+  # (reviewer, 2026-12-21). Primary stress on MOH instead (tˌOpOmˈOʤO) was heard as "Toppo
+  # Mojo"; this form is heard as "TopoMojo" (test_pronunciations.py, ASR check).
+  TopoMojo: "[TopoMojo](/tˈOpOmˌOʤO/)"
+  TopoMojo's: "[TopoMojo's](/tˈOpOmˌOʤOz/)"
+  Gameboard: Game board
+  Steamfitter: Steam fitter
+  Grayspace: Gray space
+  GraySpace: Gray space
+  GraySpace's: Gray space's
+  # GraySpace's networking terms, letter by letter (only the GraySpace video says them)
+  OSPF: O S P F
+  BGP: B G P
+  ASN: A S N
+  ISP: I S P
+  ISPs: I S Pees  # like NPCs: "I S Ps" would come out "I S P S"
+  ISP's: I S Pees
+  TLD: T L D
+  Keycloak: Key cloak
+  Terraform: Terra form
+  OIDC: O I D C
+  NPC: N P C
+  NPCs: N P Cees  # "N P Cs" came out "N P C S"
+  # VM: explicit phonemes, one word with the stress on "em", as Kokoro says "TV" (tˌivˈi).
+  # "vee em" came out as two stressed words (vˈi ˈɛm) with a space token between them:
+  # 125-150 ms from "vee" to "em" instead of 75-100 ms (vm-pronunciation, docs/video-authoring.md).
+  VM: "[VM](/vˌiˈɛm/)"
+  VMs: "[VMs](/vˌiˈɛmz/)"
+  VM's: "[VM's](/vˌiˈɛmz/)"
+  SSH: S S H
+  # Scenario
+  Monongahela: "[Monongahela](/mənˌɑŋɡəhˈilə/)"
+  Allegheny: "[Allegheny](/ˌæləɡˈAni/)"
+  HMI: H M I
+  HMIs: H M eyes  # "H M Is" came out "H M is"
+  OT: O T
+  SOC: sock
+  BF-HMI-01: B F H M I zero one
+  HSM-HMI-02: H S M H M I zero two
+  HIST-01: hist zero one
+  LockHarbor: Lock Harbor
+  # GHOSTS
+  ENG-WS-03: E N G W S zero three
+  UTC: U T C
+  PLC: P L C
+  # GHOSTS NPCs (Kokoro's fallback says KAY-shuh and PRIH-yuh)
+  Keisha: "[Keisha](/kˈiʃə/)"
+  Priya: "[Priya](/pɹˈijə/)"
+  Priya's: "[Priya's](/pɹˈijəz/)"
+  # TopoMojo's words (the name itself is under Crucible, above)
+  gamespace: game space
+  gamespaces: game spaces
+  Gamespace: Game space
+  ID: I D
+  # Gameboard
+  CSV: C S V

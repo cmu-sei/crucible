@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Entry slate for an app that works alongside Crucible rather than being part of it
+     (GraySpace): slides/entry.html with one line changed, "<app> works alongside the Crucible
+     framework". Vars: app (required). footer (from video.yaml) is added by the assembler.
+     A scoped shared file (render.SCOPED_SHARED): only the videos that use it hash it, so adding
+     it left every other video's content hash as it was. -->
+<html lang="en"><head><meta charset="utf-8"><title>{{app}} works alongside the Crucible framework</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="entry">
+<div class="logo-box a-fade"><img src="sei/assets/Software_Engineering_Institute_Unitmark_Stacked_White.png" alt="Carnegie Mellon University Software Engineering Institute"></div>
+<div class="frame">
+  <img class="crucible a-rise" src="logos/crucible.svg" alt="Crucible logo">
+  <p class="wordmark a-rise" style="animation-delay: 0.2s">Crucible</p>
+  <div class="rule a-grow" style="animation-delay: 0.6s"></div>
+  <p class="line a-rise" style="animation-delay: 0.8s"><strong>{{app}}</strong> works alongside the Crucible framework</p>
+</div>
+<div class="footer"><div class="left">{{#footer}}<span>{{footer}}</span>{{/footer}}</div></div>
+</body></html>

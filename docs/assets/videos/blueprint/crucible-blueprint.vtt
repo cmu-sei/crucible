@@ -1,0 +1,238 @@
+WEBVTT
+
+00:00:01.410 --> 00:00:05.660
+Blueprint is part of Crucible,
+a framework for running cyber exercises.
+
+00:00:06.082 --> 00:00:08.306
+A planning team writes
+the whole exercise here,
+
+00:00:08.306 --> 00:00:10.977
+together, and then sets
+up the apps that run it.
+
+00:00:13.710 --> 00:00:17.240
+Planners call the plan a MSEL,
+a master scenario events list.
+
+00:00:17.240 --> 00:00:21.590
+An inject is one event that reaches a
+team, like an email or a news story.
+
+00:00:21.590 --> 00:00:24.275
+Moves are the stages the
+exercise runs through.
+
+00:00:26.967 --> 00:00:29.133
+Here's a ransomware
+exercise at Brightwater
+
+00:00:29.133 --> 00:00:31.237
+Steel Works, a fictional steel mill.
+
+00:00:31.237 --> 00:00:33.340
+The planner is on the
+Info tab, which shows
+
+00:00:33.340 --> 00:00:35.697
+the MSEL's name and a short description.
+
+00:00:36.167 --> 00:00:40.482
+You set the exercise day here too:
+when it starts and how many hours it runs.
+
+00:00:41.020 --> 00:00:44.310
+Contributors write the plan,
+and Blueprint groups them in units.
+
+00:00:44.310 --> 00:00:46.835
+This unit has a planner and a facilitator.
+
+00:00:47.315 --> 00:00:49.655
+Each contributor gets roles on the MSEL.
+
+00:00:49.655 --> 00:00:50.655
+The planner owns it.
+
+00:00:50.655 --> 00:00:53.875
+The facilitator can edit
+injects and change the moves.
+
+00:00:56.543 --> 00:00:58.373
+The Teams tab lists who takes part.
+
+00:00:58.373 --> 00:01:02.798
+Response teams work the incident, and
+an exercise control team runs the day.
+
+00:01:03.210 --> 00:01:05.478
+Each team also has a
+team type for CITE, the
+
+00:01:05.478 --> 00:01:08.145
+app where teams assess
+an incident's impact.
+
+00:01:08.610 --> 00:01:12.039
+Organizations are the outside
+voices that send injects, such
+
+00:01:12.039 --> 00:01:15.640
+as a head office, a vendor,
+a local paper or an insurer.
+
+00:01:18.300 --> 00:01:20.580
+Moves split the exercise into stages.
+
+00:01:20.580 --> 00:01:24.775
+Here a briefing comes first, then
+detection, containment and recovery.
+
+00:01:25.248 --> 00:01:28.143
+Each move starts at an offset
+from the start of the exercise.
+
+00:01:28.143 --> 00:01:30.433
+Recovery begins six hours in.
+
+00:01:33.067 --> 00:01:35.237
+The Scenario Events tab is the timeline.
+
+00:01:35.237 --> 00:01:37.673
+Blueprint groups injects
+by move, each with
+
+00:01:37.673 --> 00:01:40.452
+a time, a sender and the teams it goes to.
+
+00:01:40.887 --> 00:01:42.982
+Times count from the
+start of the exercise.
+
+00:01:42.982 --> 00:01:45.487
+One click shows them on the clock instead.
+
+00:01:45.943 --> 00:01:48.753
+The delivery method says how
+an inject reaches a team.
+
+00:01:48.753 --> 00:01:52.273
+Some go to Gallery, the app where
+teams read news and reports.
+
+00:01:52.273 --> 00:01:56.573
+Others arrive by email, by phone,
+or from a facilitator in person.
+
+00:01:57.077 --> 00:02:00.107
+The planner opens one of the
+injects that goes to Gallery.
+
+00:02:00.543 --> 00:02:04.867
+The Gallery Article tab holds what the
+article shows: a summary, the full text,
+
+00:02:04.867 --> 00:02:09.208
+and further down, its source and its
+card, the channel it appears under.
+
+00:02:09.743 --> 00:02:12.943
+Another inject should come as
+a phone call, not an email.
+
+00:02:12.943 --> 00:02:15.823
+The planner changes its
+delivery method and saves.
+
+00:02:16.243 --> 00:02:20.098
+The timeline shows the change straight
+away, for everyone writing the plan.
+
+00:02:22.748 --> 00:02:25.148
+A MSEL also carries what
+the other apps need.
+
+00:02:25.148 --> 00:02:27.231
+Gallery Cards are the channels a team's
+
+00:02:27.231 --> 00:02:29.928
+articles appear under,
+like intel and news.
+
+00:02:30.333 --> 00:02:32.619
+The scoring model holds
+the questions CITE asks
+
+00:02:32.619 --> 00:02:35.353
+each team, and the points
+every answer is worth.
+
+00:02:35.910 --> 00:02:37.976
+Player Apps are the tabs each team gets in
+
+00:02:37.976 --> 00:02:40.440
+Player, the page where
+players do their work.
+
+00:02:40.440 --> 00:02:42.870
+Gallery and CITE fill
+in their own addresses.
+
+00:02:45.467 --> 00:02:48.184
+When the plan is ready,
+the planner picks the apps to
+
+00:02:48.184 --> 00:02:51.097
+set up on the Info tab:
+Player, Gallery and CITE.
+
+00:02:51.658 --> 00:02:55.523
+Push Integrations builds them from
+the MSEL, one app after another.
+
+00:02:56.007 --> 00:02:59.815
+Seconds later, the MSEL links to a
+new Player view, a Gallery collection
+
+00:02:59.815 --> 00:03:03.547
+and exhibit, and a CITE evaluation,
+all ready for the exercise.
+
+00:03:06.220 --> 00:03:09.024
+In Gallery, where teams follow
+the exercise's news, the
+
+00:03:09.024 --> 00:03:12.075
+new collection already holds
+the MSEL's three cards.
+
+00:03:12.540 --> 00:03:14.815
+Every Gallery inject is now an article.
+
+00:03:14.815 --> 00:03:17.170
+Gallery releases each one at its move.
+
+00:03:19.787 --> 00:03:23.132
+During the exercise, facilitators
+follow the Exercise View.
+
+00:03:23.132 --> 00:03:26.927
+They see the same timeline, with a
+summary of what each team should receive.
+
+00:03:27.410 --> 00:03:31.160
+Afterwards, the MSEL records
+what went out, when, and to whom.
+
+00:03:31.160 --> 00:03:34.305
+You download it as a spreadsheet
+for the after-action review.
+
+00:03:37.077 --> 00:03:39.229
+To learn more about
+Blueprint and the other
+
+00:03:39.229 --> 00:03:41.932
+Crucible apps, see the
+Crucible documentation.

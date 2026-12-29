@@ -1,0 +1,193 @@
+/* Demo video slide theme: the SEI reveal.js theme (sei/upstream/sei.css) ported to standalone
+   1920x1080 pages: its palette, type and layout, nothing else.
+
+   Sizes: the SEI theme is composed on a 1280x720 canvas; here everything is 1.5x its design
+   value (one design pixel = 1.5 px), rounded, and type is a little larger where a video
+   needs it. Colours come only from the SEI palette below. Motion is limited to short fades
+   and short slides; the renderer frame-steps every CSS animation (pipeline/demo-videos/
+   slides.py), so use CSS animations, never transitions. Nothing is fetched from the network:
+   the font and logos are under sei/. */
+@font-face {
+  font-family: "Open Sans";
+  src: url("sei/fonts/OpenSans-latin-wght.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+}
+:root {
+  /* SEI palette (sei/upstream/SEI-BRAND-COLORS.md) */
+  --cmu-red: #C41230;          /* Carnegie Red: primary accent */
+  --cmu-black: #000000;
+  --cmu-iron-gray: #6D6E71;    /* secondary text, footer */
+  --cmu-gold: #FDB516;         /* links on the red closing slide */
+  --cmu-white: #FFFFFF;
+  --cmu-title-bg: #EAEAEA;     /* title-slide grey */
+  --cmu-steel-gray-light: #E0E0E0;
+  --logo-box-bg: #BEBEBE;      /* the content-slide logo box, as in sei.css */
+
+  /* layout, at 1920x1080 */
+  --pad-x: 96px;               /* sei.css 64 */
+  --right-panel-w: 505px;      /* 26.3%, title slide */
+  --logo-box: 300px;           /* sei.css 200 */
+  --footer-h: 96px;            /* sei.css 64 */
+
+  /* fixed SEI branding (sei.css --sei-tagline, footer copyright) */
+  --sei-tagline: "Advancing Software for National Security";
+  --deck-year: "2026";
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+body {
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 400;
+  color: var(--cmu-black);
+  background: var(--cmu-white);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+h1, h2, p, ul { margin: 0; }
+
+/* ── footer: SEI three-zone footer, without the distribution statement ──
+   left: the video's footer line (if any) over the copyright; centre: the SEI tagline */
+.footer {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--footer-h);
+  padding: 20px var(--pad-x) 0; display: flex; align-items: flex-start;
+  font-size: 20px; line-height: 1.25; color: var(--cmu-iron-gray); z-index: 20;
+}
+.footer .left { flex: 1; white-space: nowrap; }   /* keep the footer line short: one line, at most ~60 characters */
+.footer .left span { display: block; }
+.footer .left::after { content: "\00A9  " var(--deck-year) " Carnegie Mellon University"; display: block; }
+.footer::after { content: var(--sei-tagline); flex: 0 0 auto; white-space: nowrap; padding: 0 48px; text-align: center; font-weight: 700; font-size: 1.15em; }
+.footer::before { content: ""; flex: 1; order: 3; }   /* empty right zone keeps the tagline centred */
+
+/* ── motion: fades and short slides, staggered with animation-delay ── */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.a-rise { opacity: 0; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.a-slide { opacity: 0; animation: slide-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }  /* sei.css fragment slide-in-left */
+.a-grow { transform: scaleX(0); transform-origin: left center; animation: grow 0.5s cubic-bezier(0.3, 0.6, 0.2, 1) forwards; }
+.a-fade { opacity: 0; animation: fade 0.6s ease-out forwards; }
+
+/* ── title card: SEI .slide-title ──
+   grey field; right panel: red CMU/SEI square unitmark over the tartan wave; red title */
+body.title { background: var(--cmu-title-bg); }
+.title .panel { position: absolute; top: 0; right: 0; bottom: 0; width: var(--right-panel-w); background: #0a1628; }
+.title .panel .wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom center; }
+.title .panel .mark {
+  position: absolute; top: 0; left: 0; width: 100%; height: 46%; display: block;
+  background: var(--cmu-red); border-bottom: 4px solid var(--cmu-steel-gray-light);
+}
+.title .frame {
+  position: absolute; top: 0; bottom: var(--footer-h); left: var(--pad-x);
+  right: calc(var(--right-panel-w) + var(--pad-x));
+  display: flex; flex-direction: column; justify-content: center;
+}
+.title .kicker { font-size: 36px; color: var(--cmu-iron-gray); margin-bottom: 20px; }
+.title h1 { font-size: 128px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: var(--cmu-red); }
+.title .tagline { font-size: 46px; line-height: 1.3; margin-top: 36px; max-width: 1150px; }
+.title .footer { right: var(--right-panel-w); }
+.title .footer::before { display: none; }                      /* narrower: copyright left, tagline right */
+.title .footer::after { padding-right: 0; }
+
+/* ── intro slide: SEI standard content slide ──
+   white, grey logo box upper right, black heading, red-marked bullets */
+.intro .logo-box {
+  position: absolute; top: 0; right: 0; width: var(--logo-box); height: var(--logo-box);
+  background: var(--logo-box-bg); display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.intro .logo-box img { width: 70%; height: auto; display: block; }
+.intro .frame {
+  position: absolute; top: 120px; left: var(--pad-x);
+  right: calc(var(--logo-box) + 48px); bottom: calc(var(--footer-h) + 24px);
+}
+.intro .kicker { font-size: 34px; color: var(--cmu-iron-gray); margin-bottom: 14px; }
+.intro h1 { font-size: 76px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 96px; }
+.intro ul { list-style: none; padding: 0; }
+.intro li {
+  position: relative; padding-left: 56px; margin-bottom: 48px; max-width: 1400px;
+  font-size: 50px; line-height: 1.3;
+}
+.intro li::before {
+  content: ""; position: absolute; left: 0; top: 0.5em; width: 18px; height: 18px; background: var(--cmu-red);
+}
+.intro li:nth-child(1) { animation-delay: 0.7s; }
+.intro li:nth-child(2) { animation-delay: 1.3s; }
+.intro li:nth-child(3) { animation-delay: 1.9s; }
+
+/* ── closing card: SEI .slide-closing ──
+   Carnegie Red, white text, gold links, the white SEI unitmark; no footer */
+body.closing { background: var(--cmu-red); color: var(--cmu-white); }
+.closing .frame {
+  position: absolute; top: 0; bottom: 260px; left: 160px; right: 160px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.closing .text { font-size: 60px; font-weight: 600; line-height: 1.25; max-width: 1500px; }
+.closing .rule { width: 90px; height: 3px; background: rgba(255, 255, 255, 0.45); margin: 56px 0 48px; }
+.closing ul { list-style: none; padding: 0; }
+.closing li { margin: 0 0 30px; animation-delay: 0.8s; }
+.closing li:nth-child(2) { animation-delay: 1.1s; }
+.closing li:nth-child(3) { animation-delay: 1.4s; }
+.closing .label { display: block; font-size: 40px; font-weight: 700; }
+.closing .url { display: block; font-size: 36px; font-weight: 600; color: var(--cmu-gold); margin-top: 4px; }
+.closing .unitmark { position: absolute; left: 160px; bottom: 110px; width: 600px; height: auto; }
+.closing .footer { display: none; }
+
+/* ── Revision 3: Crucible entry slate, title card logos, Crucible outro ──
+   The Crucible and app logos are the official marks (slides/logos/, SOURCES.md), shown at
+   their own colours and at most 260 px (their native size). */
+
+/* entry slate: white SEI content slide (grey SEI logo box), the Crucible mark centred */
+.entry .logo-box {
+  position: absolute; top: 0; right: 0; width: var(--logo-box); height: var(--logo-box);
+  background: var(--logo-box-bg); display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.entry .logo-box img { width: 70%; height: auto; display: block; }
+.entry .frame {
+  position: absolute; top: 0; left: var(--pad-x); right: var(--pad-x); bottom: var(--footer-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.entry .crucible { width: 260px; height: 260px; display: block; }
+.entry .wordmark { font-size: 112px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; margin-top: 28px; }
+.entry .rule { width: 120px; height: 6px; background: var(--cmu-red); margin: 40px 0 36px; transform-origin: center; }
+.entry .line { font-size: 52px; line-height: 1.3; color: var(--cmu-iron-gray); max-width: 1500px; }
+.entry .line strong { font-weight: 700; color: var(--cmu-red); }
+
+/* title card: the Crucible mark in the kicker, the app's logo beside the app name */
+.title .kicker { display: flex; align-items: center; gap: 18px; }
+.title .kicker .crucible { width: 64px; height: 64px; display: block; }
+.title .name { display: flex; align-items: center; gap: 56px; }
+.title .name .app-logo { width: 240px; height: 240px; flex: 0 0 240px; display: block; }
+.title .name.with-logo h1 { font-size: 136px; font-weight: 600; }
+.title .name.with-logo + .tagline { margin-top: 44px; }
+
+/* outro: the Crucible logo, large and centred on white (the reviewer's choice), over the fixed
+   caption "Crucible Framework": one lockup, the logo dominant (640 px against 64 px type; the drop leaves blank space at the foot of its box, so the caption sits close),
+   no other text, no footer. logos/crucible-large.svg is all vector, so it is sharp at this
+   size (the 260 px rule above is for the official files with bitmaps). The caption is a
+   wordmark in the theme's Open Sans: "Crucible" bold black, "Framework" light iron grey.
+   Entrance: the logo fades and scales in over 0.6 s, then holds; it starts at 0.4 s, so it
+   shows after the assembler's 0.8 s scene fade-in has brought the white up. The caption fades
+   and rises in a short beat after it (0.75 s to 1.25 s). The soft shadow lifts the dark drop
+   off the white; it fades in with it. */
+body.outro { background: var(--cmu-white); }
+.outro .lockup {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.outro .crucible {
+  width: 640px; height: 640px; flex: 0 0 auto;
+  display: block; opacity: 0; transform: scale(0.9);
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.16));
+  animation: outro-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s forwards;
+}
+.outro .caption {
+  margin-top: 4px; font-size: 64px; line-height: 1.1; letter-spacing: 0.01em; white-space: nowrap;
+  opacity: 0; transform: translateY(18px);
+  animation: outro-caption-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s forwards;
+}
+.outro .caption .word-crucible { font-weight: 700; color: var(--cmu-black); }
+.outro .caption .word-framework { font-weight: 300; color: var(--cmu-iron-gray); }
+@keyframes outro-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes outro-caption-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.outro .footer { display: none; }

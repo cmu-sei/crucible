@@ -1,0 +1,248 @@
+# CITE: scoring an incident as a team (docs/storyboards/cite.md). Revision 3 (v2): entry slate,
+# title card with the CITE logo, logo-only outro; narration in general terms.
+# Seeded state (seed/cite.py): the evaluation "Brightwater Ransomware Exercise" at move 1 of 3,
+# the scoring model "Brightwater incident impact" (4 categories, 0-25 points per answer),
+# the teams SOC, Plant OT and Incident Command (one team type, so they share a group average)
+# and Exercise Control (the facilitator, who keeps the official score). Plant OT (32) and
+# Incident Command (24) have submitted move 1, the official move 1 score is 48, and SOC's
+# move 1 is empty: the video scores it. Scenes that need another state set it in setup().
+#
+# The storyboard's order is reshaped: the team's checklist and duties come before scoring
+# (the order a team works in), and the comparison with the group average and the official
+# score comes last, after the facilitator advances the move (a team sees the official score
+# of a move only once the move is over). The "score trend across moves" beat is dropped:
+# only move 1 has scores when the facilitator looks.
+id: cite
+title: "CITE: scoring an incident as a team"
+voice: puck
+output_name: crucible-cite
+budget_total_s: 420
+seed: [cite]
+scenes:
+  - id: title
+    title: CITE
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars:
+          app: CITE
+        text: CITE is part of Crucible, a framework for cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: CITE
+          logo: cite.png
+          tagline: Collaborative Incident Threat Evaluator
+        text: >-
+          Exercise teams use it to rate how serious an incident is, one stage at a time.
+        hold_min_s: 2.5
+
+  - id: intro
+    title: What CITE does
+    kind: slide
+    budget_s: 30
+    beats:
+      - id: purpose
+        template: slides/intro.html
+        vars:
+          kicker: CITE
+          heading: Judge the incident, then compare
+          bullets:
+            - Each team scores the incident's impact, move by move
+            - CITE shows scores next to the group average
+            - Facilitators keep the official score
+        text: >-
+          As the exercise goes on, each team rates how serious the incident is. CITE puts
+          that rating next to the group average and the facilitators' official score.
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: CITE
+          heading: How it fits together
+          bullets:
+            - "Evaluation: one exercise, its teams and moves"
+            - "Scoring model: the questions and their points"
+            - "Submission: a team's answers for one move"
+        text: >-
+          An evaluation is one exercise, with its teams and the stages it runs through,
+          which CITE calls moves. The scoring model holds the questions and what each answer is worth.
+          Teams submit their answers once per move.
+
+  - id: model
+    title: The evaluation and its scoring model
+    kind: app
+    app: cite
+    login: admin
+    start_url: /admin
+    script: scenes/model.py
+    budget_s: 75
+    expect: >-
+      The admin has expanded the evaluation "Brightwater Ransomware Exercise" (its Moves and
+      Teams panels), then the scoring model "Brightwater incident impact" with Show All on,
+      its four scoring categories, and its preview.
+    beats:
+      - id: open
+        text: >-
+          Here's a ransomware exercise at Brightwater Steel Works, a fictional steel mill. The
+          admin opens its evaluation.
+      - id: moves
+        text: >-
+          It runs in three moves: detection, containment and recovery. The list shows which
+          move it's on now.
+      - id: teams
+        text: >-
+          Teams are part of the evaluation. Three response teams score the incident here,
+          including the security operations center, or SOC. Exercise Control is the
+          facilitators' team. They keep the official score.
+      - id: model
+        text: >-
+          Scoring models have their own page. Each evaluation gets its own copy, and the list
+          only shows those copies with Show All on.
+      - id: categories
+        text: >-
+          A model groups its questions into categories. This one has four: functional impact,
+          information impact, safety impact and recoverability.
+      - id: preview
+        text: >-
+          The preview shows the questions the way a team sees them. Every answer is worth a
+          set number of points. A move's score is the total, here a hundred at most.
+        hold_min_s: 2
+
+  - id: dashboard
+    title: A team's checklist and duties
+    kind: app
+    app: cite
+    login: soc-1
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/dashboard.py
+    budget_s: 60
+    expect: >-
+      soc-1's dashboard at move 1 shows the Detection situation; the Actions panel is open
+      with "Pull sign-in logs for OFF-WS-12" checked, and the Duties and Roles panels are open.
+    beats:
+      - id: situation
+        text: >-
+          Here's what a SOC analyst sees. Each move opens with a short situation update: what
+          the team knows at this point in the incident.
+      - id: actions
+        text: >-
+          Actions are the team's checklist for the move. The analyst ticks one off when the team
+          finishes it.
+      - id: duties
+        text: >-
+          Duties say who covers what. Here the team has a lead, a liaison to another team, and
+          a scribe.
+      - id: roles
+        text: >-
+          Roles set what each member can do in CITE. Only a submitter can send in the team's
+          answers.
+        hold_min_s: 1.5
+
+  - id: scoring
+    title: Scoring and submitting
+    kind: app
+    app: cite
+    login: soc-1
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/scoring.py
+    budget_s: 70
+    expect: >-
+      SOC's move 1 scoresheet has one answer per category (8 + 16 + 0 + 16 = 40), the score
+      summary shows Team 40 in Level 1 - Medium, and the submission is Submitted.
+    beats:
+      - id: sheet
+        text: >-
+          The scoresheet asks the same questions. The team shares one sheet and fills it in
+          once per move.
+      - id: pick
+        text: >-
+          For each category, the team picks the answer that fits best. Functional impact is
+          low, at eight points. Information impact goes a step higher, to sixteen.
+      - id: more
+        text: >-
+          Nobody's safety is at risk yet, so that stays at zero. Recoverability is sixteen,
+          because nobody knows yet how long a restore will take.
+      - id: summary
+        text: >-
+          Eight, sixteen, zero and sixteen make forty. The summary on the right calls that
+          total medium, with the group average beside it.
+      - id: submit
+        text: >-
+          The analyst submits. CITE locks the answers, and the team has to reopen them to
+          change anything.
+        hold_min_s: 2
+
+  - id: facilitator
+    title: The facilitator's view
+    kind: app
+    app: cite
+    login: facilitator
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/facilitator.py
+    budget_s: 60
+    expect: >-
+      The facilitator has looked at the move 1 aggregate report (which teams picked which
+      answer) and advanced the evaluation to move 2, Containment.
+    beats:
+      - id: report
+        text: >-
+          Facilitators work from their own team, here Exercise Control. The aggregate report
+          shows how every team answered a move.
+      - id: split
+        text: >-
+          Each answer lists the teams that picked it, so disagreements stand out. On
+          information impact, one team chose a different answer from the other two.
+      - id: advance
+        text: >-
+          When the teams are done, the facilitator advances the evaluation. Every team can
+          then open the next move's situation.
+        hold_min_s: 2
+
+  - id: compare
+    title: The team, the group and the official score
+    kind: app
+    app: cite
+    login: soc-1
+    start_url: /?evaluation=7c851b23-47f5-5798-8bec-f2fd2f99744a&section=dashboard
+    script: scenes/compare.py
+    budget_s: 60
+    expect: >-
+      soc-1 at move 2 has gone back to move 1 on the scoresheet and shown the Team (40), Group
+      Avg (32) and Official (48) views; the score summary shows all three in Level 1 - Medium.
+    beats:
+      - id: move2
+        text: >-
+          Back on the team's dashboard, move two has a new situation: the incident has
+          spread.
+      - id: back
+        text: The analyst goes back to move one on the scoresheet.
+      - id: group
+        text: >-
+          The group average covers all three response teams. It's thirty-two, below this
+          team's forty.
+      - id: official
+        text: >-
+          Now that move one is over, the team can see the official score too. The
+          facilitators scored it forty-eight.
+      - id: gap
+        text: >-
+          The summary puts all three side by side. This team rated the move less severe than
+          the facilitators did. A gap like that belongs in the debrief.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: CITE
+        text: >-
+          To learn more about CITE and the other Crucible apps, see the Crucible
+          documentation.
+        hold_min_s: 4

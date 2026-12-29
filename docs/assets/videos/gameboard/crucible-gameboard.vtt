@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00:01.410 --> 00:00:05.360
+Gameboard is part of Crucible,
+a framework for cyber exercises.
+
+00:00:05.763 --> 00:00:09.583
+It runs competitions and training
+events around hands-on challenges.
+
+00:00:12.230 --> 00:00:15.905
+Each challenge is a lab from
+TopoMojo, Crucible's lab app.
+
+00:00:15.905 --> 00:00:17.885
+Teams work through them
+against the clock, and
+
+00:00:17.885 --> 00:00:20.265
+every point they earn
+lands on the scoreboard.
+
+00:00:20.810 --> 00:00:24.585
+A game is the event itself, with
+its challenges, dates and rules.
+
+00:00:24.585 --> 00:00:28.665
+Players enroll in it as a team,
+and each team plays one timed session.
+
+00:00:31.367 --> 00:00:34.952
+Here's a skills day at Brightwater
+Steel Works, a fictional steel mill.
+
+00:00:34.952 --> 00:00:37.327
+The admin already configured the game.
+
+00:00:37.767 --> 00:00:40.167
+The game center gives a
+heads-up dashboard of game
+
+00:00:40.167 --> 00:00:43.112
+stats, like the best score
+and participation numbers.
+
+00:00:43.533 --> 00:00:45.188
+This game has three challenges.
+
+00:00:45.188 --> 00:00:48.988
+Each one is a lab from TopoMojo,
+and the admin gives it a point value.
+
+00:00:48.988 --> 00:00:51.023
+A harder lab can be worth more.
+
+00:00:51.543 --> 00:00:54.005
+To add another, the
+admin searches TopoMojo's
+
+00:00:54.005 --> 00:00:56.483
+labs by name and adds one to the game.
+
+00:00:56.943 --> 00:01:00.828
+It joins the list with a hundred points,
+which the admin can change here.
+
+00:01:03.492 --> 00:01:04.607
+Over to a player.
+
+00:01:04.607 --> 00:01:08.907
+The game is on the home page, and opening
+it shows the dates and the team size.
+
+00:01:09.343 --> 00:01:12.403
+The player enrolls and becomes
+the captain of a new team.
+
+00:01:12.838 --> 00:01:14.378
+The captain names the team.
+
+00:01:14.378 --> 00:01:17.388
+The admin approves the name
+before other players see it.
+
+00:01:17.910 --> 00:01:19.498
+To bring in a teammate, the captain
+
+00:01:19.498 --> 00:01:21.850
+generates a team-up
+code and sends it over.
+
+00:01:24.515 --> 00:01:27.440
+A second player opens the
+same game and enrolls too.
+
+00:01:27.440 --> 00:01:30.705
+Then they paste in the captain's
+team-up code and join that team.
+
+00:01:31.233 --> 00:01:32.683
+Now they're on one team.
+
+00:01:32.683 --> 00:01:36.888
+The admin has approved the name in the
+meantime, so it shows SOC Day Shift.
+
+00:01:39.577 --> 00:01:41.907
+The team starts their
+competition session and goes to
+
+00:01:41.907 --> 00:01:44.607
+the Gameboard, where they
+play the game's challenges.
+
+00:01:44.607 --> 00:01:47.757
+Each challenge is a circle,
+with its name and points.
+
+00:01:47.757 --> 00:01:50.977
+The captain picks the forensics
+challenge, worth two hundred.
+
+00:01:51.492 --> 00:01:54.047
+Starting it tells TopoMojo
+to deploy a gamespace.
+
+00:01:54.047 --> 00:01:57.577
+That's a private copy of the lab's
+machines, for this team only.
+
+00:01:58.000 --> 00:02:01.465
+The gamespace lists its machines,
+each with a console link.
+
+00:02:01.465 --> 00:02:05.065
+The challenge text gives the team
+its evidence and asks the questions.
+
+00:02:05.500 --> 00:02:08.750
+This challenge gives an excerpt
+of a file audit as its evidence.
+
+00:02:08.750 --> 00:02:13.050
+Each question wants a short answer,
+like a file name, a machine or a time.
+
+00:02:13.050 --> 00:02:14.575
+The captain fills them in.
+
+00:02:15.092 --> 00:02:18.492
+All three are right, so the team
+gets the full two hundred points.
+
+00:02:18.492 --> 00:02:21.172
+The challenge's circle
+on the board turns green.
+
+00:02:23.825 --> 00:02:26.755
+Back with the admin, the
+game center lists every team.
+
+00:02:26.755 --> 00:02:29.690
+The new one is playing now,
+with two hundred points.
+
+00:02:30.105 --> 00:02:33.965
+The team's detail shows a timeline of
+its challenge, from start to finish.
+
+00:02:33.965 --> 00:02:37.555
+From here the admin can extend the
+session or send the team a message.
+
+00:02:38.010 --> 00:02:40.418
+On the scoreboard, SOC
+Day Shift sits fourth,
+
+00:02:40.418 --> 00:02:42.745
+behind three teams with more points.
+
+00:02:45.344 --> 00:02:47.518
+To learn more about
+Gameboard and the other
+
+00:02:47.518 --> 00:02:50.244
+Crucible apps, see the
+Crucible documentation.

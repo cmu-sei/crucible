@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- A stand-in for Keycloak's username/password page, for testing the login helper with no
+     stack. It uses Keycloak's element ids (#username, #password, #kc-login, #input-error).
+     Any username with the password "fixture-password" signs in: it sets the cookie
+     wt_user=<username> and goes to redirect_uri. Anything else shows an error, like Keycloak. -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Sign in to crucible</title>
+<style>
+  body { font: 18px system-ui, sans-serif; background: #f4f4f2; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  form { background: #fff; padding: 32px 40px; border: 1px solid #d5d7da; border-radius: 8px; width: 420px; }
+  input { display: block; width: 100%; font: inherit; padding: 8px; margin: 6px 0 18px; box-sizing: border-box; }
+  #input-error { color: #b3261e; display: block; min-height: 1.4em; }
+</style></head>
+<body>
+<form id="kc-form-login" method="get" action="#">
+  <h1>Sign in to your account</h1>
+  <label for="username">Username or email</label>
+  <input id="username" name="username" autocomplete="off">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password">
+  <span id="input-error" aria-live="polite"></span>
+  <input type="submit" id="kc-login" name="login" value="Sign In">
+</form>
+<script>
+  const params = new URLSearchParams(location.search);
+  document.getElementById("kc-form-login").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value;
+    if (!u || p !== "fixture-password") {
+      document.getElementById("input-error").textContent = "Invalid username or password.";
+      return;
+    }
+    document.cookie = "wt_user=" + encodeURIComponent(u) + "; path=/";
+    setTimeout(() => { location.href = params.get("redirect_uri") || "/"; }, 150);
+  });
+</script>
+</body>
+</html>

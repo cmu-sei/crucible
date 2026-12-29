@@ -1,0 +1,173 @@
+# Rendered by deploy/grayspace/render.sh: helm template grayspace charts/grayspace --skip-tests
+# -f values.yaml, cmu-sei/helm-charts at 853cc9324a78 (chart 1.0.0, image cmusei/grayspace:1.1.1),
+# without the chart's Secret (see environment.sh). Do not edit: patch in kustomization.yaml.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: grayspace
+  labels:
+    helm.sh/chart: grayspace-1.0.0
+    app.kubernetes.io/name: grayspace
+    app.kubernetes.io/instance: grayspace
+    app.kubernetes.io/version: 1.1.1
+    app.kubernetes.io/managed-by: Helm
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grayspace-data
+  labels:
+    helm.sh/chart: grayspace-1.0.0
+    app.kubernetes.io/name: grayspace
+    app.kubernetes.io/instance: grayspace
+    app.kubernetes.io/version: 1.1.1
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grayspace
+  labels:
+    helm.sh/chart: grayspace-1.0.0
+    app.kubernetes.io/name: grayspace
+    app.kubernetes.io/instance: grayspace
+    app.kubernetes.io/version: 1.1.1
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app.kubernetes.io/name: grayspace
+    app.kubernetes.io/instance: grayspace
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grayspace
+  labels:
+    helm.sh/chart: grayspace-1.0.0
+    app.kubernetes.io/name: grayspace
+    app.kubernetes.io/instance: grayspace
+    app.kubernetes.io/version: 1.1.1
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: grayspace
+      app.kubernetes.io/instance: grayspace
+  template:
+    metadata:
+      annotations:
+        checksum/config: d19a3ba0a4f4ea882984fd1f236d870ab5a4d8a01432ce5ba421dce4e9433306
+      labels:
+        app.kubernetes.io/name: grayspace
+        app.kubernetes.io/instance: grayspace
+    spec:
+      serviceAccountName: grayspace
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      securityContext: {}
+      initContainers:
+      - name: settings
+        image: cmusei/grayspace:1.1.1
+        imagePullPolicy: IfNotPresent
+        command:
+        - bash
+        - -ec
+        - "for f in /existing-secret/*; do\n    if [ -f \"$f\" ]; then\n        cp -L \"$f\" /settings/\n\
+          \        chmod 0400 \"/settings/${f##*/}\"\n    fi\ndone\n"
+        securityContext:
+          runAsUser: 0
+        volumeMounts:
+        - name: existing-secret
+          mountPath: /existing-secret
+          readOnly: true
+        - name: env-secret
+          mountPath: /settings
+      containers:
+      - name: grayspace
+        securityContext: {}
+        image: cmusei/grayspace:1.1.1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+          successThreshold: 1
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+          successThreshold: 1
+        startupProbe:
+          httpGet:
+            path: /health
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 60
+          successThreshold: 1
+        resources:
+          limits:
+            memory: 1536Mi
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: config
+          mountPath: /config
+          readOnly: true
+        - name: env-secret
+          mountPath: /etc/grayspace/env
+          readOnly: true
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: grayspace-data
+      - name: config
+        projected:
+          defaultMode: 256
+          sources:
+          - secret:
+              name: grayspace
+              items:
+              - key: environment
+                path: environment
+      - name: existing-secret
+        secret:
+          secretName: grayspace-settings
+          defaultMode: 256
+      - name: env-secret
+        emptyDir:
+          medium: Memory

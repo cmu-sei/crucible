@@ -1,0 +1,2350 @@
+{
+  "format": 1,
+  "video": "platform",
+  "output": "crucible-platform.mp4",
+  "duration_s": 372.7333,
+  "fps": 30,
+  "scenes": [
+    {
+      "scene": "opening",
+      "kind": "slide",
+      "title": "Crucible",
+      "take": null,
+      "out_start": 0.0,
+      "out_end": 38.0333
+    },
+    {
+      "scene": "blueprint-injects",
+      "kind": "app",
+      "title": "Plan, in Blueprint",
+      "take": "20261222T183722Z-748fa6",
+      "out_start": 38.0333,
+      "out_end": 58.2,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0",
+          "commit": "815bdcb8f4d6bc95c10e56bb13a2111673e48bf0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0",
+          "commit": "e2a0d25f550923808a85a5a1ff74fef0c23c52aa"
+        },
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
+    },
+    {
+      "scene": "blueprint-push",
+      "kind": "app",
+      "title": "Plan, in Blueprint",
+      "take": "20261222T183753Z-048448",
+      "out_start": 58.2,
+      "out_end": 73.7667,
+      "cut_from": {
+        "Blueprint.Api": {
+          "tag": "1.10.0",
+          "commit": "815bdcb8f4d6bc95c10e56bb13a2111673e48bf0"
+        },
+        "Blueprint.Ui": {
+          "tag": "1.12.0",
+          "commit": "e2a0d25f550923808a85a5a1ff74fef0c23c52aa"
+        },
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
+    },
+    {
+      "scene": "caster-workspaces",
+      "kind": "app",
+      "title": "Build, in Caster",
+      "take": "20261222T183823Z-25bce6",
+      "out_start": 73.7667,
+      "out_end": 100.7333,
+      "cut_from": {
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        }
+      }
+    },
+    {
+      "scene": "alloy-launch",
+      "kind": "app",
+      "title": "Launch, in Alloy",
+      "take": "20261222T183903Z-a9880a",
+      "out_start": 100.7333,
+      "out_end": 141.8,
+      "cut_from": {
+        "Alloy.Api": {
+          "tag": "3.8.2",
+          "commit": "36a2a7e8e256f7319b72c8ea54c1fef31b5e83f1"
+        },
+        "Alloy.Ui": {
+          "tag": "3.6.1",
+          "commit": "502bb99dbf74885880258d9e492caaad41f5d696"
+        },
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
+    },
+    {
+      "scene": "player-exercise-day",
+      "kind": "app",
+      "title": "Run, in Player",
+      "take": "20261222T184034Z-ab64e6",
+      "out_start": 141.8,
+      "out_end": 160.8667,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        },
+        "Caster.Api": {
+          "tag": "3.9.0",
+          "commit": "8bc9413452fe3f452e0ccc4435a7c45e5148c012"
+        },
+        "Caster.Ui": {
+          "tag": "3.10.0",
+          "commit": "fc68b3d66d25b43775430b5df186b99864ce8540"
+        },
+        "Console.Ui": {
+          "tag": "3.7.1",
+          "commit": "58f7386fcdc80aadc347cb373b98bb59921b9b8e"
+        },
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        },
+        "Player.Api": {
+          "tag": "3.11.1",
+          "commit": "e8f82702a4e3e3f84e38df98ebdcbde365925e87"
+        },
+        "Player.Ui": {
+          "tag": "3.8.1",
+          "commit": "fb6557e39a4c5b65cd81c46cbf9e2820670ed107"
+        },
+        "Vm.Api": {
+          "tag": "3.14.1",
+          "commit": "8625f27c40d1aa6701304a7c1d0b800358c80352"
+        },
+        "Vm.Ui": {
+          "tag": "3.10.1",
+          "commit": "860b60dc84969d9a74fe83359a68d3d0807a2c07"
+        }
+      }
+    },
+    {
+      "scene": "ghosts-npcs",
+      "kind": "app",
+      "title": "Background, in GHOSTS",
+      "take": "20261222T184320Z-9fa3e7",
+      "out_start": 160.8667,
+      "out_end": 179.5333,
+      "cut_from": {
+        "GHOSTS": {
+          "tag": "9.9.2",
+          "commit": "cbe18cd48d306f74fc813f002ada9bef6846224c"
+        }
+      }
+    },
+    {
+      "scene": "ghosts-activity",
+      "kind": "app",
+      "title": "Background, in GHOSTS",
+      "take": "20261222T184350Z-81ea30",
+      "out_start": 179.5333,
+      "out_end": 192.8667,
+      "cut_from": {
+        "GHOSTS": {
+          "tag": "9.9.2",
+          "commit": "cbe18cd48d306f74fc813f002ada9bef6846224c"
+        }
+      }
+    },
+    {
+      "scene": "steamfitter-run",
+      "kind": "app",
+      "title": "Injects, in Steamfitter and Gallery",
+      "take": "20261222T184416Z-9d6b2f",
+      "out_start": 192.8667,
+      "out_end": 216.9667,
+      "cut_from": {
+        "Steamfitter.Api": {
+          "tag": "3.11.3",
+          "commit": "bb3b6363c94c544f9e9ff6f72824bc6a118ad3ce"
+        },
+        "Steamfitter.Ui": {
+          "tag": "3.12.1",
+          "commit": "bd053bba4b5272a1eb6be37848651fbf9afd3962"
+        }
+      }
+    },
+    {
+      "scene": "gallery-wall",
+      "kind": "app",
+      "title": "Injects, in Steamfitter and Gallery",
+      "take": "20261222T184457Z-e60bef",
+      "out_start": 216.9667,
+      "out_end": 234.5667,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        }
+      }
+    },
+    {
+      "scene": "cite-scoring",
+      "kind": "app",
+      "title": "Assess, in CITE",
+      "take": "20261221T194403Z-fd5e91",
+      "out_start": 234.5667,
+      "out_end": 255.1667,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
+    },
+    {
+      "scene": "cite-facilitator",
+      "kind": "app",
+      "title": "Assess, in CITE",
+      "take": "20261221T194441Z-a08c17",
+      "out_start": 255.1667,
+      "out_end": 272.6667,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
+    },
+    {
+      "scene": "gallery-advance",
+      "kind": "app",
+      "title": "Assess, in CITE",
+      "take": "20261222T184521Z-df970e",
+      "out_start": 272.6667,
+      "out_end": 284.9333,
+      "cut_from": {
+        "Gallery.Api": {
+          "tag": "1.13.1",
+          "commit": "49e95af68cd57b5e366432c291576c09e4708536"
+        },
+        "Gallery.Ui": {
+          "tag": "1.14.1",
+          "commit": "1bf4d82c2eacaf094aceec6315493be7647580c6"
+        }
+      }
+    },
+    {
+      "scene": "cite-compare",
+      "kind": "app",
+      "title": "After action, in CITE",
+      "take": "20261221T194531Z-313c74",
+      "out_start": 284.9333,
+      "out_end": 310.5667,
+      "cut_from": {
+        "CITE.Api": {
+          "tag": "1.14.1",
+          "commit": "0660ade99ad95833f0cdd749949551bcfa2c2205"
+        },
+        "CITE.Ui": {
+          "tag": "1.14.1",
+          "commit": "8e9ab20bbbfdde81ba899303c13d608d9b83035b"
+        }
+      }
+    },
+    {
+      "scene": "topomojo-challenge",
+      "kind": "app",
+      "title": "Train, in TopoMojo and Gameboard",
+      "take": "20261221T194609Z-853e5e",
+      "out_start": 310.5667,
+      "out_end": 323.6667,
+      "cut_from": {
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        }
+      }
+    },
+    {
+      "scene": "gameboard-play",
+      "kind": "app",
+      "title": "Train, in TopoMojo and Gameboard",
+      "take": "20261222T184541Z-0fec27",
+      "out_start": 323.6667,
+      "out_end": 344.2,
+      "cut_from": {
+        "Gameboard": {
+          "tag": "3.36.1",
+          "commit": "ac00081ef55f9e1f44e0654c836677dafedf864a"
+        },
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        },
+        "gameboard-ui": {
+          "tag": "3.36.0",
+          "commit": "ab8544ad5e82f7b262ab039316d44baf4afa5a43"
+        }
+      }
+    },
+    {
+      "scene": "gameboard-scoreboard",
+      "kind": "app",
+      "title": "Train, in TopoMojo and Gameboard",
+      "take": "20261222T184621Z-dad74d",
+      "out_start": 344.2,
+      "out_end": 351.4667,
+      "cut_from": {
+        "Gameboard": {
+          "tag": "3.36.1",
+          "commit": "ac00081ef55f9e1f44e0654c836677dafedf864a"
+        },
+        "TopoMojo": {
+          "tag": "2.13.0",
+          "commit": "a16ec61ba463cdaf1a9c68eabe6f264bdd670dfe"
+        },
+        "TopoMojo-ui": {
+          "tag": "2.9.0",
+          "commit": "d181974430bb73b78cad806d1fa09d414fbf4121"
+        },
+        "gameboard-ui": {
+          "tag": "3.36.0",
+          "commit": "ab8544ad5e82f7b262ab039316d44baf4afa5a43"
+        }
+      }
+    },
+    {
+      "scene": "close",
+      "kind": "slide",
+      "title": "Learn more",
+      "take": null,
+      "out_start": 351.4667,
+      "out_end": 372.7333
+    }
+  ],
+  "segments": [
+    {
+      "out_start": 0.0,
+      "out_end": 11.8667,
+      "scene": "opening",
+      "beat": "entry",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 11.8667,
+      "speed": 1.0
+    },
+    {
+      "out_start": 11.8667,
+      "out_end": 12.3667,
+      "scene": "opening",
+      "beat": "exercise",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 12.3667,
+      "out_end": 28.5333,
+      "scene": "opening",
+      "beat": "exercise",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.5,
+      "src_end": 16.6667,
+      "speed": 1.0
+    },
+    {
+      "out_start": 28.5333,
+      "out_end": 29.0333,
+      "scene": "opening",
+      "beat": "phases",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 29.0333,
+      "out_end": 38.0333,
+      "scene": "opening",
+      "beat": "phases",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.5,
+      "src_end": 9.5,
+      "speed": 1.0
+    },
+    {
+      "out_start": 38.0333,
+      "out_end": 58.2,
+      "scene": "blueprint-injects",
+      "beat": "list",
+      "kind": "footage",
+      "take": "20261222T183722Z-748fa6",
+      "src_start": 0.011,
+      "src_end": 20.585,
+      "speed": 1.0202,
+      "beat_src_start": 0.011
+    },
+    {
+      "out_start": 58.2,
+      "out_end": 63.8667,
+      "scene": "blueprint-push",
+      "beat": "settings",
+      "kind": "footage",
+      "take": "20261222T183753Z-048448",
+      "src_start": 0.005,
+      "src_end": 7.2215,
+      "speed": 1.2735,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 63.8667,
+      "out_end": 64.1333,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 64.1333,
+      "out_end": 66.1333,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "footage",
+      "take": "20261222T183753Z-048448",
+      "src_start": 7.8277,
+      "src_end": 9.8277,
+      "speed": 1.0,
+      "beat_src_start": 7.561
+    },
+    {
+      "out_start": 66.1333,
+      "out_end": 66.6333,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 66.6333,
+      "out_end": 68.3333,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "footage",
+      "take": "20261222T183753Z-048448",
+      "src_start": 12.171,
+      "src_end": 13.871,
+      "speed": 1.0,
+      "beat_src_start": 7.561
+    },
+    {
+      "out_start": 68.3333,
+      "out_end": 68.8333,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 68.8333,
+      "out_end": 72.7667,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "footage",
+      "take": "20261222T183753Z-048448",
+      "src_start": 15.912,
+      "src_end": 19.833,
+      "speed": 1.0,
+      "beat_src_start": 7.561
+    },
+    {
+      "out_start": 72.7667,
+      "out_end": 73.7667,
+      "scene": "blueprint-push",
+      "beat": "push",
+      "kind": "hold",
+      "take": "20261222T183753Z-048448",
+      "src_start": 19.7997,
+      "src_end": 19.7997,
+      "speed": 0.0,
+      "beat_src_start": 7.561
+    },
+    {
+      "out_start": 73.7667,
+      "out_end": 85.9667,
+      "scene": "caster-workspaces",
+      "beat": "list",
+      "kind": "footage",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 0.004,
+      "src_end": 12.191,
+      "speed": 1.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 85.9667,
+      "out_end": 87.9,
+      "scene": "caster-workspaces",
+      "beat": "list",
+      "kind": "hold",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 12.1577,
+      "src_end": 12.1577,
+      "speed": 0.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 87.9,
+      "out_end": 88.1667,
+      "scene": "caster-workspaces",
+      "beat": "vars",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 88.1667,
+      "out_end": 88.6,
+      "scene": "caster-workspaces",
+      "beat": "vars",
+      "kind": "footage",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 12.6418,
+      "src_end": 13.3743,
+      "speed": 1.6905,
+      "beat_src_start": 12.191
+    },
+    {
+      "out_start": 88.6,
+      "out_end": 89.1,
+      "scene": "caster-workspaces",
+      "beat": "vars",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 89.1,
+      "out_end": 92.9667,
+      "scene": "caster-workspaces",
+      "beat": "vars",
+      "kind": "footage",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 15.6903,
+      "src_end": 22.2268,
+      "speed": 1.6905,
+      "beat_src_start": 12.191
+    },
+    {
+      "out_start": 92.9667,
+      "out_end": 93.2333,
+      "scene": "caster-workspaces",
+      "beat": "compare",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 93.2333,
+      "out_end": 94.6,
+      "scene": "caster-workspaces",
+      "beat": "compare",
+      "kind": "footage",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 22.981,
+      "src_end": 24.6057,
+      "speed": 1.1888,
+      "beat_src_start": 22.664
+    },
+    {
+      "out_start": 94.6,
+      "out_end": 95.1,
+      "scene": "caster-workspaces",
+      "beat": "compare",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 95.1,
+      "out_end": 100.7333,
+      "scene": "caster-workspaces",
+      "beat": "compare",
+      "kind": "footage",
+      "take": "20261222T183823Z-25bce6",
+      "src_start": 25.8784,
+      "src_end": 32.566,
+      "speed": 1.1888,
+      "beat_src_start": 22.664
+    },
+    {
+      "out_start": 100.7333,
+      "out_end": 114.4333,
+      "scene": "alloy-launch",
+      "beat": "list",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 0.004,
+      "src_end": 14.9699,
+      "speed": 1.0924,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 114.4333,
+      "out_end": 114.7,
+      "scene": "alloy-launch",
+      "beat": "open",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 114.7,
+      "out_end": 114.8,
+      "scene": "alloy-launch",
+      "beat": "open",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 15.5277,
+      "src_end": 15.6277,
+      "speed": 1.0,
+      "beat_src_start": 15.261
+    },
+    {
+      "out_start": 114.8,
+      "out_end": 115.3,
+      "scene": "alloy-launch",
+      "beat": "open",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 115.3,
+      "out_end": 118.3,
+      "scene": "alloy-launch",
+      "beat": "open",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 16.694,
+      "src_end": 19.687,
+      "speed": 1.0,
+      "beat_src_start": 15.261
+    },
+    {
+      "out_start": 118.3,
+      "out_end": 118.7667,
+      "scene": "alloy-launch",
+      "beat": "open",
+      "kind": "hold",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 19.6537,
+      "src_end": 19.6537,
+      "speed": 0.0,
+      "beat_src_start": 15.261
+    },
+    {
+      "out_start": 118.7667,
+      "out_end": 119.0333,
+      "scene": "alloy-launch",
+      "beat": "launch",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 119.0333,
+      "out_end": 122.9333,
+      "scene": "alloy-launch",
+      "beat": "launch",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 19.9734,
+      "src_end": 24.1624,
+      "speed": 1.0741,
+      "beat_src_start": 19.687
+    },
+    {
+      "out_start": 122.9333,
+      "out_end": 123.2,
+      "scene": "alloy-launch",
+      "beat": "planning",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 123.2,
+      "out_end": 125.8667,
+      "scene": "alloy-launch",
+      "beat": "planning",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 24.7975,
+      "src_end": 28.2324,
+      "speed": 1.2881,
+      "beat_src_start": 24.449
+    },
+    {
+      "out_start": 125.8667,
+      "out_end": 126.1333,
+      "scene": "alloy-launch",
+      "beat": "applying",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 126.1333,
+      "out_end": 130.0667,
+      "scene": "alloy-launch",
+      "beat": "applying",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 38.7132,
+      "src_end": 43.052,
+      "speed": 1.1031,
+      "beat_src_start": 28.576
+    },
+    {
+      "out_start": 130.0667,
+      "out_end": 130.3333,
+      "scene": "alloy-launch",
+      "beat": "active",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 130.3333,
+      "out_end": 134.1,
+      "scene": "alloy-launch",
+      "beat": "active",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 44.4922,
+      "src_end": 49.1708,
+      "speed": 1.2421,
+      "beat_src_start": 43.346
+    },
+    {
+      "out_start": 134.1,
+      "out_end": 134.3667,
+      "scene": "alloy-launch",
+      "beat": "player",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 134.2667,
+      "out_end": 134.7667,
+      "scene": "alloy-launch",
+      "beat": "player",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 134.7667,
+      "out_end": 141.8,
+      "scene": "alloy-launch",
+      "beat": "player",
+      "kind": "footage",
+      "take": "20261222T183903Z-a9880a",
+      "src_start": 54.9749,
+      "src_end": 63.161,
+      "speed": 1.1639,
+      "beat_src_start": 49.502
+    },
+    {
+      "out_start": 141.8,
+      "out_end": 148.8667,
+      "scene": "player-exercise-day",
+      "beat": "view",
+      "kind": "footage",
+      "take": "20261222T184034Z-ab64e6",
+      "src_start": 0.004,
+      "src_end": 7.0707,
+      "speed": 1.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 148.8667,
+      "out_end": 148.9,
+      "scene": "player-exercise-day",
+      "beat": "view",
+      "kind": "hold",
+      "take": "20261222T184034Z-ab64e6",
+      "src_start": 7.0387,
+      "src_end": 7.0387,
+      "speed": 0.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 148.9,
+      "out_end": 149.0667,
+      "scene": "player-exercise-day",
+      "beat": "tabs",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 149.0667,
+      "out_end": 155.2333,
+      "scene": "player-exercise-day",
+      "beat": "tabs",
+      "kind": "footage",
+      "take": "20261222T184034Z-ab64e6",
+      "src_start": 7.2439,
+      "src_end": 13.6042,
+      "speed": 1.0314,
+      "beat_src_start": 7.072
+    },
+    {
+      "out_start": 155.2333,
+      "out_end": 155.5,
+      "scene": "player-exercise-day",
+      "beat": "menu",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 155.5,
+      "out_end": 160.5667,
+      "scene": "player-exercise-day",
+      "beat": "menu",
+      "kind": "footage",
+      "take": "20261222T184034Z-ab64e6",
+      "src_start": 14.1457,
+      "src_end": 19.2123,
+      "speed": 1.0,
+      "beat_src_start": 13.879
+    },
+    {
+      "out_start": 160.5667,
+      "out_end": 160.8667,
+      "scene": "player-exercise-day",
+      "beat": "menu",
+      "kind": "hold",
+      "take": "20261222T184034Z-ab64e6",
+      "src_start": 19.1857,
+      "src_end": 19.1857,
+      "speed": 0.0,
+      "beat_src_start": 13.879
+    },
+    {
+      "out_start": 160.8667,
+      "out_end": 173.3333,
+      "scene": "ghosts-npcs",
+      "beat": "list",
+      "kind": "footage",
+      "take": "20261222T184320Z-9fa3e7",
+      "src_start": 0.005,
+      "src_end": 12.4717,
+      "speed": 1.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 173.3333,
+      "out_end": 173.3667,
+      "scene": "ghosts-npcs",
+      "beat": "list",
+      "kind": "hold",
+      "take": "20261222T184320Z-9fa3e7",
+      "src_start": 12.4477,
+      "src_end": 12.4477,
+      "speed": 0.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 173.3667,
+      "out_end": 173.4667,
+      "scene": "ghosts-npcs",
+      "beat": "profile",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 173.4667,
+      "out_end": 179.5333,
+      "scene": "ghosts-npcs",
+      "beat": "profile",
+      "kind": "footage",
+      "take": "20261222T184320Z-9fa3e7",
+      "src_start": 14.2296,
+      "src_end": 22.6999,
+      "speed": 1.3962,
+      "beat_src_start": 14.09
+    },
+    {
+      "out_start": 179.5333,
+      "out_end": 180.9333,
+      "scene": "ghosts-activity",
+      "beat": "machine",
+      "kind": "footage",
+      "take": "20261222T184350Z-81ea30",
+      "src_start": 0.012,
+      "src_end": 1.8013,
+      "speed": 1.2781,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 180.9333,
+      "out_end": 181.4333,
+      "scene": "ghosts-activity",
+      "beat": "machine",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 181.4333,
+      "out_end": 186.7667,
+      "scene": "ghosts-activity",
+      "beat": "machine",
+      "kind": "footage",
+      "take": "20261222T184350Z-81ea30",
+      "src_start": 3.5141,
+      "src_end": 10.3306,
+      "speed": 1.2781,
+      "beat_src_start": 0.012
+    },
+    {
+      "out_start": 186.7667,
+      "out_end": 187.0333,
+      "scene": "ghosts-activity",
+      "beat": "noise",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 187.0333,
+      "out_end": 192.8667,
+      "scene": "ghosts-activity",
+      "beat": "noise",
+      "kind": "footage",
+      "take": "20261222T184350Z-81ea30",
+      "src_start": 11.0529,
+      "src_end": 19.0999,
+      "speed": 1.3795,
+      "beat_src_start": 10.685
+    },
+    {
+      "out_start": 192.8667,
+      "out_end": 195.0333,
+      "scene": "steamfitter-run",
+      "beat": "scenario",
+      "kind": "footage",
+      "take": "20261222T184416Z-9d6b2f",
+      "src_start": 0.005,
+      "src_end": 2.3608,
+      "speed": 1.0873,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 195.0333,
+      "out_end": 195.5333,
+      "scene": "steamfitter-run",
+      "beat": "scenario",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 195.5333,
+      "out_end": 206.5333,
+      "scene": "steamfitter-run",
+      "beat": "scenario",
+      "kind": "footage",
+      "take": "20261222T184416Z-9d6b2f",
+      "src_start": 3.5046,
+      "src_end": 15.4649,
+      "speed": 1.0873,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 206.5333,
+      "out_end": 206.8,
+      "scene": "steamfitter-run",
+      "beat": "start",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 206.8,
+      "out_end": 209.7667,
+      "scene": "steamfitter-run",
+      "beat": "start",
+      "kind": "footage",
+      "take": "20261222T184416Z-9d6b2f",
+      "src_start": 16.0272,
+      "src_end": 19.0333,
+      "speed": 1.0133,
+      "beat_src_start": 15.757
+    },
+    {
+      "out_start": 209.7667,
+      "out_end": 210.2667,
+      "scene": "steamfitter-run",
+      "beat": "start",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 210.2667,
+      "out_end": 211.1,
+      "scene": "steamfitter-run",
+      "beat": "start",
+      "kind": "footage",
+      "take": "20261222T184416Z-9d6b2f",
+      "src_start": 23.9966,
+      "src_end": 24.8411,
+      "speed": 1.0133,
+      "beat_src_start": 15.757
+    },
+    {
+      "out_start": 211.1,
+      "out_end": 211.3667,
+      "scene": "steamfitter-run",
+      "beat": "scheduled",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 211.3667,
+      "out_end": 216.9667,
+      "scene": "steamfitter-run",
+      "beat": "scheduled",
+      "kind": "footage",
+      "take": "20261222T184416Z-9d6b2f",
+      "src_start": 25.5002,
+      "src_end": 33.8,
+      "speed": 1.4821,
+      "beat_src_start": 25.105
+    },
+    {
+      "out_start": 216.9667,
+      "out_end": 227.2333,
+      "scene": "gallery-wall",
+      "beat": "wall",
+      "kind": "footage",
+      "take": "20261222T184457Z-e60bef",
+      "src_start": 0.006,
+      "src_end": 11.1145,
+      "speed": 1.082,
+      "beat_src_start": 0.006
+    },
+    {
+      "out_start": 227.2333,
+      "out_end": 227.5,
+      "scene": "gallery-wall",
+      "beat": "open",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 227.5,
+      "out_end": 233.2667,
+      "scene": "gallery-wall",
+      "beat": "open",
+      "kind": "footage",
+      "take": "20261222T184457Z-e60bef",
+      "src_start": 11.6697,
+      "src_end": 17.433,
+      "speed": 1.0,
+      "beat_src_start": 11.403
+    },
+    {
+      "out_start": 233.2667,
+      "out_end": 234.5667,
+      "scene": "gallery-wall",
+      "beat": "open",
+      "kind": "hold",
+      "take": "20261222T184457Z-e60bef",
+      "src_start": 17.3997,
+      "src_end": 17.3997,
+      "speed": 0.0,
+      "beat_src_start": 11.403
+    },
+    {
+      "out_start": 234.5667,
+      "out_end": 242.5334,
+      "scene": "cite-scoring",
+      "beat": "sheet",
+      "kind": "footage",
+      "take": "20261221T194403Z-fd5e91",
+      "src_start": 0.004,
+      "src_end": 7.9707,
+      "speed": 1.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 242.5334,
+      "out_end": 244.4001,
+      "scene": "cite-scoring",
+      "beat": "sheet",
+      "kind": "hold",
+      "take": "20261221T194403Z-fd5e91",
+      "src_start": 7.9497,
+      "src_end": 7.9497,
+      "speed": 0.0,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 244.4001,
+      "out_end": 244.6667,
+      "scene": "cite-scoring",
+      "beat": "pick",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 244.6667,
+      "out_end": 248.3667,
+      "scene": "cite-scoring",
+      "beat": "pick",
+      "kind": "footage",
+      "take": "20261221T194403Z-fd5e91",
+      "src_start": 8.3035,
+      "src_end": 12.7497,
+      "speed": 1.2017,
+      "beat_src_start": 7.983
+    },
+    {
+      "out_start": 248.3667,
+      "out_end": 248.6334,
+      "scene": "cite-scoring",
+      "beat": "summary",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 248.6334,
+      "out_end": 251.9667,
+      "scene": "cite-scoring",
+      "beat": "summary",
+      "kind": "footage",
+      "take": "20261221T194403Z-fd5e91",
+      "src_start": 23.7889,
+      "src_end": 28.9002,
+      "speed": 1.5334,
+      "beat_src_start": 23.38
+    },
+    {
+      "out_start": 251.9667,
+      "out_end": 252.2334,
+      "scene": "cite-scoring",
+      "beat": "submit",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 252.2334,
+      "out_end": 255.1667,
+      "scene": "cite-scoring",
+      "beat": "submit",
+      "kind": "footage",
+      "take": "20261221T194403Z-fd5e91",
+      "src_start": 29.6971,
+      "src_end": 33.966,
+      "speed": 1.4553,
+      "beat_src_start": 29.309
+    },
+    {
+      "out_start": 255.1667,
+      "out_end": 256.1001,
+      "scene": "cite-facilitator",
+      "beat": "report",
+      "kind": "footage",
+      "take": "20261221T194441Z-a08c17",
+      "src_start": 0.004,
+      "src_end": 1.6817,
+      "speed": 1.7975,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 256.1001,
+      "out_end": 256.6001,
+      "scene": "cite-facilitator",
+      "beat": "report",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 256.6001,
+      "out_end": 260.3334,
+      "scene": "cite-facilitator",
+      "beat": "report",
+      "kind": "footage",
+      "take": "20261221T194441Z-a08c17",
+      "src_start": 3.5028,
+      "src_end": 10.2134,
+      "speed": 1.7975,
+      "beat_src_start": 0.004
+    },
+    {
+      "out_start": 260.3334,
+      "out_end": 260.6001,
+      "scene": "cite-facilitator",
+      "beat": "split",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 260.6001,
+      "out_end": 268.1001,
+      "scene": "cite-facilitator",
+      "beat": "split",
+      "kind": "footage",
+      "take": "20261221T194441Z-a08c17",
+      "src_start": 10.9367,
+      "src_end": 18.4367,
+      "speed": 1.0,
+      "beat_src_start": 10.67
+    },
+    {
+      "out_start": 268.1001,
+      "out_end": 268.4001,
+      "scene": "cite-facilitator",
+      "beat": "split",
+      "kind": "hold",
+      "take": "20261221T194441Z-a08c17",
+      "src_start": 18.4117,
+      "src_end": 18.4117,
+      "speed": 0.0,
+      "beat_src_start": 10.67
+    },
+    {
+      "out_start": 268.4001,
+      "out_end": 268.6667,
+      "scene": "cite-facilitator",
+      "beat": "advance",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 268.6667,
+      "out_end": 272.6667,
+      "scene": "cite-facilitator",
+      "beat": "advance",
+      "kind": "footage",
+      "take": "20261221T194441Z-a08c17",
+      "src_start": 18.9317,
+      "src_end": 26.2329,
+      "speed": 1.8253,
+      "beat_src_start": 18.445
+    },
+    {
+      "out_start": 272.6667,
+      "out_end": 279.2,
+      "scene": "gallery-advance",
+      "beat": "advance",
+      "kind": "footage",
+      "take": "20261222T184521Z-df970e",
+      "src_start": 0.005,
+      "src_end": 8.5637,
+      "speed": 1.31,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 279.2,
+      "out_end": 279.4667,
+      "scene": "gallery-advance",
+      "beat": "observe",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 279.4667,
+      "out_end": 284.9333,
+      "scene": "gallery-advance",
+      "beat": "observe",
+      "kind": "footage",
+      "take": "20261222T184521Z-df970e",
+      "src_start": 9.2101,
+      "src_end": 15.2999,
+      "speed": 1.114,
+      "beat_src_start": 8.913
+    },
+    {
+      "out_start": 284.9334,
+      "out_end": 285.7667,
+      "scene": "cite-compare",
+      "beat": "back",
+      "kind": "footage",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 6.432,
+      "src_end": 7.2653,
+      "speed": 1.0,
+      "beat_src_start": 6.432
+    },
+    {
+      "out_start": 285.7667,
+      "out_end": 286.2667,
+      "scene": "cite-compare",
+      "beat": "back",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 286.2667,
+      "out_end": 293.1334,
+      "scene": "cite-compare",
+      "beat": "back",
+      "kind": "footage",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 8.267,
+      "src_end": 15.1337,
+      "speed": 1.0,
+      "beat_src_start": 6.432
+    },
+    {
+      "out_start": 293.1334,
+      "out_end": 293.1667,
+      "scene": "cite-compare",
+      "beat": "back",
+      "kind": "hold",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 15.1037,
+      "src_end": 15.1037,
+      "speed": 0.0,
+      "beat_src_start": 6.432
+    },
+    {
+      "out_start": 293.1667,
+      "out_end": 297.1334,
+      "scene": "cite-compare",
+      "beat": "group",
+      "kind": "footage",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 15.137,
+      "src_end": 19.1037,
+      "speed": 1.0,
+      "beat_src_start": 15.137
+    },
+    {
+      "out_start": 297.1334,
+      "out_end": 297.4334,
+      "scene": "cite-compare",
+      "beat": "group",
+      "kind": "hold",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 19.0727,
+      "src_end": 19.0727,
+      "speed": 0.0,
+      "beat_src_start": 15.137
+    },
+    {
+      "out_start": 297.4334,
+      "out_end": 297.7001,
+      "scene": "cite-compare",
+      "beat": "official",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 297.7001,
+      "out_end": 301.3667,
+      "scene": "cite-compare",
+      "beat": "official",
+      "kind": "footage",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 19.3727,
+      "src_end": 23.0393,
+      "speed": 1.0,
+      "beat_src_start": 19.106
+    },
+    {
+      "out_start": 301.3667,
+      "out_end": 302.6667,
+      "scene": "cite-compare",
+      "beat": "official",
+      "kind": "hold",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 23.0197,
+      "src_end": 23.0197,
+      "speed": 0.0,
+      "beat_src_start": 19.106
+    },
+    {
+      "out_start": 302.6667,
+      "out_end": 302.9334,
+      "scene": "cite-compare",
+      "beat": "gap",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 302.9334,
+      "out_end": 310.5667,
+      "scene": "cite-compare",
+      "beat": "gap",
+      "kind": "footage",
+      "take": "20261221T194531Z-313c74",
+      "src_start": 23.3876,
+      "src_end": 32.9659,
+      "speed": 1.2548,
+      "beat_src_start": 23.053
+    },
+    {
+      "out_start": 310.5667,
+      "out_end": 322.7667,
+      "scene": "topomojo-challenge",
+      "beat": "questions",
+      "kind": "footage",
+      "take": "20261221T194609Z-853e5e",
+      "src_start": 0.005,
+      "src_end": 12.2,
+      "speed": 1.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 322.7667,
+      "out_end": 323.6667,
+      "scene": "topomojo-challenge",
+      "beat": "questions",
+      "kind": "hold",
+      "take": "20261221T194609Z-853e5e",
+      "src_start": 12.1667,
+      "src_end": 12.1667,
+      "speed": 0.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 323.6667,
+      "out_end": 329.7,
+      "scene": "gameboard-play",
+      "beat": "board",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 0.005,
+      "src_end": 6.0383,
+      "speed": 1.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 329.7,
+      "out_end": 331.0,
+      "scene": "gameboard-play",
+      "beat": "board",
+      "kind": "hold",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 6.0127,
+      "src_end": 6.0127,
+      "speed": 0.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 331.0,
+      "out_end": 331.2667,
+      "scene": "gameboard-play",
+      "beat": "deploy",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 331.2667,
+      "out_end": 332.5,
+      "scene": "gameboard-play",
+      "beat": "deploy",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 6.3417,
+      "src_end": 7.575,
+      "speed": 1.0,
+      "beat_src_start": 6.046
+    },
+    {
+      "out_start": 332.5,
+      "out_end": 333.0,
+      "scene": "gameboard-play",
+      "beat": "deploy",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 333.0,
+      "out_end": 335.5,
+      "scene": "gameboard-play",
+      "beat": "deploy",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 11.395,
+      "src_end": 13.895,
+      "speed": 1.0,
+      "beat_src_start": 6.046
+    },
+    {
+      "out_start": 335.5,
+      "out_end": 335.9333,
+      "scene": "gameboard-play",
+      "beat": "deploy",
+      "kind": "hold",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 13.8617,
+      "src_end": 13.8617,
+      "speed": 0.0,
+      "beat_src_start": 6.046
+    },
+    {
+      "out_start": 335.9333,
+      "out_end": 336.2,
+      "scene": "gameboard-play",
+      "beat": "answer",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 336.2,
+      "out_end": 338.2,
+      "scene": "gameboard-play",
+      "beat": "answer",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 14.3815,
+      "src_end": 18.0303,
+      "speed": 1.8244,
+      "beat_src_start": 13.895
+    },
+    {
+      "out_start": 338.2,
+      "out_end": 338.7,
+      "scene": "gameboard-play",
+      "beat": "answer",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 338.7,
+      "out_end": 339.4667,
+      "scene": "gameboard-play",
+      "beat": "answer",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 20.4692,
+      "src_end": 21.8679,
+      "speed": 1.8244,
+      "beat_src_start": 13.895
+    },
+    {
+      "out_start": 339.4667,
+      "out_end": 339.7333,
+      "scene": "gameboard-play",
+      "beat": "graded",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 339.7333,
+      "out_end": 341.9333,
+      "scene": "gameboard-play",
+      "beat": "graded",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 22.695,
+      "src_end": 25.4175,
+      "speed": 1.2375,
+      "beat_src_start": 22.365
+    },
+    {
+      "out_start": 341.9333,
+      "out_end": 342.4333,
+      "scene": "gameboard-play",
+      "beat": "graded",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 342.4333,
+      "out_end": 344.2,
+      "scene": "gameboard-play",
+      "beat": "graded",
+      "kind": "footage",
+      "take": "20261222T184541Z-0fec27",
+      "src_start": 26.9307,
+      "src_end": 29.117,
+      "speed": 1.2375,
+      "beat_src_start": 22.365
+    },
+    {
+      "out_start": 344.2,
+      "out_end": 351.1667,
+      "scene": "gameboard-scoreboard",
+      "beat": "board",
+      "kind": "footage",
+      "take": "20261222T184621Z-dad74d",
+      "src_start": 0.005,
+      "src_end": 6.966,
+      "speed": 1.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 351.1667,
+      "out_end": 351.4667,
+      "scene": "gameboard-scoreboard",
+      "beat": "board",
+      "kind": "hold",
+      "take": "20261222T184621Z-dad74d",
+      "src_start": 6.9327,
+      "src_end": 6.9327,
+      "speed": 0.0,
+      "beat_src_start": 0.005
+    },
+    {
+      "out_start": 351.4667,
+      "out_end": 365.7667,
+      "scene": "close",
+      "beat": "apps",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.0,
+      "src_end": 14.3,
+      "speed": 1.0
+    },
+    {
+      "out_start": 365.7667,
+      "out_end": 366.2667,
+      "scene": "close",
+      "beat": "outro",
+      "kind": "fade",
+      "take": null,
+      "src_start": null,
+      "src_end": null,
+      "speed": null
+    },
+    {
+      "out_start": 366.2667,
+      "out_end": 372.7334,
+      "scene": "close",
+      "beat": "outro",
+      "kind": "slide",
+      "take": null,
+      "src_start": 0.5,
+      "src_end": 6.9667,
+      "speed": 1.0
+    }
+  ],
+  "narration": [
+    {
+      "beat": "entry",
+      "out_start": 1.4,
+      "cache_key": "27613e7251758fbcb83adbf2c1efc6bee0a11d1b20b514b76d5d2d8c76596e2f",
+      "duration_s": 10.475,
+      "scene": "opening"
+    },
+    {
+      "beat": "exercise",
+      "out_start": 11.8667,
+      "cache_key": "4cac2d1d806fcacec96b7c474152af7b7da2cc3ee89587843a0796e83e1e16ae",
+      "duration_s": 16.67,
+      "scene": "opening"
+    },
+    {
+      "beat": "phases",
+      "out_start": 28.5333,
+      "cache_key": "28f4d57a2e8753b16d22f630dacef136e560618292ec8a75d4a9b164e7a2a5d4",
+      "duration_s": 8.705,
+      "scene": "opening"
+    },
+    {
+      "beat": "list",
+      "out_start": 39.4333,
+      "cache_key": "4331bf54ec61ffe4b376a358be4f31b2e090c717e15e1e282dfaf4d1bd44a407",
+      "duration_s": 17.955,
+      "scene": "blueprint-injects"
+    },
+    {
+      "beat": "settings",
+      "out_start": 59.6,
+      "cache_key": "ce00ae5f60e23922b3f5257f22b243e4921065fcb6f5b6ba82579002e1ff5c86",
+      "duration_s": 4.26,
+      "scene": "blueprint-push"
+    },
+    {
+      "beat": "push",
+      "out_start": 63.8667,
+      "cache_key": "8ef1933a657340edf6b65294accea0c2abff7ce96422ea8e2f9fc586f761985c",
+      "duration_s": 9.095,
+      "scene": "blueprint-push"
+    },
+    {
+      "beat": "list",
+      "out_start": 75.1667,
+      "cache_key": "3f4fd888bed42bb3842463cb691e4f41eef871057ccf37e16fa32036b4f5cb32",
+      "duration_s": 12.745,
+      "scene": "caster-workspaces"
+    },
+    {
+      "beat": "vars",
+      "out_start": 87.9,
+      "cache_key": "5be66af41d1943a7b0a08aa3f897163ec72fca2299a349b806754c035c363440",
+      "duration_s": 5.08,
+      "scene": "caster-workspaces"
+    },
+    {
+      "beat": "compare",
+      "out_start": 92.9667,
+      "cache_key": "9726bfd74e8fc99793e47a79b7a090461d321fe819ad009fca00323fc055bcf6",
+      "duration_s": 6.97,
+      "scene": "caster-workspaces"
+    },
+    {
+      "beat": "list",
+      "out_start": 102.1333,
+      "cache_key": "9677a08f266b8ac13a3889bf6f0b677d5d9599c0793e41945657db029b21a475",
+      "duration_s": 12.285,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "open",
+      "out_start": 114.4333,
+      "cache_key": "f7782008e987994b30d91d4985f8e9bcc51a32694d4afa519d9c5e611dc84bfd",
+      "duration_s": 4.32,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "launch",
+      "out_start": 118.7666,
+      "cache_key": "c7964ce500c0bdc64c35335dd295266fb9c39f84f23901bddc41ec149db559f2",
+      "duration_s": 4.165,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "planning",
+      "out_start": 122.9333,
+      "cache_key": "054534f17f11dada9d20e92c54d4f351467f0b97d3139227b91c6a236da98437",
+      "duration_s": 2.95,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "applying",
+      "out_start": 125.8666,
+      "cache_key": "0b45e28a12d8fdca9ed6d561caf22890885a3c3a01c671b9f33ff8ef1b08c90c",
+      "duration_s": 4.195,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "active",
+      "out_start": 130.0666,
+      "cache_key": "bc2d0eb61e1e6688b2ffdba22b5a7466e958161a402b49b883ae8227b9f030ee",
+      "duration_s": 4.025,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "player",
+      "out_start": 134.1,
+      "cache_key": "210590794c1c47271bef17dff7d8c1542327dd2b644ce60f5e3559f8ff79a638",
+      "duration_s": 6.895,
+      "scene": "alloy-launch"
+    },
+    {
+      "beat": "view",
+      "out_start": 143.2,
+      "cache_key": "3e06e33b9c4eed4a7ad7312e6930cd6e7b73e51927bd99d144ac72e4b7c06293",
+      "duration_s": 5.6,
+      "scene": "player-exercise-day"
+    },
+    {
+      "beat": "tabs",
+      "out_start": 148.9,
+      "cache_key": "7fa3a67b0bbabd8f7df9dc8ee860b7034a9cc17c9cc412c74ed07d86acb300f1",
+      "duration_s": 6.325,
+      "scene": "player-exercise-day"
+    },
+    {
+      "beat": "menu",
+      "out_start": 155.2333,
+      "cache_key": "c8b50b4e2ae9a7867001493cd15f8f668b838afa5035fa79b13bf10cef786dc8",
+      "duration_s": 4.82,
+      "scene": "player-exercise-day"
+    },
+    {
+      "beat": "list",
+      "out_start": 162.2667,
+      "cache_key": "81c9c3110c28f18ea1cc6d13beca88d7fc5caeb06e85447957b468dd924be746",
+      "duration_s": 10.93,
+      "scene": "ghosts-npcs"
+    },
+    {
+      "beat": "profile",
+      "out_start": 173.3667,
+      "cache_key": "2d2c85233ec3924aeca06b2824713ba517fb454e0911b338555655357714d5f3",
+      "duration_s": 5.38,
+      "scene": "ghosts-npcs"
+    },
+    {
+      "beat": "machine",
+      "out_start": 180.9333,
+      "cache_key": "b7cbe18f8b3c0895703bf688c3403b8af7ed94658dd6f5dadaa81fa6ee3564f6",
+      "duration_s": 5.83,
+      "scene": "ghosts-activity"
+    },
+    {
+      "beat": "noise",
+      "out_start": 186.7666,
+      "cache_key": "52244c21cd8c732e90ccc6a693e47e95d9599eaf9be0699d126b329f18719eec",
+      "duration_s": 5.31,
+      "scene": "ghosts-activity"
+    },
+    {
+      "beat": "scenario",
+      "out_start": 194.2667,
+      "cache_key": "e86674515e266703ab8a5ed684f0140493b206247e21adf8ae86f4854eabba30",
+      "duration_s": 12.27,
+      "scene": "steamfitter-run"
+    },
+    {
+      "beat": "start",
+      "out_start": 206.5334,
+      "cache_key": "3236ded49a588888a580126ae98c62f994c32b051cd6ee480822b1ce29278fdb",
+      "duration_s": 4.56,
+      "scene": "steamfitter-run"
+    },
+    {
+      "beat": "scheduled",
+      "out_start": 211.1,
+      "cache_key": "28fa2f825606cf84803bb8776779fb4dbaddb172a7741157c76352d69bd99272",
+      "duration_s": 5.05,
+      "scene": "steamfitter-run"
+    },
+    {
+      "beat": "wall",
+      "out_start": 218.3667,
+      "cache_key": "acd4c92be1d3275ceb2d9a52c00471e3a77acf026c5cd29011e9d7e2d6652bdb",
+      "duration_s": 8.875,
+      "scene": "gallery-wall"
+    },
+    {
+      "beat": "open",
+      "out_start": 227.2334,
+      "cache_key": "6e5648ae95e642eb6be16dba3711cf91239caf78fd7cfdf6ee47d4570759ac9f",
+      "duration_s": 6.525,
+      "scene": "gallery-wall"
+    },
+    {
+      "beat": "sheet",
+      "out_start": 235.9667,
+      "cache_key": "95085cfe2d2b5531b0eafd39d20b749053309a374ec7487db403a8284d038a0d",
+      "duration_s": 8.425,
+      "scene": "cite-scoring"
+    },
+    {
+      "beat": "pick",
+      "out_start": 244.4,
+      "cache_key": "895eb3752d54e49bac1056e28fdbefbc1e65ad7f1ee832064c811e5b7be6ef0c",
+      "duration_s": 3.965,
+      "scene": "cite-scoring"
+    },
+    {
+      "beat": "summary",
+      "out_start": 248.3667,
+      "cache_key": "ab60178e47ca4327719ea8058882e492083cfa663b36ccc99de9efdc716dee29",
+      "duration_s": 3.59,
+      "scene": "cite-scoring"
+    },
+    {
+      "beat": "submit",
+      "out_start": 251.9667,
+      "cache_key": "756d32c08d51bb730e4557b4a0679315fc2d7117d2fb65abb32a5bdc1ce8ea6a",
+      "duration_s": 2.385,
+      "scene": "cite-scoring"
+    },
+    {
+      "beat": "report",
+      "out_start": 256.5667,
+      "cache_key": "cd0bc953bbbdb45257ca58e51df215fabb2fd85b93e948b8a67571895836cc29",
+      "duration_s": 3.775,
+      "scene": "cite-facilitator"
+    },
+    {
+      "beat": "split",
+      "out_start": 260.3334,
+      "cache_key": "57534d2d4a50ec2994e4460e61c8877d4b341769309b66e5614c7faff17409b8",
+      "duration_s": 8.07,
+      "scene": "cite-facilitator"
+    },
+    {
+      "beat": "advance",
+      "out_start": 268.4,
+      "cache_key": "08004f876a9954dd0e1553f054e7e35694860d685ab716525ec9096febf6c9f8",
+      "duration_s": 3.455,
+      "scene": "cite-facilitator"
+    },
+    {
+      "beat": "advance",
+      "out_start": 274.0667,
+      "cache_key": "f87fbc811504779b206c823a0ef11f972c0885863c8abdb60048c1d892a9ea09",
+      "duration_s": 5.145,
+      "scene": "gallery-advance"
+    },
+    {
+      "beat": "observe",
+      "out_start": 279.2,
+      "cache_key": "5b0663d831082b112d1ca0b866e8e2ea5840cb7ff7bb4af0aaf5869e158738ae",
+      "duration_s": 4.93,
+      "scene": "gallery-advance"
+    },
+    {
+      "beat": "back",
+      "out_start": 286.3334,
+      "cache_key": "903e19b2f72f6e91ab6eb5bed05a59d5a4b65d158cd5963e9b36bc7a0334fbcc",
+      "duration_s": 6.575,
+      "scene": "cite-compare"
+    },
+    {
+      "beat": "group",
+      "out_start": 293.1667,
+      "cache_key": "fcd4d352301ebe23d356d4a2822446e44f75d53e90acaea794837de68597120b",
+      "duration_s": 4.265,
+      "scene": "cite-compare"
+    },
+    {
+      "beat": "official",
+      "out_start": 297.4334,
+      "cache_key": "bfbc5e749f269707beb814ee6b8a9863250d650c0e147f2bb6bfd0aa99a930eb",
+      "duration_s": 5.24,
+      "scene": "cite-compare"
+    },
+    {
+      "beat": "gap",
+      "out_start": 302.6667,
+      "cache_key": "06e028b1d3815f6c16ad70018d08e778b2e91f351f8731a5f80570f9a1403878",
+      "duration_s": 7.085,
+      "scene": "cite-compare"
+    },
+    {
+      "beat": "questions",
+      "out_start": 311.9667,
+      "cache_key": "f938a2d5d43c68fb93ecbfbd3db10ea4ead11722eec0424c5f96b0d82f66a85d",
+      "duration_s": 10.9,
+      "scene": "topomojo-challenge"
+    },
+    {
+      "beat": "board",
+      "out_start": 325.0667,
+      "cache_key": "ad33c482052f04e3dc706a6fcf3946c522f5727b5d76d222f988363b2dbb5266",
+      "duration_s": 5.945,
+      "scene": "gameboard-play"
+    },
+    {
+      "beat": "deploy",
+      "out_start": 331.0,
+      "cache_key": "0db9b057a25644a1bce3fd6699705cc9ddd57d09586b69df4a40a3955c441926",
+      "duration_s": 4.95,
+      "scene": "gameboard-play"
+    },
+    {
+      "beat": "answer",
+      "out_start": 335.9334,
+      "cache_key": "d5e0dc0ea1d552cb1c83695f2cad14021ce5d7caf45b32c134b6c6bcc8412563",
+      "duration_s": 3.545,
+      "scene": "gameboard-play"
+    },
+    {
+      "beat": "graded",
+      "out_start": 339.4667,
+      "cache_key": "31108a19f3894fdfdfefdbc2587f226ce8506ab750c7b30715918fc4a52e2bf8",
+      "duration_s": 3.94,
+      "scene": "gameboard-play"
+    },
+    {
+      "beat": "board",
+      "out_start": 345.6,
+      "cache_key": "9b9fe5f0993dff2dd796ffc32a7d66e87bcdafd28e9432dce56e0fbc02e59160",
+      "duration_s": 5.075,
+      "scene": "gameboard-scoreboard"
+    },
+    {
+      "beat": "apps",
+      "out_start": 352.8667,
+      "cache_key": "d130ce2ea16a669237fbf2acea76cb90dc44b642ecf4cb536a85de95360a5cd1",
+      "duration_s": 12.89,
+      "scene": "close"
+    },
+    {
+      "beat": "outro",
+      "out_start": 365.7667,
+      "cache_key": "5dc52a100b70afd63e1cfea73974de8af83bfb1578f72bcf5eea33a0d8625af5",
+      "duration_s": 6.175,
+      "scene": "close"
+    }
+  ],
+  "warnings": [],
+  "splice": {
+    "base": "crucible-platform.mp4",
+    "base_sha256": "2e72149d0869f370348ca1ddad0e5a083e384427be9c312184d9277bc869b7c5",
+    "fresh": [
+      "blueprint-injects",
+      "blueprint-push",
+      "caster-workspaces",
+      "alloy-launch",
+      "player-exercise-day",
+      "ghosts-npcs",
+      "ghosts-activity",
+      "steamfitter-run",
+      "gallery-wall",
+      "gallery-advance",
+      "gameboard-play",
+      "gameboard-scoreboard"
+    ],
+    "reused": {
+      "opening": "copy",
+      "cite-scoring": "copy",
+      "cite-facilitator": "copy",
+      "cite-compare": "copy",
+      "topomojo-challenge": "copy",
+      "close": "copy"
+    },
+    "dropped": []
+  },
+  "cut_from": {
+    "Alloy.Api": [
+      "3.8.2"
+    ],
+    "Alloy.Ui": [
+      "3.6.1"
+    ],
+    "Blueprint.Api": [
+      "1.10.0"
+    ],
+    "Blueprint.Ui": [
+      "1.12.0"
+    ],
+    "CITE.Api": [
+      "1.14.1"
+    ],
+    "CITE.Ui": [
+      "1.14.1"
+    ],
+    "Caster.Api": [
+      "3.9.0"
+    ],
+    "Caster.Ui": [
+      "3.10.0"
+    ],
+    "Console.Ui": [
+      "3.7.1"
+    ],
+    "GHOSTS": [
+      "9.9.2"
+    ],
+    "Gallery.Api": [
+      "1.13.1"
+    ],
+    "Gallery.Ui": [
+      "1.14.1"
+    ],
+    "Gameboard": [
+      "3.36.1"
+    ],
+    "Player.Api": [
+      "3.11.1"
+    ],
+    "Player.Ui": [
+      "3.8.1"
+    ],
+    "Steamfitter.Api": [
+      "3.11.3"
+    ],
+    "Steamfitter.Ui": [
+      "3.12.1"
+    ],
+    "TopoMojo": [
+      "2.13.0"
+    ],
+    "TopoMojo-ui": [
+      "2.9.0"
+    ],
+    "Vm.Api": [
+      "3.14.1"
+    ],
+    "Vm.Ui": [
+      "3.10.1"
+    ],
+    "gameboard-ui": [
+      "3.36.0"
+    ]
+  },
+  "released": true,
+  "mp4": {
+    "sha256": "8e75cc92a7cdc48bc1bd00a3359200bf0b92af47442358a8116d8ebaa70bf126",
+    "size": 18155947
+  },
+  "poster": {
+    "scene": "opening",
+    "beat": "entry",
+    "t": 6.333,
+    "sha256": "fa74e6e7ec80043592269658006d9c80dcd29341196c70ab6364efbc0c14e1da"
+  }
+}

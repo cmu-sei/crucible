@@ -1,0 +1,61 @@
+# Synthetic video for assembly checks: the three standard slide templates and one app scene
+# whose take is generated from ffmpeg testsrc (demo_videos.testmedia), with sine narration.
+#   demo-videos assemble --video pipeline/tests/fixtures/synthetic --synthetic-takes --fake-narration
+id: synthetic
+title: Assembly check
+voice: puck
+output_name: assembly-check
+budget_total_s: 80
+closing:
+  text: This was a synthetic assembly check.
+  links:
+    - label: Crucible documentation
+      url: https://cmu-sei.github.io/crucible/
+    - label: Brightwater scenario
+      url: https://example.invalid/brightwater
+footer: Brightwater Steel Works is a fictional company.
+scenes:
+  - id: title
+    title: Title
+    kind: slide
+    budget_s: 8
+    beats:
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Player
+          tagline: The exercise portal for participants and facilitators
+        text: Player is where participants and facilitators enter an exercise.
+        hold_min_s: 3
+  - id: intro
+    title: Concepts
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          heading: Views, teams and applications
+          bullets:
+            - A view is one exercise, as its participants see it.
+            - Each team in a view has its own set of applications.
+            - Applications are the tools and pages a team works in.
+        text: >-
+          A view is one exercise. Each team in the view sees its own applications. Those are
+          the tools and pages that the team works in.
+  - id: demo
+    title: A synthetic demo
+    kind: app
+    app: fixture
+    start_url: fixture:selftest/index.html
+    script: scenes/demo.py
+    budget_s: 40
+    expect: Nothing; the take is generated.
+    beats:
+      - id: open
+        text: The first beat has a hidden span, which is removed and joined with a crossfade.
+      - id: wait
+        text: The second beat has a frozen stretch, which is cut.
+      - id: result
+        text: The last beat keeps its frozen stretch, because it is inside a keep span.
+        hold_min_s: 2

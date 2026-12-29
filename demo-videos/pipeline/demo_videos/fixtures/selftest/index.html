@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brightwater shift log</title>
+<style>
+  :root { --charcoal: #2b2d30; --steel: #5b6168; --line: #d5d7da; --bg: #f4f4f2; --accent: #d9661f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 20px/1.5 system-ui, sans-serif; color: var(--charcoal); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 48px; padding: 20px 48px; background: var(--charcoal); color: #fff; }
+  header h1 { font-size: 26px; margin: 0; }
+  nav a { color: #d5d7da; text-decoration: none; margin-right: 28px; padding-bottom: 4px; }
+  nav a[aria-current="page"], nav a:hover { color: #fff; border-bottom: 3px solid var(--accent); }
+  main { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 40px 48px; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 24px 32px; }
+  h2 { margin-top: 0; font-size: 24px; }
+  ol { padding-left: 0; list-style: none; margin: 0; }
+  li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  li time { color: var(--steel); margin-right: 16px; font-variant-numeric: tabular-nums; }
+  li.new { background: #fdf1e8; }
+  label { display: block; margin-bottom: 8px; color: var(--steel); }
+  input, select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 20px; }
+  button { font: inherit; padding: 10px 24px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+  .status { margin-top: 16px; color: var(--steel); min-height: 1.5em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Brightwater Steel Works</h1>
+  <nav aria-label="Main">
+    <a href="#" aria-current="page">Shift log</a>
+    <a href="#">Blast furnace</a>
+    <a href="#">Hot strip mill</a>
+    <a href="#">Historian</a>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="log-heading">
+    <h2 id="log-heading">Shift log</h2>
+    <ol id="log" aria-label="Log entries">
+      <li><time>06:02</time>Shift change. BF-HMI-01 and HSM-HMI-02 normal.</li>
+      <li><time>06:41</time>HIST-01 trend display slow to refresh.</li>
+      <li><time>07:15</time>Engineering reports a suspicious email attachment.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="add-heading">
+    <h2 id="add-heading">Add an entry</h2>
+    <form id="add-form">
+      <label for="entry-time">Time</label>
+      <input id="entry-time" name="time" value="07:32">
+      <label for="entry-text">Entry</label>
+      <input id="entry-text" name="text" placeholder="What happened">
+      <label for="entry-line">Line</label>
+      <select id="entry-line" name="line">
+        <option>Blast furnace</option>
+        <option selected>Hot strip mill</option>
+        <option>Business network</option>
+      </select>
+      <button type="submit">Add entry</button>
+    </form>
+    <p class="status" role="status" id="status"></p>
+  </section>
+</main>
+<script>
+  document.getElementById("add-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = document.getElementById("entry-text").value.trim();
+    if (!text) return;
+    const li = document.createElement("li");
+    li.className = "new";
+    const t = document.createElement("time");
+    t.textContent = document.getElementById("entry-time").value;
+    li.append(t, `${text} (${document.getElementById("entry-line").value})`);
+    document.getElementById("log").append(li);
+    document.getElementById("status").textContent = "Entry added.";
+    document.getElementById("entry-text").value = "";
+  });
+</script>
+</body>
+</html>

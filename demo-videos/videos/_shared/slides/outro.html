@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Crucible outro (Revision 3, the reviewer's "large standalone Crucible logo on white", with
+     "Crucible Framework" below it): the last slide of every video. White full frame, one
+     centred lockup: the Crucible logo, large, over the fixed caption "Crucible Framework".
+     Nothing else: no recap, no URL, no SEI footer or unitmark. The caption is part of the
+     template, not a var. The pointer to the Crucible documentation is spoken in the beat's
+     narration, not written here.
+     Vars: app (optional, only in the page <title>). recap, docs_url, footer and any other var
+     are accepted and ignored (`demo-videos validate` warns: rule outro-text).
+     The logo is logos/crucible-large.svg, an all-vector build of the official mark (see
+     logos/SOURCES.md), so it stays sharp at this size. Motion: the logo fades and scales in
+     from 0.4 s to 1.0 s (after the scene's fade-in from black), the caption fades and rises in
+     a short beat after it, from 0.75 s to 1.25 s, then both hold (the renderer frame-steps
+     it; the assembler holds the last frame). -->
+<html lang="en"><head><meta charset="utf-8"><title>{{#app}}{{app}}: {{/app}}Crucible</title>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="outro">
+<div class="lockup">
+<img class="crucible" src="logos/crucible-large.svg" alt="Crucible logo">
+<p class="caption"><span class="word-crucible">Crucible</span> <span class="word-framework">Framework</span></p>
+</div>
+</body></html>

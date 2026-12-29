@@ -1,0 +1,118 @@
+# GraySpace in simulation mode, for the GraySpace demo video (deploy/grayspace/README.md): the shipped
+# full core (grayspace/2026.11, 15 ISPs; the image's tests/golden/tfvars-full.json), with no
+# Proxmox. One Deployment `grayspace`, three containers:
+# - grayspace: nginx, the control plane and one simulated worker for the bootstrap deployment
+#   `net1` (environment.sh);
+# - router-metrics: the same image, the routers' frr_exporter and node_exporter simulated
+#   (aspire/simulator/router_metrics.py) on port 9342. It reads the routers the UI stops from
+#   /simulation/stopped.json, and takes HTTP controls: POST /links/<a:b>/down|up,
+#   /routers/<r>/down|up, /interfaces/<r:ethN>/down|up, /reset;
+# - prometheus: scrapes the simulator every 5 s (prometheus.yml) for the map's live state.
+# A ClusterIP Service on port 80 and no Ingress: reach it with `kubectl port-forward svc/grayspace`.
+# Apply it into a namespace of your choice: kubectl -n <namespace> apply -k deploy/grayspace/
+#
+# chart.yaml and environment.sh are rendered from the cmu-sei/helm-charts chart (render.sh,
+# values.yaml: chart 1.0.0 at 853cc9324a78, image cmusei/grayspace:1.1.1); what the chart can't
+# say (the two helpers, /simulation, the settings as a ConfigMap) is patched here. The token and
+# the seed users' password are in Secret grayspace-settings (make-secrets.sh, never in git).
+# Settings follow GraySpace 3fb894b container/compose.demo.yaml and container/demo.environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - chart.yaml
+labels:
+  - pairs: {app.kubernetes.io/part-of: grayspace}
+    includeSelectors: false
+images:
+  # the same image, from Docker Hub (it's only there), named in full
+  - name: cmusei/grayspace
+    newName: docker.io/cmusei/grayspace
+    newTag: "1.1.1"
+configMapGenerator:
+  # hashed names: a change rolls the pod on apply (the server reads its settings at start)
+  - name: grayspace-environment
+    files:
+      - environment=environment.sh
+  - name: grayspace-prometheus
+    files:
+      - prometheus.yml
+patches:
+  - target: {kind: Deployment, name: grayspace}
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: grayspace}
+      spec:
+        template:
+          metadata:
+            annotations:
+              checksum/config: null  # helm's; the hashed ConfigMap names do its job here
+          spec:
+            initContainers:
+              - name: settings
+                resources:
+                  requests: {cpu: 10m, memory: 16Mi}
+                  limits: {memory: 64Mi}
+            containers:
+              # Requests and limits measured with kubectl top: at rest
+              # grayspace 23m/150Mi, prometheus 10m/52Mi, router-metrics 5m/13Mi; with four
+              # clients fetching the map in a loop and a router down, grayspace 1.2 CPU/155Mi and
+              # prometheus 122m/49Mi. No CPU limits: a map burst may use the node's spare CPU.
+              - name: grayspace
+                resources:
+                  requests: {cpu: 250m, memory: 384Mi}
+                  limits: {memory: 1Gi}
+                volumeMounts:
+                  - {name: simulation, mountPath: /simulation}
+              - name: router-metrics
+                image: cmusei/grayspace:1.1.1
+                command: [python3, /opt/grayspace/aspire/simulator/router_metrics.py]
+                env:
+                  - {name: TFVARS, value: /opt/grayspace/tests/golden/tfvars-full.json}
+                  - {name: STATE_FILE, value: /simulation/stopped.json}
+                  - {name: PORT, value: "9342"}
+                  - {name: SIM_QUIET, value: "1"}
+                ports:
+                  - {name: metrics, containerPort: 9342, protocol: TCP}
+                readinessProbe:
+                  httpGet: {path: /, port: metrics}
+                  periodSeconds: 10
+                resources:
+                  requests: {cpu: 10m, memory: 32Mi}
+                  limits: {memory: 128Mi}
+                volumeMounts:
+                  - {name: simulation, mountPath: /simulation}
+              - name: prometheus
+                image: quay.io/prometheus/prometheus:v3.6.0
+                args:
+                  - --config.file=/etc/prometheus/prometheus.yml
+                  - --storage.tsdb.path=/prometheus
+                  - --storage.tsdb.retention.time=1d
+                ports:
+                  - {name: prometheus, containerPort: 9090, protocol: TCP}
+                readinessProbe:
+                  httpGet: {path: /-/ready, port: prometheus}
+                  periodSeconds: 10
+                resources:
+                  requests: {cpu: 50m, memory: 128Mi}
+                  limits: {memory: 512Mi}
+                volumeMounts:
+                  - {name: prometheus-config, mountPath: /etc/prometheus, readOnly: true}
+                  - {name: prometheus-data, mountPath: /prometheus}
+                  - {name: simulation, mountPath: /simulation, readOnly: true}
+            volumes:
+              # the chart's Secret as a ConfigMap: environment.sh has no secret in it
+              - name: config
+                projected:
+                  defaultMode: 0400
+                  sources:
+                    - configMap:
+                        name: grayspace-environment
+                        items:
+                          - {key: environment, path: environment}
+              - name: simulation
+                emptyDir: {sizeLimit: 64Mi}
+              - name: prometheus-config
+                configMap: {name: grayspace-prometheus}
+              - name: prometheus-data
+                emptyDir: {sizeLimit: 1Gi}

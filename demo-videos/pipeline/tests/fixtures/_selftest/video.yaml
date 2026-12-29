@@ -1,0 +1,62 @@
+# Pipeline self-test: the Revision 3 slides (Crucible entry slate, title card, Crucible outro)
+# and one app scene against a static page bundled with the pipeline
+# (pipeline/demo_videos/fixtures/selftest/index.html). It needs no Crucible stack, so the
+# renderer could build it as soon as it was deployed. It was videos/_selftest; it is now a test
+# fixture only (tests copy it into a temporary videos/_selftest), so the site no longer lists it.
+id: _selftest
+title: Video pipeline self-test
+voice: puck
+output_name: demo-videos-selftest
+budget_total_s: 60
+scenes:
+  - id: title
+    title: Title
+    kind: slide
+    budget_s: 12
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars:
+          app: The video pipeline
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Self-test
+          logo: crucible.svg
+          tagline: Three slides and one recorded page
+        text: This is the self-test for the video pipeline.
+        hold_min_s: 3
+
+  - id: shift-log
+    title: Adding a shift log entry
+    kind: app
+    app: fixture
+    start_url: fixture:selftest/index.html
+    script: scenes/shift_log.py
+    budget_s: 30
+    expect: >-
+      The shift log lists a new entry, "Hot strip mill moved to manual control (Hot strip
+      mill)", and the status line says "Entry added."
+    beats:
+      - id: overview
+        text: >-
+          The page is a shift log for the fictional Brightwater Steel Works. It lists the
+          morning's entries, newest at the bottom.
+      - id: add-entry
+        text: An operator types a new entry and adds it to the log.
+      - id: result
+        text: The new entry appears at the end of the list.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 10
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: Pipeline self-test
+        text: The Crucible documentation covers every app in the framework.
+        hold_min_s: 4

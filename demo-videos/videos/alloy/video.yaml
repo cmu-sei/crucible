@@ -1,0 +1,233 @@
+# Alloy: on-demand events (docs/storyboards/alloy.md), Revision 3 (v2).
+# Seeded state (seed/alloy.py): the published event template "Brightwater SOC practice range",
+# linking the Player view template "Brightwater Exercise Template" (seed/player.py: a view
+# template with the admin on it, so Alloy's editor names it, and SOC as its default team, as
+# Alloy requires), the Caster directory "team-range" (null/random resources whose variables have
+# defaults, seed/caster.py) and the Steamfitter scenario template "Brightwater injects".
+# Every seed run ends and deletes every event, deletes what launches left in Player, Caster
+# and Steamfitter (their scenarios stay "ended" after an end), and deletes the template the
+# admin clones on camera. The clone is the plant team's version: 2 hours and the Steamfitter
+# template "Brightwater plant OT injects" (seed/steamfitter.py).
+#
+# The launch is real: soc-1 launches the seeded template and the page follows its stages
+# (Creating, Planning, Applying, Active: about 12 s; the waits between stages are cut), then
+# clicks Open Event and lands in the event's copy of the view in Player. The admin then sees
+# the event in the Events list and opens its members, and soc-1 ends it (Ending, then the
+# template is ready to launch again). Each scene's setup() puts the event in the state the
+# scene starts from, so any scene can be re-recorded alone.
+id: alloy
+title: "Alloy: on-demand events"
+voice: puck
+output_name: crucible-alloy
+budget_total_s: 420
+# Only alloy: a render's `seed --reset` must not reset another app's data while other tasks
+# record against the stack. Alloy's seed cleans up its own launches in the other apps.
+seed: [alloy]
+scenes:
+  - id: title
+    title: Alloy
+    kind: slide
+    budget_s: 14
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars: {app: Alloy}
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Alloy
+          logo: alloy.svg
+          tagline: On-demand exercise events
+        text: >-
+          Alloy puts the pieces of an exercise together into one event that people can
+          launch for themselves, whenever they need it.
+
+  - id: intro
+    title: How Alloy works
+    kind: slide
+    budget_s: 22
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Alloy
+          heading: Templates, events and stages
+          bullets:
+            - "Event template: what one launch builds"
+            - "Event: one launch that belongs to whoever started it"
+            - "Stages: the launch steps Alloy shows as its status"
+        text: >-
+          An event template says what a launch builds: a portal for the exercise, a network,
+          and scripted tasks. An event is one launch of a template, and whoever started it
+          owns it. Alloy builds it in stages and shows each one as it goes.
+
+  - id: template
+    title: An event template
+    kind: app
+    app: alloy
+    login: admin
+    start_url: /admin
+    script: scenes/template.py
+    budget_s: 60
+    expect: >-
+      The edit dialog of "Brightwater SOC practice range" is open, showing the Player view
+      template "Brightwater Exercise Template", the Caster directory "brightwater - team-range", the Steamfitter template
+      "Brightwater injects" and Public ticked; it is then cancelled.
+    beats:
+      - id: open
+        text: >-
+          Here's a ransomware exercise at Brightwater Steel Works, a fictional steel mill. The
+          admin opens its event template on the administration page.
+      - id: view
+        text: >-
+          The first link is a Player view template. Player is the exercise portal, where
+          people find their apps and their team. Alloy copies this view for every launch.
+      - id: directory
+        text: >-
+          The second link is a Caster directory. Caster builds the exercise network from
+          Terraform files. Alloy gives each launch its own workspace here, a separate copy
+          of the network.
+      - id: scenario
+        text: >-
+          The last link is a Steamfitter scenario template. Steamfitter runs scripted tasks
+          on the exercise machines, on a schedule or by hand.
+      - id: publish
+        text: >-
+          A launch lasts four hours. Public puts the template on every signed-in
+          user's list.
+        hold_min_s: 1.5
+
+  - id: new-template
+    title: A second template
+    kind: app
+    app: alloy
+    login: admin
+    start_url: /admin
+    script: scenes/new_template.py
+    budget_s: 60
+    expect: >-
+      A template "Brightwater OT practice range", cloned from the SOC one, with its own
+      description, 2 hours and the Steamfitter template "Brightwater plant OT injects", is
+      saved and listed next to it.
+    beats:
+      - id: clone
+        text: >-
+          The plant team runs a shorter version of this exercise, aimed at the control room.
+          Clone copies the template, with all three links in place.
+      - id: rename
+        text: >-
+          The admin gives the copy its own name, and writes a new description, so the plant
+          team can see what this shorter version covers.
+      - id: changes
+        text: >-
+          Then the admin cuts the time to two hours, and swaps in the Steamfitter template
+          with the control-room injects.
+      - id: public
+        text: >-
+          A clone starts out private, so the admin ticks Public before saving it.
+      - id: saved
+        text: >-
+          The list now shows both templates. People can
+          launch each one as often as they need, and every launch is separate.
+        hold_min_s: 1.5
+
+  - id: launch
+    title: Launching an event
+    kind: app
+    app: alloy
+    login: soc-1
+    start_url: /
+    script: scenes/launch.py
+    budget_s: 75
+    expect: >-
+      SOC Analyst 1 opens "Brightwater SOC practice range" from My Events and launches it; the
+      page shows Status Creating, Planning and Applying, then the active event with Open
+      Event, End Event and the time left. Open Event lands in Player, in the event's copy of
+      the view ("Brightwater SOC practice range - SOC Analyst 1", Team SOC, tabs Gallery,
+      CITE and SOC Runbook).
+    beats:
+      - id: list
+        text: >-
+          Now a member of a security team signs in. Their events page lists every template
+          they can launch.
+      - id: open
+        text: >-
+          The template's page says what the launch gives them, and how long it lasts.
+      - id: launch
+        text: >-
+          Launch creates an event that belongs to this user. First, Alloy copies the Player
+          view and puts the user on a team in the copy.
+      - id: planning
+        text: >-
+          Next, Caster plans the network in a new workspace
+          for this launch, and works out what it needs to build.
+      - id: applying
+        text: >-
+          Then Caster builds it. Alloy also makes a Steamfitter scenario for the new
+          view, and starts it.
+      - id: active
+        text: >-
+          The event is active. The clock counts down the time left before Alloy ends it.
+      - id: player
+        text: >-
+          Open Event takes the user into Player, to their own copy of the view, on their
+          team. Player is where participants work during the exercise, with every app their
+          team needs.
+        hold_min_s: 1.5
+
+  - id: event
+    title: The event behind the launch
+    kind: app
+    app: alloy
+    login: admin
+    start_url: /admin?section=Events
+    script: scenes/event.py
+    budget_s: 55
+    expect: >-
+      The admin's Events list shows the analyst's active event (owner, status Active, start
+      and expiry); its row's memberships panel is open.
+    beats:
+      - id: list
+        text: >-
+          Admins see every event in one list: who owns it, its status, when it started, and
+          when it expires.
+      - id: members
+        text: >-
+          Each event has a members list, with each person's role in the event, such as who
+          can manage it. To bring teammates into the launch, the owner shares an invite link.
+        hold_min_s: 1.5
+
+  - id: end
+    title: Ending the event
+    kind: app
+    app: alloy
+    login: soc-1
+    start_url: /
+    script: scenes/end.py
+    budget_s: 50
+    expect: >-
+      SOC Analyst 1 ends the event from the template's page: Status Ending, then the page
+      offers Launch again, and History lists the launch as Ended.
+    beats:
+      - id: end
+        text: >-
+          When the work is done, the owner doesn't have to wait for the clock. End Event
+          takes it all apart. Caster destroys the network, and Alloy deletes the copy of the
+          view.
+      - id: ended
+        text: >-
+          A few seconds later the user can launch the template again. History keeps every
+          launch, with who started it, its status, and when it changed.
+        hold_min_s: 1.5
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 12
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars: {app: Alloy}
+        text: To learn more about Alloy and the rest of Crucible, see the Crucible documentation.
+        hold_min_s: 5

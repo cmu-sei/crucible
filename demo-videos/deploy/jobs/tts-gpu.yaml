@@ -1,0 +1,96 @@
+# Optional: the GPU narration server as a short-lived Kubernetes Job. The default pipeline is
+# CPU-only and never needs it (deploy/README.md, "GPU options"). Jobs are immutable, so
+# replace it rather than apply it:
+#
+#   kubectl -n <namespace> delete job demo-videos-tts-gpu --ignore-not-found
+#   kubectl -n <namespace> create -f deploy/jobs/tts-gpu.yaml
+#   kubectl -n <namespace> apply -f deploy/jobs/tts-service.yaml
+#   kubectl -n <namespace> port-forward svc/demo-videos-tts 8080:8080
+#   export DEMO_VIDEOS_TTS_URL=http://localhost:8080      # then narrate or render as usual
+#
+# It clones this repository (public, no token) at $REPO_REF, runs
+# demo-videos/pipeline/bin/tts-gpu-start.sh (a CUDA Kokoro venv, then kokoro_server.py on port
+# 8080) and exits 15 min after its last request (20 min before the first), so the GPU is held
+# only around a render; activeDeadlineSeconds caps it. Until it is ready, or if no GPU is free,
+# the narrator synthesizes on CPU. Needs a node with an NVIDIA GPU and the NVIDIA device plugin
+# (the `nvidia.com/gpu` resource); adjust the toleration to your cluster's GPU taint.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-videos-tts-gpu
+  labels:
+    app.kubernetes.io/name: demo-videos-tts
+spec:
+  # A pod that fails (clone, image pull, a crash) is retried a few times.
+  backoffLimit: 3
+  activeDeadlineSeconds: 7200
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: demo-videos-tts
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 10
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      initContainers:
+        - name: clone
+          image: docker.io/alpine/git:v2.54.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: REPO_URL, value: "https://github.com/cmu-sei/crucible.git"}
+            - {name: REPO_REF, value: main}
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              # Retry: on a GPU node that has just started, the network may not be ready yet;
+              # 5 tries, 5/10/20/40 s apart, before the pod fails.
+              n=1
+              while :; do
+                rm -rf /src/repo
+                if git clone --quiet --depth 1 --branch "$REPO_REF" "$REPO_URL" /src/repo; then
+                  break
+                fi
+                if [ "$n" -ge 5 ]; then echo "clone failed after $n tries" >&2; exit 1; fi
+                delay=$((5 * (1 << (n - 1))))
+                echo "clone try $n failed; retrying in ${delay}s" >&2
+                sleep "$delay"
+                n=$((n + 1))
+              done
+              echo "cloned $REPO_REF at $(git -C /src/repo rev-parse HEAD)"
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: src, mountPath: /src}
+      containers:
+        - name: tts
+          image: nvcr.io/nvidia/cuda:12.6.3-base-ubuntu24.04
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/bash", "/src/repo/demo-videos/pipeline/bin/tts-gpu-start.sh"]
+          workingDir: /src/repo/demo-videos
+          env:
+            - {name: DEMO_VIDEOS_ROOT, value: /src/repo/demo-videos}
+            - {name: TTS_WORK, value: /work}
+            - {name: TTS_PORT, value: "8080"}
+            - {name: TTS_IDLE_S, value: "900"}
+            - {name: TTS_FIRST_IDLE_S, value: "1200"}
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: "1", memory: 4Gi}
+            limits: {memory: 8Gi, nvidia.com/gpu: 1}
+          volumeMounts:
+            - {name: src, mountPath: /src}
+            - {name: work, mountPath: /work}
+      volumes:
+        - name: src
+          emptyDir: {sizeLimit: 1Gi}
+        - name: work
+          emptyDir: {sizeLimit: 12Gi}

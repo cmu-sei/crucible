@@ -1,0 +1,22 @@
+# The values deploy/grayspace/render.sh renders the grayspace chart with (helm-charts 853cc9324a78,
+# chart 1.0.0). The token below is a placeholder: the real one is in the Secret grayspace-settings
+# (existingSecret), and the rendered Secret, which would hold it, is not committed. Settings follow
+# GraySpace 3fb894b container/demo.environment (simulation mode, the shipped full core).
+fullnameOverride: grayspace
+image: {tag: "1.1.1"}
+existingSecret: grayspace-settings
+storage: {size: 1Gi}
+resources:  # an estimate; kustomization.yaml sets the measured ones
+  requests: {cpu: 200m, memory: 512Mi}
+  limits: {memory: 1536Mi}
+env:
+  GRAYSPACE_API_TOKEN: from-existingSecret
+  GRAYSPACE_BOOTSTRAP_ADMIN: null
+  GRAYSPACE_SIMULATE: "true"
+  GRAYSPACE_SIMULATE_TFVARS: /opt/grayspace/tests/golden/tfvars-full.json
+  GRAYSPACE_BOOTSTRAP_DEPLOYMENTS: net1  # a deployment ID: ^[a-z][a-z0-9]{0,3}$
+  GRAYSPACE_SIMULATE_STATE_FILE: /simulation/stopped.json
+  PROMETHEUS_URL: http://localhost:9090
+  STATE_POLL_INTERVAL: "5"
+  GRAYSPACE_AUTH_PROVIDERS: local
+  GRAYSPACE_SEED_USERS: admin:admin,builder:builder

@@ -1,0 +1,235 @@
+# Gallery: the exercise information feed (docs/storyboards/gallery.md). Revision 3 (gallery-v2).
+# Seeded state (seed/gallery.py): the Brightwater collection with 4 cards and 13 articles over
+# moves 0-2; the exhibit at move 1, inject 1, with the teams SOC, Plant OT and Incident
+# Command. Scenes that change state reset it in setup() (docs/video-authoring.md).
+id: gallery
+title: "Gallery: the exercise information feed"
+voice: puck
+output_name: crucible-gallery
+budget_total_s: 420
+seed: [gallery, player]
+scenes:
+  - id: title
+    title: Gallery
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars: {app: Gallery}
+        text: Gallery is part of Crucible, a framework for running cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: Gallery
+          logo: gallery.png
+          tagline: The exercise information feed
+        text: >-
+          It's the exercise's news feed. A team is a group of players working together,
+          and each team gets its own reports and posts.
+        hold_min_s: 2.5
+
+  - id: intro
+    title: What Gallery does
+    kind: slide
+    budget_s: 20
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: Gallery
+          heading: How it fits together
+          bullets:
+            - "Article: one report, news story or post"
+            - "Card: a channel that holds articles"
+            - "Collection: a scenario's cards and articles"
+        text: >-
+          Planners write each report, story and post ahead of time. Each one is an article.
+          They file it under a card, a channel like Intel or News. A collection holds all of
+          a scenario's cards and articles.
+
+  - id: collection
+    title: The collection
+    kind: app
+    app: gallery
+    login: planner
+    start_url: /admin
+    script: scenes/collection.py
+    budget_s: 60
+    expect: >-
+      The collection "Brightwater Steel Works ransomware" is expanded, its Articles panel is
+      filtered to move 2, and the edit dialog of the HMI report has been opened and cancelled.
+    beats:
+      - id: open
+        text: >-
+          The example is a ransomware exercise at Brightwater Steel Works, a fictional steel mill.
+          The planner opens its collection.
+      - id: cards
+        text: >-
+          Four cards split the feed by channel, from threat intel to reports out of the
+          plant's control rooms.
+      - id: articles
+        text: >-
+          Below them are thirteen articles. The exercise runs in phases called moves, each
+          with numbered steps called injects. These two columns set when an article goes
+          out.
+      - id: filter
+        text: The planner filters on move two, when the attack reaches the plant floor.
+      - id: hmi
+        text: >-
+          An operator at the hot strip mill reports that the HMI screens they run the line
+          from are going dark.
+      - id: schedule
+        text: >-
+          The planner scrolls down to the source and posting time. Move two, inject zero
+          means it goes out as soon as move two starts.
+        hold_min_s: 1.5
+
+  - id: new-article
+    title: Writing an article
+    kind: app
+    app: gallery
+    login: planner
+    start_url: /admin
+    script: scenes/new_article.py
+    budget_s: 50
+    expect: >-
+      The Articles panel, filtered to move 2, lists a new article "Melt shop asks for paper
+      run sheets" on the Plant Reports card.
+    beats:
+      - id: add
+        text: >-
+          The planner starts a new report for the melt shop. A headline first, then a
+          one-line summary of the request.
+      - id: body
+        text: >-
+          The body asks for printed run sheets for the next two heats. It goes on the Plant
+          Reports card, under the supervisor's name.
+      - id: schedule
+        text: Move two keeps it back until that phase starts. The planner saves it.
+      - id: result
+        text: >-
+          The new report joins the move two list. It still needs a team before anyone sees
+          it.
+        hold_min_s: 2
+
+  - id: teams
+    title: Who sees which article
+    kind: app
+    app: gallery
+    login: planner
+    start_url: /admin?section=exhibits
+    script: scenes/teams.py
+    budget_s: 50
+    expect: >-
+      The exhibit "Brightwater Ransomware Exercise" is expanded; Card Teams was opened and folded; in Article Teams, the search
+      for HMI shows the operator report with OT as its only team.
+    beats:
+      - id: exhibit
+        text: >-
+          An exhibit is one run of a collection, with its own teams and its own clock. This
+          one is at move one, inject one. The three teams are the SOC, Plant OT and
+          Incident Command.
+      - id: card-teams
+        text: >-
+          Card teams decide which teams see each card. Plant Reports goes to Plant OT and
+          Incident Command, but not to the SOC.
+      - id: article-teams
+        text: >-
+          Article teams narrow that down, one article at a time. The planner searches for the operator's
+          report. Only Plant OT receives it.
+        hold_min_s: 2.5
+
+  - id: participant
+    title: The participant's wall and archive
+    kind: app
+    app: gallery
+    login: ot-1
+    start_url: /?exhibit=0661a1be-89c0-53fc-89ac-34274a3bef72&section=wall
+    script: scenes/participant.py
+    budget_s: 75
+    expect: >-
+      ot-1 has opened and marked read the ENG-WS-03 report (Plant Reports no longer shows an
+      unread count), searched the archive for LockHarbor, and filtered it to Social posts.
+    beats:
+      - id: wall
+        text: >-
+          Here's what a Plant OT engineer sees. The wall is the team's front page. Each tile
+          is a card, with a count of unread articles.
+      - id: open
+        text: >-
+          The engineer opens Plant Reports in the archive and reads about a melt shop
+          workstation that stopped responding.
+      - id: read
+        text: The engineer marks it read, which clears that card's count on the wall.
+      - id: search
+        text: >-
+          The archive holds everything the team has received so far. The engineer searches
+          for LockHarbor and finds the intel on the ransomware.
+      - id: filter
+        text: The source buttons narrow the list by type. Social leaves only the public posts.
+        hold_min_s: 2
+
+  - id: advance
+    title: Advancing the move
+    kind: app
+    app: gallery
+    login: facilitator
+    start_url: /?exhibit=0661a1be-89c0-53fc-89ac-34274a3bef72&section=wall
+    script: scenes/advance.py
+    budget_s: 45
+    expect: >-
+      The facilitator's wall (observing Incident Command) has gone from "Move 1, Inject 1" to
+      "Move 2, Inject 0", and Plant Reports now has articles.
+    beats:
+      - id: before
+        text: >-
+          The facilitator runs the exercise and watches Incident Command's wall as an
+          observer. Plant Reports is still empty.
+      - id: advance
+        text: >-
+          The facilitator takes every team to move two. New articles appear, and the unread
+          counts climb.
+      - id: observe
+        text: >-
+          Observers can switch to any team's wall. The facilitator picks Plant OT, which now
+          has unread reports that weren't there before.
+        hold_min_s: 2
+
+  - id: news
+    title: Move two reaches Incident Command
+    kind: app
+    app: gallery
+    login: ic-1
+    start_url: /?exhibit=0661a1be-89c0-53fc-89ac-34274a3bef72&section=wall
+    script: scenes/news.py
+    budget_s: 45
+    expect: >-
+      ic-1 at move 2 has opened the News card's archive and viewed "Line down at Brightwater
+      Steel Works, crews sent home".
+    beats:
+      - id: wall
+        text: The Incident Command lead has a busier wall now, with new stories under News.
+      - id: story
+        text: >-
+          One is local coverage. The mill's main rolling line has stopped, and the mill has
+          sent the second shift home.
+        hold_min_s: 2
+      - id: reporter
+        text: >-
+          Only Incident Command gets these stories, plus a reporter's email. They're the team
+          that talks to the press.
+        hold_min_s: 2
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 10
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: Gallery
+        text: For more on Gallery and the rest of Crucible, see the Crucible documentation.
+        hold_min_s: 5

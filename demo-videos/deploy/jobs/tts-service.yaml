@@ -1,0 +1,15 @@
+# Optional: the Service in front of the GPU narration Job (deploy/jobs/tts-gpu.yaml). It has no
+# endpoints while no Job pod is ready, and the narrator then synthesizes on CPU. Reach it from
+# your machine with `kubectl port-forward svc/demo-videos-tts 8080:8080`, or from a pod in the
+# cluster as http://demo-videos-tts.<namespace>.svc:8080, and set DEMO_VIDEOS_TTS_URL to that.
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-videos-tts
+  labels:
+    app.kubernetes.io/name: demo-videos-tts
+spec:
+  selector:
+    app.kubernetes.io/name: demo-videos-tts
+  ports:
+    - {name: http, port: 8080, targetPort: http}

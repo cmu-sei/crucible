@@ -1,0 +1,252 @@
+# TopoMojo: hands-on labs (docs/storyboards/topomojo.md), Revision 3 (v2).
+# Seeded state (seed/topomojo.py): the workspace "Brightwater HMI forensics" (fixed id), managed
+# by planner, audience everyone, with three VM templates linked from stock templates
+# (hsm-hmi-02, eng-ws-03, analyst), a markdown challenge document, and a challenge with two
+# variants of three questions each (the file, the machine it came from, the time encryption
+# started). The challenge carries its evidence (a file audit excerpt) in the question set's
+# text, and the player answers from it; no console is opened on camera.
+#
+# Transforms: a second, short workspace "Ransom note triage" (seed/topomojo.py RANSOM_*) has
+# the transform recovery_id = hex:8, used in its note, as its answer and in the HMI template's
+# guest settings. It's a separate lab because Gameboard's seed and video solve the HMI
+# workspace with its fixed answers.
+#
+# The storyboard's step 1 is split in two scenes (the workspace and its templates; the
+# document and the challenge). Step 3's invitation link is dropped (reviewer). Reviewer cuts
+# (2026-12-21): the workspace's audience and run time, the question detail form, two players'
+# gamespaces showing different recovery IDs, and the settings page under the reuse narration,
+# which is a slide of the two apps instead.
+id: topomojo
+title: "TopoMojo: hands-on labs"
+voice: puck
+output_name: crucible-topomojo
+budget_total_s: 420
+seed: [topomojo]
+scenes:
+  - id: title
+    title: TopoMojo
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry.html
+        vars: {app: TopoMojo}
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: TopoMojo
+          logo: topomojo.svg
+          tagline: Hands-on labs and challenges
+        text: >-
+          TopoMojo is where people build hands-on labs with virtual machines, and where
+          players run them.
+
+  - id: intro
+    title: How TopoMojo works
+    kind: slide
+    budget_s: 22
+    beats:
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: TopoMojo
+          heading: How it fits together
+          bullets:
+            - "Workspace: the lab an author builds, from VM templates"
+            - "Challenge: the questions, answers and variants"
+            - "Gamespace: one player's running copy of the lab"
+        text: >-
+          An author builds a lab once, in a workspace, from one template per machine. The
+          challenge holds the questions and their answers. Every player who launches the lab
+          gets a gamespace, a private running copy. TopoMojo grades the answers.
+
+  - id: workspace
+    title: The workspace and its templates
+    kind: app
+    app: topomojo
+    login: planner
+    start_url: /topo/1a4a0021b0d952aab768961457b0c925/settings
+    script: scenes/workspace.py
+    budget_s: 60
+    expect: >-
+      The planner has looked at the settings of "Brightwater HMI forensics" (its
+      description), then the Templates tab with hsm-hmi-02, eng-ws-03 and
+      analyst, and the edit form of hsm-hmi-02 down to its network, ot-lan.
+    beats:
+      - id: open
+        text: >-
+          Here's a forensics lab at Brightwater Steel Works, a fictional steel mill. The
+          exercise planner who wrote it has its workspace open.
+      - id: templates
+        text: >-
+          Templates are the lab's machines, one per VM. This lab has three: an operator
+          screen, or HMI, the engineering workstation that updates it, and the player's
+          forensics workstation.
+      - id: linked
+        text: >-
+          Each one comes from a stock template, a base image someone already built. The
+          workspace keeps only its own settings.
+      - id: network
+        text: >-
+          A template's edit form sets its network. Give all three machines the same network
+          name, and they share one network when the lab runs.
+        hold_min_s: 1.5
+
+  - id: document
+    title: The challenge document
+    kind: app
+    app: topomojo
+    login: planner
+    start_url: /topo/1a4a0021b0d952aab768961457b0c925/document
+    script: scenes/document.py
+    budget_s: 45
+    expect: >-
+      The planner has added the line "Work alone. You have one hour." to the end of the
+      markdown document, saved it, and opened the preview.
+    beats:
+      - id: markdown
+        text: >-
+          The document holds the lab's instructions, in markdown. A player reads everything
+          above the cut line before launching.
+      - id: edit
+        text: >-
+          The planner adds a line about the time limit, then saves.
+      - id: preview
+        text: >-
+          The preview shows the page the way the player will see it, with the table of
+          machines.
+        hold_min_s: 1.5
+
+  - id: challenge
+    title: Questions, answers and variants
+    kind: app
+    app: topomojo
+    login: planner
+    start_url: /topo/1a4a0021b0d952aab768961457b0c925/challenge
+    script: scenes/challenge.py
+    budget_s: 55
+    expect: >-
+      The challenge editor with variant 1's three questions and answers (hsm_patch.exe,
+      ENG-WS-03, 02:14) in the middle of the screen, then variant 2's answers
+      (recipe_sync.exe, ENG-WS-03, 01:57).
+    beats:
+      - id: questions
+        text: >-
+          The challenge section configures three questions: which file started the
+          encryption, where it came from, and when it started.
+      - id: answers
+        text: >-
+          Each question has its expected answer beside it. The player never sees these.
+      - id: variants
+        text: >-
+          A variant is another version of the challenge. This one asks the same questions
+          about different evidence, so the answers change. Each gamespace draws a variant
+          at random.
+        hold_min_s: 1.5
+
+  - id: gamespace
+    title: A player's gamespace
+    kind: app
+    app: topomojo
+    login: ot-1
+    start_url: /
+    script: scenes/gamespace.py
+    budget_s: 85
+    expect: >-
+      ot-1 has found the workspace among the gamespaces, started it, answered all three
+      questions (the time wrong on the first try), and resubmitted to a score of 100.
+    beats:
+      - id: find
+        text: >-
+          Now the player's side. The side panel lists the labs they can launch.
+      - id: preview
+        text: >-
+          Before they start, the player sees the part of the document above the cut line.
+      - id: start
+        text: >-
+          Starting it deploys a private copy of the three machines, with a one-hour clock.
+      - id: resources
+        text: >-
+          TopoMojo lists the lab's machines at the top, and the questions follow below.
+      - id: evidence
+        text: >-
+          The evidence here is a file audit excerpt. It shows someone copying a program over
+          from the engineering workstation. A few minutes later the program starts and locks
+          a screen file.
+      - id: answer
+        text: >-
+          The player fills in the file and the machine. For the time, they enter when the
+          program started, a minute too early.
+      - id: graded
+        text: >-
+          Two answers are right and one is wrong, so the score is seventy out of a hundred.
+          The player has two attempts left.
+      - id: retry
+        text: >-
+          The player corrects the time to when the program locked the file, and submits again. All
+          three answers are right this time.
+        hold_min_s: 2
+
+  - id: transforms
+    title: Transforms
+    kind: app
+    app: topomojo
+    login: planner
+    start_url: /topo/5b52be387a4155b1bbffc87bacdcddf0/challenge
+    script: scenes/transforms.py
+    budget_s: 50
+    expect: >-
+      The challenge of "Ransom note triage": the transform recovery_id = hex:8 and TopoMojo's
+      list of value types, the question set's markdown and answer using ##recovery_id##, then
+      the hsm-hmi-02 template's guest settings with recovery_id=##recovery_id##.
+    beats:
+      - id: define
+        text: >-
+          Transforms inject randomness into every gamespace. This short lab's transform
+          pairs a key, recovery ID, with a value type: eight random hex digits.
+      - id: types
+        text: >-
+          Other types give random numbers, words from a list, or IP addresses in a range.
+      - id: used
+        text: >-
+          Wherever the key appears between double hashes, TopoMojo puts in the value at
+          launch. Here it's in the ransom note the player reads, and it's also the answer.
+      - id: guest
+        text: >-
+          You can put the same key in a template's guest settings, so the machine itself
+          knows the value too.
+        hold_min_s: 1.5
+
+  - id: reuse
+    title: Reuse in Gameboard and Moodle
+    kind: slide
+    budget_s: 20
+    beats:
+      - id: reuse
+        template: slides/apps.html
+        vars:
+          kicker: TopoMojo
+          heading: Where a finished lab runs
+          apps:
+            - name: Gameboard
+              logo: gameboard.svg
+              line: A scored challenge in a competition
+            - name: Moodle
+              line: A learning activity in a course
+        text: >-
+          A finished lab can run as a scored challenge in Gameboard, Crucible's competition
+          app. You can add it to a Moodle course too, as a learning activity, so players
+          launch it from their course page.
+        hold_min_s: 1.5
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 12
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars: {app: TopoMojo}
+        text: To learn more about TopoMojo and the rest of Crucible, see the Crucible documentation.
+        hold_min_s: 5

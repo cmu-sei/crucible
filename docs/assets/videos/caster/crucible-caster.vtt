@@ -1,0 +1,273 @@
+WEBVTT
+
+00:00:03.915 --> 00:00:07.099
+Caster builds the networks and
+virtual machines for an exercise
+
+00:00:07.099 --> 00:00:10.380
+from Terraform files, with a
+separate copy for each team.
+
+00:00:13.043 --> 00:00:16.663
+Terraform describes infrastructure
+as code, in text files.
+
+00:00:16.663 --> 00:00:18.988
+A Caster project holds
+directories of them.
+
+00:00:18.988 --> 00:00:21.471
+A workspace is one deployed
+copy of a directory,
+
+00:00:21.471 --> 00:00:23.963
+with its own state, the
+record of what it built.
+
+00:00:23.963 --> 00:00:26.388
+A run plans a change, then applies it.
+
+00:00:29.133 --> 00:00:32.738
+Here's an exercise at Brightwater
+Steel Works, a fictional steel mill.
+
+00:00:32.738 --> 00:00:36.608
+This is its Caster project, and
+we've signed in as the range planner.
+
+00:00:37.067 --> 00:00:40.257
+The exercise-network directory
+holds what every team shares.
+
+00:00:40.257 --> 00:00:43.602
+Providers are the plugins
+Terraform uses to reach a platform.
+
+00:00:43.602 --> 00:00:45.962
+The Proxmox provider builds the VMs.
+
+00:00:45.962 --> 00:00:49.697
+The Crucible provider registers
+them in Player, the exercise portal.
+
+00:00:49.697 --> 00:00:51.552
+Credentials stay out of the files.
+
+00:00:52.000 --> 00:00:55.183
+This file sets up the whole
+range: the Proxmox node, the
+
+00:00:55.183 --> 00:00:59.050
+storage, and the templates that
+Proxmox clones every VM from.
+
+00:00:59.500 --> 00:01:03.246
+These variables change from team
+to team: a name, a number for its
+
+00:01:03.246 --> 00:01:07.165
+addresses, its Player team,
+and how many workstations it gets.
+
+00:01:09.805 --> 00:01:13.840
+Inside team-network, each part of a
+team's network has a file of its own.
+
+00:01:14.233 --> 00:01:16.883
+First the networks: one for
+the workstations and one for
+
+00:01:16.883 --> 00:01:19.718
+the servers, each carrying
+the team's name and number.
+
+00:01:19.718 --> 00:01:22.088
+A router joins them to the range uplink.
+
+00:01:22.592 --> 00:01:25.677
+Proxmox clones each workstation
+from a desktop template.
+
+00:01:25.677 --> 00:01:29.001
+It gets two cores, four gigabytes
+of memory, a forty gigabyte
+
+00:01:29.001 --> 00:01:32.617
+disk, and a network card on
+the team's workstation network.
+
+00:01:33.143 --> 00:01:36.342
+Cloud-init sets each machine up
+at first boot: a fixed address,
+
+00:01:36.342 --> 00:01:39.788
+and for the servers, a host
+name and the packages they need.
+
+00:01:40.277 --> 00:01:42.963
+The last file registers
+every VM in Player, so the
+
+00:01:42.963 --> 00:01:45.942
+team opens its consoles
+right from the exercise.
+
+00:01:48.533 --> 00:01:50.578
+Suppose the workstations need more memory.
+
+00:01:50.578 --> 00:01:52.952
+When the planner clicks
+Edit, Caster locks the
+
+00:01:52.952 --> 00:01:55.673
+file, so nobody else
+can change it meanwhile.
+
+00:01:56.217 --> 00:01:59.192
+The planner raises the memory
+to eight gigabytes and saves.
+
+00:01:59.192 --> 00:02:02.442
+Every team's workspace picks
+up the change on its next run.
+
+00:02:03.043 --> 00:02:05.891
+Caster keeps a history of
+saved versions, with who wrote
+
+00:02:05.891 --> 00:02:08.833
+each one and when, so you
+can revert a bad change.
+
+00:02:11.487 --> 00:02:15.860
+Each team has a workspace in team-network:
+the security operations center,
+
+00:02:15.860 --> 00:02:20.002
+or SOC, then Plant OT, the control-systems
+team, and Incident Command.
+
+00:02:20.002 --> 00:02:22.532
+Same files, three copies of the network.
+
+00:02:23.043 --> 00:02:25.088
+A workspace can hold files of its own.
+
+00:02:25.088 --> 00:02:28.500
+This variables file gives the
+SOC its name, ten dot eleven as
+
+00:02:28.500 --> 00:02:32.143
+its address range, its Player
+team, and four workstations.
+
+00:02:32.643 --> 00:02:36.271
+Plant OT uses the range ten dot
+twelve and has three workstations:
+
+00:02:36.271 --> 00:02:39.748
+the same network, with that
+team's own numbers and size.
+
+00:02:40.210 --> 00:02:44.005
+Adding a team takes one more workspace
+and one small variables file.
+
+00:02:46.633 --> 00:02:48.343
+You start runs from a workspace.
+
+00:02:48.343 --> 00:02:50.782
+This small directory
+builds two real machines
+
+00:02:50.782 --> 00:02:53.458
+on the hypervisor: a desktop and a server.
+
+00:02:54.010 --> 00:02:56.440
+Plan runs Terraform on
+the workspace's copy.
+
+00:02:56.440 --> 00:02:59.376
+It lists everything Terraform
+would create or change:
+
+00:02:59.376 --> 00:03:02.415
+here two VMs, and a Player
+registration for each.
+
+00:03:02.415 --> 00:03:03.965
+It doesn't build anything yet.
+
+00:03:04.533 --> 00:03:07.023
+Once someone has reviewed
+the plan, they apply it.
+
+00:03:07.023 --> 00:03:09.501
+Terraform builds what
+the plan listed: Proxmox
+
+00:03:09.501 --> 00:03:11.893
+clones both machines and starts them.
+
+00:03:12.377 --> 00:03:14.812
+The run is applied:
+both VMs now exist on the
+
+00:03:14.812 --> 00:03:17.617
+hypervisor, and both are
+registered in Player.
+
+00:03:17.617 --> 00:03:20.727
+Caster records each run,
+with who started it and when.
+
+00:03:21.200 --> 00:03:24.745
+When the exercise is over,
+Destroy takes the copy down again.
+
+00:03:27.400 --> 00:03:29.509
+Let's take a closer look at how that plan
+
+00:03:29.509 --> 00:03:32.430
+registers the VMs in Player,
+the exercise portal.
+
+00:03:33.133 --> 00:03:37.628
+Four resources to add: the two VMs,
+and one Player registration for each.
+
+00:03:37.628 --> 00:03:40.378
+The registrations come
+from the Crucible provider.
+
+00:03:40.912 --> 00:03:44.678
+Each registration names the VM,
+the Player team that sees it, and the
+
+00:03:44.678 --> 00:03:49.062
+Proxmox VM behind it, so Player knows
+which machine to open a console on.
+
+00:03:49.558 --> 00:03:54.013
+On apply, Terraform registers each
+VM as soon as Proxmox has built it.
+
+00:03:56.743 --> 00:03:59.748
+In Player, registered VMs
+show up for their team.
+
+00:03:59.748 --> 00:04:03.478
+Here a SOC analyst opens the
+exercise's Virtual Machines tab.
+
+00:04:04.010 --> 00:04:06.979
+Caster deployed these two VMs
+for the SOC team and registered
+
+00:04:06.979 --> 00:04:10.300
+them, so the team opens their
+consoles right from this list.
+
+00:04:12.943 --> 00:04:17.448
+To learn more about Caster and the rest of
+Crucible, see the Crucible documentation.

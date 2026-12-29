@@ -1,5 +1,18 @@
 # ![Player Logo](../assets/player-logo.svg){: style="height:75px;width:75px"} Player: Designing User Interfaces
 
+## Demo Video
+
+Watch a 5-minute demonstration of how you use Player.
+
+<video class="demo-video" controls preload="metadata" poster="../assets/videos/player/poster.jpg">
+  <source src="https://github.com/cmu-sei/crucible/releases/latest/download/crucible-player.mp4" type="video/mp4">
+  <track kind="captions" src="../assets/videos/player/crucible-player.vtt" srclang="en" label="English">
+</video>
+
+If the video doesn't play in your browser, [download the Player demo video](https://github.com/cmu-sei/crucible/releases/latest/download/crucible-player.mp4).
+
+<!-- demo-video-versions: player -->
+
 ## Overview
 
 **Player** is the centralized interface where participants, teams, and administrators go to engage in a cyber event. In Player, participants view teams, applications, virtual environments, and third-party applications. The event experience is highly customizable by content developers.

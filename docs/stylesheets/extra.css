@@ -328,3 +328,9 @@ a[target="_blank"]:after {
     margin-left: 0.25em;
     opacity: 0.6;
 }
+/* Demo videos embedded on the home page and the app guides */
+.demo-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}

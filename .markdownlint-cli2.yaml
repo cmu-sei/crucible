@@ -5,6 +5,13 @@
 ignores:
   - LICENSE.md
   - plans/**
+  # Files the demo video pipeline creates locally (gitignored)
+  - demo-videos/**/.venv/**
+  - demo-videos/**/.pytest_cache/**
+  - demo-videos/**/.takes/**
+  - demo-videos/**/.data/**
+  # Vendored SEI slide theme notes, trademark notices, and logo provenance
+  - demo-videos/videos/_shared/slides/**
 
 customRules:
   - .github/linting/no-empty-sections.js

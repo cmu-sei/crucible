@@ -1,0 +1,263 @@
+# GraySpace: a simulated internet for the exercise range (docs/storyboards/grayspace.md).
+# Revision 3. GraySpace is not a Crucible app: it works alongside Crucible, so the entry slate is
+# slides/entry-alongside.html (a scoped shared file, render.SCOPED_SHARED).
+# Seeded state (seed/grayspace.py, seed/README.md "GraySpace"): deployment net1 "Brightwater
+# exercise" with the shipped core grayspace/2026.11 (full) live and the enclave instance bw ready;
+# deployment bwr "Brightwater rehearsal" empty, with the "brightwater" enclave spec in its library.
+# Scenes sign in off camera as `builder` in setup() (no `login:`), and reset what they change:
+# build.py empties bwr (reset_wizard), map.py and failure.py discard net1's core changes
+# (reset_core). Nothing on camera needs Proxmox: no consoles, desktops, traffic shaping, DNS or
+# certificate actions, or host Stop/Start.
+id: grayspace
+title: "GraySpace: a simulated internet for the range"
+voice: puck
+output_name: crucible-grayspace
+budget_total_s: 490
+seed: [grayspace]
+scenes:
+  - id: title
+    title: GraySpace
+    kind: slide
+    budget_s: 16
+    beats:
+      - id: entry
+        template: slides/entry-alongside.html
+        vars:
+          app: GraySpace
+        text: GraySpace works alongside Crucible, a framework for cyber exercises.
+        hold_min_s: 2.5
+      - id: card
+        template: slides/title.html
+        vars:
+          app: GraySpace
+          logo: grayspace.svg
+          tagline: A simulated internet for the exercise range
+        text: >-
+          It builds the internet around an exercise network: the providers, routers and
+          services that players reach beyond their own network.
+        hold_min_s: 2
+
+  - id: intro
+    title: What GraySpace does
+    kind: slide
+    budget_s: 34
+    beats:
+      - id: purpose
+        template: slides/intro.html
+        vars:
+          kicker: GraySpace
+          heading: The internet around the exercise
+          bullets:
+            - Internet providers with BGP and OSPF routers
+            - Core DNS servers and certificate authorities
+            - Enclaves attached at the edge of the core
+        text: >-
+          GraySpace simulates the internet around an exercise network. Internet service
+          providers run routers that speak BGP and OSPF, and the core also runs DNS servers
+          and certificate authorities. Enclaves, the sites an exercise adds, attach at its edge.
+      - id: concepts
+        template: slides/intro.html
+        vars:
+          kicker: GraySpace
+          heading: How it fits together
+          bullets:
+            - "Core: the providers, routers, links and services"
+            - "Enclave: sites, hosts and names at the edge"
+            - "Deployment: one core and its enclaves"
+        text: >-
+          The core is the provider network, shipped as a version. An enclave is a named
+          addition at its edge, with sites, hosts and domain names. A deployment is one core
+          and its enclaves, running together.
+
+  - id: build
+    title: Building a deployment
+    kind: app
+    app: grayspace
+    start_url: /d/bwr/build
+    script: scenes/build.py
+    budget_s: 120
+    expect: >-
+      Deployment bwr "Brightwater rehearsal" is live: the build wizard went through Core (the
+      shipped grayspace/2026.11, full scope), Enclaves (brightwater added), DNS, Certificates and
+      Review, and the deploy's two steps (the core, then enclave bw) succeeded.
+    beats:
+      - id: core
+        text: >-
+          The example is an exercise at Brightwater Steel Works, a fictional steel mill. A
+          builder opens the build wizard for a new deployment. The first step picks the core:
+          the shipped version, with a hundred and thirty-four routers across fifteen ISPs.
+      - id: scope
+        text: >-
+          Full scope takes in both tiers of providers, and the readiness checks pass.
+      - id: enclaves
+        text: >-
+          Next, the builder adds the Brightwater enclave from the library. It's one site, on a
+          Comcast router in Ashburn, with a DMZ and an office network.
+      - id: hosts
+        text: >-
+          Each host has an image and roles: web, mail and a VPN portal in the DMZ, a file
+          server, and four office desktops that run the GHOSTS client, which generates user
+          activity. A news site sits out on the internet.
+      - id: dns
+        text: >-
+          The DNS step shows the core's top-level domains, hosting servers and resolvers, then
+          the enclave's own domains and records.
+      - id: certs
+        text: >-
+          On Certificates, each published name gets a certificate from one of the core's
+          certificate authorities.
+      - id: review
+        text: >-
+          Review lists what deploying changes: the core, and one new enclave instance.
+      - id: deploy
+        timelapse: true
+        text: >-
+          The builder deploys. The rollout runs in steps, the core first and then the
+          enclave, and its stages stream as they run: addresses and names, the hosts, DNS
+          records, and a reachability check.
+      - id: done
+        text: When the last step succeeds, the deployment is live.
+        hold_min_s: 1.5
+
+  - id: map
+    title: The map
+    kind: app
+    app: grayspace
+    start_url: /d/net1/map
+    script: scenes/map.py
+    budget_s: 90
+    expect: >-
+      The map of deployment net1 "Brightwater exercise": filtered to Comcast and back, router
+      com-ash's panel open with its BGP and OSPF neighbors and its interfaces, and the popup of
+      the Brightwater site (bw/mill) open next to it.
+    beats:
+      - id: map
+        text: >-
+          Here is a deployment that's already running. The map places each router at its
+          city, colored by its ISP. The lines are links: blue inside a provider, green for
+          peering, and orange for transit.
+      - id: filter
+        text: >-
+          The ISP filter narrows the map to the providers you care about. Here, that's Comcast,
+          the mill's provider.
+      - id: router
+        text: >-
+          Searching for a router zooms the map to it and opens its panel: its ISP, AS number,
+          location and loopback address.
+      - id: neighbors
+        text: >-
+          Below are its BGP sessions and OSPF neighbors, live, each with its state.
+      - id: interfaces
+        text: >-
+          The Interfaces tab lists the router's backbone links, with the address, the router at
+          the other end, and the kind of link.
+      - id: site
+        text: >-
+          The diamond is the Brightwater site, attached to this router. The square nearby is
+          the news site, on another provider.
+        hold_min_s: 1.5
+
+  - id: instance
+    title: The enclave's hosts
+    kind: app
+    app: grayspace
+    start_url: /d/net1/enclaves
+    script: scenes/instance.py
+    budget_s: 50
+    expect: >-
+      The Enclaves page of net1 with instance bw (enclave brightwater, ready): the site mill and
+      its host cards, then the internet host bw-news.
+    beats:
+      - id: instance
+        text: >-
+          The Enclaves page lists each instance, a built copy of an enclave, named by its
+          prefix. The mill's site has a public address on the core, and its two segments.
+      - id: hosts
+        text: >-
+          Every host is a card, with its address, segment, image and roles. The hosts in the
+          DMZ also get public addresses on the core.
+      - id: internet
+        text: >-
+          The news site is listed under Internet, with its own public address.
+        hold_min_s: 1.5
+
+  - id: services
+    title: Core services
+    kind: app
+    app: grayspace
+    start_url: /d/net1/dns
+    script: scenes/services.py
+    budget_s: 65
+    expect: >-
+      The DNS page of net1 (root, TLD, hosting and resolver servers), then the Certificates page
+      with the core's four certificate authorities.
+    beats:
+      - id: roots
+        text: >-
+          The core runs the internet's naming. The DNS page groups its name servers by role,
+          with the root servers at the top.
+      - id: tlds
+        text: >-
+          Below them, the top-level domain servers answer for com, net, org and country codes.
+          Each level delegates the names beneath it to the next.
+      - id: hosting
+        text: >-
+          Hosting servers hold each domain's own zone, such as the mill's. Resolvers answer
+          clients' lookups by following that chain of delegations from the root down.
+      - id: cas
+        text: >-
+          The Certificates page shows the core's four certificate authorities, each with its
+          address and the router it sits behind. They sign the certificates that make the
+          exercise's websites trusted.
+        hold_min_s: 1.5
+
+  - id: failure
+    title: Failure and recovery
+    kind: app
+    app: grayspace
+    start_url: /d/net1/map
+    script: scenes/failure.py
+    after:
+      - {app: grayspace, call: reset_core}
+    budget_s: 95
+    expect: >-
+      Router lum-ash's interface eth2 (the peering link to ntt-ash) was shut down: its BGP session
+      to ntt-ash showed DOWN and the link showed red with the map filtered to Lumen and NTT; then
+      eth2 was brought back up, the session showed UP and the link green with every ISP shown.
+    beats:
+      - id: open
+        text: >-
+          Now, a failure. The builder opens the Lumen router in Ashburn, which peers with NTT.
+      - id: shutdown
+        text: >-
+          On the Interfaces tab, the builder shuts down the interface that carries the peering
+          link.
+      - id: session
+        text: >-
+          Within seconds, the BGP session to NTT is down, while the router's other sessions
+          stay up.
+      - id: red
+        text: >-
+          Filtering the map to Lumen and NTT redraws their links, and the one between them is
+          red: it's down.
+      - id: restore
+        text: >-
+          Then the builder brings the interface back up. BGP reconnects within a few seconds,
+          and the session to NTT is up again.
+      - id: green
+        text: >-
+          With every provider shown again, the link is back to green, and the network has
+          recovered.
+        hold_min_s: 1.5
+
+  - id: outro
+    title: Learn more
+    kind: slide
+    budget_s: 12
+    beats:
+      - id: outro
+        template: slides/outro.html
+        vars:
+          app: GraySpace
+        text: To learn more about GraySpace and Crucible, see their documentation.
+        hold_min_s: 5

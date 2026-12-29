@@ -1,0 +1,80 @@
+/* Platform video slides (videos/platform): platform-entry.html, exercise.html, phases.html.
+   Loaded after theme.css, which stays unchanged so no other video's slides change. Same rules
+   as theme.css: 1920x1080, SEI palette only, CSS animations only (frame-stepped by the
+   renderer), logos from logos/ at their own colours and at most 260 px. */
+
+/* ── platform entry slate: entry.html's layout (theme.css .entry), with a tagline in place of
+   "<app>, part of the Crucible framework". Also the title card and the thumbnail. ── */
+.platform-entry .wordmark { font-size: 128px; }
+.platform-entry .line { color: var(--cmu-black); font-size: 56px; }
+
+/* ── shared: the SEI content slide (white, grey logo box upper right), as .intro ── */
+.content .logo-box {
+  position: absolute; top: 0; right: 0; width: var(--logo-box); height: var(--logo-box);
+  background: var(--logo-box-bg); display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.content .logo-box img { width: 70%; height: auto; display: block; }
+.content .frame {
+  position: absolute; top: 120px; left: var(--pad-x);
+  right: var(--pad-x); bottom: calc(var(--footer-h) + 24px);
+}
+.content .kicker { font-size: 34px; color: var(--cmu-iron-gray); margin-bottom: 14px; margin-right: calc(var(--logo-box) - var(--pad-x) + 48px); }
+.content h1 {
+  font-size: 76px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em;
+  margin-right: calc(var(--logo-box) - var(--pad-x) + 48px);
+}
+.col-label {
+  font-size: 30px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--cmu-iron-gray); padding-bottom: 18px; border-bottom: 4px solid var(--cmu-red);
+  margin-bottom: 36px;
+}
+
+/* ── exercise: heading, then two columns: the three teams and the three moves ── */
+.exercise h1 { font-size: 66px; text-wrap: balance; }   /* the ~40-character heading stays on one line */
+.exercise .cols { display: flex; gap: 120px; margin-top: 120px; }
+.exercise .col { flex: 1 1 0; }
+.exercise .col.teams { flex-grow: 1.25; }
+.exercise ul { list-style: none; padding: 0; }
+.exercise li { display: flex; align-items: baseline; gap: 28px; margin-bottom: 40px; font-size: 50px; line-height: 1.2; }
+.exercise .teams li::before {
+  content: ""; flex: 0 0 18px; width: 18px; height: 18px; background: var(--cmu-red); align-self: center;
+}
+.exercise .team { font-weight: 700; white-space: nowrap; }
+.exercise .role { color: var(--cmu-iron-gray); font-size: 42px; white-space: nowrap; }
+.exercise .num {
+  flex: 0 0 64px; font-size: 60px; font-weight: 700; color: var(--cmu-red); text-align: left;
+}
+.exercise .focus { font-weight: 600; }
+.exercise .teams li:nth-child(1) { animation-delay: 0.7s; }
+.exercise .teams li:nth-child(2) { animation-delay: 1.1s; }
+.exercise .teams li:nth-child(3) { animation-delay: 1.5s; }
+.exercise .moves li:nth-child(1) { animation-delay: 2.1s; }
+.exercise .moves li:nth-child(2) { animation-delay: 2.5s; }
+.exercise .moves li:nth-child(3) { animation-delay: 2.9s; }
+
+/* ── phases: five columns, Plan → Train, each with its apps' logos and names. The columns
+   rise in one after another, 0.6 s apart. With a heading the columns sit under it; without,
+   they are centred in the frame. vars.highlight dims every other phase. ── */
+.phases .frame { display: flex; flex-direction: column; }
+.phases .grid { display: flex; gap: 40px; margin-top: 96px; }
+.phases.no-heading .grid { margin-top: 200px; }   /* below the SEI logo box (300 px), like the heading variant's columns */
+.phases .phase { flex: 1 1 0; min-width: 0; }
+.phases .phase .col-label { font-size: 40px; letter-spacing: 0.02em; text-transform: none; color: var(--cmu-black); padding-bottom: 20px; margin-bottom: 40px; }
+.phases .apps { list-style: none; padding: 0; }
+.phases .app { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+.phases .app img { width: 80px; height: 80px; flex: 0 0 80px; display: block; }
+.phases .app span { font-size: 36px; font-weight: 600; white-space: nowrap; }
+.phases .phase:nth-child(1) { animation-delay: 0.3s; }
+.phases .phase:nth-child(2) { animation-delay: 0.9s; }
+.phases .phase:nth-child(3) { animation-delay: 1.5s; }
+.phases .phase:nth-child(4) { animation-delay: 2.1s; }
+.phases .phase:nth-child(5) { animation-delay: 2.7s; }
+.phases.no-heading .phase .col-label { font-size: 46px; }
+/* highlight: the named phase stays, the rest dim (fill-mode keeps the final opacity, so the
+   dimming goes on a wrapper inside the animated column) */
+.phases[data-highlight]:not([data-highlight=""]) .phase .inner { opacity: 0.28; }
+.phases[data-highlight="plan" i] .phase[data-phase="plan"] .inner,
+.phases[data-highlight="build" i] .phase[data-phase="build"] .inner,
+.phases[data-highlight="run" i] .phase[data-phase="run"] .inner,
+.phases[data-highlight="assess" i] .phase[data-phase="assess"] .inner,
+.phases[data-highlight="train" i] .phase[data-phase="train"] .inner { opacity: 1; }

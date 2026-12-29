@@ -1,0 +1,1328 @@
+/**
+ * Carnegie Mellon University — Software Engineering Institute
+ * Reveal.js Theme  |  sei.css
+ *
+ * Based on the official SEI PowerPoint template.
+ * Drop this file into /dist/theme/ and reference it in your index.html:
+ *   <link rel="stylesheet" href="dist/theme/sei.css">
+ *
+ * ─────────────────────────────────────────────────────────────
+ * ASSET PLACEHOLDERS  — swap these strings for your real files
+ * ─────────────────────────────────────────────────────────────
+ *  ./assets/Software_Engineering_Institute_Unitmark_Stacked_Red_and_Black.png
+ *                             Upper-left on title slide (SEI unitmark; or your unit's equivalent)
+ *  ./assets/White_Unitmark_CarnegieRed_Square.png  Upper-right logo block on content slides
+ *                             (CMU wordmark + "Software Engineering Institute"
+ *                              stacked, white text — placed over the gray box)
+ *  ./assets/tartantitle.png      Lower half of the right panel on the title slide
+ *                             (the colourful grid/wave graphic in the screenshot)
+ *
+ * ─────────────────────────────────────────────────────────────
+ * PER-DECK EDITS  (edit :root below for each presentation)
+ * ─────────────────────────────────────────────────────────────
+ *  --deck-title   shown bottom-left on every content slide
+ *  --deck-year    used in the "© YEAR Carnegie Mellon University" line
+ *
+ * ─────────────────────────────────────────────────────────────
+ * SLIDE CLASSES  (apply via <!-- .slide: class="..." --> in Markdown)
+ * ─────────────────────────────────────────────────────────────
+ *  (none / default)   Standard content slide (white bg, corner logo, footer)
+ *  .slide-title       Title / opener slide
+ *  .slide-section     Section-break slide (dark bg)
+ *  .slide-closing     Closing / thank-you slide (red bg)
+ *  .slide-blank       No chrome — full canvas
+ */
+
+
+/* ============================================================
+   1. GOOGLE FONTS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
+
+
+/* ============================================================
+   2. DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* ── CMU Core Colors ── */
+  --cmu-red:            #C41230;  /* Carnegie Red */
+  --cmu-red-dark:       #941120;  /* Darker Carnegie Red (hover states) */
+  --cmu-black:          #000000;
+  --cmu-steel-gray:     #BCBEC0;  /* Official Steel Gray */
+  --cmu-iron-gray:      #6D6E71;  /* Iron Gray */
+
+  /* ── Tartan Palette ── */
+  --tartan-scots-rose:    #EF3947;
+  --tartan-gold-thread:   #FDB516;
+  --tartan-green-thread:  #009747;
+  --tartan-teal-thread:   #6D6E71;
+  --tartan-blue-thread:   #008F91;
+  --tartan-sky-blue:      #028BC0;  /* Highlands Sky Blue */
+
+  /* ── Campus Palette ── */
+  --campus-tan:           #BCB49E;  /* Machinery Hall Tan */
+  --campus-beige:         #E4DAC4;  /* Kitanning Brick Beige */
+  --campus-teal:          #1F4C48;  /* Hornbostel Teal */
+  --campus-green:         #70A094;  /* Palladian Green */
+  --campus-blue:          #182B4B;  /* Weaver Blue */
+  --campus-red:           #94121F;  /* Skibo Red */
+
+  /* ── PPT Theme Accents (CMU_SEI_2c) ── */
+  --ppt-green:            #378855;
+  --ppt-blue:             #033672;
+  --ppt-teal:             #37898A;
+  --ppt-orange:           #EE5C38;
+  --ppt-link:             #0A50E1;
+  --ppt-link-visited:     #6EB2E6;
+
+  /* ── Semantic aliases ── */
+  --cmu-gold:             #FDB516;
+  --cmu-blue:             #033672;
+  --cmu-white:            #FFFFFF;
+  --cmu-title-bg:         #EAEAEA;
+  --cmu-steel-gray-light: #E0E0E0;  /* Light gray for backgrounds/borders */
+
+  /* Typography */
+  --font-heading:   'Open Sans', Arial, sans-serif;
+  --font-body:      'Open Sans', Arial, sans-serif;
+  --font-mono:      'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* ── Canvas scale ──────────────────────────────────────────────
+     This theme is COMPOSED on a 1280x720 design canvas: the 40%-down
+     section heading, the square wordmark panel, the footer band — all
+     of it is proportioned against a 720-unit height. But a deck picks
+     its own Reveal canvas via `width`/`height` in Reveal.initialize().
+
+     `sei-plugin.js` publishes the deck's configured canvas size onto
+     <html> as the unitless `--sei-canvas-w` / `--sei-canvas-h`. `--k`
+     is the ratio to the design canvas and `--u` is one design pixel
+     expressed in canvas pixels, so every layout constant below is
+     written as `calc(N * var(--u))` where N is its 1280x720 value.
+     At 1280x720, k = 1 and nothing changes.
+
+     Do NOT reach for vh/vw here (see docs/THEME-REFERENCE.md): Reveal transform-scales
+     the canvas, so viewport units resolve against the browser window
+     instead of the slide. The plugin-published canvas height is the
+     only correct denominator.
+
+     The fallbacks in the two var() calls below keep the theme usable
+     with no plugin (plain reveal.css + sei.css) and during the tick
+     before init — both land on the design canvas. */
+  --sei-design-w:   1280;
+  --sei-design-h:   720;
+  --sei-canvas-w:   var(--sei-design-w);
+  --sei-canvas-h:   var(--sei-design-h);
+  --k:              calc(var(--sei-canvas-h) / var(--sei-design-h));
+  --u:              calc(var(--k) * 1px);
+
+  /* Root type size — the em base for the whole type system (see `.reveal`).
+     A token so chrome that must NOT follow a per-slide font-size shrink
+     (the footer) can size itself from the root instead of from its slide. */
+  --root-size:      calc(32 * var(--u));
+
+  /* Layout — N in `calc(N * var(--u))` is the value at 1280x720. */
+  --right-panel-w:  26.3%; /* 2.5" of 9.5" slide width per PPT template */
+  --logo-box-w:     calc(200 * var(--u));
+  --logo-box-h:     calc(200 * var(--u));
+  --footer-h:       calc(64 * var(--u));
+  --pad-x:          calc(64 * var(--u));  /* increased padding for widescreen */
+  --pad-y:          calc(48 * var(--u));
+  --content-pad-top:  calc(80 * var(--u)); /* pushes heading toward top of slide */
+  --section-panel-w:  calc(375 * var(--u)); /* width of square wordmark box on section slides; tartan wave matches */
+
+  /* Viewport-space chrome inset. The slide number and the `?` help button live
+     OUTSIDE the scaled canvas (direct children of .reveal) and sei-plugin.js
+     already transform-scales them by reveal.getScale(). Their offsets are
+     therefore in real window pixels and must NOT be multiplied by `--u` —
+     doing so would double-scale them and push them off the slide edge on a
+     non-720 canvas. Kept equal to --pad-x's design value so the slide number
+     lines up with the footer copyright at the default canvas. */
+  --chrome-inset:   64px;
+
+  /* ── PER-DECK: edit these two lines for each presentation ── */
+  --deck-title:     "Add/Update the Title Block in Your slides.md File";
+  --deck-year:      "Add/Update the Date in Your slides.md File";
+
+  /* Optional title slide blocks. These are included in the slides.md template */
+  --title-slide-date:            "";
+  --title-slide-presenter:       "";
+  --title-slide-presenter-title: "";
+
+  /* Fixed SEI branding for 2026 — do not change */
+  --sei-tagline:    "Advancing Software for National Security";
+}
+
+
+/* ============================================================
+   3. REVEAL BASE
+   ============================================================ */
+
+/*
+ * FIX: The dark reveal-viewport was showing through because slides
+ * weren't filling their containers. Setting the viewport background
+ * to the content-slide white prevents a dark flash and matches the
+ * PPTX which has a white master background.
+ */
+.reveal-viewport { background: var(--cmu-white); }
+
+/*
+ * The root font size is the second half of the canvas-agnostic scheme (see
+ * `--u` under Layout). Nearly all type and spacing in this theme is em-based
+ * and cascades from here, so scaling this one value with the canvas carries
+ * the whole type system with it.
+ */
+.reveal {
+  font-family: var(--font-body);
+  font-size:   var(--root-size);
+  font-weight: 400;
+  color:       var(--cmu-black);
+}
+
+.reveal .slides { text-align: left; }
+
+/*
+ * FIX: Reveal wraps slides in an absolutely-positioned container.
+ * Ensure slides fill 100% width/height so backgrounds paint edge-to-edge.
+ */
+.reveal .slides > section,
+.reveal .slides > section > section {
+  width:  100%;
+  height: 100%;
+}
+
+
+/* ============================================================
+   4. STANDARD CONTENT SLIDE  (default — no extra class needed)
+   ============================================================ */
+/*.reveal .slides section {
+  box-sizing:     border-box;
+  width:          100%;
+  height:         100%;
+  overflow:       visible;
+  padding:        var(--pad-y) var(--pad-x);
+  padding-right:  calc(var(--logo-box-w) + 24 * var(--u));
+  padding-bottom: calc(var(--footer-h) + 16 * var(--u));
+  background:     var(--cmu-white);
+  position:       relative;
+  display:        flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}*/
+
+/* CONTENT SLIDES (not title slides) */
+.reveal .slides section:not(.slide-title) {
+  box-sizing:      border-box;
+  width:           100%;
+  height:          100%;
+  overflow:        hidden;
+  padding:         var(--content-pad-top) var(--pad-x) calc(var(--footer-h) + 16 * var(--u));
+  padding-right:   var(--pad-x);
+  background:      var(--cmu-white);
+  display:         flex;
+  flex-direction:  column;
+  justify-content: flex-start;
+  align-items:     flex-start;
+}
+
+/* ── Upper-right CMU/SEI logo box ── */
+.reveal .slides section:not(.slide-title)::after {
+  content:  '';
+  position: absolute;
+  top:      0;
+  right:    0;
+  width:    var(--logo-box-w);
+  height:   var(--logo-box-h);
+
+  /*
+   * ./assets/White_Unitmark_CarnegieRed_Square.png
+   * Stacked CMU wordmark + "Software Engineering Institute", white text.
+   * Replace the url() value with your actual file path, e.g.:
+   *   url('./assets/cmu-sei-stacked-white.png')
+   * The gray background-color is always shown; the logo image sits on top.
+   */
+  background-color:    #bebebe;
+  background-image:    url('./assets/Software_Engineering_Institute_Unitmark_Stacked_White.png');
+  background-size:     70% auto;
+  background-repeat:   no-repeat;
+  background-position: center center;
+  z-index: 20;
+}
+
+/* Reserve the logo box's column for the full slide height: nothing on a
+   content slide sits beside or below the logo, so the right edge of the
+   content ends 24px short of the box. Same value as .slide-markings. Section
+   slides have their own panel and layout; closing and blank slides hide the
+   box. A full-width diagram shrinks to this narrower column — author its
+   viewBox at the column width so its text keeps its size. */
+.reveal .slides section:not(.slide-title):not(.slide-section):not(.slide-closing):not(.slide-blank):not(:has(> .slide-title)) {
+  padding-right: calc(var(--logo-box-w) + 24 * var(--u));
+}
+
+/* ── Three-zone footer ── */
+/*
+ * Add <div class="slide-footer"><span class="footer-dist">...</span></div>
+ * inside every <section>. The left and centre zones are CSS-generated from
+ * the :root variables above, so you only edit this file — not every slide.
+ */
+.reveal .slides section .slide-footer {
+  position:    absolute;
+  bottom:      0;
+  left:        0;
+  right:       0;
+  height:      var(--footer-h);
+  background:  var(--cmu-white);
+  border-top:  none;
+  display:     flex;
+  /* Top-anchored, as in SEI_Template_16x9.potx: its three footer text boxes
+     share one top edge (anchor="t", no inset), so the first lines of the
+     title/©, the tagline and the distribution statement sit level whatever
+     their line counts. 18.56 = (64 − 2 lines × 1.2 × 11.2) / 2 — the top a
+     2-line block had when centred, so standard content slides do not move. */
+  align-items: flex-start;
+  padding:     calc(18.56 * var(--u)) var(--pad-x) 0;
+  /* Sized to SEI_Template_16x9.potx (docs/sei/): its footer is 7pt on a
+     5.925in-tall slide, which is 11.2px on the 720 canvas — 0.35 of the root.
+     A fraction of the ROOT, not of the slide: the footer is injected inside
+     each <section>, so a plain em would shrink with a per-slide
+     `<!-- .slide: style="font-size: 0.8em" -->` — and the distribution
+     statement is a legal marking with a line budget (see .footer-dist). */
+  font-size:   calc(0.35 * var(--root-size));
+  color:       var(--cmu-iron-gray);
+  z-index:     20;
+}
+
+/* IMPORTANT:
+ * Pseudo-elements (::before / ::after) act as flex items.
+ * We MUST use `order` to guarantee correct left/center/right layout.
+ */
+
+/* Left: deck title + © line */
+.reveal .slides section .slide-footer::before {
+  content: var(--deck-title) "\A\00A9 " var(--deck-year) " Carnegie Mellon University";
+  white-space: pre;
+  line-height: 1.2;
+  flex: 1;
+  text-align: left;
+  order: 1;
+  position: relative;
+  top: -2px;
+}
+
+/* Centre: SEI tagline — bold, fixed */
+.reveal .slides section .slide-footer::after {
+  content: var(--sei-tagline);
+  font-size: 1.15em;  /* template: 8pt against the 7pt footer text */
+  font-weight: 700;
+  line-height: 1.2;  /* same as the other zones, so the first lines sit level */
+  color: var(--cmu-iron-gray);
+  flex: 1;
+  text-align: center;
+  order: 2;
+  position: relative;
+  top: -2px;  /* same lift as the other zones */
+  left: calc(-100 * var(--u));  /* adjust the 100 bit by bit if needed */
+}
+
+/*
+ * Right: distribution statement — supplied per-deck via `seiDistStatement`.
+ *
+ * SIZE BUDGET: this box is ~239 canvas px wide. At the template's 7pt
+ * (11.2px, 13.4px per line) and starting ~16.6px down the 64px footer, it
+ * holds 3 lines; the canonical statement ("[DISTRIBUTION STATEMENT A]
+ * Approved for public release and unlimited distribution.", 82 chars) needs
+ * about 2. A 4th line does NOT fit.
+ *
+ * The box is top-anchored with the other two zones (see .slide-footer), so
+ * its first line sits level with the deck title and the tagline. Overflow
+ * grows downward, off the slide edge, where `overflow: hidden` silently eats
+ * it — the worst possible failure for a legal marking. That is why the
+ * budget matters: check the footer of every slide after changing it. (Section slides get a
+ * 96px footer and a wider box, and stay centred — see the override below.)
+ *
+ * Keep `seiDistStatement` to the canonical short form; put the full legal
+ * wording on the Document Markings slide.
+ */
+.reveal .slides section .slide-footer .footer-dist {
+  flex: 0 0 calc(var(--right-panel-w) - var(--pad-x));
+  max-width: calc(var(--right-panel-w) - var(--pad-x));
+  position: relative;
+  top: -2px;  /* same lift as the left zone, so the first lines sit level */
+  margin-left: 0;
+  margin-right: calc(100 * var(--u));
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.2;  /* match the left zone so the lines pair up */
+  font-size: 1em;  /* template: 7pt, same as the left zone */
+  order: 3;
+}
+
+/* Per-slide footer number injected by sei-plugin.js — used by cisa.css
+   only; this theme shows Reveal's global .slide-number below instead. */
+.reveal .slides section .slide-footer .footer-num,
+.reveal .slides section .slide-footer .footer-presenter { display: none; }
+
+/* The slide number is shown on every slide (see sei-plugin.js) and uses the
+   same light gray as the `?` help button (.sei-help-btn), so both stay
+   visible against a white background and the tartan-blue title/section
+   panels — and remain legible together when the window is short and they
+   drop into the white margin below the slide. */
+.reveal .slide-number {
+  background:  transparent;
+  color:       #bebebe;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size:   1.0em;
+  bottom:      16px;
+  right:       var(--chrome-inset);  /* match left-side copyright inset; overridden by sei-plugin.js when controls are enabled */
+  padding:     0;
+}
+.reveal .slide-number a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── Keyboard shortcuts help button ──
+   Hidden: a visible `?` beside the slide number is clutter when presenting.
+   sei-plugin.js still injects it; delete the `display: none` to bring it back.
+   Pressing `?` still opens Reveal's own shortcuts overlay. */
+.sei-help-btn {
+  display:          none;
+  position:         absolute;
+  bottom:           16px;
+  right:            calc(var(--chrome-inset) + 80px);  /* 80px = 2.5em at the design canvas — clears the slide number */
+  background:       transparent;
+  border:           none;
+  color:            #bebebe;
+  font-family:      var(--font-body);
+  font-weight:      400;
+  font-size:        1.0em;
+  line-height:      1;
+  padding:          0;
+  cursor:           pointer;
+  z-index:          32;
+  transform-origin: bottom right;
+  opacity:          0.7;
+  transition:       opacity 0.15s, color 0.15s;
+}
+.sei-help-btn:hover { opacity: 1; color: var(--cmu-red); }
+
+/* ── Keyboard shortcuts popup overlay ── */
+.sei-help-overlay {
+  position:         absolute;
+  top:              0;
+  left:             0;
+  width:            100%;
+  height:           100%;
+  background:       rgba(0, 0, 0, 0.55);
+  z-index:          100;
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+}
+
+.sei-help-card {
+  background:       #1a1a2e;
+  border:           1px solid rgba(255,255,255,0.15);
+  border-top:       3px solid var(--cmu-red);
+  border-radius:    6px;
+  min-width:        calc(340 * var(--u));
+  box-shadow:       0 8px 32px rgba(0,0,0,0.5);
+  overflow:         hidden;
+  font-family:      var(--font-body);
+}
+
+.sei-help-header {
+  display:          flex;
+  align-items:      center;
+  justify-content:  space-between;
+  padding:          0.65em 1em;
+  background:       rgba(255,255,255,0.05);
+  border-bottom:    1px solid rgba(255,255,255,0.1);
+  color:            #e0e0e0;
+  font-size:        0.85em;
+  font-weight:      600;
+  letter-spacing:   0.05em;
+  text-transform:   uppercase;
+}
+
+.sei-help-close {
+  background:       transparent;
+  border:           none;
+  color:            #888;
+  font-size:        1.2em;
+  line-height:      1;
+  cursor:           pointer;
+  padding:          0 0.2em;
+  transition:       color 0.15s;
+}
+.sei-help-close:hover { color: var(--cmu-red); }
+
+.sei-help-table {
+  width:            100%;
+  border-collapse:  collapse;
+  font-size:        0.8em;
+}
+
+.sei-help-row {
+  cursor:           pointer;
+  transition:       background 0.12s;
+}
+.sei-help-row:hover { background: rgba(196, 18, 48, 0.18); }
+.sei-help-row:hover .sei-help-key kbd { border-color: var(--cmu-red); color: var(--cmu-red); }
+
+.sei-help-table tr {
+  border-bottom:    1px solid rgba(255,255,255,0.06);
+}
+.sei-help-table tr:last-child { border-bottom: none; }
+
+.sei-help-key {
+  padding:          0.55em 0.75em 0.55em 1em;
+  width:            38%;
+  vertical-align:   middle;
+}
+
+kbd {
+  display:          inline-block;
+  background:       rgba(255,255,255,0.08);
+  border:           1px solid rgba(255,255,255,0.25);
+  border-radius:    3px;
+  padding:          0.1em 0.45em;
+  font-family:      var(--font-mono, monospace);
+  font-size:        0.9em;
+  color:            #d0d0d0;
+  white-space:      nowrap;
+  transition:       color 0.12s, border-color 0.12s;
+}
+
+.sei-help-label {
+  padding:          0.55em 1em 0.55em 0.5em;
+  color:            #b0b0b0;
+  vertical-align:   middle;
+}
+.sei-help-row:hover .sei-help-label { color: #e0e0e0; }
+
+html.reveal-print .sei-help-btn,
+html.print-pdf    .sei-help-btn,
+html.reveal-print .sei-help-overlay,
+html.print-pdf    .sei-help-overlay { display: none; }
+
+/*
+ * In print-pdf mode, Reveal clones each slide into .pdf-page wrappers and
+ * injects a .slide-number.slide-number-pdf into each one. The original live
+ * .reveal > .slide-number element stays in the DOM and, because it's
+ * absolutely positioned relative to .reveal, lands on top of the last
+ * .pdf-page's number. Hide the live one while printing.
+ */
+html.reveal-print .reveal > .slide-number,
+html.print-pdf .reveal > .slide-number {
+  display: none !important;
+}
+
+
+/* ============================================================
+   5. TYPOGRAPHY
+   ============================================================ */
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family:    var(--font-body);
+  font-weight:    400;
+  color:          var(--cmu-black);
+  line-height:    1.15;
+  letter-spacing: -0.01em;
+  margin:         0 0 0.45em 0;
+  text-transform: none;
+  text-shadow:    none;
+}
+
+.reveal h1 { font-size: 1.8em;  font-weight: 400; }
+/* Slide heading and body sizes follow SEI_Template_16x9.potx (docs/sei/), Basic
+   Layout: 26pt title, 18pt body, 16pt nested — 41.8 / 28.9 / 25.7px on the 720
+   canvas (1pt = 1.61px there). Nested lists take 0.89 of their parent below. */
+.reveal h2 { font-size: 1.3em;  font-weight: 400; margin-bottom: 1.4em; }
+.reveal h3 { font-size: 1.0em;  font-weight: 700; }
+.reveal h4 { font-size: 0.88em; font-weight: 700; }
+
+.reveal p  { margin: 0 0 0.5em 0; line-height: 1.5; font-size: 0.9em; }
+.reveal p:last-child { margin-bottom: 0; }
+
+.reveal strong { font-weight: 700; }
+.reveal em     { font-style: italic; }
+
+.reveal a       { color: var(--cmu-red); text-decoration: underline; text-underline-offset: 2px; }
+.reveal a:hover { color: var(--cmu-red-dark); }
+
+.reveal ul,
+.reveal ol { margin: 0 0 0.5em 1.2em; line-height: 1.55; font-size: 0.9em; }
+.reveal li  { margin-bottom: 0.3em; }
+.reveal li > ul,
+.reveal li > ol { margin-top: 0.15em; margin-bottom: 0; font-size: 0.89em; }
+.reveal li p,
+.reveal table p { font-size: 1em; margin-bottom: 0.3em; }
+
+.reveal blockquote {
+  border-left: 4px solid var(--cmu-red);
+  margin:      0.6em 0;
+  padding:     0.3em 0.9em;
+  background:  rgba(196,18,48,0.05);
+  font-style:  italic;
+  color:       var(--cmu-iron-gray);
+}
+
+.reveal code {
+  font-family:   var(--font-mono);
+  font-size:     0.78em;
+  background:    var(--cmu-steel-gray-light);
+  padding:       0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.reveal pre {
+  width:         100%;
+  margin:        0.5em 0;
+  border-left:   4px solid var(--cmu-red);
+  border-radius: 3px;
+  box-shadow:    0 3px 14px rgba(0,0,0,0.15);
+  font-size:     0.65em;
+}
+
+.reveal pre code {
+  background:    #1e1e1e;
+  color:         #d4d4d4;
+  padding:       0.9em 1.1em;
+  border-radius: 0 3px 3px 0;
+  overflow-x:    auto;
+  max-height:    calc(380 * var(--u));
+}
+
+.reveal table {
+  width:           100%;
+  border-collapse: collapse;
+  font-size:       1.20em;
+  line-height:     1.4;
+  margin:          0.5em 0;
+}
+.reveal table th {
+  background: var(--cmu-red);
+  color:      var(--cmu-white);
+  font-weight: 700;
+  padding:     0.4em 0.7em;
+  text-align:  left;
+}
+.reveal table td {
+  padding:       0.38em 0.7em;
+  border-bottom: 1px solid var(--cmu-steel-gray-light);
+}
+.reveal table tr:nth-child(even) td { background: rgba(224,224,224,0.3); }
+.reveal table tr:last-child td      { border-bottom: 2px solid var(--cmu-red); }
+
+.reveal hr {
+  border:     none;
+  border-top: 1px solid var(--cmu-steel-gray-light);
+  margin:     0.5em 0;
+}
+
+.reveal img { max-width: 100%; height: auto; border: none; box-shadow: none; }
+
+
+/* ============================================================
+   6. TITLE SLIDE  (.slide-title)
+   ─────────────────────────────────────────────────────────────
+   Left ~72% : light gray bg
+     • Unit logo — upper-left
+     • h1 title  — red, vertically centred
+     • Date box  — dashed border, lower area
+     • Presenter — below date
+   Right ~28% : split vertically
+     • Top half  : CMU Red + CMU/SEI stacked wordmark
+     • Bot half  : decorative photo/graphic
+   ============================================================ */
+.reveal .slides section.slide-title {
+  background: var(--cmu-title-bg);
+  padding:    0;
+}
+
+/* Red top-right block — floats above the tartan via z-index */
+/*
+ * Right-panel emblem (upper block) — the SEI/CMU unitmark on the red panel.
+ * Override per deck by setting --title-panel-emblem on the title <section> to
+ * place a topic/program/customer emblem here instead when there is a good one:
+ *   style="--title-panel-emblem: url('../theme/assets/your-emblem.png');"
+ */
+.reveal .slides section.slide-title .title-panel-top {
+  position:   absolute;
+  top:        0;
+  right:      0;
+  width:      var(--right-panel-w);
+  height:     46%;
+  z-index:    2;
+  background: var(--cmu-red);
+  background-image:    var(--title-panel-emblem, url('./assets/White_Unitmark_CarnegieRed_Square.png'));
+  background-size:     100% 100%;
+  background-repeat:   no-repeat;
+  background-position: center center;
+  border-bottom:       3px solid var(--cmu-steel-gray-light);
+}
+
+/* Tartan/photo block — full height, behind everything, image anchored to bottom */
+.reveal .slides section.slide-title .title-panel-photo {
+  position:   absolute;
+  top:        0;
+  bottom:     0;
+  right:      0;
+  width:      var(--right-panel-w);
+  height:     100%;
+  z-index:    0;
+
+  /*
+   * ./assets/tartanwave.png
+   * Decorative graphic / photo (colourful grid wave in the screenshot).
+   * Replace url() with your actual file, e.g.:
+   *   url('./assets/sei-title-graphic.png')
+   */
+  background-color:    #0a1628;
+  background-image:    url('./assets/tartanwave.png');
+  background-size:     cover;
+  background-position: bottom center;
+}
+
+/* Unit logo — upper-left of gray area */
+/*
+ * Use an <img> tag in your Markdown:
+ *   <img class="title-unit-logo" src="./assets/Software_Engineering_Institute_Unitmark_Stacked_Red_and_Black.png" alt="SEI Logo">
+ *
+ * ./assets/Software_Engineering_Institute_Unitmark_Stacked_Red_and_Black.png — the SEI unitmark (or your unit's equivalent)
+ *
+ * Sized by max-height (not a fixed width) so any aspect ratio sits correctly
+ * in the corner: a near-square emblem is bounded by height instead of scaling
+ * out to a wide badge's width, while a wide unitmark stays capped by max-width.
+ */
+.reveal .slides section.slide-title .title-unit-logo {
+  position:   absolute;
+  top:        calc(24 * var(--u));
+  left:       calc(var(--pad-x) - 48 * var(--u));
+  max-height: calc(200 * var(--u));
+  max-width:  calc(440 * var(--u));
+  width:      auto;
+  height:     auto;
+  z-index:    10;
+}
+
+/*
+ * Emblem modifier — for a round/square crest (e.g. the CMU seal) in the
+ * upper-left instead of a wide unitmark. Smaller and inset from the edge so a
+ * round mark sits correctly in the corner rather than bleeding off it.
+ *   <img class="title-unit-logo emblem" src="./assets/cmu-seal-r.png" alt="CMU seal">
+ */
+.reveal .slides section.slide-title .title-unit-logo.emblem {
+  top:        calc(28 * var(--u));
+  left:       var(--pad-x);
+  max-height: calc(150 * var(--u));
+  max-width:  calc(150 * var(--u));
+}
+
+/* Main title — red, large serif, vertically centred in left panel */
+.reveal .slides section.slide-title h1 {
+  position:    absolute;
+  top:         50%;
+  transform:   translateY(-50%);
+  left:        var(--pad-x);
+  right:       calc(var(--right-panel-w) + var(--pad-x));
+  font-family: var(--font-heading);
+  font-size:   2.2em;
+  font-weight: 400;
+  color:       var(--cmu-red);
+  line-height: 1.15;
+  margin:      0;
+  text-transform: none;
+  z-index:     10;
+}
+
+/* Date — dashed box, small-caps style */
+.reveal .slides section.slide-title .title-date::before {
+  content: var(--title-slide-date);
+  position:       absolute;
+  bottom:         calc(var(--footer-h) + 175 * var(--u));
+  left:           var(--pad-x);
+  font-family:    var(--font-body);
+  font-size:      0.85em;
+  font-weight:    700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--cmu-black);
+  z-index:        10;
+}
+
+/* Presenter name + role */
+.reveal .slides section.slide-title .title-presenter::before {
+  content: var(--title-slide-presenter) "\A" var(--title-slide-presenter-title);
+  white-space: pre-line;
+  position:    absolute;
+  bottom:      calc(var(--footer-h) + 85 * var(--u));
+  left:        var(--pad-x);
+  font-family: var(--font-body);
+  font-size:   0.75em;
+  line-height: 1.5;
+  color:       var(--cmu-black);
+  z-index:     10;
+}
+
+/* Title slide footer: gray on left panel, transparent over right panel so tartan shows through */
+.reveal .slides section.slide-title .slide-footer {
+  background: linear-gradient(
+    to right,
+    var(--cmu-title-bg) calc(100% - var(--right-panel-w)),
+    transparent       calc(100% - var(--right-panel-w))
+  );
+  border-top: none;
+}
+
+/* Distribution statement appears over the dark tartan — use white text; reset margin for title slide */
+.reveal .slides section.slide-title .slide-footer .footer-dist,
+.reveal .slides section:has(> .slide-title) .slide-footer .footer-dist {
+  color: var(--cmu-white);
+  margin-left: var(--pad-x);
+  margin-right: 0;
+}
+
+/* Title slide tagline: shift further left to match section slide positioning */
+.reveal .slides section.slide-title .slide-footer::after,
+.reveal .slides section:has(> .slide-title) .slide-footer::after {
+  left: calc(-126 * var(--u));
+}
+
+/* Title slide left footer zone: drop the deck title, show only copyright */
+.reveal .slides section.slide-title .slide-footer::before,
+.reveal .slides section:has(> .slide-title) .slide-footer::before {
+  content: "\00A9 " var(--deck-year) " Carnegie Mellon University";
+  white-space: normal;
+}
+
+
+/* ============================================================
+   6a. NESTED TITLE SLIDE FIX
+   ─────────────────────────────────────────────────────────────
+   When the title slide is written as a raw <section class="slide-title">
+   inside the Markdown source, reveal.js wraps it in an outer <section>.
+   That outer section must not apply content-slide padding (which would
+   shrink the inner section away from the slide edges) or the corner logo.
+   ============================================================ */
+
+/* Strip all content-slide chrome from the outer wrapper */
+.reveal .slides section:has(> .slide-title) {
+  padding:    0;
+  background: var(--cmu-title-bg);
+}
+
+/* Suppress the corner logo on the outer wrapper */
+.reveal .slides section:has(> .slide-title)::after {
+  display: none;
+}
+
+
+
+
+/* ============================================================
+   7. SECTION-BREAK SLIDE  (.slide-section)
+   ─────────────────────────────────────────────────────────────
+   Layout mirrors the title slide structure:
+     Left panel  : light-gray bg, deck-title label + large heading
+     Right column: grey tartan wave (full height, z 2) with the
+                   black CMU/SEI wordmark box on top (z 10).
+   The tartan wave is visible from the top of the wordmark box
+   downward — i.e. it shows "higher" than on the title slide
+   where a 46%-tall red panel covers it.
+   ============================================================ */
+.reveal .slides section.slide-section {
+  background:      var(--cmu-title-bg);
+  color:           var(--cmu-black);
+  display:         flex;
+  flex-direction:  column;
+  justify-content: flex-start;
+  padding:         calc(290 * var(--u)) var(--pad-x) calc(112 * var(--u)); /* 112 = 96 section footer height + 16 gap */
+  padding-right:   calc(var(--section-panel-w) + var(--pad-x));
+}
+
+/* Grey tartan wave — full right-column height, behind the wordmark */
+.reveal .slides section.slide-section::before {
+  content:  '';
+  position: absolute;
+  top:      0;
+  right:    0;
+  width:    var(--section-panel-w);
+  height:   100%;
+  background-color:    #b8b8b8;
+  background-image:    url('./assets/tartanwavegrey.png');
+  background-size:     cover;
+  background-position: bottom center;
+  z-index:  2;
+}
+
+/* Black wordmark box — square, upper-right, sits on top of tartan wave */
+.reveal .slides section.slide-section::after {
+  content:  '';
+  position: absolute;
+  top:      0;
+  right:    0;
+  width:    var(--section-panel-w);
+  height:   var(--section-panel-w); /* square: same as width */
+  background-color:    #111111;
+  background-image:    url('./assets/White_Unitmark_Black_Square.png');
+  background-size:     100% 100%;
+  background-repeat:   no-repeat;
+  background-position: center center;
+  z-index:  10;
+}
+
+/* Deck-title label rendered above the section heading */
+.reveal .slides section.slide-section h1::before,
+.reveal .slides section.slide-section h2::before {
+  content:       var(--deck-title);
+  display:       block;
+  font-family:   var(--font-body);
+  font-size:     0.55em;
+  font-weight:   400;
+  color:         var(--cmu-iron-gray);
+  margin-bottom: 0.4em;
+  text-transform: none;
+}
+
+.reveal .slides section.slide-section h1,
+.reveal .slides section.slide-section h2 {
+  color:       var(--cmu-black);
+  font-family: var(--font-body);
+  font-size:   2.1em;
+  font-weight: 400;
+}
+
+/* Footer: left panel on title-bg, transparent over tartan wave, no divider line */
+.reveal .slides section.slide-section .slide-footer {
+  background: linear-gradient(
+    to right,
+    var(--cmu-title-bg) calc(100% - var(--section-panel-w)),
+    transparent         calc(100% - var(--section-panel-w))
+  );
+  border-top: none;
+  height:     calc(96 * var(--u)); /* 1.5× the global --footer-h of 64 */
+  /* Keeps its centred layout: the tagline is placed by its own offsets
+     below, and the wave column centres the statement. */
+  align-items: center;
+  padding-top: 0;
+  color:      var(--cmu-iron-gray);
+  z-index:    20;
+}
+
+/* Left footer: empty spacer on section slides (matches PPT template, preserves flex layout) */
+.reveal .slides section.slide-section .slide-footer::before {
+  content:   "";
+}
+
+/* Centre tagline in iron-gray — overrides the base rule's -100 left offset */
+.reveal .slides section.slide-section .slide-footer::after {
+  color:     var(--cmu-iron-gray);
+  min-width: 0; /* allow flex shrink so margin-left on dist box has effect */
+  position:  relative;
+  top:       calc(16 * var(--u));
+  left:      calc(-174 * var(--u));
+}
+
+/*
+ * Dist box positioning over the wave column:
+ *   margin-left = 2 × pad-x  → box left edge starts pad-x inside the wave
+ *   flex-basis  = panel-w − 2 × pad-x → box right edge ends pad-x before wave right edge
+ *   footer's own padding-right (pad-x) provides the right gap automatically
+ * Result: equal pad-x breathing room on both sides → text visually centred over the wave.
+ */
+.reveal .slides section.slide-section .slide-footer .footer-dist {
+  flex:        0 0 calc(var(--section-panel-w) - var(--pad-x) - 32 * var(--u));
+  max-width:   calc(var(--section-panel-w) - var(--pad-x) - 32 * var(--u));
+  /* Taller footer (96) and a wider box; centred, unlike the base rule. */
+  margin-left: calc(2 * var(--pad-x));
+  margin-right: 0;
+  color:        var(--cmu-iron-gray);
+  text-align:   left;
+}
+
+
+/* ============================================================
+   8. CLOSING SLIDE  (.slide-closing)
+   ============================================================ */
+.reveal .slides section.slide-closing {
+  background:      var(--cmu-red);
+  color:           var(--cmu-white);
+  display:         flex;
+  flex-direction:  column;
+  justify-content: center;
+  align-items:     center;
+  padding:         var(--pad-y) var(--pad-x);
+  background-image: url('./assets/Software_Engineering_Institute_Unitmark_White.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 60% auto;
+}
+
+/* Hide the upper-right logo box on closing slides */
+.reveal .slides section.slide-closing::after {
+  display: none;
+}
+
+.reveal .slides section.slide-closing h1,
+.reveal .slides section.slide-closing h2 {
+  font-size:   1.96em;  /* keeps the pre-template size; content h2 is 1.3em */
+  color:       var(--cmu-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.reveal .slides section.slide-closing a  { color: var(--cmu-gold); }
+.reveal .slides section.slide-closing hr { border-top-color: rgba(255,255,255,0.3); width: 60px; margin: 0.6em 0; }
+
+/* Hide footer on closing slides */
+.reveal .slides section.slide-closing .slide-footer {
+  display: none;
+}
+
+
+/* ============================================================
+   9. BLANK SLIDE  (.slide-blank)
+   ============================================================ */
+.reveal .slides section.slide-blank { padding: 0; }
+.reveal .slides section.slide-blank::after,
+.reveal .slides section.slide-blank .slide-footer { display: none; }
+
+
+/* ============================================================
+   9a. DOC MARKINGS SLIDE  (.slide-markings)
+   ============================================================ */
+.reveal .slides section.slide-markings {
+  padding-right: calc(var(--logo-box-w) + 24 * var(--u));
+}
+
+
+/* ============================================================
+   10. LAYOUT HELPERS
+   ============================================================ */
+.reveal .cols               { display: grid; grid-template-columns: 1fr 1fr;        gap: 1.8em; align-items: start; }
+.reveal .cols.cols-3        { grid-template-columns: repeat(3, 1fr); }
+.reveal .cols.cols-60-40    { grid-template-columns: 3fr 2fr; }
+.reveal .cols.cols-40-60    { grid-template-columns: 2fr 3fr; }
+.reveal .cols.cols-70-30    { grid-template-columns: 7fr 3fr; }
+
+.reveal .box         { border-radius: 3px; padding: 0.5em 0.9em; margin: 0.4em 0; font-size: 0.78em; }
+.reveal .box-red     { background: var(--cmu-red);        color: var(--cmu-white); }
+.reveal .box-gray    { background: var(--cmu-steel-gray-light); color: var(--cmu-black); }
+.reveal .box-outline { border: 2px solid var(--cmu-red);  color: var(--cmu-black); }
+.reveal .box-gold    { background: var(--cmu-gold);       color: var(--cmu-black); }
+.reveal .box-dark    { background: var(--cmu-iron-gray);  color: var(--cmu-white); }
+
+/* ---- Text-slide polish ----
+   icon-per-bullet lists + split layout with an encased-photo hero.
+   (Authored in cisa-content-dev by its polish-slide tooling.) */
+
+/* icon-per-bullet list: each <li> is [chip | text]; chip holds a 0-24 glyph */
+.reveal ul.icon-bullets { list-style: none; margin-left: 0; }
+.reveal ul.icon-bullets li {
+	display: grid; grid-template-columns: calc(64 * var(--u)) 1fr; align-items: start;
+	gap: calc(20 * var(--u)); margin: 0.55em 0;
+}
+.reveal ul.icon-bullets li .bi {
+	width: calc(52 * var(--u)); height: calc(52 * var(--u));
+	display: flex; align-items: center; justify-content: center;
+	background: var(--cmu-red); border-radius: 12px;
+	/* Top-align the chip to the bullet's FIRST line (nudge to optically center on it),
+	   so a wrapped bullet keeps its glyph beside line 1 rather than floating mid-block.
+	   ~7 centers the 52 chip on the first text line (line-box ~67). */
+	margin-top: calc(7 * var(--u));
+}
+.reveal ul.icon-bullets li .bi svg { width: calc(30 * var(--u)); height: calc(30 * var(--u)); stroke: #fff; fill: none; }
+/* Inside a split (photo hero present), the column is narrower and vertical room tighter —
+   tighten the bullet list slightly so a long subhead + 3 wrapped bullets still clear the footer. */
+.reveal .split ul.icon-bullets li { margin: 0.4em 0; font-size: 0.94em; }
+
+/* split: text left, visual right */
+.reveal .split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: calc(48 * var(--u)); align-items: center; width: 100%; }
+.reveal .split .split-visual { display: flex; align-items: center; justify-content: center; }
+.reveal .split .split-visual img { max-width: 100%; max-height: calc(560 * var(--u)); border-radius: 10px; display: block; }
+
+/* encased-photo hero: shared frame + a shape modifier class.
+   .photo-circle kept as an alias of shape-circle for slides authored before the rename. */
+.reveal .split-visual .photo-hero,
+.reveal .split-visual .photo-circle {
+	background-size: cover; background-position: center;
+	box-shadow: 0 10px 30px rgba(24,43,75,0.35);
+	outline: 6px solid var(--cmu-white);
+	border: 3px solid var(--cmu-steel-gray);
+}
+.reveal .split-visual .photo-hero.shape-circle,
+.reveal .split-visual .photo-circle   { width: calc(520 * var(--u)); height: calc(520 * var(--u)); max-width: 100%; border-radius: 50%; }
+.reveal .split-visual .photo-hero.shape-oval     { width: calc(440 * var(--u)); height: calc(560 * var(--u)); max-width: 100%; border-radius: 50%; }
+.reveal .split-visual .photo-hero.shape-rrect    { width: 100%;  height: calc(500 * var(--u)); border-radius: 22px; }
+.reveal .split-visual .photo-hero.shape-squircle { width: calc(520 * var(--u)); height: calc(520 * var(--u)); max-width: 100%; border-radius: 26% / 26%; }
+
+/* image-pending: an on-brand stand-in that reserves the EXACT footprint of a
+   not-yet-supplied image. It reuses the same
+   shape-* modifiers as the photo hero, so nothing reflows when the real <img>
+   replaces the <div> on integration. The camera glyph is baked in as a masked
+   data-URI — no inline SVG in the Markdown (avoids the blank-line-in-SVG trap).
+   Default footprint is a landscape rectangle; add a shape-* class for other
+   frames, or override width/height inline for a specific slot (e.g. a small
+   circle hero). Body text becomes the caption — point it at the .prompt.md. */
+.reveal .image-pending {
+	display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+	box-sizing: border-box; gap: calc(12 * var(--u)); padding: calc(20 * var(--u));
+	width: 100%; max-width: calc(520 * var(--u)); height: calc(300 * var(--u)); max-height: 100%;
+	background: var(--cmu-steel-gray-light);
+	border: 2px dashed var(--cmu-iron-gray);
+	border-radius: 10px;
+	color: var(--cmu-iron-gray);
+	font-size: 0.5em; font-style: italic; line-height: 1.4; text-align: center; overflow: hidden;
+}
+.reveal .image-pending::before {
+	content: ""; flex: 0 0 auto;
+	width: 22%; aspect-ratio: 1 / 1; max-width: calc(64 * var(--u)); max-height: calc(64 * var(--u));
+	background-color: var(--cmu-iron-gray);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.8'/%3E%3Cpath d='M4 18l5-5 3 3 4-4 4 4'/%3E%3C/svg%3E") no-repeat center / contain;
+	        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.8'/%3E%3Cpath d='M4 18l5-5 3 3 4-4 4 4'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.reveal .image-pending.shape-circle   { width: 520px; height: 520px; max-width: 100%; border-radius: 50%; }
+.reveal .image-pending.shape-oval     { width: 440px; height: 560px; max-width: 100%; border-radius: 50%; }
+.reveal .image-pending.shape-rrect    { width: 100%;  height: 500px; max-width: none; border-radius: 22px; }
+.reveal .image-pending.shape-squircle { width: 520px; height: 520px; max-width: 100%; border-radius: 26% / 26%; }
+
+
+/* ============================================================
+   11. FRAGMENTS
+   ============================================================ */
+.reveal .fragment                                            { transition: opacity 0.28s ease, transform 0.28s ease; }
+.reveal .fragment.fade-in-then-semi-out.visible:not(.current-fragment) { opacity: 0.3; }
+.reveal .fragment.slide-in-left                             { transform: translateX(calc(-32 * var(--u))); opacity: 0; }
+.reveal .fragment.slide-in-left.visible                     { transform: translateX(0); opacity: 1; }
+.reveal .fragment.highlight-cmu.visible                     { border-bottom: 3px solid var(--cmu-red); padding-bottom: 1px; display: inline; }
+/* Knowledge-check reveal: every option is shown from the start; one click
+   (shared data-fragment-index) dims the kc-wrong options and marks kc-right. */
+.reveal .fragment.kc-wrong,
+.reveal .fragment.kc-right                                  { opacity: 1; visibility: inherit; transition: opacity 0.28s ease, color 0.28s ease; }
+.reveal .fragment.kc-wrong.visible                          { opacity: 0.3; }
+.reveal .fragment.kc-right.visible                          { color: var(--cmu-red); font-weight: 700; }
+.reveal .fragment.kc-right.visible::after                   { content: " \2713"; }
+
+
+/* ============================================================
+   12. CONTROLS & PROGRESS
+   ============================================================ */
+.reveal .progress         { background: rgba(196,18,48,0.18); color: var(--cmu-red); height: 3px; }
+.reveal .controls         { color: var(--cmu-red); }
+.reveal .controls button:hover { color: var(--cmu-red-dark); }
+
+
+/* ============================================================
+   13. SPEAKER NOTES
+   ============================================================ */
+.reveal aside.notes { font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+
+
+/* ============================================================
+   14. SYNTAX HIGHLIGHTING  (VS Code Dark+ palette)
+   ============================================================ */
+.reveal .hljs                { background: #1e1e1e; color: #d4d4d4; }
+.reveal .hljs-keyword,
+.reveal .hljs-selector-tag   { color: #569cd6; }
+.reveal .hljs-string,
+.reveal .hljs-attr            { color: #ce9178; }
+.reveal .hljs-comment         { color: #6a9955; font-style: italic; }
+.reveal .hljs-number,
+.reveal .hljs-literal         { color: #b5cea8; }
+.reveal .hljs-function,
+.reveal .hljs-title           { color: #dcdcaa; }
+.reveal .hljs-variable        { color: #9cdcfe; }
+.reveal .hljs-type            { color: #4ec9b0; }
+
+
+/* ============================================================
+   15. PRINT / PDF EXPORT  (?print-pdf)
+   ─────────────────────────────────────────────────────────────
+   USAGE:
+     1. Load  index.html?print-pdf  in Chrome (not Firefox/Safari)
+     2. Ctrl/Cmd+P → Save as PDF
+     3. Set:  Margins = None
+              Background graphics = ✓  (required for colored slides)
+              Paper size = Letter/A4 landscape (Fit to page) or custom 16:9
+
+   HOW THIS WORKS:
+   Reveal adds "reveal-print" and "print-pdf" to <html>, wraps each
+   slide in a .pdf-page div sized to the deck's configured canvas
+   (overflow: hidden), then positions sections absolutely inside it
+   via JS, setting left/top/width inline from that same canvas — e.g.
+   width "1280px" for the default canvas, "1920px" for a 1920x1080 one.
+   Then reveal.css forces sections to:
+     position: absolute; padding: 0; display: block;  (all !important)
+
+   "padding: 0" is what collapses all spacing — it strips the
+   --content-pad-top that aligns headings to the logo box, and the
+   --pad-x that keeps text off the edges. The height restored below
+   comes from --sei-canvas-h (published by sei-plugin.js), so the
+   print path tracks whatever canvas the deck configured rather than
+   assuming 1080.
+
+   reveal.css uses "html.reveal-print" in all its selectors, giving
+   specificity (0,3,2). Rules here use the same prefix so both are (0,3,2),
+   then sei.css wins by source order (loaded after reveal.css).
+   ============================================================ */
+
+/*
+ * All selectors below use "html.reveal-print" (with the html element) to match
+ * the specificity of reveal.css's rules, which also use html.reveal-print.
+ * Without "html", specificity is (0,3,1) vs reveal.css's (0,3,2) — and higher
+ * specificity wins even with !important, so the theme rules would silently lose.
+ * With "html", both are (0,3,2) and the later stylesheet (sei.css) wins by
+ * source order.
+ */
+
+/* ── All slides: restore padding, height, and flex layout ── */
+html.reveal-print .reveal .slides section {
+  height:         calc(var(--sei-canvas-h) * 1px) !important;
+  overflow:       hidden     !important;
+  display:        flex       !important;
+  flex-direction: column     !important;
+  box-sizing:     border-box !important;
+  /* Restore content-slide padding (slide-specific classes override below) */
+  padding:        var(--content-pad-top) var(--pad-x) calc(var(--footer-h) + 16 * var(--u)) !important;
+  padding-right:  calc(var(--logo-box-w) + 24 * var(--u)) !important;
+}
+
+/* ── Title slide + its outer wrapper: zero padding (all layout is absolute) ── */
+html.reveal-print .reveal .slides section.slide-title,
+html.reveal-print .reveal .slides section:has(> .slide-title) {
+  padding: 0 !important;
+}
+
+/* ── Section-break slides: restore their custom top padding ── */
+html.reveal-print .reveal .slides section.slide-section {
+  padding:       calc(290 * var(--u)) var(--pad-x) calc(112 * var(--u)) !important;
+  padding-right: calc(var(--section-panel-w) + var(--pad-x)) !important;
+}
+
+/* ── Closing slide ── */
+html.reveal-print .reveal .slides section.slide-closing {
+  padding:       var(--pad-y) var(--pad-x) calc(var(--footer-h) + 16 * var(--u)) !important;
+  padding-right: calc(var(--logo-box-w) + 24 * var(--u)) !important;
+}
+
+/* ── Blank slide ── */
+html.reveal-print .reveal .slides section.slide-blank {
+  padding: 0 !important;
+}
+
+/* ── Grid columns: ensure grid display is preserved ── */
+html.reveal-print .reveal .slides section .cols { display: grid !important; }
+
+/* ── Code blocks: no scroll clipping in PDF ── */
+html.reveal-print .reveal pre code { max-height: none !important; overflow: visible !important; }
+
+/* ── Page margins for the browser print dialog ── */
+@page { margin: 0; }
+
+@media print {
+  .reveal .slides section { page-break-inside: avoid; }
+  .reveal pre code        { max-height: none; overflow: visible; }
+}
+
+/* ============================================================
+   USAGE CHEATSHEET
+   ──────────────────────────────────────────────────────────────
+
+   TITLE SLIDE
+   ───────────
+   <section class="slide-title" style="
+     --title-slide-date: 'MONTH DD, YEAR';
+     --title-slide-presenter: 'FirstName LastName';
+     --title-slide-presenter-title: 'Title Here';
+   ">
+     <img class="title-unit-logo" src="./assets/Software_Engineering_Institute_Unitmark_Stacked_Red_and_Black.png" alt="SEI Logo">
+     <div class="title-panel-top"></div>
+     <div class="title-panel-photo"></div>
+
+     # Presentation Title Here
+
+     <div class="title-date"></div>
+     <div class="title-presenter"></div>
+     <div class="slide-footer">
+       <span class="footer-dist">[DISTRIBUTION STATEMENT]</span>
+     </div>
+   </section>
+
+   NOTE: Use a raw <section> tag (not <!-- .slide: -->) so you can set
+   per-slide CSS variables for date/presenter inline. The outer section
+   wrapper is handled automatically by the :has(> .slide-title) CSS rule.
+
+
+   STANDARD CONTENT SLIDE  (no class needed)
+   ──────────────────────────────────────────
+   ## Slide Heading
+
+   - Bullet one
+   - **Bold bullet**
+   - Bullet three
+
+   <div class="slide-footer">
+     <span class="footer-dist">[DISTRIBUTION STATEMENT]</span>
+   </div>
+
+
+   SECTION BREAK
+   ─────────────
+   <!-- .slide: class="slide-section" -->
+   # Section Title
+   <div class="slide-footer">
+     <span class="footer-dist">[DISTRIBUTION STATEMENT]</span>
+   </div>
+
+
+   CLOSING SLIDE
+   ─────────────
+   <!-- .slide: class="slide-closing" -->
+   # Thank You
+   **presenter@sei.cmu.edu**
+   <div class="slide-footer">
+     <span class="footer-dist">[DISTRIBUTION STATEMENT]</span>
+   </div>
+
+
+   TWO-COLUMN LAYOUT
+   ─────────────────
+   <div class="cols cols-60-40">
+   <div>
+
+   Left column content
+
+   </div>
+   <div>
+
+   Right column content
+
+   </div>
+   </div>
+
+
+   PER-DECK CONFIG  (edit :root at top of this file)
+   ──────────────────────────────────────────────────
+   --deck-title:                  "Your Presentation Title Here";
+   --deck-year:                   "2026";
+   --title-slide-date:            "MARCH 26, 2026";
+   --title-slide-presenter:       "Chris Herr";
+   --title-slide-presenter-title: "Senior Cybersecurity Engineer";
+
+
+   ASSETS TO SWAP  (search this file for these strings)
+   ─────────────────────────────────────────────────────
+   ./assets/Software_Engineering_Institute_Unitmark_Stacked_Red_and_Black.png   unit/dept logo, title slide upper-left
+   ./assets/White_Unitmark_CarnegieRed_Square.png  CMU+SEI white stacked wordmark (3 places)
+   ./assets/tartantitle.png                   decorative graphic, title slide right-bottom panel
+   ============================================================ */
+
