@@ -78,7 +78,7 @@ Reflection is where insight turns into understanding. Your debrief sets the tone
 - Emphasize growth over grading.
 - Use formative observations—what participants did and thought—to inform your next steps.
 - Encourage participants to document what they learned or would do differently next time.
-- In a MSEL-based exercise, open CITE's [Submission Review](../../cite/index.md#cite-report) to walk through each team's answers move by move. CITE captures how teams judged the incident; it doesn't grade them.
+- In a MSEL-based exercise, open CITE's [Submission Review](../../cite/index.md#submission-review) to walk through each team's answers move by move. CITE captures how teams judged the incident; it doesn't grade them.
 
 ## Supporting Learners
 
