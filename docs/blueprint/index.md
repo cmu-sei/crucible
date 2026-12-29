@@ -965,11 +965,11 @@ Blueprint used to push each event's Steamfitter task to a Steamfitter scenario. 
 
 - Only the tasks of events whose **Integration Target** included Steamfitter are enabled, since only those were pushed.
 - Within a group, each task runs on completion of the one before it, and the first one is **Manual**, as the push chained them.
-- A task participants could run in Steamfitter can still be run on the [Tasks page](#tasks-page).
+- Participants can't run any converted task, even one marked user executable in Steamfitter. Check **Participants can run it** on each task meant for the [Tasks page](#tasks-page). Importing a file says how many tasks were marked.
 - Importing a MSEL file drops all of its tasks' secrets (passwords, private keys, and HTTP headers), because a MSEL file holds no secrets. The import says how many tasks need one entered again.
-- The database upgrade keeps the tasks' HTTP headers, and Blueprint encrypts them when it starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, the headers stay in plain text but are still sent when the task runs, and no password, key, or header can be entered or replaced.
+- The database upgrade keeps the tasks' HTTP headers, and Blueprint encrypts them when it starts once the deployment sets `Automation:SecretKeys`. Until then, Blueprint logs a warning, the headers stay in plain text, a task that has them ends in an error instead of running, and no password, key, or header can be entered or replaced.
 
-Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind.
+Remove the integrations of deployed MSELs before the upgrade, or their Steamfitter scenarios are left behind. Also list the tasks participants can run before the upgrade, because the upgrade doesn't record them: in Blueprint's database, they are the rows of `steamfitter_tasks` with `user_executable` set.
 
 #### Exercise View
 
@@ -1105,7 +1105,11 @@ When no data field is marked **Facilitate**, the view still lists the events, wi
 
 ##### Start a Move or Group
 
-Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. A move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run. The dialog lists what starting it will do:
+Starting a move or group takes the place of the move and inject tasks Blueprint used to add to the Steamfitter scenario. Click **Start Move** on a move's row, or **Start Group** on a group's row. Starting a move starts its group 0, so group 0 has no **Start Group** of its own, and a move's other groups offer **Start Group** only once the move is current, unless the move offers no **Start Move**. Apart from the exercise's first move, described next, a move or group offers its button only when starting it does something: it moves the CITE evaluation (moves only) or the Gallery exhibit, or it has manual tasks to run.
+
+Pushing the MSEL puts the exercise at move 0, where CITE and Gallery also begin, so move 0 has no **Start Move**. Run the **Manual** tasks of its group 0 with each task's own **Run** (see [Run and Follow Tasks](#run-and-follow-tasks)). If the MSEL's first move has another number, such as move 1, the top row reads **Now: Move 0 · Group 0** until you click that move's **Start Move**, which it always offers, or until its time comes if it runs on its own.
+
+The dialog lists what starting it will do:
 
 - **Start Move** sets the CITE evaluation to the move, and the Gallery exhibit to the move and inject 0.
 - **Start Group** sets the Gallery exhibit to the move and that group's inject.
@@ -1116,7 +1120,7 @@ Click **Start Move** or **Start Group** to confirm. The top row shows the new cu
 
 If CITE or Gallery refuses the change, the move or group still starts, and the dialog says what was refused. Its row then reads **Failed start**; point to it to see what was refused. Click **Retry** to try the change again. A retry doesn't run the tasks again, and the move or group keeps the time it first started. For a failed **Start Move**, the move's group 0 also reads **Failed start**, and the move's row has the **Retry**. Until a retry succeeds, the exercise doesn't move on by itself to the groups that run on their own.
 
-A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button. When its event time comes, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor, and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. Its event time is the MSEL's start time plus the earliest event time in it; the tasks' delays don't count. The exercise doesn't move on by itself while the automation is paused. A group with no **Manual** or **At event time** tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
+A move or group that has tasks due at their event time, but no manual tasks and nothing else to start, runs on its own and offers no button, except that a first move other than move 0 offers **Start Move** until its time comes, to begin it early. When its event time comes, the exercise moves on to it as if it had been started: the top row of the Facilitator, Assessor, and Exercise Views shows it as the current move and group, and its row reads **Current · started 02:00 PM**. Its event time is the MSEL's start time plus the earliest event time in it; the tasks' delays don't count. The exercise doesn't move on by itself while the automation is paused. A group with no **Manual** or **At event time** tasks is passed over. The exercise never moves back, or past a move or group that a facilitator has to start. A move or group that runs on its own but comes after one of those reads **Auto Started at 02:00 PM** once its first task starts, and **Completed** once its tasks have all ended.
 
 ##### Run and Follow Tasks
 
