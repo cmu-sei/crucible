@@ -26,12 +26,12 @@ Blueprint grants access at two levels: a *system role* that applies to every MSE
 Blueprint comes with these system roles:
 
 - **Administrator:** Can perform every action, including managing users, roles, groups, and the shared templates in the Administration View.
-- **Content Developer:** Can create MSELs, and view, edit, and push integrations for any MSEL.
+- **Content Developer:** Can create MSELs, and view and copy MSEL templates. A MSEL's creator counts as its Owner, so Content Developers can edit, manage, and push integrations for the MSELs they create. For any other MSEL, they need a MSEL role.
 - **Observer:** Can view every MSEL, but can't change anything.
 
-An administrator can add more system roles. Most people who build MSELs hold the Content Developer role, or no system role and a MSEL role on the MSELs they work on.
+An administrator can add more system roles. Most people who build MSELs hold the Content Developer role to create their own, or a MSEL role on the MSELs they work on.
 
-MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's owner, or a user with the Content Developer or Administrator system role, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
+MSEL roles (**Owner**, **Editor**, **Approver**, **Move Editor**, **Facilitator**, **Evaluator**, and **Viewer**) give access to a single MSEL. The MSEL's Owner, or a user with the `ManageMsels` permission, such as an Administrator, assigns them on the **Contributors** tab. See [Contributors](#contributors) for what each one can do.
 
 A user on one of the MSEL's teams with no MSEL role is a participant, and sees the [Exercise View](#exercise-view) once the MSEL is pushed, and the [Tasks page](#tasks-page) when it is added to Player as an app.
 
@@ -299,7 +299,7 @@ The **Build** card (*Design & Planning*) counts the user's MSELs and templates. 
 
 #### Assess an Event
 
-The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any MSEL with the `CreateMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
+The **Assess** card (*Evaluation & Scoring*) counts the running (`Deployed`) MSELs the user can assess: as an Owner or Evaluator of the MSEL (a MSEL's creator counts as its Owner), or any of the card's MSELs with the `EditMsels` permission. When none is running, it says **No running events available to assess**, or **You are not an assessor on any event** for a user who can assess none. Click **Assess Events** to go to `/assess`, which shows a card for each running event the user can assess, with its name, description, and number of competencies. Click **Assess** on a card to open that event's [Assessor View](#assessor-view). An event with no competencies says **No competencies to assess** but still opens, because its Assessor View still shows the xAPI evidence and **Checkbox** data fields. When there is nothing to assess, the page shows **No running events available to assess**.
 
 #### Facilitate an Event
 
@@ -973,7 +973,7 @@ Remove the integrations of deployed MSELs before the upgrade, or their Steamfitt
 
 #### Exercise View
 
-While the **Events** tab lets MSEL owners and content developers manage events, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
+While the **Events** tab lets contributors work with events, depending on their MSEL role, the **Exercise View** tab gives participants read-only access to track current and future events during an exercise.
 
 The Exercise View shows the data fields marked **Display on the Exercise View**. The **Move**, **Group**, **Execution Time**, and **Integration Target** rows on the **Data Fields** tab control those columns the same way. **Integration Target** shows where the push sends each event, for example Gallery. Participants see the column empty, because only contributors and users with the `ViewMsels` permission receive that value.
 
@@ -1007,10 +1007,10 @@ The Assessor View is also available outside the MSEL editor via the **Assessor V
 
 | MSEL Role | Access |
 | --- | --- |
-| **Owner**, **Evaluator** | View the Assessor View and check or clear **Checkbox** data fields |
+| **Owner**, **Evaluator** | View the Assessor View, rate teams, and check or clear **Checkbox** data fields |
 | **Editor**, **Approver** | View the Assessor View |
 
-A MSEL's creator counts as its Owner. System Admins have full access to every MSEL's Assessor View. Users with no role on the MSEL see **Access Denied**.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can open any MSEL's Assessor View, and users with `EditMsels` can also rate teams and change **Checkbox** data fields; Administrators have both. Everyone else sees **Access Denied** at its URL. If you can open the Assessor View but not rate teams, the rating controls are disabled and say why. A template's Assessor View is read-only at its URL, but not on the tab in the MSEL editor.
 
 ##### Choose What Assessors See
 
@@ -1087,7 +1087,7 @@ The Facilitator View is also available outside the MSEL editor, at `/facilitate/
 | **Owner**, **Facilitator** | Follow the exercise, run tasks, start moves and groups, and pause the automation |
 | **Editor**, **Approver** | Follow the exercise |
 
-A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both, and so do Content Developers by default. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
+A MSEL's creator counts as its Owner. Users with the `ViewMsels` permission can follow any MSEL's Facilitator View, and users with `EditMsels` can also act on it; Administrators have both. The tab is hidden from everyone else, and its URL shows **Access Denied**. Evaluators use the [Assessor View](#assessor-view) instead. The actions are offered only while the MSEL is deployed.
 
 ##### Choose What Facilitators See
 
@@ -1170,7 +1170,7 @@ Audio and video don't print: each player prints as a line saying the clip plays 
 
 #### Invitations
 
-Users with Administrator, Content Developer, or designated MSEL contributor roles can create invitations from the Invitations tab. These invitations allow others to join or start the MSEL event.
+The MSEL's Owner (including its creator), or a user with the `EditMsels` permission, such as an Administrator, can create invitations from the **Invitations** tab. These invitations allow others to join or start the MSEL event.
 
 You can specify email domains and a maximum number of users on the invitations. Invitations link to specific teams added to the MSEL. When users join the event using an invitation, the system assigns them to the corresponding team for the duration of the event.
 
@@ -1671,7 +1671,7 @@ This glossary defines key terms and concepts used in the Blueprint application.
 
 **Competency Framework:** A named collection of competencies (for example, NICE Framework) defined in Administration → Competencies and linked to a proficiency scale.
 
-**Content Developer:** System role that can create MSELs, and view, edit, and push integrations for any MSEL.
+**Content Developer:** System role that can create MSELs, and edit, manage, and push integrations for the MSELs its holder creates.
 
 **Data Fields:** Structured components containing essential information about the event's characteristics, context, and implications.
 

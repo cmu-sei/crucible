@@ -129,6 +129,8 @@ An exhibit is a scheduled instance of a collection. The Exhibits page lists exhi
 
 #### Add an Exhibit
 
+To add an exhibit to a collection, you need to be able to view the collection: your own, one you have a [collection role](#collection-roles) on, or any collection if your system role has the `ViewCollections` permission.
+
 1. Under the Exhibit Administration View, click **+** (**Add Exhibit**).
 2. In **Name**, enter the exhibit name (for example, `Pittsburgh Cyber Exercise - Run 1`).
 3. In **Description**, enter a brief description (for example, `First run of the Pittsburgh Cyber Exercise.`).
@@ -236,7 +238,7 @@ The available roles are:
 
 - **None Locally**: No Gallery-specific permissions assigned.
 - **Administrator**: Full administration privileges across all Gallery pages.
-- **Content Developer**: Can create collections and exhibits, and view roles and groups.
+- **Content Developer**: Can create collections and exhibits, manage the ones they create, and view roles and groups.
 - **Observer**: Can view collections, exhibits, users, roles, and groups.
 
 Most users won't have any role assigned in this application.
@@ -274,7 +276,7 @@ The Roles page defines the permissions for application-level roles and collectio
 The **Roles** tab defines application-wide roles and their permissions. Gallery has three application-wide roles:
 
 - **Administrator**: Has all permissions.
-- **Content Developer**: Can create collections and exhibits, and view roles and groups.
+- **Content Developer**: Can create collections and exhibits, manage the ones they create, and view roles and groups.
 - **Observer**: Can view collections, exhibits, users, roles, and groups.
 
 Administrators can add custom roles using **+** and edit or delete existing roles using the pencil and trash can icons.
@@ -379,7 +381,7 @@ The Gallery Archive is a collection of articles from reporting, intelligence, ne
 
 ### Add Articles During an Exercise
 
-Users with the appropriate Content Developer permissions can add articles to the Gallery Archive throughout the course of an exercise event. To add an article:
+A team member can add articles to the Gallery Archive during an exercise if the team has **Can Post New Articles** selected for at least one card. Select your own team first, because the button is hidden while you view another team. To add an article:
 
 1. On the Gallery Archive, in the top left corner, click **+** (**Add an Article** icon) to add an article.
 2. In **Name**, enter the article name (for example, `No cell phone connectivity`).
@@ -420,7 +422,7 @@ This glossary defines key terms and concepts used in the Gallery application.
 
 **Collection**: A set of articles.
 
-**Content Developer Permission**: Grants a user the ability to create collections and exhibits, and view roles and groups.
+**Content Developer Permission**: Grants a user the ability to create collections and exhibits, manage the ones they create, and view roles and groups.
 
 **Email Filter**: Information gathered from messages distributed by electronic means.
 

@@ -104,9 +104,9 @@ Range Builders typically require permissions in the following applications:
 - **Caster:** Design and manage infrastructure topologies
 - **Steamfitter:** Create and manage scenario tasks
 - **Player:** View and test exercises
-- **Blueprint:** Create MSELs, and edit and push any MSEL (Content Developer)
-- **Gallery:** Create collections and exhibits, and manage and advance any exhibit (Content Developer)
-- **CITE:** Create and manage any scoring model or evaluation, including advancing moves (Content Developer)
+- **Blueprint:** Create MSELs, and edit and push their own (Content Developer)
+- **Gallery:** Create collections and exhibits, and manage and advance their own (Content Developer)
+- **CITE:** Create scoring models and evaluations, and manage their own, including advancing moves (Content Developer)
 
 Refer to the [Range Builder Guide](../../range-builder/index.md) for detailed workflows.
 

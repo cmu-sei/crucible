@@ -31,7 +31,7 @@ In an exercise built in Blueprint, Blueprint and CITE serve different purposes.
 
 | Application | What It Captures | Who Uses It |
 | ----------- | ---------------- | ----------- |
-| **Blueprint** | Ratings of each team against the MSEL's competencies, recorded as xAPI statements | Users with the **Owner** or **Evaluator** role on the MSEL, or the **Content Developer** or **Administrator** system role, in the [Assessor View](../../../blueprint/index.md#assessor-view) |
+| **Blueprint** | Ratings of each team against the MSEL's competencies, recorded as xAPI statements | Users with the **Owner** or **Evaluator** role on the MSEL, or the **Administrator** system role, in the [Assessor View](../../../blueprint/index.md#assessor-view) |
 | **CITE** | Each team's assessment of the incident's severity, move by move | Participants, on the [CITE Scoresheet](../../../cite/index.md#cite-scoresheet) |
 
 To prepare competency assessment, follow these steps:
